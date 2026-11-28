@@ -19,6 +19,8 @@
 | AI-Ready Data | [/AI-Ready-Data](https://pages.euiyun.com/AI-Ready-Data/) | Data Ready + Knowledge Ready 준비도 진단과 90일 로드맵 |
 | MemoCast | [/MemoCast](https://pages.euiyun.com/MemoCast/) | DRAM/NAND/HBM 메모리 수요 예측 위키와 시뮬레이터 |
 | BPMN Flow | [/bpmn-flow](https://pages.euiyun.com/bpmn-flow/) | 브라우저 기반 BPMN 2.0 에디터 및 프로세스 분석기 |
+| Agent Tycoon | [/agent-tycoon](https://pages.euiyun.com/agent-tycoon/) | 가상 조직의 AI 전환을 단계별로 체험하는 시뮬레이터 |
+| Herdr Tycoon | [/herdr-tycoon](https://pages.euiyun.com/herdr-tycoon/) | 여러 코딩 에이전트를 쉬지 않게 돌리는 관리 게임 |
 
 ## 구조
 
