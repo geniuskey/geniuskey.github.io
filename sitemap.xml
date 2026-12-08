@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pages.euiyun.com/</loc></url>
-  <url><loc>https://pages.euiyun.com/arcade/</loc></url>
-  <url><loc>https://pages.euiyun.com/ulanzi-d200x/</loc></url>
-  <url><loc>https://pages.euiyun.com/trofeo-lcd/</loc></url>
-  <url><loc>https://pages.euiyun.com/glossary/</loc></url>
-  <url><loc>https://pages.euiyun.com/privacy-guide/</loc></url>
-  <url><loc>https://pages.euiyun.com/mac-prices/</loc></url>
-  <url><loc>https://pages.euiyun.com/agent-tycoon/</loc></url>
-  <url><loc>https://pages.euiyun.com/herdr-tycoon/</loc></url>
-  <url><loc>https://pages.euiyun.com/folderai/</loc></url>
-  <url><loc>https://pages.euiyun.com/screensavers/</loc></url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://pages.euiyun.com/sitemap-hub.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/lottery/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/klayout-draw-mcp/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/AI-Ready-Data/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/bpmn-flow/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/folderai/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/screensavers/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/sohwa-stopping/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/krenamer/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/WorkTwin/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/trofeo-lcd/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/ulanzi-d200x/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/herdr-tycoon/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/privacy-guide/sitemap-0.xml</loc></sitemap>
+  <sitemap><loc>https://pages.euiyun.com/reality-aware/sitemap.xml</loc></sitemap>
+</sitemapindex>

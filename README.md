@@ -23,11 +23,12 @@
 
 - `index.html` — 허브 페이지 (단일 파일, 빌드 없음)
 - `assets/img/` — 프로젝트 썸네일(1200x630 webp), OG 이미지
-- `sitemap.xml`, `robots.txt` — SEO
+- `sitemap.xml` — 사이트맵 색인. 허브 페이지 목록(`sitemap-hub.xml`)과 프로젝트별 사이트맵을 담는다
+- `robots.txt` — `Sitemap: https://pages.euiyun.com/sitemap.xml` 한 줄
 - `CNAME` — `pages.euiyun.com`
 
 ## 프로젝트 추가
 
 1. `assets/img/<slug>.webp` 썸네일 추가 (1200x630)
 2. `index.html`의 `#projects` 그리드에 카드 추가, JSON-LD `hasPart`와 meta description, 프로젝트 수 갱신
-3. `sitemap.xml`에 URL 추가 (프로젝트 자체 sitemap이 있으면 `robots.txt`에 추가)
+3. `sitemap-hub.xml`에 프로젝트 홈 URL 추가. 프로젝트 자체 사이트맵이 있으면 `sitemap.xml` 색인에 추가 (robots.txt에는 넣지 않는다. 색인 파일은 다른 색인을 담을 수 없으므로 Astro 프로젝트는 `sitemap-0.xml`을 직접 넣는다)
