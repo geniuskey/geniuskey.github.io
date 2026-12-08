@@ -1,0 +1,302 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Virtuoso Layout XL과의 비교 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="IC Studio: 하나의 네이티브 앱에서 회로도, SPICE 시뮬레이션, 레이아웃, 자동 배치 배선, DRC, LVS, 기생 성분 추출까지 다루는 풀커스텀 IC 설계 환경.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <!-- markdownlint-disable MD013 -->
+<h1 id="virtuoso-layout-xl과의-비교"><a class="header" href="#virtuoso-layout-xl과의-비교">Virtuoso Layout XL과의 비교</a></h1>
+<p>Cadence Virtuoso Layout XL(연결성 기반 레이아웃)의 기능이 IC Studio의 어떤 기능에 대응하는지
+정리했습니다(v0.2.8과 여기 적힌 변경 기준). <strong>예</strong>는 작업 흐름을 지원, <strong>부분</strong>은 더 좁은 기능이
+있음, <strong>아니요</strong>는 없음을 뜻합니다.</p>
+<p><strong>예</strong>는 IC Studio에 그 작업 흐름이 있다는 뜻입니다. 결과가 Virtuoso나 파운드리 사인오프 도구와
+같다는 뜻은 아니며, 이 흐름들은 아직 양산 테이프아웃에 쓰인 적이 없습니다. 영역별 정확도는
+<a href="limits.html">현재 수준과 한계</a>에 등급으로 정리했습니다.</p>
+<h2 id="연결성과-회로도"><a class="header" href="#연결성과-회로도">연결성과 회로도</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Layout XL</th><th>IC Studio</th><th>상태</th></tr></thead><tbody>
+<tr><td>Generate All From Source(소자)</td><td><strong>Verify &gt; Generate Layout from Schematic</strong>: 행 배치, 확산 공유, 탭, 정합 그룹</td><td>예</td></tr>
+<tr><td>소스에서 핀 생성</td><td>Generate Layout과 <strong>Update Components and Nets</strong>가 회로도 핀마다 셀 경계에 핀 도형과 라벨을 배치(입력 왼쪽, 출력 오른쪽, 양방향 위). 플라이라인과 라우터가 연결</td><td>예</td></tr>
+<tr><td>Update Components and Nets(ECO)</td><td>새 소자 배치, 변경 소자 제자리 재사이징, 잉여 소자 삭제(<code>ics eco --update</code>)</td><td>예</td></tr>
+<tr><td>Check Against Source</td><td>누락, 잉여, 변경 소자, 누락 핀, short, open. 편집마다 Live 재검사</td><td>예</td></tr>
+<tr><td>플라이트 라인 / 미완성 넷</td><td>회로도 연결성 기반 플라이라인</td><td>예</td></tr>
+<tr><td>Mark Net, 프로빙</td><td><strong>Mark Net</strong>(<code>Shift+N</code>), 추출 기반 넷 하이라이트</td><td>예</td></tr>
+<tr><td>회로도와 교차 선택</td><td>양방향 소자 크로스 프로빙</td><td>예</td></tr>
+<tr><td>넷을 아는 Create Wire(시작 핀의 넷, 실시간 short 표시)</td><td>Path 도구가 시작한 도체의 넷을 알고, 완성된 배선이 만든 short를 알리고 표시</td><td>예</td></tr>
+<tr><td>Short locator / annotation browser</td><td>위치가 있는 short, LVS와 DRC 마커를 Verify 패널에서 목록과 확대로 확인</td><td>예</td></tr>
+</tbody></table>
+</div>
+<h2 id="배치"><a class="header" href="#배치">배치</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Layout XL</th><th>IC Studio</th><th>상태</th></tr></thead><tbody>
+<tr><td>Placer(자동 배치)</td><td>회로도 기반 행 배치, 컴팩션, 예제 기반 배치</td><td>예</td></tr>
+<tr><td>Modgen(정합 배열)</td><td>차동쌍, 미러, <code>match</code>에서 더미를 포함한 공통 중심 / 인터디지트 단위</td><td>예</td></tr>
+<tr><td>Abutment</td><td><strong>Assist &gt; Abut MOS Devices</strong>와 이동 시 자동 맞붙임, 넷 확인과 자동 반전</td><td>예</td></tr>
+<tr><td>Constraint Manager</td><td>대칭, 정렬, 고정 제약을 레이아웃에 저장, 회로도에서 추론. Constraints 목록이 위반을 표시하고 항목 선택, 되돌리기, 삭제</td><td>예</td></tr>
+<tr><td>정렬 / 분배</td><td>모서리와 중심 정렬, 등간격</td><td>예</td></tr>
+</tbody></table>
+</div>
+<h2 id="편집"><a class="header" href="#편집">편집</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Layout XL / L</th><th>IC Studio</th><th>상태</th></tr></thead><tbody>
+<tr><td>사각형, 폴리곤, 패스, 라벨, 비아, 인스턴스, 룰러 생성</td><td>같은 명령과 Virtuoso 바인드키</td><td>예</td></tr>
+<tr><td>레이어 변경 시 비아를 넣는 Create Wire</td><td>Path 도구의 <code>+</code> / <code>-</code></td><td>예</td></tr>
+<tr><td>버스 / 다중 배선</td><td>Path 옵션의 <strong>Wires</strong>, <strong>Pitch</strong>, 배선마다 비아</td><td>예</td></tr>
+<tr><td>Width spacing pattern, 트랙 패턴</td><td><strong>Shift+E &gt; Tracks</strong>: 균일 또는 WSP 트랙, 스냅, 적합성 검사</td><td>예</td></tr>
+<tr><td>Stretch, 부분 선택, chop, split, merge, chamfer, 폴리곤 변환</td><td>동일</td><td>예</td></tr>
+<tr><td>행 / 열 복사, delta 이동</td><td>Move / Copy 옵션의 배열 복사와 오프셋 입력</td><td>예</td></tr>
+<tr><td>Search and replace</td><td><strong>Edit &gt; Search</strong>: 종류, 레이어, 이름, 크기로 검색. 선택, 확대, 레이어 변경, 삭제</td><td>예</td></tr>
+<tr><td>PCell 스트레치 핸들, 파라미터 편집</td><td>Stretch로 W / L / H 편집, 속성에서 모든 파라미터 편집</td><td>예</td></tr>
+<tr><td>Multi-part path, fluid guard ring</td><td>가드 링 PCell: 직사각형(<code>pring</code> / <code>nring</code>)과 임의 맨해튼 중심선(<code>pring_path</code> / <code>nring_path</code>, 그린 패스, 폴리곤, 사각형에서 생성), 변 단위 스트레치, 생성 시 DRC 통과</td><td>예</td></tr>
+<tr><td>Edit in place, descend, 계층 트리</td><td>동일</td><td>예</td></tr>
+</tbody></table>
+</div>
+<h2 id="설계-보조"><a class="header" href="#설계-보조">설계 보조</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Layout XL / EAD</th><th>IC Studio</th><th>상태</th></tr></thead><tbody>
+<tr><td>설계 규칙 기반 편집(DRD)</td><td>그리는 중 DRD, 실시간 DRC, 간격 자석</td><td>예</td></tr>
+<tr><td>DRC 빠른 수정</td><td>Quick Fix(<code>Ctrl+.</code>)와 Fix All, 수정마다 DRC로 검증</td><td>예(Layout XL에는 없음)</td></tr>
+<tr><td>전기 인지 설계: 그리는 중 R, C, EM</td><td>배선 단위: 커서 옆 길이, R, C, EM 한계, EM 기반 폭. 넷 단위: 하이라이트한 넷의 기판 용량, 커플링, 단자 간 최악 R, R x C</td><td>예</td></tr>
+<tr><td>포스트 레이아웃 기생 성분을 시뮬레이션에 반영</td><td>배선 R / C, 커플링, 접합 백어노테이션. 용량은 경험식이며 전계 해석기가 아님</td><td>부분</td></tr>
+<tr><td>IR drop / EM 분석</td><td>Verify 패널의 <strong>Run IR / EM</strong></td><td>예</td></tr>
+</tbody></table>
+</div>
+<h2 id="데이터와-흐름"><a class="header" href="#데이터와-흐름">데이터와 흐름</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Virtuoso</th><th>IC Studio</th><th>상태</th></tr></thead><tbody>
+<tr><td>OpenAccess 데이터베이스</td><td>셀별 JSON, GDSII / OASIS / LEF / DEF. Virtuoso 라이브러리는 <code>cds.lib</code>에서 한 번에 열거나(Virtuoso가 배치 모드로 덤프) SKILL 덤프로 가져옴</td><td>부분(OpenAccess 자체는 링크하지 않음)</td></tr>
+<tr><td>SKILL</td><td>CIW가 있는 레이아웃 스크립트용 SKILL 인터프리터: 언어 핵심, <code>db*</code> 도형, 인스턴스, 파라미터 인스턴스, 비아, 넷, 핀, 속성, 레이어 불리언, ROD 도형, 파일</td><td>부분: 레이아웃 스크립트용 부분집합(<code>pcDefinePCell</code>, ROD 멀티파트 패스, SKILL++ 클로저, 대화 상자로 표시되는 <code>hi*</code> 폼). <code>defmacro</code>, <code>le*</code>, <code>sch*</code>, <code>cdf*</code> 없음. Virtuoso 세션에서 아직 실행해 보지 않음</td></tr>
+<tr><td>Calibre / PVS 사인오프</td><td>Calibre, KLayout, netgen 실행과 캔버스 결과 표시</td><td>예</td></tr>
+<tr><td>내장 엔진의 SVRF 덱</td><td>폭, 간격, 둘러싸기, 면적, 밀도 검사를 변환. 에지 연산 등 변환하지 못한 검사는 나열하고 뺌</td><td>부분</td></tr>
+</tbody></table>
+</div>
+<h2 id="아직-없는-것"><a class="header" href="#아직-없는-것">아직 없는 것</a></h2>
+<ul>
+<li>Virtuoso 없이 OpenAccess 파일 읽기: Si2 OpenAccess 라이브러리가 필요하며 링크하지 않습니다. Virtuoso가
+설치되어 있으면 <code>cds.lib</code>에서 한 번에 열리고, 없으면 다른 곳에서 만든 SKILL 덤프나 GDSII / OASIS로
+가져옵니다.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="virtuoso-users.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="limits.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="virtuoso-users.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="limits.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

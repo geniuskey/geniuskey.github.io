@@ -1,0 +1,488 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Tutorial: Design and Simulate a CMOS Inverter - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Step-by-step tutorial: draw a CMOS inverter schematic in IC Studio, run DC and transient simulations, measure the switching threshold and delay, and size the PMOS.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/learn/tutorial-inverter.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Tutorial: Design and Simulate a CMOS Inverter - IC Studio">
+        <meta property="og:description" content="Step-by-step tutorial: draw a CMOS inverter schematic in IC Studio, run DC and transient simulations, measure the switching threshold and delay, and size the PMOS.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/learn/tutorial-inverter.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/learn/tutorial-inverter.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/learn/tutorial-inverter.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/learn/tutorial-inverter.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="hands-on-design-an-inverter"><a class="header" href="#hands-on-design-an-inverter">Hands-on: design an inverter</a></h1>
+<p>In this tutorial you design a CMOS inverter from an empty project: draw the schematic, set
+up a testbench, simulate it, measure its switching threshold and delay, and resize it.
+It puts the <a href="mosfet.html">MOSFET</a> and <a href="cmos-logic.html">CMOS logic</a> chapters into practice.
+Allow about 30 minutes.</p>
+<p><strong>What you will build:</strong></p>
+<div class="table-wrapper"><table><thead><tr><th></th><th>Value</th></tr></thead><tbody>
+<tr><td>Supply</td><td>1.8 V</td></tr>
+<tr><td>NMOS</td><td>W = 1 µm, L = 180 nm</td></tr>
+<tr><td>PMOS</td><td>W = 2 µm, L = 180 nm, then 4 µm</td></tr>
+<tr><td>Load</td><td>20 fF (about the input of five similar inverters)</td></tr>
+<tr><td>Goal</td><td>Measure V<sub>M</sub>, t<sub>pHL</sub> and t<sub>pLH</sub>; balance the delays</td></tr>
+</tbody></table>
+</div>
+<h2 id="step-0-a-project"><a class="header" href="#step-0-a-project">Step 0: a project</a></h2>
+<p>Start IC Studio. On the welcome page choose <strong>New project…</strong>, give it a name and a folder,
+and keep the generic 180 nm technology. (To follow along without saving, <strong>Open demo
+project</strong> works too; everything stays in memory until you press <code>Ctrl+S</code>.)</p>
+<h2 id="step-1-create-the-cell"><a class="header" href="#step-1-create-the-cell">Step 1: create the cell</a></h2>
+<!-- try: New cell | new-cell -->
+<ol>
+<li>Press <code>Ctrl+N</code>.</li>
+<li>Name the cell <code>my_inv</code>, keep <strong>schematic</strong> checked, and press <strong>Create</strong>.</li>
+</ol>
+<p>The Schematic workspace opens on an empty canvas. The left panel has the <strong>Device
+Library</strong>, with the shortcut key of each device on its tile.</p>
+<h2 id="step-2-place-the-transistors"><a class="header" href="#step-2-place-the-transistors">Step 2: place the transistors</a></h2>
+<ol>
+<li>Press <code>P</code> and click on the canvas to place a PMOS. It is named <code>M1</code>. Press <code>Esc</code>.</li>
+<li>Press <code>N</code> and click below the PMOS to place an NMOS (<code>M2</code>), leaving a few grid points
+between them. Press <code>Esc</code>.</li>
+<li>Click the PMOS. In the inspector on the right, check <strong>Width (W)</strong> is <code>2u</code> and
+<strong>Length (L)</strong> (the channel length) is <code>180n</code>. Click the NMOS: <strong>Width (W)</strong> <code>1u</code>,
+length <code>180n</code>. These are the defaults.</li>
+</ol>
+<p>Each MOSFET has four pins: <code>d</code> (drain), <code>g</code> (gate), <code>s</code> (source) and <code>b</code> (body). Hover a
+pin to see its name.</p>
+<h2 id="step-3-wire-the-inverter"><a class="header" href="#step-3-wire-the-inverter">Step 3: wire the inverter</a></h2>
+<ol>
+<li>Press <code>W</code> for the Wire tool.</li>
+<li>Click the PMOS drain, then the NMOS drain: the two drains are now one net, the output.</li>
+<li>Click the PMOS gate, then the NMOS gate: the input net.</li>
+<li>Press <code>S</code> and click above the PMOS to place a <strong>Supply Net</strong> symbol (net <code>vdd</code>). Wire
+the PMOS source and the PMOS body to it.</li>
+<li>Press <code>G</code> and place a <strong>Ground</strong> symbol below the NMOS. Wire the NMOS source and body
+to it.</li>
+</ol>
+<p>A wire ends by itself when you click on a pin or another wire. Unconnected pins are drawn
+as small squares, so a square left on a transistor means a missing wire.</p>
+<h2 id="step-4-name-the-nets"><a class="header" href="#step-4-name-the-nets">Step 4: name the nets</a></h2>
+<ol>
+<li>Press <code>T</code> (Label). In the left panel, type <code>in</code> in the <strong>Net:</strong> field and click on the
+gate wire.</li>
+<li>Type <code>out</code> and click on the drain wire.</li>
+</ol>
+<p>Named nets make the results readable (<code>v(in)</code>, <code>v(out)</code>) and, later, help LVS match the
+layout to the schematic.</p>
+<h2 id="step-5-build-the-testbench"><a class="header" href="#step-5-build-the-testbench">Step 5: build the testbench</a></h2>
+<p>A circuit alone does nothing: it needs a power supply, an input signal and a realistic
+load. These parts form the <strong>testbench</strong>.</p>
+<ol>
+<li>
+<p><strong>Supply</strong>: press <code>V</code> and place a voltage source to the left. Wire its <code>p</code> pin to a new
+Supply Net symbol (<code>S</code>) and its <code>n</code> pin to a Ground symbol. In the inspector set
+<strong>Name</strong> to <code>VDD</code> and <strong>DC value</strong> to <code>1.8</code>.</p>
+</li>
+<li>
+<p><strong>Input</strong>: place a second voltage source. Wire <code>p</code> to the <code>in</code> net (or put an <code>in</code>
+label on its <code>p</code> pin) and <code>n</code> to ground. Set <strong>Name</strong> to <code>VIN</code>, <strong>DC value</strong> to <code>0</code> and
+<strong>Transient</strong> to:</p>
+<pre><code class="language-text">PULSE(0 1.8 1n 100p 100p 4n 10n)
+</code></pre>
+<p>That is: from 0 to 1.8 V, starting at 1 ns, 100 ps rise and fall, 4 ns high, repeating
+every 10 ns.</p>
+</li>
+<li>
+<p><strong>Load</strong>: press <code>C</code>, place a capacitor from <code>out</code> to ground and set its
+<strong>Capacitance</strong> to <code>20f</code>.</p>
+</li>
+</ol>
+<p>Open the bottom panel (<strong>▸ Console</strong> at the right end of the status bar, or <code>Ctrl+J</code>) and
+check its <strong>Problems</strong> tab: it should be empty. If it reports a
+floating net or an unconnected pin, fix the wire it points to (click the finding to
+select the device). The <strong>Netlist</strong> tab now shows something like:</p>
+<pre><code class="language-spice">M1 out in vdd vdd pmos w=2u l=180n
+M2 out in 0 0 nmos w=1u l=180n
+C1 out 0 20f
+VDD vdd 0 DC 1.8
+VIN in 0 DC 0 PULSE(0 1.8 1n 100p 100p 4n 10n)
+</code></pre>
+<p>(The names come from the order you placed the devices: the PMOS first is <code>M1</code>, the NMOS
+<code>M2</code>. The checks below use these names; if yours differ, read the name in the inspector.)</p>
+<!-- check: my_inv has a schematic with the inverter and its testbench (5 devices) | my_inv schematic 5 -->
+<h2 id="step-6-the-operating-point"><a class="header" href="#step-6-the-operating-point">Step 6: the operating point</a></h2>
+<ol>
+<li>Press <code>Ctrl+3</code> for the Simulation workspace. <strong>Operating Point</strong> is enabled by default.</li>
+<li>Press <code>F5</code>.</li>
+<li>Go back to the schematic (<code>Ctrl+2</code>): every net shows its voltage. With <code>in</code> at 0 V,
+<code>out</code> is at 1.8 V.</li>
+<li>In the Simulation workspace, open the <strong>Operating Point</strong> tab: the NMOS is in
+<strong>cutoff</strong>, the PMOS in <strong>triode</strong> with almost no current. As
+<a href="cmos-logic.html#the-inverter">predicted</a>: no static current.</li>
+</ol>
+<!-- check: my_inv has been simulated | my_inv simulated -->
+<!-- check: With in at 0 V, out is at 1.8 V | my_inv measure op "v(out)" 1.7 1.9 -->
+<!-- check: The NMOS M2 is in cutoff | my_inv region M2 cutoff -->
+<!-- quiz
+? With in at 0 V, why does almost no current flow from vdd to ground?
+- The PMOS is off
++ The NMOS is off, so there is no path to ground
+- The load capacitor blocks DC
+- The supply is too low
+> The PMOS is on (triode) and holds out at 1.8 V, but the NMOS is in cutoff: the series path from vdd to ground is open. A capacitor does block DC, but it is not in that path.
+-->
+<h2 id="step-7-the-transfer-curve-dc-sweep"><a class="header" href="#step-7-the-transfer-curve-dc-sweep">Step 7: the transfer curve (DC sweep)</a></h2>
+<ol>
+<li>In <strong>Analyses</strong>, enable <strong>DC Sweep</strong>. Set <strong>Source</strong> to <code>VIN</code>, <strong>Start</strong> <code>0</code>, <strong>Stop</strong>
+<code>1.8</code>, <strong>Step</strong> <code>10m</code>.</li>
+<li>Press <code>F5</code> and open the <strong>DC Sweep</strong> tab. Tick <code>v(in)</code> and <code>v(out)</code> in <strong>Signals</strong>.</li>
+</ol>
+<p>You see the transfer curve. To find the switching threshold exactly, open <strong>Simulation &gt;
+Waveform Calculator…</strong>, choose the <code>dc</code> dataset and evaluate:</p>
+<pre><code class="language-text">cross(v(out) - v(in), 0)
+</code></pre>
+<p>It returns the input voltage where out = in: <strong>V<sub>M</sub> ≈ 0.830 V</strong>.</p>
+<p>Also plot <code>i(VDD)</code>: the supply current is zero at both ends and peaks at about 135 µA near
+V<sub>M</sub>, where both transistors are on.</p>
+<!-- try: Open the Waveform Calculator | calculator -->
+<!-- check: The switching threshold V_M is between 0.78 and 0.95 V | my_inv measure dc "cross(v(out) - v(in), 0)" 0.78 0.95 -->
+<!-- quiz
+? What does `cross(v(out) - v(in), 0)` return on the `dc` dataset?
+- The time at which the output crosses the input
++ The input voltage at which out = in, the switching threshold
+- The peak supply current
+- The gain of the inverter
+> On a DC sweep the x axis is the swept source VIN, so `cross` returns the VIN where v(out) − v(in) crosses 0: V<sub>M</sub>. There is no time axis in a DC sweep.
+-->
+<h2 id="step-8-the-delay-transient"><a class="header" href="#step-8-the-delay-transient">Step 8: the delay (transient)</a></h2>
+<ol>
+<li>
+<p>Enable <strong>Transient</strong> with <strong>Step</strong> <code>10p</code> and <strong>Stop time</strong> <code>10n</code>. Press <code>F5</code>.</p>
+</li>
+<li>
+<p>On the <strong>Transient</strong> tab, plot <code>v(in)</code> and <code>v(out)</code>. Zoom into the edge at 1 ns by
+scrolling over the plot.</p>
+</li>
+<li>
+<p>In the Waveform Calculator, pick the <code>tran</code> dataset and evaluate the two delays:</p>
+<pre><code class="language-text">delay(v(in), 0.9, v(out), 0.9, rise, fall)     → t_pHL ≈ 33 ps
+delay(v(in), 0.9, v(out), 0.9, fall, rise)     → t_pLH ≈ 47 ps
+</code></pre>
+<p>Each measures from the input crossing 0.9 V (50 % of 1.8 V) to the output crossing
+0.9 V. The arguments are: the start signal and its level, the end signal and its level,
+then which edge of each to use. <code>rise, fall</code> means “from a <em>rising</em> input to the <em>falling</em>
+output it causes”, which is t<sub>pHL</sub>.</p>
+</li>
+</ol>
+<p>The rising output is slower: the PMOS is weaker than the NMOS, as the
+<a href="cmos-logic.html#sizing-the-transistors">sizing table</a> predicted.</p>
+<!-- check: t_pHL (output falling) is below 50 ps | my_inv measure tran "delay(v(in), 0.9, v(out), 0.9, rise, fall)" 20p 50p -->
+<!-- check: t_pLH (output rising) is below 70 ps | my_inv measure tran "delay(v(in), 0.9, v(out), 0.9, fall, rise)" 20p 70p -->
+<!-- quiz
+? Why is t<sub>pLH</sub> (output rising) longer than t<sub>pHL</sub> with a 2 µm PMOS?
++ The output rises through the PMOS, which is weaker than the NMOS
+- The input pulse rises more slowly than it falls
+- The load capacitor is larger when charged
+- The NMOS leaks while the output rises
+> The pulse has equal 100 ps edges and the load is the same 20 fF both ways. The difference is the driver: the 2 µm PMOS has half the strength of the 1 µm NMOS (k' is four times lower).
+-->
+<h2 id="step-9-balance-the-inverter"><a class="header" href="#step-9-balance-the-inverter">Step 9: balance the inverter</a></h2>
+<p>Predict first: if the PMOS is made twice as wide, what happens to V<sub>M</sub>,
+t<sub>pLH</sub> and t<sub>pHL</sub>?</p>
+<ol>
+<li>Back in the schematic, select the PMOS and set <strong>Width (W)</strong> to <code>4u</code>.</li>
+<li>Press <code>F5</code>. Calculator results are kept; click each expression in <strong>Results</strong> and
+evaluate it again.</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th>PMOS W</th><th>V<sub>M</sub></th><th>t<sub>pHL</sub></th><th>t<sub>pLH</sub></th></tr></thead><tbody>
+<tr><td>2 µm</td><td>0.83 V</td><td>35 ps</td><td>49 ps</td></tr>
+<tr><td>4 µm</td><td>0.90 V</td><td>38 ps</td><td>35 ps</td></tr>
+</tbody></table>
+</div>
+<p>The threshold moved to the middle and the delays are now balanced. t<sub>pHL</sub> got
+slightly <em>worse</em>: the bigger PMOS adds drain capacitance to the output that the NMOS
+must also discharge. Every sizing decision trades something.</p>
+<p>To compare the two runs on one plot, tick the earlier run under <strong>Compare runs</strong>: it is
+drawn dashed.</p>
+<!-- check: The delays are balanced within 8 ps (PMOS 4 µm) | my_inv measure tran "abs(delay(v(in), 0.9, v(out), 0.9, fall, rise) - delay(v(in), 0.9, v(out), 0.9, rise, fall))" "" 8p -->
+<!-- quiz
+? After widening the PMOS to 4 µm, why did t<sub>pHL</sub> get slightly worse?
+- The NMOS got weaker
++ The bigger PMOS adds drain capacitance that the NMOS must also discharge
+- V<sub>M</sub> moved down
+- The supply current fell
+> The NMOS is unchanged, but the output node now carries the larger drain junction of the 4 µm PMOS. V<sub>M</sub> moved up, to 0.90 V.
+-->
+<h2 id="step-10-save"><a class="header" href="#step-10-save">Step 10: save</a></h2>
+<p>Press <code>Ctrl+S</code>. The cell is saved as human-readable JSON in your project folder: the
+schematic and the simulation setup (<code>sim.json</code>), so the next <code>F5</code> repeats the same
+analyses.</p>
+<h2 id="exercises"><a class="header" href="#exercises">Exercises</a></h2>
+<ol>
+<li><strong>Load.</strong> Double the load to <code>40f</code>. How do the delays change? (Delay is roughly
+proportional to C<sub>L</sub>.)</li>
+<li><strong>Supply.</strong> Lower VDD to <code>1.2</code> (and the pulse to <code>PULSE(0 1.2 ...)</code>, with the
+measurement levels at <code>0.6</code>). The gate gets slower: R<sub>on</sub> grows as the
+overdrive shrinks. The switching energy C·V<sup>2</sup> falls by more than half.</li>
+<li><strong>Long channel.</strong> Set both lengths to <code>360n</code>. Why does the delay grow so much?</li>
+<li><strong>Variation.</strong> Choose <strong>Simulation &gt; Monte Carlo…</strong>, add the measurements
+<code>dc: cross(v(out) - v(in), 0)</code> and <code>tran: delay(v(in), 0.9, v(out), 0.9, rise, fall)</code>,
+and run 200 samples. Manufacturing variation spreads V<sub>M</sub> by about ±16 mV
+(1σ) and t<sub>pHL</sub> by about ±1.5 ps. Real chips are designed to work across this
+spread.</li>
+</ol>
+<!-- quiz
+? Exercise 2: lowering V<sub>DD</sub> from 1.8 V to 1.2 V, what fraction of the switching energy C·V² is left, in percent?
+= 44.4 ±2 %
+> (1.2 / 1.8)² = 0.444: the energy falls to 44 %, by more than half.
+-->
+<!-- quiz
+? Exercise 3: why does the delay grow so much when both lengths go from 180 nm to 360 nm?
+- Only because the transistors are weaker
++ The on-resistance doubles (current ∝ W/L) and the gate and drain capacitances grow too
+- The threshold voltage doubles
+- The load capacitor doubles by itself
+> Halving W/L doubles R<sub>on</sub>, and the longer gates add capacitance to the nodes they load: both factors of t<sub>p</sub> ≈ 0.69 · R<sub>on</sub> · C<sub>L</sub> go up. V<sub>th</sub> stays at 0.45 V.
+-->
+<div class="callout say">
+<p><strong>From the command line.</strong> The same inverter as a netlist file runs without the GUI.
+Save the netlist from Step 5 with <code>.dc VIN 0 1.8 10m</code> and <code>.tran 10p 10n</code> lines added as
+<code>my_inv.cir</code>, then:</p>
+<pre><code class="language-sh">ics new myproj
+ics schematic myproj my_inv my_inv.cir     # netlist → schematic and simulation setup
+ics sim myproj my_inv
+</code></pre>
+<p>See <a href="../cli.html">Command line</a>.</p>
+</div>
+<p>Next: learn what the layout of this inverter means in
+<a href="layout-basics.html">From circuit to silicon</a>, then <a href="tutorial-layout.html">lay it out</a>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../learn/cmos-logic.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../learn/layout-basics.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../learn/cmos-logic.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../learn/layout-basics.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

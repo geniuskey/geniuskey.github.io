@@ -1,0 +1,624 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>IC 레이아웃 편집기: 레이어, 계층, GDSII - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="IC Studio 레이아웃 편집: 레이어별 도형 그리기, 편집과 정렬, 계층 구성, SKILL 스크립트, GDSII, LEF, DEF 파일 교환.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/layout.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="IC 레이아웃 편집기: 레이어, 계층, GDSII - IC Studio">
+        <meta property="og:description" content="IC Studio 레이아웃 편집: 레이어별 도형 그리기, 편집과 정렬, 계층 구성, SKILL 스크립트, GDSII, LEF, DEF 파일 교환.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/layout.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/layout.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/layout.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/layout.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="레이아웃-편집기"><a class="header" href="#레이아웃-편집기">레이아웃 편집기</a></h1>
+<p>셀의 레이아웃 뷰를 엽니다(셀이 열려 있으면 <code>Ctrl+4</code>). 레이아웃 좌표는 데이터베이스 단위(dbu)이며,
+generic 테크놀로지에서 1 dbu = 1 nm이고 y축은 위쪽을 향합니다. 인스펙터에는 µm로 표시됩니다. 모든
+점은 스냅 그리드(툴바의 <strong>Snap</strong> 필드, 테크놀로지 그리드의 배수)에 맞춰집니다. 편집기는 Virtuoso
+관례를 따릅니다. 캔버스 왼쪽 위에 프롬프트가 표시되는 두 번 클릭 방식의 명령, 바인드키(<code>S</code> 늘이기,
+<code>M</code> 이동, <code>C</code> 복사, <code>Shift+C</code> 잘라내기(chop), <code>O</code> 비아, <code>T</code> 레이어 탭, <code>u</code> 실행 취소, <code>Z</code> 확대 박스,
+<code>W</code> 이전 뷰, <code>q</code> 속성, <code>F3</code> 명령 옵션, <code>F4</code> 부분 선택 등. <a href="shortcuts.html">단축키</a> 참고), 떠 있는
+옵션 폼, 가운데 클릭 팝업 메뉴, 그래비티 스냅, 디자인 룰 기반 피드백을 제공합니다. Layout
+워크스페이스에서는 메뉴 바에 <strong>Create</strong>와 <strong>Options</strong> 메뉴가 추가되고 <strong>Edit</strong>, <strong>View</strong>,
+<strong>Verify</strong> 메뉴에 레이아웃 명령이 들어갑니다. 모든 항목에 바인드키가 표시되며, 명령 팔레트에는
+“Layout <menu>: <item>” 형식으로 나열됩니다.</p>
+<p><img width="1440" height="900" src="../screenshots/06_layout.webp" alt="레이아웃 편집기" /></p>
+<ul>
+<li><strong>왼쪽 패널</strong>: <strong>Hierarchy</strong>(표시 레벨과 배치된 셀의 트리), <strong>Layers</strong>, 현재 도구의 옵션.</li>
+<li><strong>툴바</strong>: 실행 취소 / 다시 실행, 도구(<strong>Select</strong>, <strong>Stretch</strong>, <strong>Move</strong>, <strong>Copy</strong>,
+<strong>Rectangle</strong>, <strong>Polygon</strong>, <strong>Path</strong>, <strong>Label</strong>, <strong>Via</strong>, <strong>Instance</strong>, <strong>Chop</strong>, <strong>Split</strong>, <strong>Ruler</strong>),
+맞춤(fit), <strong>Zoom box</strong>, <strong>Prev view</strong>, <strong>Grid</strong>, <strong>Snap</strong>, <strong>Gravity</strong>, <strong>DRD</strong>,
+<strong>Constraints</strong>, <strong>Magnet</strong>, <strong>Live DRC</strong>, <strong>Flylines</strong>, 그리고 셀을 내보내는 <strong>GDS</strong>.</li>
+<li><strong>상태 표시줄</strong>: 커서의 <code>X</code> / <code>Y</code>, 명령 진행 중에는 기준점으로부터의 <code>dX</code>, <code>dY</code>, <code>Dist</code>,
+<code>Sel: n</code>(부분 선택이면 <code>Sel(P): n</code>), 현재 도구를 나타내는 <code>Cmd:</code>, 그리고 각 마우스 버튼이
+지금 하는 일을 알려 주는 <code>mouse L: … M: … R: …</code> 줄.</li>
+<li><strong>오른쪽 패널</strong>: 선택한 것이 없으면 셀 통계, 검증 섹션(<a href="verification.html">검증</a> 참고),
+접힌 <strong>Layer operations</strong>. 선택이 있으면 인스펙터, <strong>Edit</strong> 작업, 검증 섹션.</li>
+</ul>
+<h2 id="레이어"><a class="header" href="#레이어">레이어</a></h2>
+<ul>
+<li>레이어 행을 클릭하면 <strong>활성 레이어</strong>가 됩니다. 새 도형은 이 레이어에 그려집니다.</li>
+<li>눈 아이콘을 클릭하면 레이어를 보이거나 숨깁니다. 눈 왼쪽의 작은 상자를 클릭하면 레이어의
+<strong>선택 가능</strong> 여부를 바꿉니다. 선택할 수 없는(또는 숨긴) 레이어의 도형은 그려지지만 선택되지
+않습니다(Virtuoso의 LSW와 같습니다). <strong>AV</strong> / <strong>NV</strong>는 모든 레이어를 보이기 / 숨기기,
+<strong>AS</strong> / <strong>NS</strong>는 모든 레이어를 선택 가능 / 불가능하게 합니다.</li>
+<li><strong>Filter</strong>는 이름으로 목록을 좁히고, <strong>Instances selectable</strong>은 배치된 셀을 선택할 수 있는지
+정합니다.</li>
+<li>각 행에는 채우기 패턴, 이름, GDS <code>layer/datatype</code>이 표시됩니다. 행 위에 마우스를 올리면 최소
+폭과 간격이 보입니다.</li>
+<li>레이어는 Virtuoso 디스플레이 패킷처럼 그려집니다. 채움 색의 스티플이 창 기준으로 고정되고,
+외곽선은 외곽선 색과 선 스타일로 그립니다(<a href="technology.html">테크놀로지</a> 참고). 행을 더블클릭하거나
+우클릭 후 **Edit display…**를 고르면 <strong>Layer Display</strong> 편집기가 열립니다(**Tools &gt; Layer
+Display…**로도 열 수 있습니다). Virtuoso의 Display Resource Editor에 해당하며, 레이어마다 채움
+색과 외곽선 색, 채움 스타일, 비트 단위로 그릴 수 있는 스티플 비트맵(최대 32 × 32), 선 스타일을
+미리보기와 함께 편집합니다. <strong>Apply</strong>를 누르면 테크놀로지에 저장됩니다.</li>
+</ul>
+<h2 id="그리기"><a class="header" href="#그리기">그리기</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="440" src="../images/layout-drawing.svg" alt="액티브, 폴리, 콘택, 메탈 순으로 레이어별 사각형을 그려 인버터를 완성하는 과정" /></p>
+<p>키는 마우스가 캔버스 위에 있을 때만 캔버스에 적용됩니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>도구</th><th>키</th><th>사용법</th></tr></thead><tbody>
+<tr><td>Select</td><td><code>Esc</code></td><td>클릭, <code>Shift</code>/<code>Ctrl</code>+클릭, 또는 박스 드래그</td></tr>
+<tr><td>Stretch</td><td><code>S</code></td><td>도형의 변이나 꼭짓점을 클릭한 뒤 목적지를 클릭(또는 드래그). 또는 변에서 떨어진 곳에서 박스를 드래그하면 안쪽 꼭짓점이 부분 선택이 되고, 이어서 기준점과 목적지를 클릭</td></tr>
+<tr><td>Rectangle</td><td><code>R</code></td><td>모서리에서 모서리로 드래그하거나 두 모서리를 클릭. 크기가 표시됨</td></tr>
+<tr><td>Polygon</td><td><code>Shift+P</code></td><td>꼭짓점마다 클릭. <code>Enter</code>, 더블 클릭 또는 오른쪽 클릭으로 닫음</td></tr>
+<tr><td>Path</td><td><code>P</code></td><td>점을 클릭. <code>Enter</code>, 더블 클릭 또는 오른쪽 클릭으로 끝냄</td></tr>
+<tr><td>Label</td><td><code>L</code></td><td>왼쪽 패널에 <strong>Text</strong>를 입력하고 클릭해 배치</td></tr>
+<tr><td>Via</td><td><code>O</code></td><td>왼쪽 패널에서 비아를 고르고 클릭하면 컷 하나, 드래그하면 영역을 채움</td></tr>
+<tr><td>Instance</td><td><code>I</code></td><td>왼쪽 패널에서 셀이나 PCell을 고르고 클릭해 배치</td></tr>
+<tr><td>Chop</td><td><code>Shift+C</code></td><td>박스를 드래그하거나 클릭. 선택한 도형(또는 박스에 닿는 모든 선택 가능한 도형)에서 그 영역을 잘라냄</td></tr>
+<tr><td>Split</td><td><code>Shift+S</code></td><td>선의 두 점을 클릭. 선택한 도형(또는 선이 지나는 모든 선택 가능한 도형)을 그 선을 따라 둘로 자름</td></tr>
+<tr><td>Ruler</td><td><code>K</code></td><td>두 점을 드래그하거나 클릭. 눈금자는 (Virtuoso cellview처럼) 셀과 함께 저장되고, 실행 취소할 수 있으며, <code>Shift+K</code>까지 남아 있음</td></tr>
+</tbody></table>
+</div>
+<p>폴리곤이나 패스를 그리는 동안 <code>Backspace</code>는 마지막 점을 지우고 <code>Esc</code>는 취소합니다.</p>
+<ul>
+<li>
+<p><strong>Gravity</strong>(기본으로 켜짐, <code>G</code>로 전환)는 커서를 주변 도형과 인스턴스 박스의 꼭짓점(마름모
+표시)과 변(원 표시)에 스냅하여 새 도형이 정확히 맞닿게 합니다.</p>
+</li>
+<li>
+<p><strong>DRD</strong>(디자인 룰 기반 편집, 기본으로 켜짐)는 그리는 중인 사각형의 최소 간격 후광을 보여 주고,
+같은 레이어 도형과의 간격이 최소 간격보다 좁은 곳과 최소 폭보다 좁은 도형을 빨간색으로
+표시합니다. 사각형과 패스를 그릴 때, 이동, 복사, 붙여넣기 중에 동작합니다. 배치된 셀 안의 이웃
+도형(깊이와 무관)과 제자리 편집 중인 셀 주변 도형도 포함하며, 이동하거나 붙여넣는 인스턴스는
+외곽선을 따라 있는 도형으로 검사합니다.</p>
+</li>
+<li>
+<p><strong>Magnet</strong>(기본으로 켜짐)은 그리거나 옮기는 도형이 이웃에 가까워지면 정확히 최소 간격 위치로
+끌어당깁니다.</p>
+</li>
+<li>
+<p><strong>Live DRC</strong>(기본으로 켜짐)는 편집할 때마다 주변을 룰 덱으로 검사합니다.
+<a href="verification.html#live-drc">Live DRC</a> 참고.</p>
+</li>
+<li>
+<p><strong>레이어 탭</strong>: <code>T</code>는 커서 아래 도형의 레이어를 활성 레이어로 만듭니다.</p>
+</li>
+<li>
+<p><strong>배선 중 메탈 변경</strong>: Path 도구에서 <code>+</code>(또는 <code>=</code> / <code>PageUp</code>)를 누르면 커서 위치에서 패스를
+끝내고, 위쪽 배선 레이어로 가는 비아를 놓은 뒤 그 레이어에서 이어 그립니다. <code>-</code>(또는
+<code>PageDown</code>)는 아래로 내려갑니다.</p>
+</li>
+<li>
+<p><strong>폴리곤</strong>은 기본적으로 맨해튼입니다. 각 점은 이전 점과 수평 또는 수직으로 정렬됩니다. 클릭할
+때 <code>Shift</code>(또는 <code>Ctrl</code>)를 누르면 임의 각도가 됩니다. 닫는 변에는 모서리가 하나 추가되어 맨해튼
+외곽선이 유지됩니다.</p>
+</li>
+<li>
+<p><strong>패스</strong>는 항상 맨해튼입니다. 왼쪽 패널의 **Width (nm)**가 폭을 정하며, <code>0</code>이면 레이어의 최소
+폭을 씁니다. 패스 끝은 폭의 절반만큼 연장됩니다.</p>
+</li>
+<li>
+<p><strong>전기적 피드백</strong>: 패스를 그리는 동안 길이, 저항(면저항), 기판 대비 용량(면적과 프린지), EM 전류
+한계가 커서 옆에 표시됩니다(기술 파일의 레이어 데이터 기준). Path 옵션에 배선이 흘려야 할 DC
+**Current (mA)**를 넣으면 EM 한계를 넘을 때 표시가 빨갛게 바뀌고, <strong>Size for EM</strong>은 그 전류를
+견디는 최소 폭으로 맞춥니다. 선택한 패스는 인스펙터에 같은 값을 보여 줍니다.</p>
+</li>
+<li>
+<p><strong>트랙</strong>(width spacing pattern): <strong>Layout Editor Options</strong>(<code>Shift+E</code>) &gt; <strong>Tracks</strong>에서 활성
+레이어의 패턴을 셀에 추가합니다. 균일 트랙(시작, 피치, 폭), 레이어 최소 피치(<strong>From layer
+rules</strong>), 또는 폭과 간격을 번갈아 적은 <strong>WSP</strong>(<code>0.2 0.2 0.6 0.3</code>). 이후 패스 점은 트랙에
+스냅되고(수평 트랙은 y, 수직 트랙은 x) 배선은 시작한 트랙의 폭을 따릅니다. 트랙은 점선으로
+표시됩니다. <strong>Check wires against tracks</strong>는 트랙을 벗어났거나 폭이 다른 배선을 선택합니다.
+트랙은 셀과 함께 저장되며 GDSII에는 쓰지 않습니다.</p>
+</li>
+<li>
+<p><strong>버스</strong>: Path 옵션(<code>F3</code>)의 <strong>Wires</strong>를 1보다 크게 하면 클릭한 선을 중심으로 그 수만큼의 평행
+배선을 <strong>Pitch</strong>(0이면 폭 + 레이어 간격) 간격으로, 모서리를 직각으로 유지하며 그립니다. <code>+</code> / <code>-</code>로
+메탈을 바꾸면 배선마다 비아가 놓이고 같은 피치로 이어집니다. 비아에서는 곧게 나간 뒤 꺾으십시오
+(비아 위에서 꺾으면 배선이 교차합니다).</p>
+</li>
+<li>
+<p>배선 레이어 위의 <strong>라벨</strong>은 그 아래 넷의 이름이 됩니다(추출과 LVS에서 사용).</p>
+</li>
+<li>
+<p><strong>비아</strong>는 테크놀로지에서 정의됩니다(아래 레이어, 컷, 위 레이어). 영역을 드래그하면 들어갈
+수 있는 만큼 컷을 채웁니다.</p>
+</li>
+</ul>
+<h3 id="사각형-그리기-단계별-안내"><a class="header" href="#사각형-그리기-단계별-안내">사각형 그리기 단계별 안내</a></h3>
+<ol>
+<li><strong>Layers</strong>에서 <code>metal1</code> 행을 클릭합니다.</li>
+<li><code>R</code>을 누르고 캔버스에서 드래그합니다.</li>
+<li><code>Esc</code>를 눌러 Select로 돌아간 뒤 사각형을 클릭하고 인스펙터에 정확한 좌표(<strong>x0</strong>, <strong>y0</strong>,
+<strong>x1</strong>, <strong>y1</strong>, 단위 µm)를 입력합니다.</li>
+</ol>
+<h2 id="선택과-편집"><a class="header" href="#선택과-편집">선택과 편집</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>작업</th><th>방법</th></tr></thead><tbody>
+<tr><td>선택</td><td>클릭. 커서 아래 가장 작은 도형이 선택됨. 같은 위치를 다시 클릭하면 그 아래 항목을 차례로 순환</td></tr>
+<tr><td>추가 / 제거</td><td><code>Shift</code>+클릭 또는 <code>Ctrl</code>+클릭</td></tr>
+<tr><td>박스 선택</td><td>빈 곳에서 드래그. 왼쪽에서 오른쪽은 완전히 안에 든 항목, 오른쪽에서 왼쪽(점선 박스)은 닿는 모든 항목을 선택. <code>Shift</code>는 추가</td></tr>
+<tr><td>모두 선택</td><td><code>Ctrl+A</code></td></tr>
+<tr><td>이동</td><td>선택한 항목을 드래그, 또는 <code>M</code> 후 기준점과 목적지를 클릭, 또는 <code>Shift</code>+방향키로 미세 이동(스냅 10칸). 이동 중 오른쪽 클릭은 90° 회전, <code>Shift</code>+오른쪽 클릭은 좌우 반전</td></tr>
+<tr><td>복사</td><td><code>C</code> 후 기준점을 클릭하고 목적지를 클릭(클릭할 때마다 복사본 추가, <code>Esc</code>로 종료). 회전 / 반전은 이동과 같음. Copy 옵션(<code>F3</code>)의 <strong>Rows</strong> / <strong>Columns</strong>를 지정하면 클릭마다 주어진 피치(0이면 맞닿게)로 배열 복사</td></tr>
+<tr><td>오프셋 이동 / 복사</td><td>Move 또는 Copy 옵션(<code>F3</code>)에서 <strong>Delta X</strong> / <strong>Delta Y</strong>를 입력하고 <strong>Move selection by offset</strong>(또는 <strong>Edit &gt; Move / Copy by Offset</strong>). Copy는 배열 설정을 따름</td></tr>
+<tr><td>검색</td><td><strong>Edit &gt; Search</strong>(팝업 메뉴에도 있음): 종류, 레이어, 이름 또는 라벨 텍스트, 폭과 높이로 도형과 인스턴스를 찾음(현재 뷰로 한정 가능). <strong>Select all</strong>, <strong>Zoom to next</strong>, 찾은 도형의 레이어 변경(<strong>Replace</strong>) 또는 삭제</td></tr>
+<tr><td>늘이기</td><td><code>S</code> 후 변이나 꼭짓점, 목적지를 클릭. 부분 선택이 있으면 기준점, 목적지 순으로 클릭. 또는 여러 변 위로 박스를 드래그(아래 참고)</td></tr>
+<tr><td>Yank / 붙여넣기</td><td><code>y</code> 또는 <code>Ctrl+C</code>로 선택 항목을 복사(<code>Ctrl+X</code>는 잘라내기). <code>Shift+Y</code> 또는 <code>Ctrl+V</code>로 커서에 붙이고 클릭해 배치. 클립보드는 셀 사이에서도 동작</td></tr>
+<tr><td>병합 / 잘라내기 / 나누기</td><td><code>Shift+M</code> / <code>Shift+C</code> / <code>Shift+S</code></td></tr>
+<tr><td>형태 변경</td><td>도형 하나를 선택한 상태에서 꼭짓점 핸들(사각형)이나 변 핸들(원)을 드래그. 맨해튼 도형은 맨해튼으로 유지</td></tr>
+<tr><td>90° 회전 / 반전</td><td><code>Shift+O</code>, 또는 <strong>Rotate 90°</strong>, <strong>Flip X</strong>, <strong>Flip Y</strong></td></tr>
+<tr><td>모두 선택 해제</td><td><code>Ctrl+D</code></td></tr>
+<tr><td>삭제</td><td><code>Del</code> 또는 <code>Backspace</code></td></tr>
+<tr><td>실행 취소 / 다시 실행</td><td><code>u</code> / <code>Shift+U</code>, 또는 <code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code> 또는 <code>Ctrl+Y</code></td></tr>
+<tr><td>하위 진입</td><td>인스턴스 위에서(또는 하나를 선택한 상태에서) <code>Shift+X</code>는 그 셀을 단독으로 엶. <code>Shift+B</code>로 복귀. <code>Shift+T</code>는 계층 트리 표시</td></tr>
+<tr><td>반전</td><td><code>Ctrl+J</code>는 선택 항목 또는 이동 / 복사 중인 항목을 좌우 반전</td></tr>
+<tr><td>제자리 편집</td><td>인스턴스 위에서(또는 하나를 선택한 상태에서) <code>x</code>는 그 셀, 또는 커서 아래 배열 요소를 부모 안에서 편집. 주변은 부모의 방향 그대로 흐리게 보이고 DRD도 주변을 대상으로 검사. <code>Shift+B</code> 또는 툴바의 <strong>Return</strong>으로 복귀</td></tr>
+<tr><td>배치된 셀 열기</td><td>인스턴스를 더블 클릭하거나 인스펙터의 <strong>Open</strong></td></tr>
+<tr><td>팝업 메뉴</td><td>가운데 클릭, 또는 대기 중인 명령 점이 없을 때 오른쪽 클릭: Move, Copy, Stretch, Delete, Properties, Rotate 90°, Merge, Yank, Paste, Descend Edit, Return, Fit All, Previous View, Edit In Place. 선택한 것이 없으면 커서 아래 항목을 먼저 선택</td></tr>
+</tbody></table>
+</div>
+<h3 id="부분-선택"><a class="header" href="#부분-선택">부분 선택</a></h3>
+<p><code>F4</code>(또는 <strong>Edit &gt; Toggle Partial Select</strong>)로 부분 선택을 켜고 끕니다. Select에서 변 근처를
+클릭하면 그 변(양 끝 꼭짓점) 또는 꼭짓점이 선택되고, <code>Shift</code>+클릭은 추가 / 제거하며, 드래그
+박스는 안쪽 꼭짓점을 선택합니다(완전히 안에 든 항목은 통째로 선택). 선택된 변과 꼭짓점은
+강조되고 상태 표시줄에 <code>Sel(P): n</code>이 표시됩니다.</p>
+<p><code>S</code>를 누르고 기준점, 목적지를 차례로 클릭하면 선택된 모든 꼭짓점이 이동하며, 맨해튼 도형은
+맨해튼으로 유지됩니다(인접한 변이 따라 미끄러짐). Select에서 부분 선택된 도형을 드래그해도
+늘어납니다. <code>Esc</code>는 부분 선택을 지웁니다.</p>
+<h3 id="폼"><a class="header" href="#폼">폼</a></h3>
+<p>각 키는 떠 있는 폼을 열고, 다시 누르면 닫습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>키</th><th>폼</th></tr></thead><tbody>
+<tr><td><code>q</code></td><td><strong>Edit Object Properties</strong>: 선택 항목의 인스펙터</td></tr>
+<tr><td><code>F3</code></td><td>현재 명령의 옵션(패스 폭, 라벨 텍스트, 비아, 인스턴스 배치, 이동 / 복사 오프셋과 복사 배열. 옵션이 없는 명령은 스냅과 그래비티)</td></tr>
+<tr><td><code>e</code></td><td><strong>Display Options</strong>: 그리드, 표시 레벨 <strong>From</strong> 0 <strong>To</strong> N, 플라이라인, 눈금자 지우기</td></tr>
+<tr><td><code>Shift+E</code></td><td><strong>Layout Editor Options</strong>: 스냅 간격, 그래비티, DRD, 인스턴스 선택 가능 여부, 부분 선택, 기본 패스 폭</td></tr>
+</tbody></table>
+</div>
+<p>오른쪽 패널의 <strong>Edit</strong> 섹션(무언가 선택했을 때 표시)에는 다음 기능도 있습니다.</p>
+<ul>
+<li><strong>Flatten</strong>: 선택한 인스턴스를 그 내용으로 바꿉니다(한 단계).</li>
+<li><strong>Make cell</strong>: 선택 항목을 새 셀로 옮기고 그 셀의 인스턴스를 배치합니다.</li>
+<li><strong>Merge</strong>: 선택한 도형을 레이어별로 합칩니다.</li>
+<li><strong>Size</strong>와 <strong>Apply</strong>: 선택한 도형을 키우거나(양수 µm) 줄입니다(음수).</li>
+<li><strong>Chamfer</strong>와 <strong>Apply</strong>(<strong>Edit &gt; Chamfer Corners</strong>): 선택한 사각형과 폴리곤의 볼록한 모서리를 45°로 깎습니다.
+두 변을 따라 주어진 길이만큼(최대 변 길이의 절반) 깎으며, 안쪽 모서리는 그대로 둡니다.</li>
+<li><strong>To polygon</strong>(<strong>Edit &gt; Convert to Polygon</strong>): 선택한 패스와 사각형을 폴리곤으로 바꿉니다. 예를 들어 패스의 외곽을
+꼭짓점 단위로 고칠 때 씁니다.</li>
+<li><strong>Align</strong>(두 개 이상): 왼쪽, 가운데, 오른쪽 변 또는 아래, 가운데, 위 변을 정렬합니다.
+<strong>Space X</strong> / <strong>Space Y</strong>는 세 개 이상의 항목을 같은 간격으로 벌립니다.</li>
+</ul>
+<h2 id="화면-이동"><a class="header" href="#화면-이동">화면 이동</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>작업</th><th>방법</th></tr></thead><tbody>
+<tr><td>확대 / 축소</td><td><code>Ctrl</code>+휠 또는 핀치, 커서 위치에서 <code>[</code> 확대 / <code>]</code> 축소, <code>Shift+Z</code> 축소(Conventional 프로필: 휠)</td></tr>
+<tr><td>확대 박스</td><td>오른쪽 드래그, 또는 <code>Z</code>(또는 <strong>Zoom box</strong>) 후 드래그하거나 두 모서리를 클릭</td></tr>
+<tr><td>이전 / 다음 뷰</td><td><code>W</code> / <code>Shift+W</code>(또는 <strong>Prev view</strong>)</td></tr>
+<tr><td>맞춤</td><td><code>F</code></td></tr>
+<tr><td>이동(팬)</td><td>휠(위 / 아래), <code>Shift</code>+휠(좌우), 가운데 드래그, 또는 방향키</td></tr>
+<tr><td>팝업 메뉴</td><td>가운데 클릭(또는 대기 중인 명령 점이 없을 때 오른쪽 클릭)</td></tr>
+</tbody></table>
+</div>
+<p>위는 기본값인 <strong>Virtuoso</strong> 상호작용 프로필입니다. <strong>Conventional</strong>(<strong>설정</strong> &gt;
+<strong>마우스와 키보드</strong>)에서는 휠이 확대 / 축소하고 오른쪽 드래그가 화면을 이동합니다.</p>
+<p>바인드키는 마우스가 캔버스 위에 있을 때 캔버스로 전달되며, 캔버스의 폼(<code>q</code>, <code>F3</code>, <code>e</code>,
+<code>Shift+E</code>)이 위에 열려 있는 동안에도 창의 다른 곳을 클릭할 때까지 유지됩니다. 입력 중인 텍스트
+필드나 마우스 아래 폼의 포커스된 컨트롤이 키를 먼저 받습니다.</p>
+<h2 id="레이어-연산"><a class="header" href="#레이어-연산">레이어 연산</a></h2>
+<p>선택한 것이 없을 때 <strong>Layer operations</strong>(검증 섹션 아래에 접혀 있으며, 클릭하면 펼쳐짐)는 불리언 결과를 계산합니다.</p>
+<ol>
+<li>레이어 <strong>A</strong>, <strong>Operation</strong>(AND, OR, NOT, XOR, SIZE), 레이어 <strong>B</strong>(SIZE는 거리 <strong>By</strong>,
+µm)를 고릅니다.</li>
+<li><strong>Output</strong> 레이어를 고릅니다.</li>
+<li>배치된 셀까지 포함하려면 **Include hierarchy (flattened)**를 체크한 채로 둡니다.</li>
+<li><strong>Run</strong>을 누릅니다. 결과 도형이 출력 레이어에 추가되고 선택됩니다.</li>
+</ol>
+<p>불리언 연산, <strong>Merge</strong>, <strong>Size</strong>, <strong>Chop</strong>은 임의 각도 도형(45° 및 임의의 변, GDS / OASIS 또는
+폴리곤 도구에서 온 도형)을 정확히 처리합니다. 그리드 점 사이에 떨어지는 교차점은 가장 가까운
+데이터베이스 단위로 스냅됩니다. 크기를 조정할 때 수평, 수직, 45° 변은 주어진 거리만큼 움직이고
+90° 이상인 모서리는 뾰족하게 유지됩니다. 구멍이 있는 결과는 구멍 없는 폴리곤으로 나뉩니다.</p>
+<h2 id="제약-조건-컴팩션-비교"><a class="header" href="#제약-조건-컴팩션-비교">제약 조건, 컴팩션, 비교</a></h2>
+<p>이 명령들은 메뉴나 바인드키가 없습니다. 명령 팔레트에서 “Layout Assist: <item>“으로 실행합니다.</p>
+<ul>
+<li><strong>Symmetric About Vertical / Horizontal Axis</strong>, <strong>Keep Left / Bottom Edges Aligned</strong>,
+<strong>Keep Centres Aligned Vertically / Horizontally</strong>, <strong>Fix In Place</strong>는 선택한 항목에 제약
+조건을 추가합니다. 구성원 하나를 옮기면 제약이 유지되도록 나머지도 따라 움직입니다.
+<strong>Infer Constraints From Schematic</strong>은 회로도의 매칭 소자에 대칭 제약을 추가하고, <strong>Remove
+Constraints</strong>는 제약을 지웁니다. 툴바의 <strong>Constraints</strong> 체크박스는 제약을 화면에 그리며,
+오른쪽 패널의 <strong>Constraints</strong> 섹션은 제약을 나열하고 더 이상 만족하지 않는 제약에 <strong>Snap</strong>을
+제공합니다.</li>
+<li>**Compact (Left, Then Down)**와 <strong>Compact Left / Right / Down / Up</strong>은 셀의 최상위 항목을
+간격 룰이 허용하는 한 한쪽으로 밀어 붙입니다. 연결된 도형과 제약 조건의 구성원은 함께
+움직입니다.</li>
+<li><strong>Compare With Saved</strong>와 <strong>Compare With Git HEAD</strong>는 마지막 저장 또는 마지막 커밋 이후 추가되고
+삭제된 도형을 그립니다. <strong>Next Difference</strong>로 차이를 하나씩 이동합니다.</li>
+</ul>
+<h2 id="계층"><a class="header" href="#계층">계층</a></h2>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/08_layout_hierarchy.webp" alt="계층" /></p>
+<h3 id="셀-또는-배열-배치"><a class="header" href="#셀-또는-배열-배치">셀 또는 배열 배치</a></h3>
+<ol>
+<li><code>I</code>를 누릅니다. 왼쪽 패널에 <strong>PCell</strong> 변형과 <strong>Place cell</strong>(순환을 만들지 않는 레이아웃을
+가진 다른 모든 셀)이 나열됩니다.</li>
+<li>셀을 고르고 <strong>Rotation</strong>, <strong>Mirror about x</strong>, <strong>Columns</strong>, <strong>Rows</strong>를 설정합니다. 배열
+요소는 셀 범위에서 맞닿습니다.</li>
+<li>클릭해 배치합니다.</li>
+</ol>
+<p>인스턴스를 선택하면 인스펙터에서 위치, 회전, 미러링을 편집할 수 있습니다. <strong>Array</strong>를 체크하면
+<strong>Columns</strong>, <strong>Rows</strong>, <strong>Column pitch</strong>, <strong>Row pitch</strong>를 가진 배열(GDS AREF)이 됩니다.</p>
+<h3 id="표시-깊이"><a class="header" href="#표시-깊이">표시 깊이</a></h3>
+<p><strong>Hierarchy</strong>의 <strong>levels</strong> 필드(키 <code>0</code>~<code>8</code>, 모든 레벨은 <code>9</code>)는 배치된 셀을 몇 단계까지 내용과
+함께 그릴지 정합니다(<code>Shift+F</code> 모든 레벨, <code>Ctrl+F</code> 최상위만). 더 깊은 인스턴스는 이름이 붙은
+박스로 그려집니다. 없는 셀은 빨간색으로 그려집니다.</p>
+<p>큰 설계도 빠르게 유지됩니다. 화면에서 작은 셀은 박스로, 아주 작은 도형은 점으로 축약됩니다.</p>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/09_layout_tiles.webp" alt="인버터 8192개" /></p>
+<p>계층 트리(<strong>Edit &gt; Hierarchy Tree</strong>, <code>Shift+T</code>)는 현재 셀에 배치된 셀을 개수와 함께 나열하며,
+클릭하면 그 셀을 엽니다. <strong>Tools &gt; Hierarchy Browser</strong>는 프로젝트 전체의 레이아웃 계층과 사용처
+목록을 보여 줍니다(<a href="tools.html#hierarchy-browser">도구</a> 참고).</p>
+<h2 id="생성기와-필"><a class="header" href="#생성기와-필">생성기와 필</a></h2>
+<p><strong>Tools</strong> 메뉴는 활성 레이아웃에 도형을 추가하는 기능도 제공하며, 각각 한 번에 실행 취소할 수
+있는 단계로 처리됩니다.</p>
+<ul>
+<li><strong>Layout Generators &gt; Guard Ring</strong>: 영역 또는 선택 항목 둘레에 콘택과 metal1 스트랩을 갖춘
+p+ 기판 링 또는 n+ nwell 링;</li>
+<li><strong>Layout Generators &gt; Via Array</strong>: 두 레이어가 겹치는 모든 곳, 또는 지정 영역을 채우는 비아
+배열;</li>
+<li><strong>Layout Generators &gt; Matched Placement</strong>: 매칭 트랜지스터를 더미와 함께 common-centroid,
+interdigitated 또는 2-D common-centroid로 배치;</li>
+<li><strong>Layout Generators &gt; By Example</strong>: 같은 회로를 가진 완성 셀(토폴로지로 매칭)처럼 소자를
+배치하고 웰, 임플란트, 탭을 복사하며 선택적으로 배선;</li>
+<li><strong>Dummy Fill</strong>: 밀도 룰을 맞추도록 사각형 필을 채움.</li>
+</ul>
+<p>옵션은 <a href="tools.html#layout-generators">도구</a>를 참고하세요.</p>
+<h2 id="pcell"><a class="header" href="#pcell">PCell</a></h2>
+<p>파라미터 셀(<code>nmos</code>, <code>pmos</code>, <code>poly_res</code>, <code>mom_cap</code>, 탭 <code>ntap</code> / <code>ptap</code>)은 테크놀로지로부터
+생성되어 <code>pcells</code> 라이브러리에 일반 셀로 저장됩니다(예: <code>nmos_w1000_l180_nf2</code>). 배치하려면 <code>I</code>를
+누르고 왼쪽 패널에서 PCell을 고른 뒤 파라미터를 설정하고 클릭합니다. 배치된 PCell을 바꾸려면
+선택한 뒤 인스펙터의 <strong>PCell</strong> 섹션에서 파라미터를 편집하고 <strong>Apply</strong>를 누릅니다.</p>
+<p><a href="pcells.html">PCell과 커스텀 소자</a>에서 파라미터, 변형 저장 방식, PDK가 제공해야 하는 것, 추출이
+이해하는 소자 형태(L자형, U자형 액티브 포함), SKILL로 직접 소자 생성기를 작성하는 방법을
+다룹니다.</p>
+<h2 id="skill-스크립트"><a class="header" href="#skill-스크립트">SKILL 스크립트</a></h2>
+<p>**Tools &gt; Load SKILL (.il)**은 프로젝트에 Cadence SKILL 파일을 실행합니다. <code>ics skill</code>과 MCP
+도구 <code>run_skill</code>은 명령줄과 에이전트에서 같은 일을 합니다. 출력은 로그로 가고, 변경된 모든
+레이아웃은 실행 취소할 수 있으며, <code>geGetEditCellView()</code>는 편집기에 열린 셀을 반환합니다.</p>
+<p>하단 패널의 <strong>CIW</strong> 탭(<strong>Tools &gt; SKILL CIW</strong>, 또는 명령 팔레트의 “CIW”)은 Virtuoso의 Command
+Interpreter Window와 같은 대화형 SKILL 프롬프트입니다. 변수, 프로시저, 열린 셀뷰는 명령 사이에
+유지되며 Tools &gt; Load SKILL로 불러온 파일에서 정의한 모든 것을 포함합니다. 다른 프로젝트를 열면
+새 세션이 시작됩니다. Enter는 줄을 실행하고, 괄호나 문자열이 닫히지 않은 줄은 다음 줄로
+이어지며(프롬프트에 <code>...</code> 표시), Up / Down으로 이전 명령을 불러옵니다.</p>
+<pre><code class="language-lisp">cv = dbOpenCellViewByType("work" "pad" "layout" "maskLayout" "w")
+for(i 0 3
+  dbCreateRect(cv list("metal1" "drawing") list(i*2:0 i*2+1:1)))
+dbCreateInstByMasterName(cv "work" "via_cell" "layout" "I0" 0:5 "R90")
+printf("%d shapes\n" length(cv~&gt;shapes))
+</code></pre>
+<p>지원 범위:</p>
+<ul>
+<li>문법: C 스타일 <code>f(a b)</code>와 Lisp <code>(f a b)</code> 호출, 중위 연산자, <code>x:y</code> 점, <code>obj~&gt;prop</code>,
+<code>tbl[key]</code>, <code>'quote</code>, <code>?key</code> 인자, <code>;</code>와 <code>/* */</code> 주석, <code>1.5u</code> 같은 스케일 접미사;</li>
+<li>제어: <code>if</code> / <code>then</code> / <code>else</code>, <code>when</code>, <code>unless</code>, <code>cond</code>, <code>case</code>, <code>while</code>, <code>for</code>, <code>foreach</code>
+(<code>mapcar</code>와 테이블도), <code>let</code>, <code>prog</code> / <code>return</code>, <code>setof</code>, <code>exists</code>, <code>errset</code>, <code>error</code>;</li>
+<li><code>@optional</code>, <code>@key</code>, <code>@rest</code>를 쓰는 <code>procedure</code> / <code>defun</code>, <code>lambda</code>, <code>funcall</code>, <code>apply</code>,
+<code>mapcar</code>, <code>load</code>; 리스트, 문자열, 수학, <code>printf</code> / <code>sprintf</code> 내장 함수, <code>makeTable</code> 테이블,
+disembodied property list;</li>
+<li>레이아웃: <code>dbOpenCellViewByType</code>(<code>"r"</code>, <code>"w"</code>는 레이아웃을 비움, <code>"a"</code>는 추가. 라이브러리와
+셀은 필요할 때 생성), <code>dbCreateRect</code>, <code>dbCreatePolygon</code>, <code>dbCreatePath</code>, <code>dbCreateLabel</code>,
+<code>dbCreateInst</code>, <code>dbCreateInstByMasterName</code>, <code>dbCreateSimpleMosaic</code>, <code>dbDeleteObject</code>,
+<code>dbMoveFig</code>, <code>dbCopyFig</code>, <code>dbFindAnyInstByName</code>, <code>dbGetOverlaps</code>, <code>dbTransformPoint</code> /
+<code>dbTransformBBox</code>; 레이어 불리언 연산 <code>dbLayerAnd</code>, <code>dbLayerOr</code>, <code>dbLayerXor</code>,
+<code>dbLayerAndNot</code>(<code>cv layer shapes1 shapes2</code>)과 <code>dbLayerSize</code>(<code>cv layer shapes size</code>)는 결과를
+<code>layer</code>에 추가하고 새 도형을 반환(임의 각도 도형 포함); <code>dbSave</code>와 <code>dbClose</code>는 아무 일도 하지
+않음(프로젝트를 저장하세요). 도형, 인스턴스, 셀뷰의 속성(<code>bBox</code>, <code>points</code>, <code>layerName</code>, <code>xy</code>,
+<code>orient</code>, <code>shapes</code>, <code>instances</code> 등)은 읽을 수 있고, 기하 속성은 설정할 수도 있음.</li>
+<li>파라미터 인스턴스: 내장 PCell(<code>nmos</code>, <code>pmos</code>, <code>poly_res</code>, <code>mom_cap</code>, <code>ntap</code>, <code>ptap</code>, <code>nring</code>,
+<code>pring</code>)에 대한 <code>dbCreateParamInst</code> / <code>dbCreateParamInstByMasterName</code>, CDF 파라미터
+<code>list(name type value)</code>(<code>w</code>, <code>l</code>, <code>nf</code> / <code>fingers</code>, <code>h</code>. 길이는 미터나 µm 숫자, 또는 <code>"2u"</code> 같은
+문자열). <code>w</code>는 소자 폭이며 핑거에 나눠짐;</li>
+<li>비아, 넷, 핀: <code>techGetTechFile</code>, <code>techFindViaDefByName</code>, <code>dbCreateVia</code>, <code>dbCreateNet</code>,
+<code>dbMakeNet</code>, <code>dbFindNetByName</code>, <code>dbCreateTerm</code>, <code>dbCreatePin</code>, <code>dbAddFigToNet</code>(핀은 도형에 넷
+이름 라벨을 붙이며 추출과 LVS가 이를 읽음); 속성은 <code>dbReplaceProp</code>, <code>dbCreateProp</code>,
+<code>dbGetPropByName</code>, <code>obj~&gt;name</code>;</li>
+<li>ROD: <code>?cvId</code>와 <code>?layer</code>를 받는 <code>rodCreateRect</code>(<code>?bBox</code>, 또는 <code>?width ?length ?origin</code>),
+<code>rodCreatePath</code>(<code>?pts ?width</code>, 멀티파트 서브 패스 <code>?encSubPath</code>(<code>?layer ?enclosure</code>),
+<code>?offsetSubPath</code>(<code>?layer ?width ?sep ?justification</code>), <code>?subRect</code>(<code>?layer ?width ?length ?space</code>).
+예: 가드 링의 임플란트와 콘택 열), <code>rodCreatePolygon</code>;</li>
+<li>파일과 배열: <code>outfile</code>, <code>infile</code>, 포트로 <code>fprintf</code>, <code>gets</code>, <code>close</code>, <code>declare(a[n])</code>;</li>
+<li>SKILL PCell: <code>pcDefinePCell(list(ddGetObj("lib") "cell" "layout") ((w 1.0) (l 2.0)) body)</code>는
+정의를 마스터 셀에 보관합니다(레이아웃은 기본값으로 만든 PCell). 이 셀에 대한 <code>dbCreateParamInst</code> /
+<code>dbCreateParamInstByMasterName</code>은 파라미터 조합마다 같은 라이브러리에 변형 셀을 하나 만들고
+(<code>pcCellView</code>와 파라미터를 바인딩해 본문 실행), 같은 파라미터에는 재사용합니다. 정의는 프로젝트와
+함께 저장됩니다;</li>
+<li>SKILL++: <code>.ils</code> 파일에서 <code>lambda</code>와 <code>procedure</code>는 만들어진 곳의 변수를 닫는 클로저가 되며(호출
+사이에 유지), 호출한 쪽의 변수는 보지 않습니다;</li>
+<li>폼(<code>hi*</code>): 문자열, 실수, 정수, 불리언, cyclic / radio, 라벨 필드를 갖는 <code>hiCreateAppForm</code>.
+<code>hiDisplayForm</code>은 앱에서(CIW나 <strong>Load SKILL</strong>) 폼을 대화 상자로 보여 주며, <strong>OK</strong>를 누르면 필드를
+설정하고 콜백을 실행합니다. <code>ics skill</code>과 MCP 도구 <code>run_skill</code>에는 창이 없으므로 현재 값으로 콜백을
+바로 실행합니다. 스크립트는 <code>form-&gt;field-&gt;value</code>로 값을 읽고 설정합니다.</li>
+</ul>
+<p>좌표 단위는 µm입니다. 레이어는 이름, <code>list(name purpose)</code> 또는 레이어 인덱스로 지정합니다.
+<code>drawing</code> 이외의 purpose는 먼저 <code>name.purpose</code> 또는 <code>name_purpose</code>라는 이름의 레이어를 찾습니다.
+<code>.il</code> 파일의 변수는 동적 스코프를 가집니다. 지원하지 않는 것: 회로도 뷰.</p>
+<h2 id="gdsii"><a class="header" href="#gdsii">GDSII</a></h2>
+<ul>
+<li>**File &gt; Import &gt; GDSII / OASIS…**는 GDS 또는 OASIS 파일을 전체 계층과 함께 새 라이브러리로
+읽습니다.</li>
+<li>툴바의 <strong>GDS</strong> 또는 **File &gt; Export &gt; Cell GDSII…**는 셀과 그 셀이 배치하는 모든 셀을
+씁니다. **Export &gt; Library GDSII…**는 프로젝트의 모든 레이아웃을 씁니다. **Cell OASIS…**와
+**Library OASIS…**는 OASIS로 씁니다.</li>
+</ul>
+<p>레이어는 GDS layer / datatype으로 매핑됩니다. 테크놀로지에 없는 레이어는 가져올 때 테크놀로지에
+추가되므로 잃어버리는 것이 없습니다. <a href="tools.html#stream-layer-map">스트림 레이어 맵</a>(<strong>Tools &gt;
+Stream Layer Map</strong>, 또는 Virtuoso 레이어 맵 파일)은 내보낼 때 레이어 번호를 바꾸고, 가져올 때
+다른 번호를 테크놀로지 레이어에 매핑하거나 버립니다.</p>
+<h2 id="lef와-def"><a class="header" href="#lef와-def">LEF와 DEF</a></h2>
+<p>LEF 추상(abstract)과 DEF 배치로 OpenROAD 같은 배치 배선 도구와 블록을 주고받습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>작업</th><th>메뉴</th><th>명령줄</th></tr></thead><tbody>
+<tr><td>활성 셀의 추상 쓰기</td><td><strong>File &gt; Export &gt; Cell LEF abstract…</strong></td><td><code>ics lef export &lt;project&gt; &lt;cells&gt;... [-o FILE] [--obs detailed|block|none] [--class BLOCK]</code></td></tr>
+<tr><td>LEF 매크로를 새 라이브러리의 레이아웃 셀로 읽기</td><td><strong>File &gt; Import &gt; LEF abstracts…</strong></td><td><code>ics lef import &lt;project&gt; &lt;FILE&gt; [--lib NAME]</code></td></tr>
+<tr><td>활성 셀을 DEF로 쓰기</td><td><strong>File &gt; Export &gt; Cell DEF…</strong></td><td><code>ics def export &lt;project&gt; &lt;cell&gt; [-o FILE] [--lef FILE]</code></td></tr>
+<tr><td>DEF를 새 최상위 셀로 읽기</td><td><strong>File &gt; Import &gt; DEF placement…</strong></td><td><code>ics def import &lt;project&gt; &lt;FILE&gt; [--lib NAME]</code></td></tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>추상</strong>: LEF는 테크놀로지 헤더(단위, 그리드, 배선 및 컷 레이어, 기본 비아)로 시작합니다. 각
+매크로에는 <code>CLASS</code>, <code>ORIGIN</code>, <code>SIZE</code>(boundary 레이어의 범위, 없으면 셀 전체 범위), 라벨이 붙은
+넷마다 배선 레이어 위 도형을 <code>PORT</code>로 가진 <code>PIN</code>(<code>DIRECTION</code>은 그 핀이 구동하거나 구동받는
+소자에서 결정, 전원 이름은 <code>USE POWER</code> / <code>GROUND</code>), 그리고 나머지 메탈과 배선 레이어 사이 컷을
+위한 <code>OBS</code>가 들어갑니다. 장애물(obstruction)은 병합된 도형(<code>detailed</code>, 기본값), 핀 주변의
+레이어별 블록 하나(<code>block</code>), 또는 없음 중에서 고릅니다. 폴리와 확산은 제외됩니다.</li>
+<li><strong>LEF 가져오기</strong>는 매크로마다 레이아웃 셀 하나를 만듭니다. boundary 레이어의 박스, 핀 이름
+라벨이 붙은 핀 포트, 장애물이 들어갑니다. LEF 레이어 이름은 이름 또는 정규화된 형태로
+테크놀로지 레이어에 매칭됩니다(<code>M1</code>, <code>met1</code>, <code>metal1</code>은 같은 레이어).</li>
+<li><strong>DEF 내보내기</strong>는 다이 영역, 컴포넌트(배치된 셀. 배열 요소는 <code>name_i_j</code>가 됨), 핀(최상위
+라벨), 배치된 셀의 핀 사이 넷을 씁니다. <code>--lef</code>는 배치된 셀의 추상도 함께 씁니다.</li>
+<li><strong>DEF 가져오기</strong>는 컴포넌트의 매크로 이름에 해당하는 프로젝트 셀(<code>--lib</code>의 셀 우선, 기본값
+<code>work</code>)을 배치하는 최상위 셀을 만들고, 핀 도형과 라벨, boundary 레이어의 다이 영역을 넣습니다.
+셀이 없는 매크로는 보고됩니다.</li>
+</ul>
+<p>MCP에서는 <code>export_lef</code>, <code>import_lef</code>, <code>export_def</code>, <code>import_def</code>가 같은 일을 합니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="simulation.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="pcells.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="simulation.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="pcells.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>회로도 기반 레이아웃과 자동 배선 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="IC Studio에서 회로도로부터 레이아웃 생성: 트랜지스터를 PCell로 배치하고 플라이라인을 따라 자동 배선, LVS 통과까지.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/schematic-driven-layout.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="회로도 기반 레이아웃과 자동 배선 - IC Studio">
+        <meta property="og:description" content="IC Studio에서 회로도로부터 레이아웃 생성: 트랜지스터를 PCell로 배치하고 플라이라인을 따라 자동 배선, LVS 통과까지.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/schematic-driven-layout.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/schematic-driven-layout.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/schematic-driven-layout.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/schematic-driven-layout.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="회로도-기반-레이아웃"><a class="header" href="#회로도-기반-레이아웃">회로도 기반 레이아웃</a></h1>
+<p>IC Studio는 회로도로부터 레이아웃을 만들 수 있습니다. 트랜지스터를 PCell로 배치하고, 아직
+연결되지 않은 부분을 플라이라인으로 표시한 뒤, 이를 배선합니다.</p>
+<p><img width="1440" height="900" src="../screenshots/13_layout_sdl.webp" alt="회로도 기반 레이아웃" /></p>
+<h2 id="단계별-진행"><a class="header" href="#단계별-진행">단계별 진행</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="420" src="../images/sdl-flow.svg" alt="회로도 소자가 플라이라인과 함께 레이아웃의 PCell이 되고, 이어서 배선되는 과정" /></p>
+<ol>
+<li>회로도를 그리고 시뮬레이션합니다. 외부 넷에는 레이블(<code>in</code>, <code>out</code>, …)을 붙이고, 전원
+레일에는 Ground와 Supply 심볼을 사용합니다.</li>
+<li>셀이 활성화된 상태에서 <strong>Verify &gt; Generate Layout from Schematic</strong>을 선택합니다. 셀에
+레이아웃 뷰가 없으면 새로 만들어지고, 플라이라인이 켜진 상태로 Layout 워크스페이스가
+열립니다.</li>
+<li>배치를 확인합니다. 원하면 소자를 옮겨도 됩니다. 이름이 회로도와의 연결을 유지합니다.</li>
+<li><strong>Verify &gt; Route Flylines</strong>를 선택해 남은 연결을 배선합니다.</li>
+<li>LVS가 외부 넷을 식별할 수 있도록 메탈 위에 핀 레이블을 추가합니다(Label 도구, <code>L</code>).</li>
+<li>DRC와 LVS를 실행한 다음(<a href="verification.html">검증</a> 참고), <strong>Include layout parasitics</strong>를
+켜고 시뮬레이션합니다.</li>
+</ol>
+<p>각 단계는 <code>Ctrl+Z</code>로 되돌릴 수 있습니다. 콘솔에는 배치, 건너뜀, 매칭, 배선된 항목이 표시됩니다.</p>
+<h2 id="데모-자동-배치-배선"><a class="header" href="#데모-자동-배치-배선">데모: 자동 배치 배선</a></h2>
+<p>데모 셀 <code>full_adder</code>(트랜지스터 28개)와 <code>ota2s</code>(공통 중심 입력 쌍과 미러를 갖춘 2단 OTA)의
+레이아웃은 이 흐름만으로 만들어졌습니다. 레이아웃을 지우고(<code>Ctrl+A</code>, <code>Delete</code>) 위의 두 명령을
+실행하면 과정을 직접 볼 수 있습니다. <a href="demos.html#2-%EC%9E%90%EB%8F%99-%EB%B0%B0%EC%B9%98-%EB%B0%B0%EC%84%A0-%EB%8B%A8%EA%B3%84%EB%B3%84-%EC%8B%9C%EC%97%B0">데모 갤러리</a>에
+전체 스크립트가 있습니다.</p>
+<h2 id="배치"><a class="header" href="#배치">배치</a></h2>
+<ul>
+<li>각 NMOS와 PMOS는 회로도 소자 이름(<code>M1</code>)을 딴 PCell 인스턴스가 됩니다. W와 L은 소자의 <code>w</code>,
+<code>l</code> 파라미터에서 가져오고, <code>m</code>은 소자 수를 곱합니다. 폭이 5 µm보다 큰 소자는 핑거로
+나뉩니다. PDK를 사용하면 회로도의 모델이 PCell의 소자(그리고 저Vt 모델의 <code>lvtn</code> 같은 마커
+레이어)를 결정합니다.</li>
+<li>PMOS 소자는 NMOS 행 위에 행을 이루며, 게이트는 두 행 사이의 채널을 향합니다.</li>
+<li>유형과 폭이 같고 소스 / 드레인 넷을 공유하는 이웃 소자는 확산을 공유하며 맞붙여
+배치됩니다.</li>
+<li>웰과 임플란트는 행마다 합쳐지고, 각 행 끝에는 그 행의 벌크 넷에 연결된 벌크 탭(PMOS 행에는
+<code>ntap</code>, NMOS 행에는 <code>ptap</code>)이 놓입니다.</li>
+<li>레이아웃에 이미 있는 소자(이름 기준)는 그대로 두므로, 회로도에 소자를 추가한 뒤 다시 생성할
+수 있습니다.</li>
+<li>레이아웃 생성기가 없는 소자(R, C, L, 다이오드, 소스)는 건너뛰고 콘솔에 나열됩니다.</li>
+</ul>
+<h2 id="매칭-소자"><a class="header" href="#매칭-소자">매칭 소자</a></h2>
+<p>차동 쌍과 전류 미러는 자동으로 감지됩니다.</p>
+<ul>
+<li><strong>차동 쌍</strong>: 유형, W, L, m이 같고, 레일이 아닌 공통 소스 넷을 가지며, 게이트와 드레인이 서로
+다른 두 소자.</li>
+<li><strong>전류 미러</strong>: 유형과 L이 같고 게이트와 소스를 공유하며, 게이트가 한 소자의 드레인에 연결된
+소자들.</li>
+</ul>
+<p>같은 <code>match</code> 파라미터를 지정해 소자를 명시적으로 묶을 수도 있고, <code>match=none</code>으로 소자를
+제외할 수도 있습니다. 인스펙터에는 표준 파라미터만 표시되므로, 셀의 <code>schematic.json</code>에서 소자의
+<code>params</code>에 <code>match</code>(와 <code>match_rows</code>)를 추가하십시오.</p>
+<pre><code class="language-json">"params": { "model": "nmos", "w": "4u", "l": "500n", "m": "1", "match": "pair1" }
+</code></pre>
+<p>매칭 그룹은 <code>&lt;device&gt;.&lt;k&gt;</code>(예: <code>M1.1</code>, <code>M1.2</code>)라는 이름의 동일한 단위 핑거로 나뉘어 공통 중심
+순서(ABBA)로 배치됩니다. 단위가 8개 이상인 그룹이나 <code>match_rows=2</code>인 그룹은 교차 결합된 두
+행(ABBA / BAAB)을 사용하고, <code>match_rows=1</code>은 한 행으로 강제합니다. 각 단위 행의 양 끝에는
+게이트가 벌크에 연결된 더미 핑거가 놓입니다. 더미는 항상 꺼져 있으므로 LVS는 이를 무시합니다.</p>
+<p>콘솔은 각 그룹의 결과를 보고합니다. 예: <code>A, B: matched as ABBA (A = M1, B = M2)</code>. 매칭하지
+못했다면 그 이유를 보고합니다.</p>
+<h2 id="플라이라인"><a class="header" href="#플라이라인">플라이라인</a></h2>
+<p>레이아웃 툴바의 <strong>Flylines</strong> 체크박스를 켜면, 레이아웃에서 아직 연결되지 않은 회로도 연결마다
+넷 이름이 표시된 점선이 그려집니다. 편집할 때마다 갱신되므로 수작업으로 배선하면서 플라이라인이
+사라지는 것을 확인할 수 있습니다.</p>
+<h2 id="라우터"><a class="header" href="#라우터">라우터</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="380" src="../images/place-and-route.svg" alt="목표를 향해 퍼져 나가는 메이즈 라우터의 파면, 그리고 막고 있던 넷을 뜯어내고 다시 배선하는 과정" /></p>
+<p><strong>Route Flylines</strong>는 폴리 위의 배선 메탈 레이어(generic 테크놀로지에서는 metal1, metal2,
+metal3)에서 메이즈 라우터(A* 탐색)를 실행합니다.</p>
+<ul>
+<li>배선 그리드는 소자 단자에 정렬됩니다. 배선은 비아가 들어가는 단일 폭을 가지며, 트랙 사이에는
+DRC 간격이 확보됩니다.</li>
+<li>기존 형상은 피해 갑니다. 짧은 넷을 먼저 배선하고, 서로 막는 넷은 뜯어내고(rip-up) 다시
+배선합니다.</li>
+<li>Metal1은 비용이 높고 상위 레이어마다 선호 방향이 있으므로, 긴 배선은 상위 메탈로 올라갑니다.</li>
+</ul>
+<p>배선 후 완전히 연결된, 이름이 있는 모든 회로도 넷(레이블과 전원. 접지 심볼은 <code>gnd</code>가 됨)에는
+단자 중 하나에 텍스트 레이블이 붙습니다. 단, 최상위 셀에 같은 이름의 레이블이 이미 있으면
+붙이지 않습니다. 레이블은 첫 번째 메탈 또는 PDK가 넷 레이블용으로 지정한 레이어
+(<code>[[pin_label]]</code>, 예: SG13G2의 <code>Metal1.text</code>)에 놓이므로, 외부 LVS 덱이 레이아웃의 포트를
+회로도 이름으로 인식할 수 있습니다.</p>
+<p>콘솔 요약에는 배선된 넷, 연결, 비아, rip-up 수가 표시됩니다. 배선하지 못한 넷은 이유(단자가
+도전성 형상 위에 없음, 또는 도달하지 못한 조각)와 함께 플라이라인으로 남습니다. 수작업으로
+마무리한 뒤 다시 배선하십시오.</p>
+<h2 id="핀"><a class="header" href="#핀">핀</a></h2>
+<p>회로도 핀(<a href="schematic.html">회로도 편집기</a> 참고)은 소자와 함께 배치됩니다. 첫 메탈의 핀 도형과
+라벨이 셀 경계에 놓이며(입력은 왼쪽, 출력은 오른쪽, 양방향은 위), 넷의 단자이므로 플라이라인과
+라우터가 연결합니다. <strong>Update Components and Nets</strong>는 빠진 핀을 배치합니다.</p>
+<p>패스를 그리면 배선은 시작한 도체의 넷을 따르고, 완성했을 때 다른 회로도 넷과 short를 만들면
+알리고 표시합니다.</p>
+<h2 id="소스-대조와-업데이트eco"><a class="header" href="#소스-대조와-업데이트eco">소스 대조와 업데이트(ECO)</a></h2>
+<p>레이아웃을 배치한 뒤 회로도가 바뀌면 <strong>Verify &gt; Check Against Source</strong>(또는 Verify 패널
+<strong>Check Against Source</strong> 섹션의 <strong>Check</strong>)가 Layout XL의 <em>Check Against Source</em>처럼
+레이아웃을 회로도와 비교합니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>종류</th><th>의미</th></tr></thead><tbody>
+<tr><td>missing</td><td>회로도 MOS 소자에 해당하는 레이아웃 인스턴스가 없음</td></tr>
+<tr><td>extra</td><td>이름 붙은 레이아웃 소자가 더 이상 회로도에 없음(행 탭과 더미는 제외)</td></tr>
+<tr><td>parameters</td><td>배치된 소자의 W, L, m, 모델이 회로도와 다름(정합 소자의 단위 핑거는 총 폭으로 비교)</td></tr>
+<tr><td>short</td><td>하나의 레이아웃 도체가 여러 회로도 넷의 단자에 닿음</td></tr>
+<tr><td>open</td><td>회로도 넷의 단자들이 서로 연결되지 않은 여러 도체에 있음(플라이라인)</td></tr>
+<tr><td>pin</td><td>이름 붙은 회로도 넷(라벨 또는 전원)에 레이아웃 핀 라벨이 없음</td></tr>
+</tbody></table>
+</div>
+<p>항목을 클릭하면 그 위치로 확대되며, short, extra, 변경된 소자는 캔버스에도 표시됩니다.
+<strong>Live</strong>를 켜면 편집할 때마다 다시 검사합니다(최상위 항목 5 000개 이하인 셀).</p>
+<p><strong>Verify &gt; Update Components and Nets</strong>(패널의 <strong>Update</strong>)는 새 소자를 배치하고, 변경된
+소자에는 같은 위치에서 회로도 파라미터의 새 PCell 마스터를 적용하며(단위 핑거는 개수를
+유지하고 새 폭을 나눠 가짐), <strong>Update and Delete Extra Devices</strong>는 회로도에서 빠진 소자를
+삭제합니다. 연결이 끝난 이름 붙은 넷에는 (라우터처럼) 핀 라벨을 붙입니다. 한 번의 실행 취소 단위입니다. 배선은 바꾸지 않으므로, 커진 소자가 배선과 겹치면
+short로 보고됩니다. 행을 컴팩션하고 다시 배선하십시오.</p>
+<h2 id="맞붙임abutment"><a class="header" href="#맞붙임abutment">맞붙임(Abutment)</a></h2>
+<p>종류와 핑거 폭이 같은 MOS PCell 인스턴스를 두 개 이상 선택하고 <strong>Assist &gt; Abut MOS Devices</strong>
+(인스턴스 위 팝업 메뉴에도 있음)를 선택합니다. 왼쪽부터 각 소자가 이웃 쪽으로 미끄러져 바깥
+소스 / 드레인 열이 겹치고 확산 영역을 공유하며, 액티브 영역이 정렬됩니다. 회로도가 있으면 공유
+열은 같은 넷이어야 합니다. 좌우 반전으로 맞출 수 있으면 반전하고, 그래도 맞지 않으면 두 넷을
+단락시키므로 거부합니다. MCP: <code>abut</code>.</p>
+<p>맞붙임은 자동으로도 일어납니다. MOS 소자 하나를 이동(드래그 또는 <code>M</code>)해 바깥 열이 호환되는 이웃의
+열에서 가장 큰 레이어 간격 이내로 오면 그 열에 붙으며, 넷이 필요로 하면 반전됩니다. Layout Editor
+Options(<code>Shift+E</code>)의 <strong>Auto-abut moved MOS devices</strong>로 끌 수 있습니다.</p>
+<h2 id="크로스-프로빙"><a class="header" href="#크로스-프로빙">크로스 프로빙</a></h2>
+<p>회로도에서 소자를 선택하고 레이아웃으로 전환하면 이름이 같은 인스턴스(단위 핑거 포함)가
+선택됩니다. 반대 방향도 마찬가지입니다.</p>
+<h2 id="명령줄-또는-에이전트에서"><a class="header" href="#명령줄-또는-에이전트에서">명령줄 또는 에이전트에서</a></h2>
+<pre><code class="language-sh">ics route myproj nand2 --place   # 누락된 소자 배치, 배선, 저장. 넷이 남으면 종료 코드 1
+ics eco myproj nand2              # 회로도와 대조. 차이가 있으면 종료 코드 1
+ics eco myproj nand2 --update --remove-extra --allow-opens   # 업데이트, 저장 후 대조
+</code></pre>
+<p>MCP 서버는 <code>generate_layout</code>, <code>flylines</code>, <code>route</code>, <code>check_against_source</code>,
+<code>update_from_source</code>를 제공합니다(<a href="mcp.html">MCP 서버</a> 참고).</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="verification.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="virtuoso-users.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="verification.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="virtuoso-users.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

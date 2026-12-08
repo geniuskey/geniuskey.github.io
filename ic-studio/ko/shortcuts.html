@@ -1,0 +1,380 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>단축키 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Windows, Linux, macOS에서 쓰는 IC Studio 회로도 편집기, 레이아웃 편집기, 시뮬레이션, 탐색 단축키 전체 목록.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/shortcuts.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="단축키 - IC Studio">
+        <meta property="og:description" content="Windows, Linux, macOS에서 쓰는 IC Studio 회로도 편집기, 레이아웃 편집기, 시뮬레이션, 탐색 단축키 전체 목록.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/shortcuts.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/shortcuts.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/shortcuts.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/shortcuts.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="단축키"><a class="header" href="#단축키">단축키</a></h1>
+<p>Windows와 Linux의 <code>Ctrl</code>은 macOS에서 <code>Cmd</code>입니다. 앱은 실행 중인 플랫폼에 맞게 단축키를 표시합니다
+(Windows와 Linux에서는 <code>Ctrl+K</code>, macOS에서는 <code>⌘K</code>). 메뉴, 툴팁, 이 목록 모두 마찬가지입니다. 앱에서
+<code>F1</code>을 누르면 이 목록이 표시됩니다.
+캔버스 키는 마우스가 캔버스 위에 있고 텍스트 필드에 포커스가 없을 때 동작합니다.</p>
+<h2 id="일반"><a class="header" href="#일반">일반</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody>
+<tr><td><code>Ctrl+K</code>, <code>Ctrl+Shift+P</code></td><td>명령 팔레트</td></tr>
+<tr><td><code>Ctrl+S</code>, <code>F2</code> / <code>Ctrl+Shift+S</code></td><td>저장 / 다른 이름으로 저장</td></tr>
+<tr><td><code>Ctrl+O</code></td><td>프로젝트 열기</td></tr>
+<tr><td><code>Ctrl+N</code></td><td>새 셀</td></tr>
+<tr><td><code>Ctrl+W</code></td><td>탭 닫기</td></tr>
+<tr><td><code>Ctrl+Z</code></td><td>실행 취소</td></tr>
+<tr><td><code>Ctrl+Shift+Z</code>, <code>Ctrl+Y</code></td><td>다시 실행</td></tr>
+<tr><td><code>Ctrl+1</code> … <code>Ctrl+4</code></td><td>Home, Schematic, Simulation, Layout 워크스페이스</td></tr>
+<tr><td><code>F5</code>, <code>Ctrl+Enter</code></td><td>시뮬레이션 실행</td></tr>
+<tr><td><code>Ctrl+J</code></td><td>콘솔 표시 전환 (레이아웃 편집기에서는 <code>Ctrl+J</code>가 좌우 반전)</td></tr>
+<tr><td><code>Ctrl+,</code></td><td>설정</td></tr>
+<tr><td><code>F1</code></td><td>단축키</td></tr>
+</tbody></table>
+</div>
+<h2 id="캔버스-회로도와-레이아웃"><a class="header" href="#캔버스-회로도와-레이아웃">캔버스 (회로도와 레이아웃)</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody>
+<tr><td>휠</td><td>위 / 아래로 이동 (Conventional 프로필: 커서 위치에서 확대·축소)</td></tr>
+<tr><td><code>Ctrl</code>+휠, 핀치</td><td>커서 위치에서 확대·축소</td></tr>
+<tr><td><code>Shift</code>+휠</td><td>가로로 이동</td></tr>
+<tr><td>가운데 버튼 드래그</td><td>이동</td></tr>
+<tr><td>오른쪽 드래그</td><td>레이아웃: 상자 영역으로 확대 (Conventional 프로필: 이동), 회로도: 이동</td></tr>
+<tr><td><code>F</code></td><td>창에 맞추기</td></tr>
+<tr><td><code>Esc</code></td><td>현재 작업 취소, 다음엔 Select로 복귀, 그다음 선택 해제</td></tr>
+<tr><td><code>Del</code>, <code>Backspace</code></td><td>선택 항목 삭제</td></tr>
+<tr><td><code>Ctrl+A</code></td><td>모두 선택</td></tr>
+<tr><td><code>Ctrl+D</code></td><td>모두 선택 해제</td></tr>
+<tr><td><code>Ctrl+Shift+D</code></td><td>선택 항목 복제 (회로도)</td></tr>
+<tr><td><code>Shift</code>/<code>Ctrl</code>+클릭</td><td>선택에 추가 또는 선택에서 제거</td></tr>
+</tbody></table>
+</div>
+<p>마우스 동작은 <strong>설정 &gt; 마우스와 키보드</strong>(<code>Ctrl+,</code>)의 프로필을 따릅니다. <strong>Virtuoso</strong>(기본값)는
+Virtuoso 기본 동작과 같아서 휠로 이동하고, <code>Ctrl</code>+휠로 마우스 위치에서 확대·축소하며, 오른쪽 드래그로
+상자 영역을 확대합니다. <strong>Conventional</strong>은 휠로 확대·축소하고 오른쪽 드래그로 이동합니다. 바인드키는
+두 프로필에서 같습니다.</p>
+<h2 id="회로도"><a class="header" href="#회로도">회로도</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody>
+<tr><td><code>W</code></td><td>와이어</td></tr>
+<tr><td><code>T</code></td><td>넷 레이블</td></tr>
+<tr><td><code>R</code> <code>C</code> <code>L</code></td><td>저항, 커패시터, 인덕터</td></tr>
+<tr><td><code>V</code> <code>I</code></td><td>전압원, 전류원</td></tr>
+<tr><td><code>D</code></td><td>다이오드</td></tr>
+<tr><td><code>N</code> <code>P</code></td><td>NMOS, PMOS</td></tr>
+<tr><td><code>G</code> <code>S</code></td><td>접지, 전원</td></tr>
+<tr><td><code>Space</code> / <code>X</code></td><td>회전 / 미러 (배치 중이거나 선택 항목)</td></tr>
+<tr><td><code>/</code></td><td>와이어 꺾임 방향 전환</td></tr>
+<tr><td><code>Shift+I</code></td><td>셀 인스턴스 배치 (계층 회로도)</td></tr>
+<tr><td><code>Shift+X</code> / <code>Shift+B</code></td><td>선택한 셀 인스턴스로 들어가기 / 돌아오기</td></tr>
+</tbody></table>
+</div>
+<h3 id="회로도-virtuoso-바인드키"><a class="header" href="#회로도-virtuoso-바인드키">회로도: Virtuoso 바인드키</a></h3>
+<p><strong>설정 &gt; 마우스와 키보드 &gt; 회로도 바인드키 &gt; Virtuoso</strong>를 고르면(또는 아래처럼 <code>.cdsinit</code>을 불러오면)
+회로도가 Virtuoso Schematic Editor 기본 키를 씁니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody>
+<tr><td><code>i</code></td><td>인스턴스 생성: analogLib 소자(<code>nmos4</code>, <code>res</code>, <code>vdc</code>, <code>gnd</code> 등) 또는 셀</td></tr>
+<tr><td><code>w</code> / <code>l</code> / <code>p</code></td><td>와이어 / 와이어 이름(넷 레이블) / 핀 (방향은 옆 패널에서)</td></tr>
+<tr><td><code>q</code></td><td>커서 아래 객체(또는 선택 항목)의 속성 편집</td></tr>
+<tr><td><code>m</code></td><td>늘이기: 객체(기준점)를 클릭하고 목적지를 클릭하면 와이어가 따라옵니다</td></tr>
+<tr><td><code>Shift+M</code></td><td>객체만 이동</td></tr>
+<tr><td><code>c</code></td><td>복사. 같은 기준점에서 <code>Esc</code>를 누를 때까지 반복합니다</td></tr>
+<tr><td><code>r</code> / <code>Shift+R</code> / <code>Ctrl+R</code></td><td>회전 / 좌우 반전 / 상하 반전 (이동 중에도)</td></tr>
+<tr><td><code>u</code> / <code>Shift+U</code></td><td>실행 취소 / 다시 실행</td></tr>
+<tr><td><code>x</code> / <code>Shift+X</code></td><td>검사 / 검사 후 저장</td></tr>
+<tr><td><code>e</code>, <code>Shift+E</code> / <code>Ctrl+E</code></td><td>선택한 셀 인스턴스로 들어가기 / 돌아오기</td></tr>
+<tr><td><code>f</code> / <code>z</code> / <code>[</code> / <code>]</code></td><td>맞춤 / 박스 확대 / 확대 / 축소</td></tr>
+<tr><td><code>o</code></td><td>회로도 옵션</td></tr>
+<tr><td><code>Delete</code>, <code>Esc</code></td><td>삭제 / 취소</td></tr>
+</tbody></table>
+</div>
+<h2 id="내-virtuoso-바인드키"><a class="header" href="#내-virtuoso-바인드키">내 Virtuoso 바인드키</a></h2>
+<p><strong>파일 &gt; 가져오기 &gt; Virtuoso 바인드키 (.cdsinit)…</strong>(또는 <strong>설정 &gt; 마우스와 키보드 &gt; Virtuoso
+바인드키 &gt; 불러오기…</strong>)는 시작 파일이나 바인드키 파일의 <code>hiSetBindKey</code>, <code>hiSetBindKeys</code> 호출을 읽어
+레이아웃·회로도 편집기의 기본 키보다 우선 적용합니다. 무엇을 어떻게 읽는지는
+<a href="virtuoso-users.html#your-bindkeys">Virtuoso 사용자를 위한 안내</a>를 보세요.</p>
+<h2 id="레이아웃"><a class="header" href="#레이아웃">레이아웃</a></h2>
+<p>레이아웃 키는 Cadence Virtuoso (IC6) 기본 바인드키를 따릅니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>키</th><th>동작</th></tr></thead><tbody>
+<tr><td><code>Esc</code></td><td>대기 중인 점 취소, 부분 선택 해제, 그다음 Select로 복귀</td></tr>
+<tr><td><code>S</code></td><td>Stretch: 모서리나 꼭짓점을 클릭한 뒤 목적지 클릭, 또는 모서리 위로 상자를 드래그(또는 부분 선택 사용)한 뒤 기준점과 목적지 클릭</td></tr>
+<tr><td><code>F4</code></td><td>부분 선택 전환 (모서리와 꼭짓점 선택)</td></tr>
+<tr><td><code>M</code> / <code>C</code></td><td>이동 / 복사: 기준점을 클릭한 뒤 목적지 클릭 (복사는 반복)</td></tr>
+<tr><td>오른쪽 클릭 / <code>Shift</code>+오른쪽 클릭</td><td>이동이나 복사 중: 90° 회전 / 좌우 반전</td></tr>
+<tr><td>가운데 클릭, 오른쪽 클릭</td><td>팝업 메뉴 (오른쪽 클릭은 대기 중인 명령 점이 없을 때만)</td></tr>
+<tr><td>오른쪽 드래그</td><td>상자 영역으로 확대</td></tr>
+<tr><td><code>q</code></td><td>Edit Object Properties 폼</td></tr>
+<tr><td><code>F3</code></td><td>현재 명령의 Options 폼</td></tr>
+<tr><td><code>e</code> / <code>Shift+E</code></td><td>Display Options / Layout Editor Options 폼</td></tr>
+<tr><td><code>R</code></td><td>사각형 (드래그 또는 두 번 클릭)</td></tr>
+<tr><td><code>Shift+P</code> / <code>P</code></td><td>폴리곤 / 패스</td></tr>
+<tr><td><code>L</code> / <code>O</code> / <code>I</code> / <code>K</code></td><td>레이블 / 비아 / 인스턴스 / 자</td></tr>
+<tr><td><code>Shift+C</code> / <code>Shift+M</code> / <code>Shift+S</code></td><td>잘라내기(chop) / 병합 / 나누기(split)</td></tr>
+<tr><td><code>Shift+O</code></td><td>선택 항목(또는 이동 중인 항목)을 90° 회전</td></tr>
+<tr><td>패스를 그리는 중 <code>+</code> / <code>-</code></td><td>비아를 놓고 위 / 아래 메탈에서 계속</td></tr>
+<tr><td><code>u</code> / <code>Shift+U</code></td><td>실행 취소 / 다시 실행 (<code>Ctrl+Z</code> / <code>Ctrl+Y</code>도 동작)</td></tr>
+<tr><td><code>y</code> / <code>Shift+Y</code></td><td>복사(yank) / 붙여넣기 (<code>Ctrl+C</code> / <code>Ctrl+X</code> / <code>Ctrl+V</code>도 동작)</td></tr>
+<tr><td><code>T</code></td><td>레이어 탭: 커서 아래 레이어를 활성 레이어로 지정</td></tr>
+<tr><td><code>G</code></td><td>그래비티 스냅 전환</td></tr>
+<tr><td><code>Ctrl+A</code> / <code>Ctrl+D</code></td><td>모두 선택 / 모두 선택 해제</td></tr>
+<tr><td><code>Shift+X</code> / <code>x</code> / <code>Shift+B</code></td><td>커서 아래 인스턴스로 들어가기 / 제자리에서 편집 / 돌아오기</td></tr>
+<tr><td><code>Shift+T</code></td><td>계층 트리</td></tr>
+<tr><td><code>Ctrl+J</code></td><td>좌우 반전 (이동이나 복사 중에도)</td></tr>
+<tr><td><code>Shift+N</code></td><td>넷 표시 모드 (<strong>Extract</strong> 후 도형을 클릭하면 해당 넷 강조)</td></tr>
+<tr><td><code>Ctrl+.</code></td><td>빠른 수정: DRC 위반의 수정 후보 (<a href="verification.html">검증</a> 참고)</td></tr>
+<tr><td><code>Enter</code></td><td>패스나 폴리곤 완료</td></tr>
+<tr><td><code>Backspace</code></td><td>그리는 중 마지막 점 제거</td></tr>
+<tr><td><code>Shift</code>+클릭</td><td>임의 각도 폴리곤 점</td></tr>
+<tr><td>화살표 키</td><td>이동</td></tr>
+<tr><td><code>Shift</code>+화살표 키</td><td>선택 항목을 스냅 10단계만큼 미세 이동</td></tr>
+<tr><td><code>Z</code> / <code>Shift+Z</code></td><td>상자 확대 / 축소</td></tr>
+<tr><td><code>[</code> / <code>]</code></td><td>커서 위치에서 확대 / 축소</td></tr>
+<tr><td><code>W</code> / <code>Shift+W</code></td><td>이전 / 다음 뷰</td></tr>
+<tr><td><code>F</code></td><td>화면에 맞추기</td></tr>
+<tr><td><code>Shift+K</code></td><td>모든 자 지우기</td></tr>
+<tr><td><code>Shift+F</code> / <code>Ctrl+F</code></td><td>모든 계층 / 최상위만</td></tr>
+<tr><td><code>0</code> … <code>8</code>, <code>9</code></td><td>표시할 계층 깊이 (<code>9</code> = 전체)</td></tr>
+<tr><td>같은 지점 다시 클릭</td><td>겹친 항목을 차례로 선택</td></tr>
+<tr><td>오른쪽에서 왼쪽으로 상자</td><td>상자에 닿는 모든 것 선택 (왼쪽에서 오른쪽: 완전히 포함된 것만)</td></tr>
+<tr><td>인스턴스 더블클릭</td><td>해당 셀 열기</td></tr>
+</tbody></table>
+</div>
+<p><code>Ctrl+Z</code>는 애플리케이션의 다른 부분과 마찬가지로 실행 취소입니다(Virtuoso에서는 확대에 할당됨).</p>
+<h2 id="시뮬레이션-플롯"><a class="header" href="#시뮬레이션-플롯">시뮬레이션 플롯</a></h2>
+<p>스크롤로 확대·축소하고, 드래그로 이동하며, 더블클릭으로 보기를 초기화합니다. 트레이스 위에 마우스를
+올리면 값을 읽을 수 있습니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="extensions.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="formulas.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="extensions.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="formulas.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

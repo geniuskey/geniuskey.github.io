@@ -1,0 +1,356 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Virtuoso 사용자를 위한 안내 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Cadence Virtuoso에서 IC Studio로 옮겨 올 때: 내 바인드키, 명령 팔레트의 Virtuoso 이름, 작업별 대응표, 설계를 Virtuoso로 되돌리는 방법.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/virtuoso-users.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Virtuoso 사용자를 위한 안내 - IC Studio">
+        <meta property="og:description" content="Cadence Virtuoso에서 IC Studio로 옮겨 올 때: 내 바인드키, 명령 팔레트의 Virtuoso 이름, 작업별 대응표, 설계를 Virtuoso로 되돌리는 방법.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/virtuoso-users.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/virtuoso-users.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/virtuoso-users.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/virtuoso-users.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <!-- markdownlint-disable MD013 -->
+<h1 id="virtuoso-사용자를-위한-안내"><a class="header" href="#virtuoso-사용자를-위한-안내">Virtuoso 사용자를 위한 안내</a></h1>
+<p>IC Studio는 Cadence Virtuoso를 아는 사람이 바로 쓸 수 있도록 만들었습니다. 새 키나 이름을 익힐 필요가
+없습니다. 내 바인드키를 가져오고, Virtuoso 이름으로 명령을 찾고, 원할 때 언제든 설계를 Virtuoso로
+되돌릴 수 있습니다. 이 페이지에는 처음 설정할 것, 일상적인 Virtuoso 작업이 각각 어디에 있는지, 그리고
+무엇이 다른지를 정리했습니다.</p>
+<h2 id="처음-5분"><a class="header" href="#처음-5분">처음 5분</a></h2>
+<ol>
+<li><strong>마우스</strong>: 기본 프로필이 이미 Virtuoso 방식입니다(휠로 이동, <code>Ctrl</code>+휠로 확대·축소, 오른쪽
+드래그로 박스 확대). <strong>설정 &gt; 마우스와 키보드</strong>에서 바꿀 수 있습니다.</li>
+<li><strong>내 바인드키</strong>: **파일 &gt; 가져오기 &gt; Virtuoso 바인드키 (.cdsinit)…**가 <code>.cdsinit</code>(또는 바인드키
+파일)을 읽습니다. 회로도는 Virtuoso 바인드키로 바뀌고, 두 편집기 모두에서 내 키가 기본 키보다
+우선합니다(<a href="#your-bindkeys">아래</a>).</li>
+<li><strong>내 PDK</strong>: **파일 &gt; 가져오기 &gt; 공정 기술 (KLayout .lyp, Virtuoso .tf)…**가 ASCII 기술 파일(<code>.tf</code>)을
+같은 폴더의 <code>display.drf</code>, 스트림 레이어 맵과 함께 읽습니다. SVRF(Calibre) 덱은 내장 DRC에서
+돌아갑니다(<a href="technology.html">기술</a>).</li>
+<li><strong>내 설계</strong>: **파일 &gt; 가져오기 &gt; Virtuoso 라이브러리 (덤프 또는 cds.lib)…**가 <code>cds.lib</code>에서
+라이브러리를 엽니다(Virtuoso가 설치되어 있으면 배치 모드로 실행합니다). CDL과 GDSII도 쓸 수
+있습니다(<a href="schematic.html#exchanging-schematics-with-virtuoso">회로도 편집기</a>).</li>
+<li><strong>찾는 기능이 안 보이면</strong> <code>Ctrl+K</code>로 명령 팔레트를 여세요. 팔레트는 Virtuoso 이름도 압니다.
+<code>Check and Save</code>, <code>XStream In</code>, <code>leHiCreateRect</code>, <code>ADE Explorer</code>, <code>Modgen</code>을 입력하면 IC Studio
+명령이 나오고, 그 아래에 Virtuoso 이름이 보입니다.</li>
+</ol>
+<p><a id="your-bindkeys"></a></p>
+<h2 id="내-바인드키"><a class="header" href="#내-바인드키">내 바인드키</a></h2>
+<p>파일은 IC Studio의 SKILL 인터프리터가 실행하므로 <code>load()</code>, 변수, <code>when</code> / <code>if</code>, 반복문이 그대로
+동작합니다. 실패하는 폼(<code>envSetVal</code>, Cadence 설치 파일의 <code>load</code> 등)은 콘솔에 한 줄 남기고 건너뛰며,
+나머지는 계속 실행합니다. <code>hiSetBindKey</code>와 <code>hiSetBindKeys</code> 호출을 모두 기록합니다. 같은 키를 나중에
+다시 바인딩하면 앞의 것을 대신하고, 콜백이 <code>nil</code>이면 그 키를 지웁니다.</p>
+<p>각 바인딩이 무엇을 하는지는 <strong>설정 &gt; 마우스와 키보드 &gt; 바인드키와 동작</strong>에 나옵니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>콜백</th><th>IC Studio에서</th></tr></thead><tbody>
+<tr><td>IC Studio에 대응 명령이 있는 Virtuoso 편집기 함수 (<code>leHiCreateRect()</code>, <code>leHiMove()</code>, <code>schHiCreatePin()</code>, <code>schHiCheckAndSave()</code>, <code>hiZoomRelativeScale(hiGetCurrentWindow() 0.5)</code> 등)</td><td>그 명령</td></tr>
+<tr><td>내가 만든 프로시저 (<code>myFit()</code>)</td><td>CIW에서 실행합니다. 처음 한 번은 바인드키 파일을 CIW에 불러와 그 프로시저를 정의합니다</td></tr>
+<tr><td>그 밖의 Virtuoso 함수 (<code>leHiCreateGuardRing()</code>)</td><td>사용 안 함. 기본 키가 그대로 남습니다</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li>애플리케이션: <code>Layout</code>(그리고 Layout XL / GXL / EXL)은 레이아웃 편집기, <code>Schematics</code>(그리고
+Schematics XL)는 회로도 편집기입니다. 다른 것은 보관만 하고 쓰지 않습니다.</li>
+<li>키: <code>&lt;Key&gt;r</code>, <code>Shift&lt;Key&gt;R</code>, <code>Ctrl&lt;Key&gt;z</code>, <code>&lt;Key&gt;F3</code>, <code>&lt;Key&gt;bracketleft</code> 등. macOS에서 <code>Ctrl</code>은
+<code>Cmd</code>입니다. 마우스 바인딩(<code>&lt;Btn1Down&gt;</code>), 두 번 누르기(<code>&lt;Key&gt;r(2)</code>), 명령 실행 중에만 쓰는 키(<code>EF</code>)는
+사용 안 함으로 표시합니다.</li>
+<li>CIW에서 입력하거나 불러온 스크립트 안의 <code>hiSetBindKey</code>는 바로 적용됩니다.</li>
+<li>바인딩은 설정과 함께 보관됩니다. 파일을 고친 뒤 <strong>다시 읽기</strong>를 누르면 다시 읽고, <strong>지우기</strong>를 누르면
+기본 키로 돌아갑니다.</li>
+</ul>
+<h2 id="어디에-있나"><a class="header" href="#어디에-있나">어디에 있나</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Virtuoso</th><th>IC Studio</th></tr></thead><tbody>
+<tr><td>Library Manager, <code>cds.lib</code></td><td>탐색기(<code>Ctrl+B</code>). <strong>파일 &gt; 가져오기 &gt; Virtuoso 라이브러리</strong>가 <code>cds.lib</code>을 읽습니다</td></tr>
+<tr><td>CIW, <code>load("x.il")</code></td><td><strong>도구 &gt; CIW</strong> (SKILL), <strong>SKILL 불러오기 (.il)…</strong></td></tr>
+<tr><td><code>.cdsinit</code> 바인드키</td><td><strong>파일 &gt; 가져오기 &gt; Virtuoso 바인드키</strong></td></tr>
+<tr><td>회로도: <code>i</code> Create Instance</td><td><code>i</code> (Virtuoso 바인드키): analogLib 이름(<code>nmos4</code>, <code>res</code>, <code>vdc</code>, <code>gnd</code> 등)과 내 셀</td></tr>
+<tr><td>회로도: <code>w</code>, <code>l</code>, <code>p</code>, <code>q</code>, <code>m</code>, <code>c</code>, <code>Shift+X</code></td><td>같은 키 (<a href="shortcuts.html">단축키</a>)</td></tr>
+<tr><td>Layout L 바인드키 (<code>r</code>, <code>p</code>, <code>s</code>, <code>m</code>, <code>c</code>, <code>q</code>, <code>F3</code>, <code>Shift+X</code> 등)</td><td>같은 키, 항상 (<a href="shortcuts.html">단축키</a>)</td></tr>
+<tr><td>ADE L / ADE Explorer: Netlist and Run</td><td><strong>시뮬레이션</strong> 작업 공간, <code>F5</code> (내장 엔진 또는 ngspice, Spectre 덱도 읽음)</td></tr>
+<tr><td>ADE Explorer / Assembler: 코너, 스윕, Monte Carlo</td><td><strong>코너 / 스윕 관리자</strong>, <strong>Monte Carlo</strong>, <strong>검증</strong></td></tr>
+<tr><td>Calculator, Results Browser</td><td><strong>파형 계산기</strong>, <strong>결과 브라우저</strong></td></tr>
+<tr><td>Layout XL: Generate All From Source, Check Against Source, Update Components and Nets</td><td><strong>검증 &gt; 회로도에서 레이아웃 생성</strong>, <strong>소스와 비교</strong>, <strong>회로도에서 갱신</strong> (<a href="layout-xl-comparison.html">비교</a>)</td></tr>
+<tr><td>Modgen</td><td><strong>정합 배치</strong></td></tr>
+<tr><td>Calibre / PVS / Assura DRC, LVS</td><td>내장 DRC와 LVS. <strong>사인오프 런셋 실행</strong>이 Calibre, KLayout, netgen을 돌리고 결과를 보여 줍니다</td></tr>
+<tr><td>XStream In / Out, 레이어 맵</td><td><strong>파일 &gt; 가져오기 / 내보내기</strong> GDSII / OASIS, <strong>스트림 레이어 맵</strong></td></tr>
+</tbody></table>
+</div>
+<h2 id="일부러-다르게-한-것"><a class="header" href="#일부러-다르게-한-것">일부러 다르게 한 것</a></h2>
+<ul>
+<li><code>Ctrl+Z</code>는 어디서나 실행 취소입니다(Virtuoso는 확대에 씀). <code>u</code>도 실행 취소입니다. 레이아웃에서
+Virtuoso 키를 쓰고 싶으면 바인드키 파일에서 <code>Ctrl+Z</code>를 <code>hiZoomIn()</code>에 바인딩하세요.</li>
+<li>IC Studio 회로도는 기본으로 소자마다 키가 있습니다(<code>R</code>, <code>C</code>, <code>N</code>, <code>P</code> 등). Virtuoso 바인드키에서는
+대신 <code>i</code>를 씁니다. <strong>설정 &gt; 마우스와 키보드 &gt; 회로도 바인드키</strong>에서 바꿀 수 있습니다.</li>
+<li>OpenAccess 데이터베이스는 없습니다. 설계는 셀마다 JSON 파일(git으로 비교·병합)과 GDSII로
+저장됩니다. Virtuoso 라이브러리는 Virtuoso가 직접 읽고 쓰는 형식으로 들어오고 나갑니다.</li>
+</ul>
+<p><a id="back-to-virtuoso"></a></p>
+<h2 id="virtuoso로-되돌리기"><a class="header" href="#virtuoso로-되돌리기">Virtuoso로 되돌리기</a></h2>
+<p>설계는 언제든 되돌릴 수 있습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>무엇</th><th>방법</th><th>Virtuoso에서</th></tr></thead><tbody>
+<tr><td>회로도</td><td><strong>파일 &gt; 내보내기 &gt; Virtuoso 회로도 (SKILL)…</strong> (<code>ics export-skill</code>)</td><td>CIW에서 <code>load("cell.il")</code>. analogLib 또는 내 PDK 심볼(<code>virtuoso_symbols.toml</code>), 모든 단자에 넷 레이블</td></tr>
+<tr><td>하위 셀까지 포함한 레이아웃</td><td><strong>파일 &gt; 내보내기 &gt; Virtuoso 레이아웃 (SKILL)…</strong> (<code>ics export-skill-layout</code>)</td><td>라이브러리를 만들고(기술에 연결), <code>load("cell.il")</code></td></tr>
+<tr><td>마스크 데이터로서의 레이아웃</td><td><strong>파일 &gt; 내보내기 &gt; 라이브러리 GDSII…</strong> (스트림 레이어 맵 사용)</td><td>XStream In</td></tr>
+<tr><td>LVS용 넷리스트</td><td><strong>SPICE 넷리스트 내보내기…</strong> / CDL</td><td>Calibre, PVS</td></tr>
+</tbody></table>
+</div>
+<p>레이아웃 스크립트는 배치된 셀을 그 셀을 배치하는 셀보다 먼저 쓰고, 기술과 같은 레이어-퍼포스 쌍
+(<code>metal1.pin</code>은 <code>(metal1 pin)</code>), 방향, 모자이크를 그대로 씁니다. IC Studio PCell은 도형을 가진 셀로
+쓰므로 어떤 라이브러리에서도 레이아웃이 정확합니다. 소자를 편집 가능한 PCell로 남기려면 프로젝트 옆에
+PDK PCell을 적은 <code>virtuoso_pcells.toml</code>을 두세요. 그 인스턴스는 CDF 파라미터를 가진
+<code>dbCreateParamInstByMasterName</code> 호출이 됩니다.</p>
+<pre><code class="language-toml">[[pcell]]
+kind = "nmos"          # nmos pmos poly_res mom_cap ntap ptap nring pring
+lib = "gpdk180"
+cell = "nmos"
+[pcell.params]         # IC Studio 파라미터 = CDF 파라미터
+w = "w"                # 모든 핑거의 총 폭, "2u" 형식
+l = "l"
+fingers = "fingers"    # "2" 형식
+
+[[pcell]]
+kind = "nmos"
+device = "nch_lvt"     # 이 PDK 소자의 MOS만
+lib = "gpdk180"
+cell = "nmos_lvt"
+</code></pre>
+<p>스크립트는 IC Studio의 SKILL 인터프리터도 실행하는 <code>db*</code> 함수만 쓰며, 테스트에서 그 인터프리터로
+다시 읽어 확인합니다. 데모 계층, 모든 방향, 두 종류의 배열의 도형이 정확히 돌아오고, 매핑한 PCell은
+같은 PCell로 돌아옵니다. 다만 아직 실제 Virtuoso 세션에서 load해 보지는 않았습니다. 음수가 될 수 있는
+숫자는 <code>minus(0.2)</code>로 쓰므로, SKILL이 다른 인수 뒤의 <code> -0.2</code>를 어떻게 읽는지와 상관없이 동작합니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="schematic-driven-layout.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="layout-xl-comparison.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="schematic-driven-layout.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="layout-xl-comparison.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

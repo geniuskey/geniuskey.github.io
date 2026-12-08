@@ -1,0 +1,373 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>플랫폼 빌더: 기존 도면에서 룰 만들기 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="IC Studio: 하나의 네이티브 앱에서 회로도, SPICE 시뮬레이션, 레이아웃, 자동 배치 배선, DRC, LVS, 기생 성분 추출까지 다루는 풀커스텀 IC 설계 환경.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="플랫폼-빌더-기존-도면에서-룰-만들기"><a class="header" href="#플랫폼-빌더-기존-도면에서-룰-만들기">플랫폼 빌더: 기존 도면에서 룰 만들기</a></h1>
+<p>많은 팀이 수년 동안 손으로 그린 GDS는 있지만 문서화된 룰은 없습니다. 과제마다 레이어를 제각각
+그렸고, 어떤 레이어가 무슨 역할인지, 어떤 폭과 간격이 의도된 것인지, 모두가 다시 그리는 셀이
+무엇인지 아무도 적어 두지 않았습니다. <strong>플랫폼 빌더</strong>(<strong>도구 &gt; 플랫폼 빌더…</strong>, 영문 UI에서는 <strong>Tools &gt; Platform Builder…</strong>)는 이 데이터를
+플랫폼으로 바꿉니다. 도면이 먼저이고, 룰은 그다음입니다.</p>
+<ol>
+<li><strong>코퍼스</strong>: 지난 과제들의 GDSII / OASIS 파일.</li>
+<li><strong>분석</strong>: 테크놀로지 없이 모든 파일을 측정합니다 (layer/datatype마다 별도 레이어).</li>
+<li><strong>레이어 명세</strong>: 도형에서 각 레이어의 역할을 추정하고, 사람이 확정합니다.</li>
+<li><strong>디자인 룰</strong>: 측정된 거리에서 폭, 간격, enclosure, extension, separation을 읽어 내고, DRC
+엔진으로 코퍼스에 다시 돌려 검증합니다.</li>
+<li><strong>규약</strong>: 도면은 따르지만 룰 덱으로는 표현할 수 없는 것.</li>
+<li><strong>표준 셀과 PCell</strong>: 과제들이 함께 쓰거나, 다시 그리거나, 여러 크기로 그리는 셀.</li>
+<li><strong>결과물</strong>: 테크놀로지(레이어, 역할, 비아, DRC 덱)와 GDS 개발 가이드.</li>
+</ol>
+<p>설계 Copilot(<strong>도구 &gt; 설계 Copilot…</strong>)이 같은 데이터로 <code>platform_*</code> 도구를 써서 함께 일합니다.
+근거를 읽고, 도면만으로 판단할 수 없는 것을 묻고, 설명과 규약을 쓰고, 룰을 검증합니다. 확정은
+사용자가 합니다. Copilot이 대신 확정하지 않습니다.</p>
+<p>명세는 프로젝트와 함께 <code>platform.json</code>으로 저장됩니다. 측정 결과는 파일별로
+<code>&lt;프로젝트&gt;/.ics-cache/platform</code>에 캐시되므로, 파일이 수백 개라도 한 번만 읽고 이후에는 새로
+추가되었거나 바뀐 파일만 다시 읽습니다.</p>
+<h2 id="코퍼스"><a class="header" href="#코퍼스">코퍼스</a></h2>
+<p><strong>GDS 파일 추가…</strong> 또는 <strong>폴더 추가…</strong>(아래의 모든 <code>.gds</code> / <code>.oas</code>)로 파일을 추가합니다. 파일마다
+<em>과제</em> 라벨(기본값은 폴더 이름)과 선택 사항인 <em>공정</em>이 붙습니다. 코퍼스에 여러 공정이 섞여 있으면
+파일마다 공정을 지정해 한 공정의 룰을 다른 공정에서 읽어 내지 않도록 하세요. 프로젝트 폴더 안의
+파일은 상대 경로로 저장됩니다.</p>
+<p><strong>분석</strong>은 새로 추가되었거나 바뀐 파일을 백그라운드에서 측정합니다. 파일마다 다음을 측정합니다.</p>
+<ul>
+<li>레이어별: 사각형, 폴리곤, 패스, 라벨 수, 가장 흔한 사각형 크기, 패스 폭, 라벨 텍스트, 셀
+외곽선과 정확히 같은 사각형을 가진 셀 수</li>
+<li>셀별: 크기, 레이어, 배치 횟수, 도면의 지문(fingerprint)</li>
+<li>드로잉 그리드(모든 좌표의 최대공약수)와 데이터베이스 단위</li>
+<li>최상위 셀의 타일(파일당 최대 600개, 고르게 분포): 병합된 레이어를 x와 y 방향으로 마주 보는
+모서리끼리 측정합니다. 레이어의 폭, 조각 사이의 간격, 다른 레이어 안쪽의 여유(margin), 두
+레이어 사이의 간격입니다.</li>
+</ul>
+<p>모든 거리는 히스토그램에 들어갑니다. 히스토그램의 **하한(floor)**은 의도했다고 볼 만큼 자주 그려진
+가장 작은 값이고, 그보다 작은 값은 **이상값(outlier)**입니다. 실수이거나 예외이며, 각각 발견된 위치가
+함께 기록됩니다.</p>
+<p>코퍼스 탭은 파일별 셀, 레이어, 그리드를 보여 주고, 파일들의 레이어 구성이 다르면(공정이 다를 수
+있음) 경고합니다.</p>
+<h2 id="레이어"><a class="header" href="#레이어">레이어</a></h2>
+<p>레이어 탭은 모든 layer/datatype을 추정 역할, 명세 항목, 측정된 하한과 함께 보여 줍니다. 역할은
+엔지니어가 낯선 GDS를 읽는 방식으로 추정합니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>근거</th><th>역할</th></tr></thead><tbody>
+<tr><td>라벨만 있음</td><td><code>text</code></td></tr>
+<tr><td>셀마다 외곽선과 같은 사각형 하나</td><td><code>boundary</code></td></tr>
+<tr><td>똑같은 작은 정사각형이 많음</td><td>컷: <code>contact</code> 또는 <code>via</code></td></tr>
+<tr><td>한 레이어가 컷 전체를 둘러싸고, 나머지 레이어들이 나머지를 나눠 가짐</td><td>그 컷이 <code>contact</code>, 둘러싼 레이어가 metal 1</td></tr>
+<tr><td>두 레이어가 각각 컷 전체를 둘러쌈</td><td>두 메탈 사이의 <code>via</code>. 비아를 따라 메탈 순서가 정해짐</td></tr>
+<tr><td>콘택 아래 레이어 중 더 가는 것</td><td><code>poly</code>, 다른 하나는 <code>diffusion</code></td></tr>
+<tr><td>확산 영역을 겹치지 않고 나눠 덮는 큰 레이어 두 개</td><td><code>nimplant</code> / <code>pimplant</code></td></tr>
+<tr><td>확산 영역(과 p 임플란트)을 넓은 여유로 감싸는 큰 레이어</td><td><code>nwell</code></td></tr>
+<tr><td>드로잉 레이어 위에 놓인 다른 datatype</td><td><code>pin</code> (라벨만 있으면 <code>text</code>)</td></tr>
+<tr><td>다른 레이어를 덮는 큰 도형</td><td><code>marker</code> (덮는 레이어가 표시됨)</td></tr>
+</tbody></table>
+</div>
+<p>레이어를 선택하면 근거, 측정된 폭과 간격(하한, 이상값, 자주 쓰는 값), 라벨, 다른 레이어와의
+관계(각 레이어를 얼마나 덮는지)가 보입니다. <strong>추정 모두 채택</strong>은 모든 레이어를 <em>제안</em> 상태로
+명세에 추가합니다. 이름, 역할, 레벨, 용도, 설명을 편집하고, 팀이 동의하면 상태를 <em>확정</em>으로
+바꾸세요. 레이어 이름은 룰 덱에서 쓸 수 있어야 합니다 (영문자, 숫자, <code>_</code>).</p>
+<h2 id="룰"><a class="header" href="#룰">룰</a></h2>
+<p>룰 탭 위쪽에는 명세의 룰이, 아래쪽에는 후보가 있습니다. 후보는 명세에 있는 레이어에 대해서만
+표시됩니다.</p>
+<ul>
+<li>모든 마스크 레이어의 <code>width L</code>과 <code>space L</code></li>
+<li>A의 95%가 B 안에 있을 때 <code>enclosure A B</code> (메탈 안의 컷, 웰 안의 확산)</li>
+<li>확산 영역을 넘는 폴리(게이트 엔드캡)와 폴리를 넘는 확산 영역의 <code>extension</code></li>
+<li>하한에서 충분히 자주 그려진, 거리를 유지하는 레이어 사이의 <code>separation A B</code></li>
+</ul>
+<p>후보마다 그 값이 그려진 횟수, 그보다 작은 이상값 수, 신뢰도가 표시됩니다. 하한이 여러 파일에서
+자주 그려지고 이상값이 거의 없으면 <em>높음</em>입니다. <strong>신뢰도 높은 N개 추가</strong>는 강한 후보를 <em>제안</em>
+상태로 채택합니다. <strong>코퍼스로 검증</strong>은 확정·제안된 룰을 DRC 엔진으로 모든 코퍼스 파일에 돌립니다
+(작은 최상위 셀은 전체, 큰 셀은 고르게 분포한 창). 도면에서 읽어 낸 룰이라면 위반이 (거의) 없어야
+합니다. 위반이 많이 나오는 룰은 값이 틀렸거나 예외가 있는 것이니, 예외를 규약으로 적어 두세요.</p>
+<p>룰은 <a href="verification.html#%EB%94%94%EC%9E%90%EC%9D%B8-%EB%A3%B0-%EA%B2%80%EC%82%ACdrc">룰 덱</a> 문법의 한 줄입니다(예: <code>width M1 0.23</code>). 파생 레이어도
+정의할 수 있습니다 (<code>gate = POLY and DIFF</code>).</p>
+<h2 id="셀"><a class="header" href="#셀">셀</a></h2>
+<p>셀 탭은 다음을 보여 줍니다.</p>
+<ul>
+<li>여러 파일에 <strong>동일</strong>한 도면: 공용 라이브러리 후보</li>
+<li><strong>같은 이름, 다른 도면</strong>: 파일마다 다르게 그려진 셀. 표준화 후보</li>
+<li><strong>크기만 다른 패밀리</strong>: 이름이 숫자만 다른 셀(<code>nch_w2_l0p18</code>, <code>nch_w4_l0p18</code> …)과 달라지는 치수,
+각 치수가 따르는 이름의 숫자(<code>1/0 height = 이름의 w + 0 µm</code>). PCell 파라미터입니다.</li>
+</ul>
+<p>계획(<strong>PCell로 만들기</strong>, <strong>공용 라이브러리 셀</strong>, <strong>무시</strong>)을 기록하세요. PCell을 만들려면 멤버 파일을
+가져와서(<strong>파일 &gt; 가져오기 &gt; GDSII / OASIS…</strong>) <a href="pcells.html#pcell-designer">PCell 디자이너</a>에서
+열거나, Copilot에게 맡기세요.</p>
+<h2 id="규약"><a class="header" href="#규약">규약</a></h2>
+<p>도면은 따르지만 룰 덱으로는 표현할 수 없는 것: 드로잉 그리드, 자주 쓰는 폭, 핀 라벨을 올리는
+레이어와 핀 이름 규칙, 셀 외곽선, 전원 레일, 계층과 이름 패턴. <strong>질문 추가</strong>는 팀이 아직 결정해야
+하는 것을 기록하며, 질문은 가이드의 <em>미결 사항</em>에 들어갑니다.</p>
+<h2 id="결과물"><a class="header" href="#결과물">결과물</a></h2>
+<ul>
+<li><strong>테크놀로지에 적용</strong>은 명세의 레이어를 프로젝트 테크놀로지에 넣고(스트림 번호로 이름을 바꾸거나
+추가), 추출과 PCell이 쓰는 레이어 역할을 설정하고, metal N과 N+1 사이마다 비아를 추가하고,
+확정된 룰을 DRC 덱으로 만듭니다. 명세에 없는 레이어는 그대로 둡니다.</li>
+<li><strong>가이드</strong> 탭은 GDS 개발 가이드를 영어나 한국어로 보여 줍니다: 원본 데이터, 레이어 명세, 자주
+쓰는 폭을 포함한 레이어 상세, 상태와 근거가 있는 디자인 룰, 규약, 표준 셀과 PCell 후보, 미결 사항.</li>
+<li>**내보내기…**는 <code>guide.md</code>, <code>rules.drc</code>(확정된 룰), <code>layers.layermap</code>(Virtuoso 스트림 레이어 맵),
+<code>tech.json</code>, <code>platform.json</code>을 폴더에 저장합니다.</li>
+</ul>
+<h2 id="copilot과-함께"><a class="header" href="#copilot과-함께">Copilot과 함께</a></h2>
+<p><strong>Copilot에게 맡기기</strong>는 네 가지 요청 중 하나를 Copilot에게 넘깁니다: 레이어 명세 초안 작성, 디자인
+룰 제안, PCell 후보 찾기, 개발 가이드 작성. Copilot은 아래 <a href="mcp.html#tools">MCP 도구</a>로 일하고, 모든
+변경을 창에 보여 주며, 도면으로 알 수 없는 것(회사의 레이어 이름, 마커 레이어가 마스크인지 등)은
+한 번에 하나씩 묻습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>도구</th><th>용도</th></tr></thead><tbody>
+<tr><td><code>platform_corpus_add</code></td><td>스트림 파일 하나 또는 폴더를 추가 (<code>label</code>, <code>process</code>)</td></tr>
+<tr><td><code>platform_analyze</code></td><td>코퍼스 측정 (캐시됨, <code>force</code>는 다시 측정)</td></tr>
+<tr><td><code>platform_layers</code>, <code>platform_layer</code></td><td>추정 역할과 근거가 있는 레이어 목록, 레이어 하나의 상세</td></tr>
+<tr><td><code>platform_rules</code></td><td>하한, 이상값과 위치, 파일별 최솟값, 신뢰도가 있는 룰 후보</td></tr>
+<tr><td><code>platform_cells</code></td><td>동일 셀, 다른 버전, 파라미터가 있는 패밀리</td></tr>
+<tr><td><code>platform_check</code></td><td>명세의 룰(또는 주어진 덱 텍스트)을 코퍼스에 돌림</td></tr>
+<tr><td><code>platform_spec</code>, <code>platform_edit</code></td><td>명세 읽기, 레이어·룰·규약·패밀리·파일 변경</td></tr>
+<tr><td><code>platform_apply</code></td><td>명세를 테크놀로지에 적용</td></tr>
+<tr><td><code>platform_guide</code>, <code>platform_export</code></td><td>Markdown 가이드, 가이드·덱·레이어 맵·테크놀로지 저장</td></tr>
+</tbody></table>
+</div>
+<h2 id="명령줄"><a class="header" href="#명령줄">명령줄</a></h2>
+<pre><code class="language-sh">ics platform add     &lt;프로젝트&gt; &lt;파일-또는-폴더&gt; [--label A] [--process P]
+ics platform analyze &lt;프로젝트&gt; [--force]
+ics platform layers  &lt;프로젝트&gt;
+ics platform rules   &lt;프로젝트&gt; [--kind width] [--confidence high]
+ics platform cells   &lt;프로젝트&gt;
+ics platform check   &lt;프로젝트&gt;          # 확정된 룰에서 위반이 나오면 0이 아닌 값으로 종료
+ics platform guide   &lt;프로젝트&gt; [--lang ko] &gt; guide.md
+ics platform export  &lt;프로젝트&gt; &lt;폴더&gt; [--lang ko]
+</code></pre>
+<p>CI 작업에서 <code>ics platform check</code>를 돌리면 새 도면이 플랫폼 룰을 지키는지 확인할 수 있습니다.</p>
+<h2 id="한계"><a class="header" href="#한계">한계</a></h2>
+<ul>
+<li>거리는 x와 y 방향으로 마주 보는 모서리 사이만 측정합니다. 모서리끼리의 대각선 거리는 측정하지
+않습니다 (DRC 검증에서 측정됨). 임의 각도 도형은 측정에서 빠집니다.</li>
+<li>큰 최상위 셀은 샘플링한 타일로 측정합니다. 측정된 비율은 코퍼스 탭과 <code>platform_analyze</code>에 나옵니다.</li>
+<li>역할 추정은 답이 아니라 근거입니다. 팀이 일반적인 패턴과 다르게 쓰는 레이어는 누군가 역할을
+확정할 때까지 잘못 추정됩니다. 확정된 역할은 그대로 쓰입니다.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="technology.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="tools.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="technology.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="tools.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Tutorial: Design a Common-Source Amplifier - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Step-by-step tutorial: bias a common-source MOSFET amplifier in IC Studio, check the operating point, read gain and bandwidth from the AC Bode plot and explore the trade-offs.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/learn/tutorial-amplifier.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Tutorial: Design a Common-Source Amplifier - IC Studio">
+        <meta property="og:description" content="Step-by-step tutorial: bias a common-source MOSFET amplifier in IC Studio, check the operating point, read gain and bandwidth from the AC Bode plot and explore the trade-offs.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/learn/tutorial-amplifier.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/learn/tutorial-amplifier.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/learn/tutorial-amplifier.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/learn/tutorial-amplifier.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="hands-on-an-amplifier"><a class="header" href="#hands-on-an-amplifier">Hands-on: an amplifier</a></h1>
+<p>In this tutorial you design the common-source amplifier from
+<a href="analog-basics.html#the-common-source-amplifier">Analog building blocks</a>: bias it, check its
+operating point, measure its gain and bandwidth, and see what happens when the bias goes
+wrong. Allow about 30 minutes.</p>
+<p><strong>The specification:</strong></p>
+<div class="table-wrapper"><table><thead><tr><th></th><th>Target</th></tr></thead><tbody>
+<tr><td>Supply</td><td>1.8 V</td></tr>
+<tr><td>Current</td><td>about 20 µA</td></tr>
+<tr><td>Gain</td><td>at least 15 dB (×5.6)</td></tr>
+<tr><td>Bandwidth (−3 dB)</td><td>at least 20 MHz into 100 fF</td></tr>
+</tbody></table>
+</div>
+<h2 id="step-1-design-on-paper"><a class="header" href="#step-1-design-on-paper">Step 1: design on paper</a></h2>
+<p>Pick the transistor and resistor with the square law first, then let the simulator check:</p>
+<ol>
+<li><strong>Transistor</strong>: W/L = 2 µm / 1 µm. A long channel gives a high r<sub>o</sub> and keeps
+the square law accurate.</li>
+<li><strong>Overdrive</strong>: V<sub>ov</sub> = 0.25 V, so V<sub>GS</sub> = 0.45 + 0.25 = <strong>0.7 V</strong>.</li>
+<li><strong>Current</strong>: I<sub>D</sub> = ½ · 280 µA/V² · 2 · 0.25² ≈ <strong>17.5 µA</strong>.</li>
+<li><strong>g<sub>m</sub></strong> = 2·I<sub>D</sub>/V<sub>ov</sub> ≈ <strong>140 µS</strong>.</li>
+<li><strong>Resistor</strong>: for a gain of 7, R<sub>D</sub> = 7 / 140 µS = <strong>50 kΩ</strong>. It drops
+17.5 µA × 50 kΩ ≈ 0.9 V, leaving the output near 0.9 V: mid-supply, room to swing.</li>
+<li><strong>Bandwidth</strong>: 1 / (2π · 50 kΩ · 100 fF) ≈ <strong>32 MHz</strong>.</li>
+</ol>
+<p>All targets met on paper. Now verify.</p>
+<!-- quiz
+? Step 1 drives 100 fF. With the same 50 kΩ and a 200 fF load, what bandwidth would you expect, in MHz?
+= 15.9 ±0.8 MHz
+> 1 / (2π · 50 kΩ · 200 fF) ≈ 15.9 MHz, below the 20 MHz spec: twice the load halves the bandwidth.
+-->
+<h2 id="step-2-draw-the-schematic"><a class="header" href="#step-2-draw-the-schematic">Step 2: draw the schematic</a></h2>
+<!-- try: New cell | new-cell -->
+<ol>
+<li><code>Ctrl+N</code>, name the cell <code>my_cs</code>, <strong>Create</strong>.</li>
+<li>Place an NMOS (<code>N</code>). Set <strong>Width (W)</strong> <code>2u</code> and <strong>Length (L)</strong> <code>1u</code>.</li>
+<li>Place a resistor (<code>R</code>) above it. Set <strong>Resistance</strong> <code>50k</code>, and <strong>Name</strong> <code>RD</code>.</li>
+<li>Wire: resistor bottom to the NMOS drain; NMOS source and body to a Ground (<code>G</code>);
+resistor top to a Supply Net (<code>S</code>).</li>
+<li>Label the drain net <code>out</code> and the gate net <code>in</code> (<code>T</code>).</li>
+<li>Place a capacitor (<code>C</code>) from <code>out</code> to ground: <strong>Capacitance</strong> <code>100f</code>.</li>
+<li>Supply source (<code>V</code>): <code>p</code> to a Supply Net, <code>n</code> to ground. <strong>Name</strong> <code>VDD</code>, <strong>DC value</strong>
+<code>1.8</code>.</li>
+<li>Input source: <code>p</code> to <code>in</code>, <code>n</code> to ground. <strong>Name</strong> <code>VIN</code>, and:
+<ul>
+<li><strong>DC value</strong> <code>0.7</code> (the bias),</li>
+<li><strong>AC magnitude</strong> <code>1</code> (the small-signal input for AC analysis),</li>
+<li><strong>Transient</strong> <code>SIN(0.7 10m 1meg)</code> (a 10 mV, 1 MHz sine on top of the bias).</li>
+</ul>
+</li>
+</ol>
+<p>The netlist (bottom panel, <strong>Netlist</strong> tab) should list these elements, followed by the
+model cards:</p>
+<pre><code class="language-spice">CL out 0 100f
+M1 out in 0 0 nmos__l1000 w=2u l=1u ad=9.6e-13 as=9.6e-13 pd=2.96e-6 ps=2.96e-6
+RD vdd out 50k
+VDD vdd 0 DC 1.8
+VIN in 0 DC 0.7 AC 1 SIN(0.7 10m 1meg)
+</code></pre>
+<p><code>nmos__l1000</code> is the generic NMOS card for L = 1 µm (λ scaled by 0.5 µm / L), and
+<code>ad as pd ps</code> are the drain and source junctions, estimated from the transistor’s PCell.</p>
+<!-- check: my_cs has a schematic with the amplifier and its testbench (5 devices) | my_cs schematic 5 -->
+<h2 id="step-3-check-the-operating-point"><a class="header" href="#step-3-check-the-operating-point">Step 3: check the operating point</a></h2>
+<p>Press <code>Ctrl+3</code>, keep <strong>Operating Point</strong> enabled, and press <code>F5</code>. On the <strong>Operating
+Point</strong> tab:</p>
+<pre><code class="language-text">v(out)  893.7 mV
+m1  saturation  id=18.13µ  vgs=700m  vds=893.7m  vth=450m  gm=145µ  gds=700n
+</code></pre>
+<p>Check three things, always in this order:</p>
+<ol>
+<li><strong>Region</strong>: <code>saturation</code>. If it said <code>triode</code>, the amplifier would not amplify.</li>
+<li><strong>Current</strong>: 18.1 µA, close to the 17.5 µA estimate (the difference is λ, the slope
+of the “flat” curves).</li>
+<li><strong>Output voltage</strong>: 0.89 V, well above V<sub>ov</sub> = 0.25 V and below 1.8 V, so it
+can swing both ways.</li>
+</ol>
+<p>Now the predicted gain: g<sub>m</sub> · (R<sub>D</sub> || r<sub>o</sub>) = 145 µS ×
+(50 kΩ || 1.43 MΩ) = <strong>7.0</strong>.</p>
+<!-- check: M1 is in saturation | my_cs region M1 saturation -->
+<!-- check: The output bias is between 0.7 and 1.05 V | my_cs measure op "v(out)" 0.7 1.05 -->
+<!-- check: The supply current is about 20 µA (15 to 23 µA) | my_cs measure op "-i(vdd)" 15u 23u -->
+<h2 id="step-4-gain-and-bandwidth-ac"><a class="header" href="#step-4-gain-and-bandwidth-ac">Step 4: gain and bandwidth (AC)</a></h2>
+<ol>
+<li>Enable <strong>AC Small-Signal</strong>: <strong>Start freq</strong> <code>1k</code>, <strong>Stop freq</strong> <code>10g</code>, <strong>Points/dec</strong>
+<code>20</code>.</li>
+<li>Press <code>F5</code> and open the <strong>AC</strong> tab. Plot <code>v(out)</code>.</li>
+</ol>
+<p>The Bode plot shows a flat gain that rolls off at high frequency, and the phase moving
+from 180° (inverted) down by 90° past the corner. The <strong>Measurements</strong> row of <code>v(out)</code>:</p>
+<div class="table-wrapper"><table><thead><tr><th>Measurement</th><th>Value</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>GAIN @ fstart</td><td>16.9 dB</td><td>×7.0, as calculated</td></tr>
+<tr><td>f -3 dB</td><td>≈ 32 MHz</td><td>The bandwidth</td></tr>
+<tr><td>UNITY GAIN f</td><td>≈ 225 MHz</td><td>Where the gain falls to 1</td></tr>
+</tbody></table>
+</div>
+<p>Because the AC source has magnitude 1, <code>v(out)</code> <em>is</em> the gain. In general, use
+<code>v(out)/v(in)</code> in the <a href="../tools.html#waveform-calculator">Waveform Calculator</a>:
+<code>bandwidth(v(out)/v(in))</code> and <code>ugf(v(out)/v(in))</code>.</p>
+<p>Spec check: gain 16.9 dB ≥ 15 dB, bandwidth 32 MHz ≥ 20 MHz. <strong>Both met.</strong></p>
+<!-- check: Gain of at least 15 dB | my_cs measure ac "max(db(v(out)))" 15 "" -->
+<!-- check: Bandwidth of at least 20 MHz | my_cs measure ac "bandwidth(v(out))" 20meg "" -->
+<!-- quiz
+? A gain of ×7.0 is how many dB?
+= 16.9 ±0.3 dB
+> 20 · log₁₀(7.0) = 16.9 dB, the GAIN @ fstart the AC tab shows.
+-->
+<h2 id="step-5-see-it-amplify-transient"><a class="header" href="#step-5-see-it-amplify-transient">Step 5: see it amplify (transient)</a></h2>
+<ol>
+<li>Enable <strong>Transient</strong>: <strong>Step</strong> <code>1n</code>, <strong>Stop time</strong> <code>3u</code>. Press <code>F5</code>.</li>
+<li>On the <strong>Transient</strong> tab, plot <code>v(in)</code> and <code>v(out)</code>.</li>
+</ol>
+<p>The input wiggles by ±10 mV around 0.7 V. The output swings by ±70 mV (from 0.82 to
+0.96 V) around 0.89 V, upside down. The <strong>PEAK-PEAK</strong> column reads about 20 mV for the
+input and 140 mV for the output: a gain of 7.</p>
+<p>Try a 100 mV input (<code>SIN(0.7 100m 1meg)</code>). The output is no longer a clean sine: the
+square law is not linear for large signals and the bottom of the swing pushes M1 towards
+triode. Small-signal analysis is only valid for small signals.</p>
+<!-- check: The output swings about 140 mV peak to peak | my_cs measure tran "pp(v(out))" 110m 170m -->
+<h2 id="step-6-explore-the-trade-off"><a class="header" href="#step-6-explore-the-trade-off">Step 6: explore the trade-off</a></h2>
+<p>Predict first, then simulate. Change <strong>Resistance</strong> of <code>RD</code> and fill in the table:</p>
+<div class="table-wrapper"><table><thead><tr><th>R<sub>D</sub></th><th>v(out) bias</th><th>M1 region</th><th>Gain</th><th>f -3 dB</th></tr></thead><tbody>
+<tr><td>30 kΩ</td><td>1.25 V</td><td>saturation</td><td>12.7 dB (×4.3)</td><td>53 MHz</td></tr>
+<tr><td>50 kΩ</td><td>0.89 V</td><td>saturation</td><td>16.9 dB (×7.0)</td><td>32 MHz</td></tr>
+<tr><td>70 kΩ</td><td>0.55 V</td><td>saturation</td><td>19.6 dB (×9.5)</td><td>23 MHz</td></tr>
+<tr><td>100 kΩ</td><td>0.18 V</td><td><strong>triode</strong></td><td>6.0 dB (×2.0)</td><td>—</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li>Up to 70 kΩ, gain rises and bandwidth falls in proportion: their product, the
+<strong>gain-bandwidth</strong>, stays near g<sub>m</sub>/(2π·C<sub>L</sub>) ≈ 230 MHz.</li>
+<li>At 100 kΩ the resistor drops too much voltage, M1 is pushed into triode, and the gain
+collapses. <strong>Always check the region after a change.</strong></li>
+</ul>
+<p>The <strong>Corner / Sweep Manager</strong> (<strong>Simulation</strong> menu, or <strong>Sweep…</strong> in the setup panel) runs
+this table for you: add the variable <code>RD.r</code> with the values <code>30k 50k 70k 100k</code>, add two
+specs on the <code>ac</code> dataset, <code>max(db(v(out)))</code> for the gain and <code>bandwidth(v(out))</code> for the
+bandwidth, and press <strong>Run Sweep</strong>.</p>
+<!-- quiz
+? Why does the gain collapse at R<sub>D</sub> = 100 kΩ?
+- The bandwidth becomes too high
++ The resistor drops so much voltage that M1 is pushed into triode
+- M1 enters cutoff
+- g<sub>m</sub> becomes too large
+> v(out) falls to 0.18 V, below V<sub>ov</sub> = 0.25 V, so M1 leaves saturation. In triode its drain current hardly depends on the gate and the transistor no longer amplifies.
+-->
+<!-- quiz
+? At R<sub>D</sub> = 70 kΩ the gain is ×9.5 and f<sub>-3dB</sub> is 23 MHz. What is the gain-bandwidth product, in MHz?
+= 220 ±10 MHz
+> 9.5 × 23 MHz ≈ 220 MHz, close to g<sub>m</sub>/(2π·C<sub>L</sub>) ≈ 230 MHz: R<sub>D</sub> trades gain for bandwidth at a nearly constant product.
+-->
+<h2 id="step-7-is-it-robust"><a class="header" href="#step-7-is-it-robust">Step 7: is it robust?</a></h2>
+<p>Real chips vary. Two quick checks:</p>
+<ol>
+<li><strong>Temperature</strong>: set <strong>Temperature</strong> to <code>125</code> and press <code>F5</code>. Two effects compete:
+V<sub>th</sub> falls (to 0.35 V), so the current rises to 24 µA and the output drops
+to 0.6 V; and the carrier mobility falls, so g<sub>m</sub> drops to 133 µS. The gain
+falls to about ×6.4 (16.1 dB), just above the spec.</li>
+<li><strong>Monte Carlo</strong>: <strong>Simulation &gt; Monte Carlo…</strong> (in beginner mode the item is hidden:
+type “Monte Carlo” in the command search, <code>Ctrl+K</code>), add the measurements <code>op: v(out)</code>
+and <code>ac: max(db(v(out)))</code>, and run 200 samples. The output bias spreads with a σ of
+about <strong>130 mV</strong>, and the gain ranges from 15.1 to 18.1 dB. This sensitivity is the
+weakness of this simple circuit: its bias depends directly on V<sub>th</sub>. Real amplifiers set the bias with a
+<a href="analog-basics.html#the-current-mirror">current mirror</a> and use differential pairs,
+which reject such shifts.</li>
+</ol>
+<h2 id="going-further-the-ota"><a class="header" href="#going-further-the-ota">Going further: the OTA</a></h2>
+<p>Open the demo <code>ota5t</code> (five-transistor OTA) and <code>ota2s</code> (two-stage OTA):</p>
+<ol>
+<li>Press <code>F5</code> and read the gain: about 42 dB for <code>ota5t</code>, 83 dB for <code>ota2s</code>.</li>
+<li>On the schematic (<code>Ctrl+2</code>), find the differential pair, the current-mirror load and
+the tail current source. Read each transistor’s g<sub>m</sub> and g<sub>ds</sub> on the
+<strong>Operating Point</strong> tab and check the gain formula
+g<sub>m1</sub>/(g<sub>ds2</sub> + g<sub>ds4</sub>).</li>
+<li>Switch to the layout of <code>ota2s</code> (<code>Ctrl+4</code>), delete it (<code>Ctrl+A</code>, <code>Delete</code>) and run
+<strong>Verify &gt; Generate Layout from Schematic</strong>: the pair and the mirror are recognised and
+placed in common-centroid order with dummies, the
+<a href="layout-basics.html#layout-techniques-you-will-see">matching</a> an analog layout needs.
+Route it, then simulate with parasitics.</li>
+</ol>
+<!-- try: Simulate ota5t | simulate ota5t -->
+<!-- try: Simulate ota2s | simulate ota2s -->
+<!-- try: Open the ota2s layout | open ota2s layout -->
+<h2 id="where-to-go-from-here"><a class="header" href="#where-to-go-from-here">Where to go from here</a></h2>
+<p>You now know the whole flow. Next steps:</p>
+<ul>
+<li><a href="tutorial-derive.html">Start from a working design</a>: the way most real designs begin, a
+copy of one that works, resized for new targets.</li>
+<li>The rest of this guide documents every tool: <a href="../simulation.html">Simulation</a>,
+<a href="../layout.html">Layout</a>, <a href="../verification.html">Verification</a> and the
+<a href="../tools.html">Tools</a> (calculator, sweeps, Monte Carlo, optimizer).</li>
+<li>Switch to a real open PDK such as SKY130 or IHP SG13G2 in
+<a href="../technology.html">Technology</a>.</li>
+<li>Automate everything from the <a href="../cli.html">command line</a> or let an
+<a href="../mcp.html">AI agent</a> drive the app.</li>
+<li>Look up terms in the <a href="glossary.html">glossary</a>, which also lists books for going deeper.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../learn/analog-basics.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../learn/tutorial-derive.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../learn/analog-basics.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../learn/tutorial-derive.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>How a MOSFET Works: A Visual Introduction - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="How the MOS transistor works, explained visually: silicon and doping, the gate and channel, threshold voltage, triode and saturation regions, the square law, W/L and the PMOS.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/learn/mosfet.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="How a MOSFET Works: A Visual Introduction - IC Studio">
+        <meta property="og:description" content="How the MOS transistor works, explained visually: silicon and doping, the gate and channel, threshold voltage, triode and saturation regions, the square law, W/L and the PMOS.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/learn/mosfet.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/learn/mosfet.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/learn/mosfet.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/learn/mosfet.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="the-mosfet"><a class="header" href="#the-mosfet">The MOSFET</a></h1>
+<p>Almost every transistor on a modern chip is a <strong>MOSFET</strong>: a metal-oxide-semiconductor
+field-effect transistor. This chapter explains what it is made of, how a voltage on its
+gate turns it on, and the few equations a designer actually uses.</p>
+<h2 id="silicon-and-doping"><a class="header" href="#silicon-and-doping">Silicon and doping</a></h2>
+<p>Pure silicon conducts poorly. Its conductivity is set by adding tiny amounts of other
+elements, called <strong>doping</strong>:</p>
+<ul>
+<li><strong>n-type</strong> silicon is doped with phosphorus or arsenic, which bring extra <strong>electrons</strong>
+(negative carriers).</li>
+<li><strong>p-type</strong> silicon is doped with boron, which leaves <strong>holes</strong> (missing electrons that
+behave as positive carriers).</li>
+</ul>
+<p>Heavily doped regions are written <strong>n+</strong> and <strong>p+</strong>. Where n-type and p-type meet, a
+<strong>pn junction</strong> forms: a diode that conducts one way only. In normal operation the
+junctions of a MOSFET are reverse-biased, so they block current and isolate the
+transistor from the silicon around it.</p>
+<!-- quiz
+? Silicon doped with boron is …
+- n-type, with extra electrons
++ p-type, with holes as carriers
+- an insulator
+- unchanged: doping only matters for metal
+> Boron leaves holes, which behave as positive carriers: p-type. Phosphorus and arsenic bring extra electrons: n-type.
+-->
+<h2 id="the-structure"><a class="header" href="#the-structure">The structure</a></h2>
+<p><img width="800" height="360" src="../images/learn-mosfet-channel.svg" alt="NMOS cross-section: as the gate voltage rises above the threshold voltage a channel forms under the gate and electrons flow from source to drain" /></p>
+<p>An <strong>NMOS</strong> transistor is built in p-type silicon (the <strong>substrate</strong> or <strong>body</strong>):</p>
+<ul>
+<li>two <strong>n+</strong> regions, the <strong>source</strong> (S) and the <strong>drain</strong> (D);</li>
+<li>between them, a thin layer of insulating <strong>gate oxide</strong> (a few nanometres of SiO₂);</li>
+<li>on the oxide, the <strong>gate</strong> (G), made of polysilicon (“poly”) in older processes.</li>
+</ul>
+<p>The gate, the oxide and the silicon under it form a capacitor. That is the whole trick.</p>
+<h2 id="how-the-gate-turns-it-on"><a class="header" href="#how-the-gate-turns-it-on">How the gate turns it on</a></h2>
+<ol>
+<li><strong>Gate at 0 V.</strong> The source and drain are two n+ islands in p-type silicon, back to
+back diodes. No current flows: the switch is <strong>off</strong>.</li>
+<li><strong>Gate voltage rising.</strong> The positive gate pushes the holes away from the surface,
+leaving a <strong>depletion</strong> region with no free carriers.</li>
+<li><strong>Gate above the threshold voltage V<sub>th</sub>.</strong> The gate now attracts enough
+electrons to the surface to <strong>invert</strong> it: a thin n-type <strong>channel</strong> connects source
+and drain. With a voltage between drain and source, electrons flow: the switch is
+<strong>on</strong>.</li>
+</ol>
+<p>The higher the gate voltage above threshold, the more electrons in the channel and the
+more current. The amount by which V<sub>GS</sub> exceeds V<sub>th</sub> is the
+<strong>overdrive voltage</strong>, V<sub>ov</sub> = V<sub>GS</sub> − V<sub>th</sub>. It is the most
+important number in analog design.</p>
+<div class="callout">
+<p><strong>No current flows into the gate.</strong> The gate is insulated by the oxide, so in DC it draws
+nothing. That is why MOS logic burns almost no power when it is not switching, and why one
+gate can drive many others.</p>
+</div>
+<!-- quiz
+? An NMOS of the generic technology has V<sub>GS</sub> = 1.0 V. What is its overdrive voltage, in volts?
+= 0.55 ±0.01 V
+> V<sub>ov</sub> = V<sub>GS</sub> − V<sub>th</sub> = 1.0 − 0.45 = 0.55 V.
+-->
+<h2 id="the-four-terminals-and-the-voltages-that-matter"><a class="header" href="#the-four-terminals-and-the-voltages-that-matter">The four terminals and the voltages that matter</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Terminal</th><th>Role</th><th>NMOS connection</th></tr></thead><tbody>
+<tr><td>Gate (G)</td><td>Controls the channel</td><td>Input signal</td></tr>
+<tr><td>Source (S)</td><td>Where carriers come from</td><td>The lower voltage (often ground)</td></tr>
+<tr><td>Drain (D)</td><td>Where carriers go</td><td>The higher voltage</td></tr>
+<tr><td>Body / bulk (B)</td><td>The silicon underneath</td><td>Lowest voltage: ground</td></tr>
+</tbody></table>
+</div>
+<p>Everything is described with voltages relative to the source: V<sub>GS</sub> (gate to
+source) and V<sub>DS</sub> (drain to source). The current through the channel is the
+<strong>drain current</strong> I<sub>D</sub>.</p>
+<h2 id="the-three-regions"><a class="header" href="#the-three-regions">The three regions</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="380" src="../images/learn-mosfet-iv.svg" alt="Drain current against drain voltage of an NMOS for gate voltages from 0.8 to 1.8 V" /></p>
+<p>The output curves above are I<sub>D</sub> against V<sub>DS</sub>, one curve per gate
+voltage, simulated for the generic 180 nm NMOS. They show three regions:</p>
+<div class="table-wrapper"><table><thead><tr><th>Region</th><th>Condition</th><th>Behaves like</th><th>Drain current</th></tr></thead><tbody>
+<tr><td><strong>Cut-off</strong></td><td>V<sub>GS</sub> &lt; V<sub>th</sub></td><td>An open switch</td><td>≈ 0</td></tr>
+<tr><td><strong>Triode</strong> (linear)</td><td>V<sub>DS</sub> &lt; V<sub>ov</sub></td><td>A resistor controlled by the gate</td><td>k’·(W/L)·(V<sub>ov</sub>·V<sub>DS</sub> − V<sub>DS</sub>²/2)</td></tr>
+<tr><td><strong>Saturation</strong></td><td>V<sub>DS</sub> ≥ V<sub>ov</sub></td><td>A current source controlled by the gate</td><td>½·k’·(W/L)·V<sub>ov</sub>²·(1 + λ·V<sub>DS</sub>)</td></tr>
+</tbody></table>
+</div>
+<p>The dashed line V<sub>DS</sub> = V<sub>ov</sub> separates triode from saturation. In
+saturation the channel is “pinched off” near the drain, so the current hardly depends on
+V<sub>DS</sub> any more: the curves go flat. The small remaining slope is <strong>channel-length
+modulation</strong>, set by λ.</p>
+<ul>
+<li><strong>Digital</strong> circuits swing between cut-off (switch off) and triode (switch on, a
+resistor).</li>
+<li><strong>Analog</strong> circuits bias transistors in <strong>saturation</strong>, where they act as
+voltage-controlled current sources, the basis of every amplifier.</li>
+</ul>
+<!-- quiz
+? An NMOS (V<sub>th</sub> = 0.45 V) has V<sub>GS</sub> = 1.2 V and V<sub>DS</sub> = 0.3 V. Which region is it in?
+- Cut-off
++ Triode
+- Saturation
+> V<sub>ov</sub> = 1.2 − 0.45 = 0.75 V. V<sub>DS</sub> = 0.3 V is below V<sub>ov</sub>, so the channel is not pinched off: triode, where the transistor acts as a resistor. It is not cut-off, since V<sub>GS</sub> > V<sub>th</sub>.
+-->
+<h3 id="the-square-law"><a class="header" href="#the-square-law">The square law</a></h3>
+<p>The saturation equation is called the <strong>square law</strong>:</p>
+<pre><code class="language-text">I_D = ½ · k' · (W/L) · (V_GS − V_th)²
+</code></pre>
+<ul>
+<li><strong>k’</strong> = µ·C<sub>ox</sub> is a process constant: how mobile the carriers are times the
+oxide capacitance per area. You cannot change it.</li>
+<li><strong>W/L</strong> (width over length of the channel) is <strong>yours to choose</strong>. A wider transistor
+carries more current; a longer one carries less but is more ideal.</li>
+<li><strong>V<sub>th</sub></strong> is set by the process: 0.45 V in the generic technology.</li>
+</ul>
+<p>Real short-channel transistors deviate from the square law (velocity saturation, DIBL,
+subthreshold leakage); foundry models like BSIM4 capture this, and IC Studio’s built-in
+engine evaluates them. The square law is still the right way to <em>think</em> about a design:
+calculate with it, then check with the simulator.</p>
+<h3 id="a-worked-example"><a class="header" href="#a-worked-example">A worked example</a></h3>
+<p>The generic NMOS has k’ = 280 µA/V² and V<sub>th</sub> = 0.45 V. With W = 2 µm, L = 1 µm
+and V<sub>GS</sub> = 0.7 V:</p>
+<pre><code class="language-text">V_ov = 0.7 − 0.45 = 0.25 V
+I_D  = ½ · 280µ · (2/1) · 0.25² = 17.5 µA      (simulator: 18.1 µA, with λ)
+</code></pre>
+<p>You will meet this exact transistor again in the <a href="tutorial-amplifier.html">amplifier tutorial</a>.</p>
+<!-- explore: mosfet -->
+<!-- quiz
+? The worked example's NMOS (k' = 280 µA/V², W/L = 2 µm / 1 µm) gets V<sub>GS</sub> = 0.95 V. What drain current does the square law predict, in µA?
+= 70 ±2 µA
+> V<sub>ov</sub> = 0.95 − 0.45 = 0.5 V, I<sub>D</sub> = ½ · 280 µ · 2 · 0.5² = 70 µA. Twice the overdrive gives four times the current of the 17.5 µA example.
+-->
+<h2 id="the-pmos-the-complementary-twin"><a class="header" href="#the-pmos-the-complementary-twin">The PMOS: the complementary twin</a></h2>
+<p>A <strong>PMOS</strong> is the mirror image: p+ source and drain in an <strong>n-well</strong> (an n-type island in
+the p-type substrate), with holes forming the channel. Everything is reversed:</p>
+<div class="table-wrapper"><table><thead><tr><th></th><th>NMOS</th><th>PMOS</th></tr></thead><tbody>
+<tr><td>Channel carriers</td><td>Electrons</td><td>Holes</td></tr>
+<tr><td>Turns on when the gate is</td><td>High (V<sub>GS</sub> &gt; V<sub>th</sub>)</td><td>Low (V<sub>GS</sub> &lt; −|V<sub>th</sub>|)</td></tr>
+<tr><td>Source usually at</td><td>Ground</td><td>V<sub>DD</sub></td></tr>
+<tr><td>Body at</td><td>Ground (substrate)</td><td>V<sub>DD</sub> (n-well)</td></tr>
+<tr><td>k’ (generic 180 nm)</td><td>280 µA/V²</td><td>70 µA/V²</td></tr>
+</tbody></table>
+</div>
+<p>Holes are slower than electrons, so a PMOS carries about a quarter of the current of an
+NMOS of the same size in this technology. To match an NMOS, a PMOS must be made wider.
+That ratio is the subject of <a href="cmos-logic.html#sizing-the-transistors">sizing</a>.</p>
+<p>On a schematic the PMOS is drawn with a small circle (a “bubble”) on its gate, a reminder
+that it turns on with a low input.</p>
+<!-- quiz
+? How wide must a PMOS be to carry the same current as a 1 µm NMOS of the same length, in µm?
+= 4 ±0.1 µm
+> k' of the PMOS (70 µA/V²) is a quarter of the NMOS's (280 µA/V²), so the PMOS needs four times the W/L.
+-->
+<h2 id="w-l-and-the-parameters-in-ic-studio"><a class="header" href="#w-l-and-the-parameters-in-ic-studio">W, L and the parameters in IC Studio</a></h2>
+<p>In the schematic editor, a placed MOSFET (<code>N</code> for NMOS, <code>P</code> for PMOS) has the parameters:</p>
+<div class="table-wrapper"><table><thead><tr><th>Inspector field</th><th>SPICE parameter</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>Model</strong></td><td><code>model</code></td><td><code>nmos</code> / <code>pmos</code></td><td>Which device model (a PDK can offer several)</td></tr>
+<tr><td><strong>Width (W)</strong></td><td><code>w</code></td><td><code>1u</code> / <code>2u</code></td><td>Channel width W</td></tr>
+<tr><td><strong>Length (L)</strong></td><td><code>l</code></td><td><code>180n</code></td><td>Channel length L</td></tr>
+<tr><td><strong>Multiplier (M)</strong></td><td><code>m</code></td><td><code>1</code></td><td>Number of identical devices in parallel</td></tr>
+</tbody></table>
+</div>
+<p>The netlist line is <code>M1 d g s b nmos w=1u l=180n</code>. The generic models behind it are SPICE
+level-1 (square-law) models:</p>
+<pre><code class="language-spice">.model nmos nmos (level=1 vto=0.45 kp=280u lambda=0.08 ...)
+.model pmos pmos (level=1 vto=-0.45 kp=70u lambda=0.1 ...)
+</code></pre>
+<p>Level 1 on its own gives every transistor the same channel-length modulation <code>lambda</code>,
+whatever its L. In silicon a longer channel modulates less: that is why long transistors
+make better current sources and more gain. So the <code>lambda</code> above holds at L = 0.5 µm, and
+the simulation deck gets a copy of the card per drawn length with <code>lambda</code> scaled by
+0.5 µm / L (<code>nmos__l180</code> for 180 nm, <code>lambda</code> about 0.22; <code>nmos__l1000</code> for 1 µm, 0.04).
+Lengthening L therefore raises the output resistance and the gain, as on a real chip.</p>
+<p>After an <strong>operating point</strong> simulation, the <strong>Operating Point</strong> results tab shows every
+MOSFET’s region (cutoff, triode, saturation), I<sub>D</sub>, V<sub>GS</sub>,
+V<sub>DS</sub>, V<sub>th</sub>, g<sub>m</sub> and g<sub>ds</sub>. Checking regions there is
+the first thing an analog designer does after every change.</p>
+<!-- quiz
+? The generic models scale `lambda` by 0.5 µm / L from 0.08. What `lambda` does an NMOS with L = 2 µm get?
+= 0.02 ±0.002
+> 0.08 · 0.5 µm / 2 µm = 0.02. A longer channel modulates less, so the output resistance and the gain go up.
+-->
+<div class="callout say">
+<p><strong>Try it:</strong> the demo cell <code>nmos_curves</code> is this transistor on a test bench: one NMOS
+(<code>W</code> = <code>1u</code>, <code>L</code> = <code>180n</code>), a source <code>VG</code> on its gate at 1.2 V and a source <code>VD</code> on its
+drain, swept from 0 to 1.8 V. Simulate it and open the <strong>DC Sweep</strong> tab: <code>i(vd)</code> is the
+1.2 V curve of the figure above (negative, because SPICE counts the current flowing <em>into</em>
+a source’s <code>+</code> terminal). Then open <strong>Simulation &gt; Corner / Sweep Manager…</strong>: it is already
+set to step <code>VG.dc</code> through <code>0.8 1.0 1.2 1.4 1.6 1.8</code>; press <strong>Run Sweep</strong> and <strong>Overlay</strong>
+draws the whole family. Change <strong>Width (W)</strong> to <code>2u</code> and run again: every current doubles.</p>
+</div>
+<!-- try: Open the NMOS test bench | open nmos_curves schematic -->
+<!-- try: Simulate nmos_curves | simulate nmos_curves -->
+<p>After the <a href="tutorial-inverter.html">inverter tutorial</a>, when you have drawn a circuit, build
+this test bench yourself in a new cell: it is the first thing to do with any new transistor.</p>
+<p>Next: <a href="cmos-logic.html">CMOS logic</a>, where NMOS and PMOS are paired into logic gates.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../learn/circuits.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../learn/cmos-logic.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../learn/circuits.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../learn/cmos-logic.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

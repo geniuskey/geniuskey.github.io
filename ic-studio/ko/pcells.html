@@ -1,0 +1,621 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>PCell과 사용자 정의 소자 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="IC Studio의 파라메트릭 셀(PCell)로 generic180, SKY130 등 어떤 공정에서도 올바른 MOSFET, 저항, 커패시터를 생성하거나 직접 정의하기.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/pcells.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="PCell과 사용자 정의 소자 - IC Studio">
+        <meta property="og:description" content="IC Studio의 파라메트릭 셀(PCell)로 generic180, SKY130 등 어떤 공정에서도 올바른 MOSFET, 저항, 커패시터를 생성하거나 직접 정의하기.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/pcells.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/pcells.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/pcells.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/pcells.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="pcell과-사용자-정의-소자"><a class="header" href="#pcell과-사용자-정의-소자">PCell과 사용자 정의 소자</a></h1>
+<p><img width="1440" height="900" src="../screenshots/10_layout_pcells.webp" alt="PCell" /></p>
+<p>IC Studio에는 여섯 가지 내장 파라미터 셀(PCell)이 있습니다. PCell은 테크놀로지 정보를 바탕으로
+코드가 그리므로, 같은 파라미터로 generic180, SKY130 또는 다른 어떤 PDK에서도 올바른 소자를
+얻을 수 있습니다. 직접 PCell을 만드는 방법은 두 가지입니다.</p>
+<ul>
+<li>소자를 그린 뒤 <a href="#pcell-designer">PCell Designer</a>로 PCell로 바꿉니다. 직접 하거나 Design
+Copilot에게 맡길 수 있습니다.</li>
+<li>코드가 필요한 소자는 SKILL로 생성기를 작성합니다.
+<a href="#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%86%8C%EC%9E%90-%EC%83%9D%EC%84%B1%EA%B8%B0">사용자 소자 생성기</a>를 참고하십시오.</li>
+</ul>
+<h2 id="내장-pcell"><a class="header" href="#내장-pcell">내장 PCell</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>종류</th><th>파라미터</th><th>기본값</th><th>단자 레이블</th><th>그리는 내용</th></tr></thead><tbody>
+<tr><td><code>nmos</code></td><td>W, L, fingers, device</td><td>W 1 µm, L 0.18 µm, 핑거 1개</td><td><code>S</code>, <code>D</code>, <code>G</code></td><td>액티브, 폴리 콘택 헤드가 있는 폴리 핑거, 확산 콘택 열, n+ 임플란트, PDK 마커 레이어</td></tr>
+<tr><td><code>pmos</code></td><td>W, L, fingers, device</td><td>W 2 µm, L 0.18 µm, 핑거 1개</td><td><code>S</code>, <code>D</code>, <code>G</code></td><td><code>nmos</code>와 같고, p+ 임플란트와 n웰 추가</td></tr>
+<tr><td><code>poly_res</code></td><td>W, L</td><td>W 0.4 µm, L 5 µm</td><td><code>A</code>, <code>B</code></td><td>양 끝에 폴리 콘택이 있는 폴리 본체, 저항 마커 레이어</td></tr>
+<tr><td><code>mom_cap</code></td><td>W, H</td><td>5 µm x 5 µm</td><td><code>BOT</code>, <code>TOP</code></td><td>각각 탭이 달린 metal1 하부 전극과 metal2 상부 전극, 커패시터 마커 레이어</td></tr>
+<tr><td><code>ntap</code></td><td>H</td><td>1 µm</td><td><code>B</code></td><td>n웰 안의 n+ 탭(PMOS 벌크), 콘택 한 열 폭</td></tr>
+<tr><td><code>ptap</code></td><td>H</td><td>1 µm</td><td><code>B</code></td><td>p+ 기판 탭, 콘택 한 열 폭</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>W는 핑거당 폭입니다.</strong> W 1 µm, 핑거 2개인 <code>nmos</code>는 1 µm 트랜지스터 두 개가 병렬로 연결된
+것입니다(총 폭 2 µm). 핑거는 S / D / S 순으로 번갈아 놓입니다. 추출은 핑거마다 소자 하나를
+보고하고, LVS가 병렬 소자를 병합합니다.</li>
+<li><strong>Device</strong>는 테크놀로지가 해당 극성의 MOS 소자를 여러 개 가진 PDK일 때 나타납니다(예: 저Vt,
+고Vt 변형). 이때 PCell은 그 소자의 마커 레이어를 그리고, 변형(variant) 이름 끝에 소자 이름이
+붙습니다. 기본값은 PDK의 첫 번째 소자입니다.</li>
+<li>길이는 테크놀로지 그리드에 스냅됩니다. 원점은 액티브(MOS, 탭), 저항 본체 또는 하부 전극의
+왼쪽 아래 모서리입니다.</li>
+<li><code>ntap</code>과 <code>ptap</code>은 배치 팔레트에 없습니다. 회로도 기반 레이아웃이 이를 생성하며, MCP 도구
+<code>place_pcell</code>에서도 사용할 수 있습니다.</li>
+</ul>
+<h2 id="pcell-배치와-변경"><a class="header" href="#pcell-배치와-변경">PCell 배치와 변경</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="380" src="../images/pcell-params.svg" alt="핑거 수와 폭이 바뀌면서 다시 그려지는 MOSFET PCell" /></p>
+<div class="table-wrapper"><table><thead><tr><th>위치</th><th>방법</th></tr></thead><tbody>
+<tr><td>레이아웃 편집기</td><td><code>I</code>를 누르고 왼쪽 패널에서 PCell을 고른 뒤 파라미터를 설정하고 클릭해 배치</td></tr>
+<tr><td>인스펙터</td><td>배치된 PCell을 선택하고 <strong>PCell</strong> 섹션에서 파라미터를 수정한 뒤 <strong>Apply</strong></td></tr>
+<tr><td>회로도 기반 레이아웃</td><td><strong>Verify &gt; Generate Layout from Schematic</strong>이 모든 MOS를 회로도의 크기대로 PCell로 배치(<a href="schematic-driven-layout.html">회로도 기반 레이아웃</a> 참고)</td></tr>
+<tr><td>생성기</td><td><strong>Layout Generators &gt; Matched Placement</strong>와 <strong>By Example</strong>이 PCell 단위 소자를 배치(<a href="tools.html#layout-generators">도구</a> 참고)</td></tr>
+<tr><td>MCP</td><td><code>place_pcell</code>(아래 참고)</td></tr>
+</tbody></table>
+</div>
+<p><code>place_pcell</code>은 크기를 µm 단위로 받습니다.</p>
+<pre><code class="language-json">{
+  "cell": "work/amp",
+  "kind": "nmos",
+  "params": { "w": 2, "l": 0.5, "fingers": 4 },
+  "x": 0, "y": 0, "rot": 0,
+  "name": "M1"
+}
+</code></pre>
+<p>MOS 인스턴스 이름을 회로도 소자 이름(<code>M1</code>)과 같게 지정해야 플라이라인과 LVS가 둘을 짝지을 수
+있습니다.</p>
+<h2 id="변형variant-저장-방식"><a class="header" href="#변형variant-저장-방식">변형(variant) 저장 방식</a></h2>
+<p>파라미터 조합마다 한 번만 생성되어 <code>pcells</code> 라이브러리에 일반 셀로 저장되며, 이름은 dbu 단위의
+파라미터로 정해집니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>PCell</th><th>변형 이름</th></tr></thead><tbody>
+<tr><td><code>nmos</code> W 1 µm, L 0.18 µm, 핑거 2개</td><td><code>nmos_w1000_l180_nf2</code></td></tr>
+<tr><td>위와 같고 PDK 소자가 <code>sky130_fd_pr__nfet_01v8_lvt</code></td><td><code>nmos_w1000_l180_nf2_sky130_fd_pr__nfet_01v8_lvt</code></td></tr>
+<tr><td><code>poly_res</code> W 0.4 µm, L 5 µm</td><td><code>poly_res_w400_l5000</code></td></tr>
+<tr><td><code>mom_cap</code> 5 µm x 5 µm</td><td><code>mom_cap_w5000_h5000</code></td></tr>
+<tr><td><code>ntap</code> H 1 µm</td><td><code>ntap_w1000</code></td></tr>
+</tbody></table>
+</div>
+<p>같은 파라미터로 다시 배치하면 기존 변형을 재사용합니다. 인스펙터의 <strong>Apply</strong>는 인스턴스가 다른
+변형을 가리키게 하며, 이전 변형은 <code>pcells</code>에 남습니다(아무 곳에서도 사용하지 않으면 프로젝트
+트리에서 삭제하십시오).</p>
+<p>변형의 <code>cell.json</code>은 레이아웃과 함께 파라미터(<code>"pcell": {"kind": "mos", ...}</code>)를 보관하므로,
+계층 구조, GDS 내보내기, DRC, 추출에서 일반 셀처럼 다뤄집니다. 테크놀로지를 교체하면
+(<strong>Tools &gt; Load PDK</strong>, <code>ics load-pdk</code>) 데이터베이스 단위가 같은 한 모든 변형이 파라미터로부터
+다시 생성됩니다. 변형의 레이아웃을 직접 수정하지 마십시오. 다음 재생성 때 수정 내용이
+사라집니다. 먼저 다른 라이브러리로 복사하거나 생성기를 작성하십시오.</p>
+<h2 id="테크놀로지가-제공해야-하는-항목"><a class="header" href="#테크놀로지가-제공해야-하는-항목">테크놀로지가 제공해야 하는 항목</a></h2>
+<p>PCell은 테크놀로지 정보만으로 그리므로, 새 PDK에는 다음 항목이 필요합니다
+(<a href="technology.html">테크놀로지</a> 참고).</p>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>용도</th></tr></thead><tbody>
+<tr><td><code>roles</code>: <code>diffusion</code>, <code>tap</code>, <code>poly</code>, <code>nwell</code>, <code>nimplant</code>, <code>pimplant</code></td><td>각 PCell이 그리는 레이어</td></tr>
+<tr><td><code>roles</code>: <code>diff_contact</code>, <code>poly_contact</code></td><td>S / D 열, 탭 콘택, 폴리 헤드에 쓰는 비아</td></tr>
+<tr><td>레이어 <code>min_width</code>, <code>min_spacing</code>, <code>min_area</code></td><td>최소 W와 L, 콘택 플레이트 크기, 게이트-콘택 거리</td></tr>
+<tr><td><code>rules</code>: <code>gate_contact_space</code>, <code>poly_endcap</code>, <code>implant_enc</code>, <code>nwell_enc</code>, <code>marker_enc</code></td><td>소자 내부의 간격과 인클로저</td></tr>
+<tr><td><code>[[device]]</code> <code>layers</code></td><td>각 MOS 소자의 마커 레이어</td></tr>
+<tr><td><code>[[resistor]]</code> / <code>[[capacitor]]</code> <code>layers</code></td><td><code>poly_res</code>(폴리 레이어 위의 저항)와 <code>mom_cap</code>(metal1과 metal2 사이의 커패시터)의 마커 레이어</td></tr>
+<tr><td><code>[[pcell_layer]]</code></td><td><code>poly_contact</code>, <code>diff_contact</code>, <code>gate</code>, <code>diffusion</code>, <code>poly</code> 또는 이름을 지정한 레이어 주위에 그리는 추가 레이어. 선택적으로 일부 <code>kinds</code>에만 적용</td></tr>
+</tbody></table>
+</div>
+<p>테크놀로지로 만들 수 없는 파라미터는
+<code>width 150 is below the minimum 220 (active width / one contact)</code>나
+<code>gate length 100 is below the poly minimum width 150</code> 같은 메시지와 함께 거부됩니다. PDK
+테스트는 SKY130과 IHP SG13G2의 모든 PCell이 DRC 클린인지 확인합니다. 새 PDK도 각 PCell을
+배치하고 DRC를 실행해 같은 방식으로 확인하십시오.</p>
+<h2 id="추출이-인식하는-소자-형상"><a class="header" href="#추출이-인식하는-소자-형상">추출이 인식하는 소자 형상</a></h2>
+<p>소자는 PCell 파라미터가 아니라 형상(geometry)으로 인식됩니다. 따라서 아래 규칙대로 트랜지스터를
+그린 레이아웃이라면 PCell, SKILL 스크립트, GDS 가져오기, 수작업 중 어떤 방식으로 만들었든
+추출되고 LVS로 비교됩니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>형상</th><th>W와 L</th></tr></thead><tbody>
+<tr><td>직사각형 액티브 위의 직사각형 게이트</td><td>L은 소스와 드레인 사이 게이트를 가로지르는 길이, W = 면적 / L</td></tr>
+<tr><td>직선 게이트가 있는 비직사각형 액티브(L, U, T자형)</td><td>게이트마다 위와 같음. U자의 두 팔을 모두 가로지르는 폴리 하나는 게이트를 공유하는 트랜지스터 두 개가 됨</td></tr>
+<tr><td>꺾인 게이트(채널 위에서 모서리를 도는 폴리, U자형 게이트 포함)</td><td>L = 면적 / 평균 에지(소스와 드레인 에지 길이의 평균). W = 평균 에지에서 <code>bend_corner</code>로 정한 만큼 모서리 사각형 몫을 뺀 값</td></tr>
+<tr><td>링 게이트(enclosed layout transistor)</td><td>꺾인 게이트와 같음. W는 안쪽과 바깥쪽 둘레의 평균</td></tr>
+<tr><td>45° 또는 임의 각도의 액티브나 폴리</td><td>꺾인 게이트와 같음. 정확한 임의 각도 형상으로 측정</td></tr>
+<tr><td>90° 배수로 회전하거나 미러된 인스턴스</td><td>그려진 그대로</td></tr>
+</tbody></table>
+</div>
+<p>직사각형이 아닌 게이트는 확산 영역을 정확히 두 조각(소스와 드레인)으로 나눠야 합니다. 그렇지
+않으면 <code>gate ... does not separate two diffusion pieces</code> 경고와 함께 건너뜁니다. 단, 확산 영역의
+끝을 덮는 플레이트처럼 한 조각에만 닿는 게이트는 MOS 커패시터(평면 DRAM 예제 <code>dram1t1c</code>의 저장
+커패시터)로 인식합니다. 소스와 드레인은 그 조각이며, W는 맞닿은 변의 길이, L = 면적 / W입니다. 연결성
+판단을 위해 모든 레이어의 임의 각도 형상은 좁은 띠로 된 계단 모양(그리드 한 스텝, 최소 10 dbu)으로
+대체되므로, 그 위의 배선과 콘택은 그려진 대로 연결됩니다. 소자 크기는 항상 정확한 형상을
+사용합니다.</p>
+<p>저항도 같은 규칙을 따릅니다. L자형이나 45° 저항 본체는 정확히 두 단자 조각과 이어져야 하고,
+스퀘어 수 L / W는 꺾인 게이트와 같은 방식으로 측정됩니다. 임의 각도 형상 근처의 커패시터 면적과
+둘레는 정확하게 계산됩니다.</p>
+<p><strong>꺾임 보정.</strong> 꺾인 게이트의 모서리 사각형을 모두 한 스퀘어로 세는 것(W = 평균 에지)은 1차
+근사입니다. 파운드리 덱은 모서리를 대략 반 스퀘어로 세는 경우가 많으므로, PDK <code>[rules]</code>의
+<code>bend_corner</code>를 이에 맞춰 설정하십시오.</p>
+<pre><code class="language-toml">[rules]
+bend_corner = 0.5   # 1(기본값): W = 평균 에지, 0: W = 더 짧은(안쪽) 에지
+</code></pre>
+<p>0.5로 설정하면 위의 L자형 게이트(에지 2.82 µm와 3.18 µm, L 0.18 µm)는 W = 2.91 µm가 됩니다.</p>
+<p><strong>DRC</strong>도 임의 각도 형상을 검사합니다. 임의 각도 형상 근처에서 <code>width</code>, <code>space</code>, <code>separation</code>,
+<code>enclosure</code>, <code>extension</code>은 정확한 폴리곤에서 유클리드 거리로 에지 간을 측정하므로, 최소 폭과
+최소 간격으로 그린 45° 배선은 클린입니다. 한계값에서 3/4 dbu 이내의 거리는 통과하며(임의 각도
+꼭짓점은 그리드로 반올림됨), 예각 모서리는 보고됩니다. 다른 룰은 계단 모양 형상을 기준으로
+검사합니다(<a href="verification.html">검증</a> 참고).</p>
+<p>내장 PCell은 항상 직사각형 액티브를 그립니다. L자형이나 U자형 소자는 그린 뒤
+<a href="#pcell-designer">PCell Designer</a>로 PCell로 만들거나, 생성기를 작성하십시오.</p>
+<h2 id="pcell-designer"><a class="header" href="#pcell-designer">PCell Designer</a></h2>
+<p>PCell Designer는 Virtuoso의 PCell Designer처럼, 그린 레이아웃을 코드 없이 파라메트릭 셀로
+바꿉니다. 소자를 대표값으로 한 번 그린 다음 파라미터를 추가하고, 그 값이 바뀔 때 셀을 다시 그리는
+연산을 추가합니다. 빈 도면에서 시작해 셀을 처음부터 설계할 수도 있습니다.</p>
+<p>**Tools &gt; PCell Designer…**에서 엽니다. 명령 팔레트의
+<strong>PCell designer: make a PCell from the active layout</strong>로도 열 수 있습니다. <strong>Start here</strong> 탭은
+아래 단계를 순서대로 안내하고, <strong>Design</strong> 탭은 원본 도면 위에 모든 연산을 보여 줍니다.</p>
+<h3 id="파라미터와-연산"><a class="header" href="#파라미터와-연산">파라미터와 연산</a></h3>
+<p>파라미터 종류는 <code>length</code>(µm, 그리드에 맞춤), <code>integer</code>, <code>boolean</code>(식에서는 0 / 1)입니다.
+파라미터마다 기본값, 선택적인 최솟값과 최댓값, 설명이 있습니다. 식은 파라미터 이름을 쓰는 µm
+단위 식입니다. <code>+ - * / %</code>, 비교 연산자, <code>&amp;&amp; || !</code>, 그리고 <code>min</code>, <code>max</code>, <code>abs</code>, <code>floor</code>, <code>ceil</code>,
+<code>round</code>, <code>sqrt</code>, <code>if(c, a, b)</code>를 쓸 수 있습니다. 예: <code>(nf - 1) * 0.72</code>, <code>if(guard, 0.5, 0)</code>.</p>
+<div class="table-wrapper"><table><thead><tr><th>연산</th><th>동작</th></tr></thead><tbody>
+<tr><td><strong>Stretch X / Y</strong></td><td>셀을 가로지르는 선. 움직이는 쪽(오른쪽 / 위, 왼쪽 / 아래, 또는 양쪽 절반)의 모든 것이 기본값 대비 amount의 변화만큼 이동하므로, 선을 가로지르는 도형이 늘어남</td></tr>
+<tr><td><strong>Diagonal</strong></td><td>영역에 한정된 45° 선(x + y 또는 x - y가 일정). 영역 안에서 움직이는 쪽에 있는 꼭짓점이 amount의 변화만큼(선에 수직으로 잰 값, 각 좌표는 그 값 / √2만큼 grid에 맞춰) 선을 가로질러 이동하므로, 선을 가로지르는 45° 도형은 길어지고 선과 나란한 45° 변은 옮겨짐. 깎인 모서리 위 게이트의 폭이나 길이를 바꿀 때 씀</td></tr>
+<tr><td><strong>Repeat</strong></td><td>영역 안에 완전히 들어 있는 항목을 <code>pitch</code> 간격으로 <code>count - 1</code>번 복사. 영역을 가로지르는 도형(diffusion, implant, 게이트 스트랩)도 따라 늘어남</td></tr>
+<tr><td><strong>Condition</strong></td><td>식이 0이면 영역 안의 항목을 지움</td></tr>
+<tr><td><strong>Contact fill</strong></td><td>늘어난 뒤 사각형을 가장 큰 중앙 정렬 via cut 배열로 다시 채움. 콘택이 늘어나는 대신 개수가 바뀜</td></tr>
+</tbody></table>
+</div>
+<p>생성 순서는 condition, diagonal(목록 순서대로), stretch(목록 순서대로이며 각각 뒤의 선과 영역도 옮김), repeat,
+contact fill입니다. stretch, diagonal, repeat, condition은 일부 레이어에만 적용할 수 있습니다.
+<strong>Earlier</strong> / <strong>Later</strong>로 순서를 바꾸고 <strong>Undo</strong>로 되돌립니다.</p>
+<p>레이어 패널에서 <strong>Fix</strong>로 표시한 레이어는 모든 레이어에 적용되는 stretch, repeat, condition이
+건드리지 않습니다. 한 번만 그리는 marker, 소자 ID, boundary 같은 레이어에 씁니다. 그 레이어를
+지정한 연산은 여전히 적용됩니다. 고정 레이어는 설계와 함께 저장되고 SKILL로도 내보내집니다.</p>
+<p>폴리곤과 path는 꼭짓점 단위로 늘어납니다. stretch 선을 비스듬히 가로지르는 변(45° chamfer나
+배선)은 각도를 유지합니다. 셀이 커지면 선 위치에 축 방향 띠가 끼워지고, 작아지면 그 띠가
+빠집니다. 45°가 아닌 변의 절단점은 grid로 반올림됩니다(<strong>Issues</strong>에 표시). 폴리곤의 일부가 폭
+0으로 눌리면 사각형과 마찬가지로 오류입니다. stretch 선이 폭 안쪽을 따라 지나는 path는 외곽
+폴리곤으로 생성되어 사각형처럼 넓어지고, 그 밖의 path는 path로 남습니다.</p>
+<p>diagonal은 꼭짓점만 옮깁니다. 축에 나란한 변의 한쪽 끝만 영역에 들어 있으면 그 변이 기울어지므로, 영역에는 그런 변의
+양 끝을 모두 넣거나 모두 빼야 합니다(영역 안에 통째로 든 사각형은 사각형으로 이동). 각 diagonal은 앞의 diagonal이 옮긴
+위치의 꼭짓점을 봅니다. 파라미터 범위의 어느 코너에서든 diagonal이 축에 나란하거나 45°였던 변을 기울이면 <strong>Issues</strong>가
+경고합니다.</p>
+<h3 id="그린-mos에-대한-제안"><a class="header" href="#그린-mos에-대한-제안">그린 MOS에 대한 제안</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>버튼</th><th>결과</th></tr></thead><tbody>
+<tr><td><strong>Flatten instances</strong></td><td>도면에 배치된 셀(가져온 via 셀 등)을 도형으로 풀어서, stretch가 레이어를 고를 수 있고 cut이 fill이 될 수 있게 함. 도면에 instance가 있을 때만 보이며 가장 먼저 실행</td></tr>
+<tr><td><strong>Contacts to fills</strong></td><td>via cut 묶음마다 contact fill로 바꿈</td></tr>
+<tr><td><strong>Detect fingers (nf)</strong></td><td>같은 간격의 동일한 게이트들을 한 단위로 줄이고, 새 파라미터 <code>nf</code>(기본값: 그린 개수)로 구동되는 repeat을 만듦. stretch 선을 넣기 전에 실행</td></tr>
+<tr><td><strong>Width stretch (w)</strong></td><td>diffusion을 지나는 가로 선. 새 파라미터 <code>w</code>로 구동</td></tr>
+<tr><td><strong>Length stretch (l)</strong></td><td>첫 게이트를 지나는 세로 선. 새 파라미터 <code>l</code>로 구동. finger repeat의 pitch도 따라 바뀜</td></tr>
+</tbody></table>
+</div>
+<p>MOS 제안은 테크놀로지의 gate(poly) 역할 레이어 도형이 diffusion 역할 레이어 위에 있는 곳을
+게이트로 찾습니다. PDK가 레이어 이름을 다르게 쓰면(<code>PO</code>, <code>OD</code> 등) 버튼 아래 <strong>Device layers</strong>에서
+레이어를 고르십시오. 이 설정은 테크놀로지의 레이어 역할을 바꾸며 extraction도 이를 사용합니다.
+소자를 찾지 못하면 오류 메시지에 찾아본 레이어 이름이 나옵니다.</p>
+<p>각 제안은 기본값에서 원래 도면을 그대로 재현합니다. pitch를 읽을 수 있도록 동일한 finger를 두세
+개 그리십시오. 게이트, diffusion, metal plate는 직교 폴리곤(dogbone 게이트, L자 active)이어도
+되며 사각형들로 분해해 읽습니다. 네 꼭짓점 폴리곤으로 그린 cut도 cut으로 인식합니다.</p>
+<h3 id="검사"><a class="header" href="#검사">검사</a></h3>
+<ul>
+<li>
+<p><strong>Preview</strong>: 편집하는 동안 아무 값에서나 셀을 생성해 봅니다.</p>
+</li>
+<li>
+<p><strong>레이어 패널</strong>(Design 탭 오른쪽): 레이어가 많은 도면을 한 레이어씩 확인합니다.</p>
+<ul>
+<li><strong>Next</strong> / <strong>Prev</strong>(또는 <code>]</code> / <code>[</code>)로 한 레이어만 봅니다. <strong>Only</strong>는 그 레이어만,
+체크박스는 레이어 숨기기입니다. <strong>Hide the others</strong>를 켜지 않으면 나머지는 흐린 윤곽으로 남습니다.</li>
+<li>각 줄은 그 레이어의 도형 수를 도면 / 미리보기로 보여 줍니다. 미리보기에서 생기거나 사라진
+레이어는 빨간색입니다.</li>
+<li>점은 기본값으로 생성한 결과가 그 레이어에서 불러온 도면과 같으면(XOR이 비면) 초록, 다르면
+빨강입니다. <strong>Mark the differences</strong>는 생성 결과에 더해진 부분(실선)과 빠진 부분(점선)을
+도면 위에 표시합니다. 다른 레이어는 <strong>Issues</strong>에도 나옵니다.</li>
+<li>툴팁에 GDS layer / datatype과 그 레이어에 적용되는 연산이 나옵니다.</li>
+</ul>
+</li>
+<li>
+<p><strong>Issues</strong>: lint 결과를 보여 줍니다.</p>
+<ul>
+<li>없는 파라미터를 쓰는 식</li>
+<li>어떤 연산도 쓰지 않는 파라미터, 범위가 없는 파라미터</li>
+<li>범위를 벗어나거나 그리드에 맞지 않는 기본값</li>
+<li>움직이는 쪽에 아무것도 없는 stretch 선, 콘택을 가로지르는 stretch 선</li>
+<li>옮길 꼭짓점이 없는 diagonal, 변을 기울이는 diagonal</li>
+<li>SKILL 예약어인 이름</li>
+<li>기본값에서 생성되지 않는 셀</li>
+<li>가져온 도면에서 흔한 문제: 테크놀로지에 없는 레이어의 도형, 한 레이어에 같은 도형이 두 번
+(pin이나 label datatype이 drawing 레이어로 읽힌 경우), 그리드를 벗어난 꼭짓점, via 크기가 아닌
+cut(contact fill이 남겨 둠), 배치된 셀</li>
+</ul>
+</li>
+<li>
+<p><strong>Corners</strong>: 여러 파라미터 조합에서 테크놀로지 DRC 덱을 실행합니다.</p>
+<ul>
+<li>기본값</li>
+<li>각 파라미터 하나만 최솟값, 최댓값(boolean은 반전)</li>
+<li>모든 파라미터를 함께 최솟값, 모두 함께 최댓값</li>
+</ul>
+<p>생성할 수 없는 코너도 보고합니다. 예를 들어 최솟값에서 모서리가 stretch 선을 넘어가는 경우입니다.</p>
+<p>코너가 clean이어도 덱이 검사하는 레이어에 대해서만 의미가 있습니다. Corners 탭과 <strong>Issues</strong>는
+어떤 규칙도 (직접 또는 derived 레이어를 거쳐) 읽지 않는 도면 레이어(contact fill의 cut 레이어
+포함)를 알려 줍니다. label만 있는 레이어는 제외합니다. 레이어 패널에는 그런 레이어가 기울임꼴로
+표시됩니다.</p>
+</li>
+</ul>
+<h3 id="저장과-배치"><a class="header" href="#저장과-배치">저장과 배치</a></h3>
+<p><strong>Save PCell</strong>은 마스터 셀 <code>lib/&lt;name&gt;</code>을 저장합니다. 마스터의 레이아웃은 기본값으로 만든
+PCell입니다. 레이아웃 편집기의 인스턴스 도구(<code>I</code>)에 저장된 마스터가 내장 PCell과 함께 나옵니다.
+Inspector에서 배치된 인스턴스의 값을 바꿀 수 있고, stretch 핸들로 length 파라미터를 바꾸는 것도
+내장 PCell과 같습니다. 마스터를 다시 저장하면 배치된 모든 변형이 각자의 값으로 다시 생성됩니다.</p>
+<p><strong>Export SKILL…</strong>(또는 <code>ics pcell-skill &lt;project&gt; &lt;cell&gt; [--lib L] [-o FILE]</code>)은 같은 레이아웃을
+만드는 Cadence Virtuoso용 SKILL <code>pcDefinePCell</code>을 씁니다. 도면은 데이터로 저장되고, PCell 본문의
+작은 엔진이 연산을 실행합니다.</p>
+<h3 id="예-bayer-fdti-픽셀"><a class="header" href="#예-bayer-fdti-픽셀">예: Bayer FDTI 픽셀</a></h3>
+<p>데모 프로젝트의 <code>work/bayer_fdti_pc</code>는 2 × 2 Bayer FDTI 픽셀 <code>bayer_fdti</code>를 Designer 마스터로 만든 것으로,
+length 파라미터가 셋 있습니다:</p>
+<div class="table-wrapper"><table><thead><tr><th>파라미터</th><th>기본값</th><th>범위</th><th>바꾸는 것</th></tr></thead><tbody>
+<tr><td><code>pitch</code></td><td>2.4 µm</td><td>2.4 - 4.0 µm</td><td>픽셀 피치. 포토다이오드와 전송 게이트에 더 필요하면 max(pitch, pd + 1.35, pd + tx_l + 0.9)로 커짐</td></tr>
+<tr><td><code>pd</code></td><td>1.05 µm</td><td>1.05 - 2.4 µm</td><td>포토다이오드 한 변. 전송 게이트 폭은 이보다 0.16 µm 작음</td></tr>
+<tr><td><code>tx_l</code></td><td>0.45 µm</td><td>0.45 - 0.8 µm</td><td>전송 게이트 길이</td></tr>
+<tr><td><code>chamfer</code></td><td>켜짐</td><td>켜짐 / 꺼짐</td><td>포토다이오드의 빈 모서리 셋과 플로팅 디퓨전의 모서리 둘을 45°로(0.12 µm) 깎음. 트렌치 모서리의 전계 집중 완화</td></tr>
+</tbody></table>
+</div>
+<p>각 파라미터는 픽셀마다 셀 중심선에 대해 거울 대칭인 stretch 선을 가지므로 네 픽셀이 계속 거울상이고, 선은
+contact와 대각선 변을 지나지 않습니다(지나면 대각선이 휘어짐). 포토다이오드의 stretch 선이 변에서 0.13 µm 안쪽에
+있어 모서리를 0.12 µm 깎습니다. 깎인 디퓨전은 폴리곤 하나와 모서리마다 삼각형 하나로 되어 있고, <code>chamfer</code>가
+꺼지면 조건으로 삼각형을 남겨 사각형이 그대로 돌아옵니다(<code>chamfer</code> 꺼짐 = 그린 <code>bayer_fdti</code>). 도면이 최소 간격으로 그려져 있어 파라미터는 그린 값에서 커지기만 합니다. 모든
+코너가 DRC clean입니다. PCell Designer에서 열어 파라미터를 더 추가할 수 있습니다. 픽셀 스택은 배치하지 않고
+변형을 읽습니다: <code>[layout] cell = "bayer_fdti_pc"</code>와 <code>params = { pitch = 3.0, pd = 1.6 }</code>
+(<a href="pixel-optics.html">픽셀 광학</a> 참고).</p>
+<p><code>work/bayer_fdti_ctx_pc</code>는 코너 전송 게이트 셀 <code>bayer_fdti_ctx</code>를 같은 방식으로 만든 마스터입니다:</p>
+<div class="table-wrapper"><table><thead><tr><th>파라미터</th><th>기본값</th><th>범위</th><th>바꾸는 것</th></tr></thead><tbody>
+<tr><td><code>pitch</code></td><td>3.2 µm</td><td>3.2 - 4.8 µm</td><td>픽셀 피치. max(pitch, pd + 2)로 커짐</td></tr>
+<tr><td><code>pd</code></td><td>1.2 µm</td><td>1.2 - 2.4 µm</td><td>포토다이오드 한 변. readout 트랜지스터는 크기 유지</td></tr>
+<tr><td><code>tx_w</code></td><td>0.62 µm</td><td>0.62 - 0.8 µm</td><td>전송 게이트 폭 = 포토다이오드의 깎인 면. 0.028 µm 단위(그린 값 0.622)</td></tr>
+<tr><td><code>tx_l</code></td><td>0.45 µm</td><td>0.45 - 0.6 µm</td><td>전송 게이트 길이. 0.014 µm 단위(그린 값 0.453)</td></tr>
+</tbody></table>
+</div>
+<p>45° 도형(포토다이오드의 깎인 면, 게이트, 대각선 채널과 플로팅 디퓨전)이 픽셀마다 x, y 0.58 - 2.62 µm에 걸쳐 있어
+그 구간에는 축 방향 선을 둘 수 없습니다. <code>pd</code>는 포토다이오드의 사각형 부분을 지나는 0.5 µm에서, 피치는 readout
+스트립과 supply의 via2를 지난 안쪽 트렌치 양옆 0.15 µm에서 늘립니다. 대각선 부분은 통째로 움직입니다.</p>
+<p>게이트에는 픽셀마다 diagonal 9개가 있고, 각 영역은 옮길 꼭짓점만 감쌉니다. <code>tx_w</code>는 깎인 면을 띠 방향 안쪽으로 변화의
+절반만큼, 띠의 두 변을 바깥쪽으로 절반만큼 옮깁니다. 그래서 깎인 면의 양 끝이 포토다이오드 변을 따라 미끄러지고
+포토다이오드의 사각형 부분은 그대로입니다. contact head 쪽 게이트 끝단은 그대로 있고, 반대쪽 끝단은 띠의 변을 따라
+갑니다. <code>tx_l</code>은 게이트의 먼 변을 <code>tx_l - tx_w / 2</code>만큼 옮깁니다(폭을 바꾸며 가까운 변이 옮겨진 만큼 게이트가 이미
+길어지기 때문). contact head는 끝단의 먼 모서리보다 0.12 µm 더 나가 있고 왼쪽 위 모서리가 x - y = 0.88 µm로 깎여 있어,
+끝단이 head 안에서 길어지고 드러난 부분은 가장 넓은 띠의 변에서 0.22 µm를 지킵니다. 모든 코너가 DRC clean이고,
+<code>tx_w = 0.8, tx_l = 0.6</code>에서 추출 결과는 W 0.792 / L 0.594 µm입니다.</p>
+<h3 id="design-copilot-또는-mcp-에이전트로-사용하기"><a class="header" href="#design-copilot-또는-mcp-에이전트로-사용하기">Design Copilot 또는 MCP 에이전트로 사용하기</a></h3>
+<p><a href="tools.html">Design Copilot</a>과 모든 <a href="mcp.html">MCP</a> 클라이언트는 같은 작업 흐름을 도구로 씁니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>도구</th><th>용도</th></tr></thead><tbody>
+<tr><td><code>pcell_design_create</code></td><td>그린 셀(<code>source</code>, 그리고 <code>suggest</code>)이나 빈 상태(<code>add_shapes</code>, <code>set_params</code>, <code>add_ops</code>)에서 마스터 만들기</td></tr>
+<tr><td><code>pcell_design_edit</code></td><td>도면, 제안, 파라미터, 연산 변경. 전부 적용되거나 하나도 적용되지 않으며, 배치된 변형도 따라 바뀜</td></tr>
+<tr><td><code>pcell_design_check</code></td><td>템플릿, lint, 코너 DRC, 주어진 <code>values</code>에서의 미리보기. <code>list_source</code>는 도면의 도형을 id와 함께 나열. 읽기 전용</td></tr>
+<tr><td><code>pcell_design_export_skill</code></td><td>SKILL <code>pcDefinePCell</code> 텍스트를 돌려주거나 <code>path</code>에 파일로 씀</td></tr>
+<tr><td><code>place_pcell</code>의 <code>master</code></td><td>파라미터 이름별 값으로 변형 배치</td></tr>
+</tbody></table>
+</div>
+<p><code>project_info</code>는 마스터 목록을 <code>pcell_designs</code>에 보여 줍니다. 앱에서는 변경할 때마다 마스터가
+레이아웃 편집기에 열리고, 저장하지 않은 편집이 없는 PCell Designer 창은 마스터를 다시 불러옵니다.</p>
+<p>그린 레이아웃에서 시작:</p>
+<pre><code class="language-json">{"tool": "pcell_design_create", "arguments": {
+  "cell": "work/nmos_pc", "source": "work/nmos_drawn",
+  "suggest": ["contacts", "fingers", "width", "length"]}}
+{"tool": "pcell_design_check", "arguments": {"cell": "nmos_pc", "values": {"nf": 4, "w": 2}}}
+{"tool": "place_pcell", "arguments": {"cell": "amp", "master": "nmos_pc",
+  "params": {"nf": 4, "w": 2}, "x": 0, "y": 0, "name": "M1"}}
+</code></pre>
+<p>빈 상태에서 시작. 아래는 폭 <code>w</code>로 늘어나고 위쪽으로 <code>n</code>번 반복되는 metal 판입니다.</p>
+<pre><code class="language-json">{"tool": "pcell_design_create", "arguments": {
+  "cell": "plate",
+  "add_shapes": [{"layer": "metal1", "rect": [0, 0, 1, 1]},
+                 {"layer": "metal1", "label": "A", "at": [0.2, 0.5]}],
+  "set_params": [{"name": "w", "default": 1, "min": 0.5, "max": 5},
+                 {"name": "n", "kind": "int", "default": 1, "min": 1, "max": 4}],
+  "add_ops": [{"op": "stretch", "axis": "x", "at": 0.4, "amount": "w"},
+              {"op": "repeat", "axis": "y", "region": [-1, -1, 7, 2], "count": "n", "pitch": 1.5}]}}
+</code></pre>
+<p>연산을 바꾸려면 한 번의 <code>pcell_design_edit</code>에서 기존 연산을 지우고 같은 위치에 새 연산을
+넣습니다: <code>{"remove_ops": [0], "add_ops": [{"op": "stretch", ..., "index": 0}]}</code>.
+그다음 lint에 오류가 없고 모든 코너가 깨끗해질 때까지 <code>pcell_design_check</code>를 실행합니다.</p>
+<h2 id="사용자-소자-생성기"><a class="header" href="#사용자-소자-생성기">사용자 소자 생성기</a></h2>
+<p><code>pcDefinePCell</code>로 작성한 SKILL PCell은 Virtuoso처럼 동작합니다. <strong>Tools &gt; Load SKILL (.il)</strong>,
+<code>ics skill</code> 또는 MCP 도구 <code>run_skill</code>로 파일을 불러옵니다. 정의는 마스터 셀에 보관되고(레이아웃은
+기본값으로 만든 PCell), <code>dbCreateParamInst</code> / <code>dbCreateParamInstByMasterName</code>의 파라미터 조합마다
+같은 라이브러리에 변형 셀이 생깁니다(<code>pcCellView</code>와 파라미터를 바인딩해 본문 실행).</p>
+<pre><code class="language-lisp">pcDefinePCell(list(ddGetObj("mylib") "plate" "layout")
+  ((w 1.0) (l 2.0) (layer "metal1"))
+  let((half)
+    half = w / 2
+    dbCreateRect(pcCellView layer list(-half:0 half:l))))
+cv = dbOpenCellViewByType("work" "top" "layout" "maskLayout" "a")
+dbCreateParamInstByMasterName(cv "mylib" "plate" "layout" "P1" 0:0 "R0" 1
+  list(list("w" "float" 2.0)))
+</code></pre>
+<p>파라미터 조합마다 셀을 하나씩 만드는 일반 SKILL 프로시저로도 같은 일을 할 수 있으며, 생성된 셀은
+다른 셀처럼 <code>I</code>(<strong>Place cell</strong>)로 배치합니다.</p>
+<p>다음 생성기는 액티브가 L자형이고 소스 콘택이 좁은 세로 팔에 있는 NMOS를 그립니다(generic180
+레이어 이름 사용).</p>
+<pre><code class="language-lisp">; L자형 액티브의 NMOS: 소스 콘택이 세로 팔에 위치합니다.
+procedure(nmosL(lib w l)
+  let((name cv gx dx top)
+    name = sprintf(nil "nmosL_w%d_l%d" round(w*1000) round(l*1000))
+    cv = dbOpenCellViewByType(lib name "layout" "maskLayout" "w")
+    gx = 1.0                     ; 게이트 왼쪽 에지
+    dx = gx + l + 0.3            ; 드레인 콘택 왼쪽 에지
+    top = w + 1.2                ; 소스 팔의 위쪽 끝
+    dbCreatePolygon(cv "active" list(0:0 dx+0.32:0 dx+0.32:w 0.42:w 0.42:top 0:top))
+    dbCreateRect(cv "poly" list(gx:-0.25 gx+l:w+0.4))
+    dbCreateRect(cv "nplus" list(-0.2:-0.4 dx+0.52:top+0.2))
+    foreach(c list(list(0.1 top-0.32 "S") list(dx w/2-0.11 "D"))
+      let((x y)
+        x = car(c)  y = cadr(c)
+        dbCreateRect(cv "contact" list(x:y x+0.22:y+0.22))
+        dbCreateRect(cv "metal1" list(x-0.06:y-0.06 x+0.28:y+0.28))
+        dbCreateLabel(cv "metal1" x+0.11:y+0.11 caddr(c) "centerCenter" "R0" "roman" 0.1)))
+    dbCreateLabel(cv "poly" gx+l/2:w+0.3 "G" "centerCenter" "R0" "roman" 0.1)
+    name))
+
+foreach(p list(list(1.0 0.18) list(2.0 0.5))
+  printf("%s\n" nmosL("mylib" car(p) cadr(p))))
+</code></pre>
+<pre><code class="language-sh">ics skill myproj nmos_l.il
+ics extract myproj mylib/nmosL_w1000_l180   # M1 D G S sub nmos w=1u l=0.18u
+ics drc myproj mylib/nmosL_w1000_l180       # 0 violation(s)
+</code></pre>
+<p>팁:</p>
+<ul>
+<li>셀 이름에는 영문자, 숫자, <code>_</code>, <code>-</code>만 쓸 수 있습니다. 크기는 <code>1.0</code>이 아니라 nm 단위(<code>w1000</code>)로
+표기하십시오.</li>
+<li>모드 <code>"w"</code>는 셀을 비우므로, 스크립트를 다시 실행하면 모든 변형이 다시 생성됩니다.</li>
+<li>단자 레이블은 배선 레이어(<code>metal1</code>, <code>poly</code>)에 붙이십시오. 배치된 셀 안의 레이블은 그 셀
+내부에서만 유효하지만, 셀 자체의 LVS에서는 셀 내부 넷의 이름이 됩니다.</li>
+<li>점 목록에서 다른 점 뒤에 오는 음수 좌표는 괄호로 감싸십시오(<code>1.5:1.5 (-0.3):1.5</code>).
+그렇지 않으면 마이너스가 뺄셈으로 해석됩니다.</li>
+<li>룰을 하드코딩하지 말고 PDK에서 읽어 오십시오. 각 변형은 <code>ics drc</code>와 <code>ics extract</code>로
+확인하십시오.</li>
+</ul>
+<h2 id="내장-pcell-종류-추가"><a class="header" href="#내장-pcell-종류-추가">내장 PCell 종류 추가</a></h2>
+<p>새 내장 종류는 <code>crates/ics-core/src/pcell.rs</code>에 Rust 코드로 작성합니다.</p>
+<ol>
+<li><code>enum PCell</code>에 dbu 단위 파라미터를 갖는 변형을 추가합니다.</li>
+<li><code>kind_name</code>, <code>variant_name</code>, <code>summary</code>, <code>generate</code>를 확장하고(테크놀로지의 role, 비아, 룰로
+그리는 <code>gen_*</code> 함수 작성), 배치 팔레트에 넣으려면 <code>defaults</code>도 확장합니다.</li>
+<li><code>pcell_params</code>(<code>crates/ics-studio/src/layout_view/edit.rs</code>)에 파라미터 편집기를 추가하고,
+<code>pcell_from</code>과 <code>place_pcell</code> 스키마(<code>crates/ics-mcp/src/tools.rs</code>)에 종류를 추가합니다.</li>
+<li>추출이 새로운 소자 유형으로 인식해야 한다면 <code>extract.rs</code>와 <code>lvs.rs</code>를 확장합니다.</li>
+<li>테스트를 추가합니다. generic180과 <code>pdk.rs</code>의 PDK 테스트에서 DRC 클린인지, 생성된 레이아웃이
+추출되는지 확인합니다.</li>
+</ol>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="layout.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="verification.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="layout.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="verification.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

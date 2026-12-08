@@ -1,0 +1,501 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>데모 갤러리: IC 설계 예제 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="IC Studio에 포함된 아날로그/디지털 IC 설계 예제: OTA, 전가산기, SRAM 어레이, 배선된 레이아웃과 데모 스크립트.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/demos.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="데모 갤러리: IC 설계 예제 - IC Studio">
+        <meta property="og:description" content="IC Studio에 포함된 아날로그/디지털 IC 설계 예제: OTA, 전가산기, SRAM 어레이, 배선된 레이아웃과 데모 스크립트.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/demos.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/demos.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/demos.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/demos.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="데모-갤러리"><a class="header" href="#데모-갤러리">데모 갤러리</a></h1>
+<p>아래의 모든 예제는 IC Studio에 기본으로 포함되어 있습니다. 다음 명령으로 한꺼번에 엽니다.</p>
+<pre><code class="language-sh">cargo run --release -- --demo
+</code></pre>
+<p>또는 시작 페이지에서 <strong>Open demo project</strong>를 선택합니다. 데모는 범용 180 nm 테크놀로지를 사용하며
+<code>Ctrl+S</code>로 저장하기 전까지 메모리에만 존재합니다. 특정 셀로 바로 이동하려면
+<code>--cell &lt;name&gt; --workspace &lt;schematic|simulation|layout&gt;</code>을 덧붙입니다.</p>
+<h2 id="예제-프로젝트"><a class="header" href="#예제-프로젝트">예제 프로젝트</a></h2>
+<p>같은 설계가 주제별로 나뉜 작은 프로젝트로도 제공됩니다. 시작 페이지의 <strong>Examples</strong> 카드나
+<strong>File &gt; Open Example</strong>로 엽니다(데모처럼 메모리에서 열림). 프로젝트 폴더로는
+<code>Documents/IC Studio/Examples</code>에 있습니다. 설치 프로그램이 이 폴더에 쓰며, 설치나 업데이트 후 앱을
+처음 시작할 때도 앱이 씁니다. 이미 있는 예제는 그대로 두므로 수정한 내용은 업데이트 후에도
+유지됩니다. **File &gt; Save Examples to Folder…**로 다른 위치에 쓸 수 있고, 명령줄에서는
+<code>ics examples &lt;DIR&gt;</code>로 씁니다(<code>--force</code>가 없으면 기존 예제는 유지). <code>ics examples</code>는 목록을 표시합니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>주제</th><th>셀</th></tr></thead><tbody>
+<tr><td><code>getting_started</code></td><td><code>cmos_inverter</code>, <code>nmos_curves</code>, <code>rc_lowpass</code>, <code>diode_clipper</code>, <code>devices</code></td></tr>
+<tr><td><code>analog</code></td><td><code>current_mirror</code>, <code>ota5t</code>, <code>ota2s</code>, <code>ota_miller</code>, <code>ota_cascode</code>, <code>comparator</code>, <code>ldo</code>, <code>bandgap</code></td></tr>
+<tr><td><code>digital</code></td><td><code>nand2</code>, <code>nor2</code>, <code>ring_osc5</code>, <code>full_adder</code></td></tr>
+<tr><td><code>memory_and_pixels</code></td><td><code>sram6t</code>, <code>sram_array</code>, <code>dram1t1c</code>, <code>dram_array</code>, <code>nand_string</code>, <code>nand_array</code>, <code>aps4t</code>, <code>pixel_array</code>, <code>aps2s</code>, <code>bayer_fdti</code>, <code>bayer_fdti_pc</code>, <code>bayer_fdti_ctx</code>, <code>bayer_fdti_ctx_pc</code></td></tr>
+<tr><td><code>hierarchy</code></td><td><code>inv_chain</code>, <code>inv_array</code>, <code>inv_tiles</code></td></tr>
+</tbody></table>
+</div>
+<p>각 주제에는 레이아웃이 배치하는 셀도 들어 있습니다. 예를 들어 <code>hierarchy</code>에는 <code>cmos_inverter</code>가,
+<code>pcells</code>에는 PCell이 있습니다.</p>
+<p>이 페이지의 후반부에는 청중 앞에서 IC Studio를 시연하기 위한
+<a href="#%EB%8D%B0%EB%AA%A8-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8">단계별 데모 스크립트</a>가 있습니다.</p>
+<h2 id="하이라이트"><a class="header" href="#하이라이트">하이라이트</a></h2>
+<div class="ics-gallery">
+<div class="ics-card">
+<p><img width="1440" height="900" src="../screenshots/demo_pnr_routed.webp" alt="자동 배치 배선 후의 전가산기" /></p>
+<h3 id="full_adder-자동-pr"><a class="header" href="#full_adder-자동-pr"><code>full_adder</code> <span class="ics-tag">자동 P&amp;R</span></a></h3>
+<p>레이아웃을 한 번도 그리지 않은 28 트랜지스터 미러 전가산기입니다. 회로도에서 확산을 공유하도록
+소자를 배치하고, 모든 넷을 metal1~metal3에 미로 배선했습니다. DRC와 LVS를 통과합니다.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/demo_ota2s.webp" alt="매칭 배치를 적용한 2단 OTA" /></p>
+<h3 id="ota2s-자동-pr-아날로그"><a class="header" href="#ota2s-자동-pr-아날로그"><code>ota2s</code> <span class="ics-tag">자동 P&amp;R</span> <span class="ics-tag">아날로그</span></a></h3>
+<p>2단 OTA입니다. 입력 차동쌍과 전류 미러를 인식해 단위 핑거로 나누고, 더미와 함께
+common-centroid 순서로 배치한 뒤 배선합니다. 개루프 이득은 약 83 dB입니다.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/demo_full_adder_sim.webp" alt="전가산기 과도 해석 시뮬레이션" /></p>
+<h3 id="full_adder-시뮬레이션"><a class="header" href="#full_adder-시뮬레이션"><code>full_adder</code> 시뮬레이션</a></h3>
+<p>전가산기의 과도 해석은 여덟 가지 입력 조합을 모두 순회합니다. sum과 carry 파형이 곧 진리표입니다.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/demo_sram_array.webp" alt="8 x 8 SRAM 어레이" /></p>
+<h3 id="sram_array"><a class="header" href="#sram_array"><code>sram_array</code></a></h3>
+<p>6T 씬 셀 <code>sram6t</code>(4.62 × 1.84 µm)의 8 × 8 어레이로, x와 y로 미러링해 이웃 셀이 가장자리 콘택을 공유하며 워드 라인, 비트 라인, 그라운드 메시를 포함합니다. 비트 셀
+자체는 DRC와 LVS를 통과하며 쓰기와 유지 동작을 시뮬레이션합니다.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/demo_dram_array.webp" alt="8 x 8 평면 DRAM 어레이" /></p>
+<h3 id="dram_array"><a class="header" href="#dram_array"><code>dram_array</code></a></h3>
+<p>평면 1T1C DRAM 셀 <code>dram1t1c</code>(1.28 × 2.0 µm)의 8 × 8 어레이입니다. 셀은 액세스 트랜지스터와 약
+10 fF의 MOS 저장 커패시터(확산 영역 위의 poly 플레이트)로 이루어집니다. Dennard의 1968년 특허에
+나온 고전적인 평면 셀을 로직 공정에서 구현한 방식(MoSys 1T-SRAM)입니다. 행을 미러링해 셀 두 개가
+비트 라인 콘택과 플레이트를 공유합니다. 셀 시뮬레이션은 1과 0을 쓰고, VDD / 2로 프리차지한
+50 fF 비트 라인에 전하 공유로 읽습니다: +178 mV, −137 mV.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/demo_nand_array.webp" alt="NAND 플래시 어레이" /></p>
+<h3 id="nand_array"><a class="header" href="#nand_array"><code>nand_array</code></a></h3>
+<p>비트 라인 8개 × NAND 플래시 스트링 4개입니다(<code>nand_string</code>, Masuoka 외, IEDM 1987). 스트링은
+스트링 선택 게이트와 접지 선택 게이트 사이에 플로팅 게이트 셀 8개(플로팅 게이트는 poly, 워드
+라인은 poly2)로 이루어집니다. 각 셀은 트랜지스터와 층간 커패시터, 즉 플로팅 게이트의 등가 회로로
+추출됩니다. 저장된 전하는 플로팅 게이트의 초기 전압(<code>.ic</code>)이며, 스트링은 NAND 읽기를
+시뮬레이션합니다. 다른 워드 라인에 V_read = 4.5 V, 선택한 워드 라인에 0 V를 걸면 프로그램된
+셀은 비트 라인을 1 V로 유지하고 소거된 셀은 약 0.23 V까지 방전합니다. 셀(0.9 × 0.42 µm)은 BSIM4
+모델을 쓰며, 전하를 보존하는 커패시턴스 모델이라 읽기를 거쳐도 플로팅 게이트 전하가 유지됩니다.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/demo_pixel_array.webp" alt="8 x 8 이미지 센서 픽셀 어레이" /></p>
+<h3 id="pixel_array"><a class="header" href="#pixel_array"><code>pixel_array</code></a></h3>
+<p>5.6 µm 4T 이미지 센서 픽셀(<code>aps4t</code>: n+ / p-substrate 포토다이오드, 전송 게이트, 플로팅 디퓨전, 리셋, 소스 팔로워, 행 선택)의
+8 × 8 어레이로, 행과 열에 레이블이 붙어 있습니다.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/09_layout_tiles.webp" alt="2단계 계층의 인버터 8192개" /></p>
+<h3 id="inv_tiles"><a class="header" href="#inv_tiles"><code>inv_tiles</code></a></h3>
+<p>2단계 어레이로 구성한 인버터 8,192개, 평탄화하면 약 25만 개 도형입니다. LOD 렌더링 덕분에 이동과
+확대·축소가 부드럽습니다.</p>
+</div>
+</div>
+<h2 id="전체-데모-셀"><a class="header" href="#전체-데모-셀">전체 데모 셀</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>셀</th><th>보여 주는 내용</th></tr></thead><tbody>
+<tr><td><code>full_adder</code></td><td>자동 배치 배선된 28T 미러 전가산기, 모든 입력 조합에 대한 과도 해석</td></tr>
+<tr><td><code>ota2s</code></td><td>common-centroid 매칭을 적용해 자동 P&amp;R한 2단 OTA, AC 개루프 이득 약 83 dB</td></tr>
+<tr><td><code>cmos_inverter</code></td><td>손으로 그린 레이아웃의 인버터, LVS가 의도적인 차이(PMOS W, 부하 커패시터)를 보고</td></tr>
+<tr><td><code>rc_lowpass</code></td><td>RC 저역 통과 필터(fc 약 159 kHz): OP, AC, 과도 해석</td></tr>
+<tr><td><code>nmos_curves</code></td><td>테스트벤치 위의 NMOS 하나: 게이트 전압마다 출력 특성 곡선 하나(DC 스윕과 스윕 관리자)</td></tr>
+<tr><td><code>diode_clipper</code></td><td>저항과 션트 다이오드 클리퍼: 과도 해석과 DC 스윕</td></tr>
+<tr><td><code>nand2</code></td><td>2입력 NAND: 회로도와 배선된 PCell 레이아웃, DRC와 LVS 통과</td></tr>
+<tr><td><code>nor2</code></td><td>2입력 NOR: 회로도와 배선된 PCell 레이아웃, DRC와 LVS 통과</td></tr>
+<tr><td><code>ring_osc5</code></td><td>완전히 배선된 5단 링 발진기, 레이아웃 기생 성분을 넣으면 눈에 띄게 느려짐</td></tr>
+<tr><td><code>current_mirror</code></td><td>20 µA 기준 전류의 NMOS 전류 미러: 출력의 DC 스윕</td></tr>
+<tr><td><code>ota5t</code></td><td>5 트랜지스터 OTA: AC 개루프 이득 약 42 dB</td></tr>
+<tr><td><code>ota_miller</code></td><td>밀러 보상 2단 OTA(Cc와 영점 상쇄 저항 Rz, 1 pF 부하): 82 dB, 36 MHz, 위상 여유 83°. 회로도만</td></tr>
+<tr><td><code>ota_cascode</code></td><td>텔레스코픽 캐스코드 OTA, 자동 P&amp;R: 한 단으로 87 dB, 모든 소자가 포화 영역</td></tr>
+<tr><td><code>comparator</code></td><td>개방 루프 비교기(OTA, 이득 단, 인버터), 자동 P&amp;R: 50 mV 오버드라이브에서 지연 4.7 ns / 2.5 ns</td></tr>
+<tr><td><code>ldo</code></td><td>LDO 레귤레이터, 1 mA에서 1.8 V → 1.2 V: 오차 증폭기, 400 µm PMOS 패스 소자, R1 / R2 분압기. 1 MHz에서 전원 제거비 44 dB. 회로도만</td></tr>
+<tr><td><code>sram6t</code></td><td>DRC와 LVS를 통과한 6T SRAM 비트 셀: 과도 해석으로 쓰기와 유지</td></tr>
+<tr><td><code>sram_array</code></td><td><code>sram6t</code>의 8 × 8 어레이</td></tr>
+<tr><td><code>dram1t1c</code></td><td>MOS 저장 커패시터를 쓴 평면 1T1C DRAM 셀, DRC와 LVS 통과: 1과 0의 쓰기, 프리차지, 전하 공유 읽기</td></tr>
+<tr><td><code>dram_array</code></td><td><code>dram1t1c</code>의 8 × 8 어레이, 셀 쌍이 콘택과 플레이트를 공유</td></tr>
+<tr><td><code>nand_string</code></td><td>선택 게이트와 플로팅 게이트 셀 8개로 된 NAND 플래시 스트링, DRC와 LVS 통과: 프로그램된 셀과 소거된 셀의 페이지 읽기</td></tr>
+<tr><td><code>nand_array</code></td><td><code>nand_string</code>의 비트 라인 8개 × 스트링 4개</td></tr>
+<tr><td><code>aps4t</code></td><td>DRC와 LVS를 통과한 4T 이미지 센서 픽셀: 과도 해석으로 리셋, 적분, 전송</td></tr>
+<tr><td><code>pixel_array</code></td><td><code>aps4t</code>의 8 × 8 어레이</td></tr>
+<tr><td><code>aps2s</code></td><td>DRC와 LVS를 통과한 2-공유 4T 픽셀(5.6 × 11.2 µm): 두 포토다이오드가 TX1 / TX2로 하나의 플로팅 디퓨전에 전송하고 RST / SF / SEL을 공유. 과도 해석으로 픽셀 1을 읽고, 리셋한 뒤 픽셀 2를 읽음</td></tr>
+<tr><td><code>bayer_fdti</code></td><td>DRC와 LVS를 통과한 2 × 2 Bayer 4-공유 후면 조사 픽셀(픽셀 2.4 µm, 셀 4.8 × 4.8 µm), 전체 깊이 deep trench isolation(<code>dti</code>, <code>pdn</code> 레이어): 네 포토다이오드가 넓은 전송 게이트(W 0.89, L 0.45 µm)로 각자의 플로팅 디퓨전에 전송하고, 디퓨전은 금속으로 연결되며 RST / SF / SEL을 공유. 과도 해석으로 R, Gr, Gb, B를 차례로 읽음. <code>pixels/bayer_fdti.toml</code>이 광학과 실리콘을 시뮬레이션(<a href="pixel-optics.html#%EC%86%8C%EC%9E%90-%EB%AA%A8%EB%8D%B8">픽셀 광학</a>)</td></tr>
+<tr><td><code>bayer_fdti_pc</code></td><td><code>bayer_fdti</code>의 PCell Designer 마스터: 피치, 포토다이오드, 전송 게이트 길이, 45° 디퓨전 모서리(<a href="pcells.html">PCell</a>)</td></tr>
+<tr><td><code>bayer_fdti_ctx</code></td><td>코너 전송 게이트의 2 × 2 Bayer FDTI 픽셀(픽셀 3.2 µm, 셀 6.4 µm), DRC와 LVS 통과: 포토다이오드 안쪽 모서리를 깎은 면에 45° 게이트(W 0.62, L 0.45 µm), 대각선 플로팅 디퓨전을 중심의 metal1 고리로 연결. <code>pixels/bayer_fdti_ctx.toml</code>로 시뮬레이션(<a href="pixel-optics.html#%EC%BD%94%EB%84%88-%EC%A0%84%EC%86%A1-%EA%B2%8C%EC%9D%B4%ED%8A%B8">픽셀 광학</a>)</td></tr>
+<tr><td><code>bayer_fdti_ctx_pc</code></td><td><code>bayer_fdti_ctx</code>의 PCell Designer 마스터: 피치, 포토다이오드, diagonal stretch로 바꾸는 45° 전송 게이트의 폭과 길이(<a href="pcells.html">PCell</a>)</td></tr>
+<tr><td><code>inv_chain</code></td><td>배치된 <code>cmos_inverter</code> 인스턴스 4개</td></tr>
+<tr><td><code>inv_array</code></td><td>인버터 16 × 8 어레이</td></tr>
+<tr><td><code>inv_tiles</code></td><td><code>inv_array</code>의 8 × 8 어레이: 인버터 8,192개, 2단계 계층</td></tr>
+<tr><td><code>devices</code></td><td>모든 PCell의 인스턴스 각 1개</td></tr>
+</tbody></table>
+</div>
+<p>회로도와 레이아웃이 모두 있는 셀(<code>full_adder</code>, <code>ota2s</code>, <code>nand2</code>, <code>nor2</code>, <code>ring_osc5</code>,
+<code>current_mirror</code>, <code>ota5t</code>, <code>sram6t</code>, <code>dram1t1c</code>, <code>nand_string</code>, <code>aps4t</code>, <code>aps2s</code>)은 전체 플로를 실행할 수 있습니다. 시뮬레이션, 레이아웃
+열기, DRC와 LVS 실행, 기생 성분을 포함한 재시뮬레이션입니다.</p>
+<h2 id="데모-스크립트"><a class="header" href="#데모-스크립트">데모 스크립트</a></h2>
+<p>각 스크립트는 청중 앞에서 그대로 진행할 수 있는 순서이며, 단계마다 예상되는 결과를 적어 두었습니다.
+파란 상자는 말할 내용을 제안합니다.</p>
+<h3 id="1-5분-둘러보기"><a class="header" href="#1-5분-둘러보기">1. 5분 둘러보기</a></h3>
+<p>회로 하나로 전체 루프를 보여 줍니다. 회로도, 시뮬레이션, 자동 레이아웃, 검증, 포스트 레이아웃
+시뮬레이션입니다.</p>
+<ol>
+<li>
+<p>전가산기 회로도로 앱을 시작합니다.</p>
+<pre><code class="language-sh">cargo run --release -- --demo --cell full_adder --workspace schematic
+</code></pre>
+</li>
+<li>
+<p><code>F5</code>를 누릅니다. Simulation 워크스페이스가 열리고 과도 해석 결과가 표시됩니다. <code>a</code>, <code>b</code>, <code>ci</code>가
+여덟 가지 조합을 모두 거치고, <code>s</code>와 <code>co</code>가 진리표대로 따라갑니다.</p>
+</li>
+<li>
+<p><code>Ctrl+4</code>를 눌러 레이아웃을 엽니다. <code>Ctrl+A</code>로 모두 선택하고 <code>Delete</code>를 누릅니다. 레이아웃이
+비워집니다.</p>
+</li>
+<li>
+<p><strong>Verify &gt; Generate Layout from Schematic</strong>을 선택합니다. 28개 트랜지스터가 웰 탭과 함께 NMOS 행
+위의 PMOS 행에 PCell로 나타나고, 아직 연결해야 할 모든 곳이 점선 플라이라인으로 표시됩니다.</p>
+</li>
+<li>
+<p><strong>Verify &gt; Route Flylines</strong>를 선택합니다. 플라이라인이 metal1~metal3 와이어와 비아로 바뀌고,
+콘솔에 배선된 넷이 보고됩니다.</p>
+</li>
+<li>
+<p>오른쪽 패널에서 <strong>Run DRC</strong>(위반 없음), 이어서 <strong>Run LVS</strong>(레이아웃이 회로도와 일치)를 누릅니다.</p>
+</li>
+<li>
+<p><code>Ctrl+3</code>을 누르고 <strong>Include layout parasitics</strong>를 체크한 뒤 <code>F5</code>를 누릅니다. 콘솔에 추출된
+커패시턴스와 저항이 요약되고, 파형에 배선 지연이 반영됩니다.</p>
+</li>
+</ol>
+<div class="callout say">
+<p><strong>멘트:</strong> “여기 있는 것 중 손으로 그린 것은 하나도 없습니다. 레이아웃은 회로도에서 만들어지고,
+라우터가 DRC를 통과하도록 배선하며, LVS가 같은 회로임을 증명하고, 기생 성분은 곧바로 시뮬레이션으로
+돌아갑니다. 모두 하나의 데이터베이스 위에서요.”</p>
+</div>
+<h3 id="2-자동-배치-배선-단계별-시연"><a class="header" href="#2-자동-배치-배선-단계별-시연">2. 자동 배치 배선 단계별 시연</a></h3>
+<p>레이아웃에 관심이 많은 청중을 위해 천천히 진행합니다. 전가산기나 OTA를 사용합니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>단계</th><th>할 일</th><th>예상 결과</th></tr></thead><tbody>
+<tr><td>1</td><td>Layout 워크스페이스에서 <code>full_adder</code> 열기</td><td>완성되어 배선된 레이아웃</td></tr>
+<tr><td>2</td><td><code>Ctrl+A</code>, <code>Delete</code></td><td>빈 레이아웃</td></tr>
+<tr><td>3</td><td><strong>Verify &gt; Generate Layout from Schematic</strong></td><td>소자 배치, 넷이 허용하는 곳에서 소스 / 드레인 열 공유, 플라이라인 표시</td></tr>
+<tr><td>4</td><td>마우스로 소자 이동</td><td>플라이라인이 따라옴: 회로도와의 연결 고리는 인스턴스 이름</td></tr>
+<tr><td>5</td><td><code>Ctrl+Z</code></td><td>소자가 원래 위치로 돌아감</td></tr>
+<tr><td>6</td><td><strong>Verify &gt; Route Flylines</strong></td><td>모든 넷 배선, 콘솔에 넷, 연결, 비아, rip-up 수 표시</td></tr>
+<tr><td>7</td><td>레이아웃에서 소자 클릭 후 <code>Ctrl+2</code></td><td>회로도에서 같은 소자가 선택됨(크로스 프로빙)</td></tr>
+<tr><td>8</td><td><strong>Run DRC</strong>, <strong>Run LVS</strong></td><td>위반 없음, 레이아웃이 회로도와 일치</td></tr>
+</tbody></table>
+</div>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/demo_pnr_placed.webp" alt="배선 전 플라이라인이 표시된 배치" /></p>
+<div class="callout say">
+<p><strong>멘트:</strong> “라우터는 rip-up and reroute 방식의 미로 라우터입니다. 그리드가 소자 단자에 정렬되어 있어서
+그리는 결과가 구조적으로 DRC를 통과하고, LVS가 기준으로 삼을 수 있도록 이름 있는 넷에 레이블을
+붙입니다.”</p>
+</div>
+<h3 id="3-아날로그-매칭"><a class="header" href="#3-아날로그-매칭">3. 아날로그 매칭</a></h3>
+<p>생성기가 연결성뿐 아니라 아날로그 구조도 이해한다는 것을 보여 줍니다.</p>
+<ol>
+<li>Layout 워크스페이스에서 <code>ota2s</code>를 열고 <code>Ctrl+A</code>, <code>Delete</code>.</li>
+<li><strong>Verify &gt; Generate Layout from Schematic</strong>. 콘솔에 매칭 그룹이 보고됩니다. 예를 들어 차동쌍과
+미러가 양 끝에 더미 핑거를 두고 <code>ABBA</code>로 배치됩니다.</li>
+<li><strong>Verify &gt; Route Flylines</strong> 후 <strong>Run LVS</strong>. LVS는 단위 핑거를 다시 회로도의 일곱 소자로 병합하고
+더미는 무시합니다.</li>
+<li><code>Ctrl+3</code>과 <code>F5</code>를 누릅니다. AC 플롯에 약 83 dB의 개루프 이득이 표시됩니다.</li>
+</ol>
+<div class="callout say">
+<p><strong>멘트:</strong> “차동쌍과 전류 미러는 회로도에서 자동으로 감지됩니다. 아날로그 레이아웃 엔지니어가 하듯이
+단위 핑거로 나뉘어 common-centroid 순서로 배치되고, LVS는 여전히 트랜지스터 일곱 개로 인식합니다.”</p>
+</div>
+<h3 id="4-포스트-레이아웃-효과"><a class="header" href="#4-포스트-레이아웃-효과">4. 포스트 레이아웃 효과</a></h3>
+<ol>
+<li>Simulation 워크스페이스에서 <code>ring_osc5</code>를 열고 <code>F5</code>를 누릅니다. 발진 주기를 확인합니다.</li>
+<li><strong>Include layout parasitics</strong>를 체크하고 <code>F5</code>를 다시 누릅니다. 주기가 길어집니다. 레이아웃에서
+추출한 배선 커패시턴스와 저항이 링 발진기를 느리게 합니다.</li>
+</ol>
+<h3 id="5-규모"><a class="header" href="#5-규모">5. 규모</a></h3>
+<ol>
+<li>Layout 워크스페이스에서 <code>inv_tiles</code>를 엽니다. 인버터 8,192개입니다.</li>
+<li><code>Ctrl</code>+휠로 확대·축소하고, 휠이나 마우스 가운데 버튼으로 이동하며, <code>F</code>로 화면에 맞춥니다.</li>
+<li><code>1</code>, <code>2</code>, <code>9</code>를 눌러 표시할 계층 깊이를 바꾸고, 인스턴스를 더블클릭해 안으로 들어갑니다.</li>
+</ol>
+<h3 id="6-명령줄과-ci"><a class="header" href="#6-명령줄과-ci">6. 명령줄과 CI</a></h3>
+<p>창 없이 SPICE 넷리스트에서 검증된 GDS까지 같은 플로를 진행합니다. 다음을 <code>ota.cir</code>로 저장합니다.</p>
+<pre><code class="language-spice">* two-stage OTA
+M1 x inp tail 0 nmos w=4u l=500n
+M2 o1 inn tail 0 nmos w=4u l=500n
+M3 x x vdd vdd pmos w=8u l=500n
+M4 o1 x vdd vdd pmos w=8u l=500n
+M5 tail vb 0 0 nmos w=4u l=1u
+M6 out o1 vdd vdd pmos w=16u l=500n
+M7 out vb 0 0 nmos w=4u l=1u
+VDD vdd 0 dc 1.8
+VINP inp 0 dc 0.9 ac 1
+VINN inn 0 dc 0.9
+VB vb 0 dc 0.65
+.ac dec 20 1k 10g
+</code></pre>
+<p>그다음:</p>
+<pre><code class="language-sh">ics new demo                         # 데모 셀이 들어 있는 프로젝트
+ics schematic demo my_ota ota.cir    # 넷리스트 -&gt; 회로도와 시뮬레이션 설정
+ics route demo my_ota --place        # 배치, 배선, 저장
+ics drc demo my_ota                  # 위반 0개
+ics lvs demo my_ota                  # 레이아웃이 회로도와 일치
+ics sim demo my_ota --parasitics     # 포스트 레이아웃 AC
+ics gds demo my_ota -o my_ota.gds    # 스트림 아웃
+</code></pre>
+<p>모든 명령은 실패하면 0이 아닌 코드로 종료하므로 이 순서를 그대로 CI 작업에 넣을 수 있습니다.
+<a href="cli.html">명령줄</a>을 참고하세요.</p>
+<h3 id="7-지켜보는-동안-ai-에이전트가-설계하기"><a class="header" href="#7-지켜보는-동안-ai-에이전트가-설계하기">7. 지켜보는 동안 AI 에이전트가 설계하기</a></h3>
+<p>Claude Code 같은 에이전트에 <a href="mcp.html">MCP 서버</a>를 등록한 상태에서 앱을 시작하고
+(<code>cargo run --release -- --demo</code>) 에이전트에게 다음과 같이 요청합니다.</p>
+<blockquote>
+<p>열려 있는 IC Studio 프로젝트에서 이 넷리스트(<code>ota.cir</code> 붙여넣기)로 셀 <code>my_ota</code>를 만들고,
+레이아웃을 생성해 배선한 뒤 DRC와 LVS를 실행하고, AC 시뮬레이션을 해서 개루프 이득을 알려 줘.</p>
+</blockquote>
+<p>상태 표시줄에 <strong>MCP live</strong>가 표시됩니다. 창에 회로도가 나타나고, 이어서 배치된 소자, 배선된
+와이어, DRC와 LVS 결과, AC 플롯이 차례로 나타나며, 각 단계는 콘솔에 <code>MCP · &lt;tool&gt; ...</code>로 기록됩니다.
+모든 레이아웃 단계는 <code>Ctrl+Z</code>로 되돌릴 수 있습니다.</p>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="../screenshots/demo_mcp_live.webp" alt="라이브 모드에서 회로도를 작성하는 에이전트" /></p>
+<div class="callout say">
+<p><strong>멘트:</strong> “에이전트는 메뉴와 똑같은 명령을 사용합니다. 가져올 파일을 생성하는 것이 아니라 여러분의
+세션 안에서 직접 작업하며, 언제든지 이어받을 수 있습니다.”</p>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="quick-tour.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="projects.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="quick-tour.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="projects.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

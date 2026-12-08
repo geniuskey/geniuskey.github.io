@@ -1,0 +1,342 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Start from an earlier design - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Copy a finished cell, set new targets and let IC Studio size the copy, lay it out and check it: the Derive New Design wizard, design notes, spec advice and beginner mode.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/derive.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Start from an earlier design - IC Studio">
+        <meta property="og:description" content="Copy a finished cell, set new targets and let IC Studio size the copy, lay it out and check it: the Derive New Design wizard, design notes, spec advice and beginner mode.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/derive.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/derive.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/derive.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/derive.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="start-from-an-earlier-design"><a class="header" href="#start-from-an-earlier-design">Start from an earlier design</a></h1>
+<p>Most new circuits begin as a copy of one that already works: an amplifier with more gain,
+a current mirror with a different ratio, a faster inverter. IC Studio is built for this,
+and you do not need to know every rule of IC design to do it.</p>
+<h2 id="read-the-design-first"><a class="header" href="#read-the-design-first">Read the design first</a></h2>
+<p>Open the cell’s schematic and click an empty spot so that nothing is selected. The panel on
+the right shows:</p>
+<ul>
+<li><strong>Specs (targets)</strong>: what the design must achieve, such as <code>gain_db &gt;= 30</code> or
+<code>tphl &lt;= 50p</code>. <strong>Check specs</strong> runs them over every corner (the Verification window), and
+<strong>Edit specs…</strong> opens the Corner / Sweep Manager.</li>
+<li><strong>Design notes</strong>: what the cell is for, why it is sized the way it is and what to change
+for another target. Every demo cell comes with notes. They are stored with the cell
+(<code>cell.json</code>), so write your own for the cells you make.</li>
+</ul>
+<p>Hover a device parameter in the inspector (W, L, M, R, C, …) to see what changing it does.
+After a simulation, the operating point table counts the transistors in saturation, triode
+and cutoff, and hovering a device’s region explains what it means for that device.</p>
+<h2 id="derive-a-new-design"><a class="header" href="#derive-a-new-design">Derive a new design</a></h2>
+<p>Click <strong>Derive a new design from this…</strong> in the panel (or <strong>Simulation &gt; Derive New
+Design…</strong>). The wizard has four parts:</p>
+<ol>
+<li><strong>Name</strong>: the new cell, <code>&lt;cell&gt;_v2</code> by default. The original is never changed.</li>
+<li><strong>Targets</strong>: the original’s specs with their limits. Change the limits to the new
+targets, untick the ones you do not need, or add common ones (gain, unity-gain frequency,
+phase margin, bandwidth, delays) with the <strong>+</strong> buttons.</li>
+<li><strong>What IC Studio may change</strong>: parameters suggested from the circuit. Each group of
+matched transistors (an input pair, a current mirror) gets one W that all of them share,
+so they stay equal; devices drawn longer than the minimum also get an L, which may grow
+but not shrink below the original (they were made long on purpose). When a spec
+measures a current, the output side of a current mirror gets a W of its own, because the
+mirror ratio sets the current (a supply current spec does not count). Resistors and
+capacitors between signal nets are knobs too (an output set by a divider, a compensation
+capacitor); capacitors to ground are loads and stay as they are. Each line says, in plain
+words, what the parameter does.</li>
+<li><strong>Options</strong>: build the layout like the original’s, keep the supply current near the
+original’s (0.5x to 2x, on by default), and how many candidates to try at most. Without the current
+guard the optimizer may meet a target by starving the circuit (slow) or flooding it
+(power); an <code>idd</code> target of your own replaces the guard.</li>
+</ol>
+<p><strong>Create and size</strong> copies the cell with its specs and notes, runs the
+<a href="tools.html">optimizer</a> on the suggested parameters with the <strong>Least change</strong> goal (the passing
+point closest to the original sizes, so only what the new targets need changes), writes the best sizes into the copy and,
+when asked, lays it out: placed like the original
+(<a href="schematic-driven-layout.html">layout by example</a>), or generated from the schematic when the
+new sizes no longer fit the original placement, then routed, DRC errors fixed automatically
+and LVS run. The generator places transistors only: resistors and capacitors are listed to be
+drawn by hand, and LVS then compares the transistors. The result lists every spec on the original and the new sizes, the chosen
+values and the layout checks. Every candidate is simulated at every corner, temperature and
+swept value of the cell’s Corner / Sweep Manager, and the result shows each spec’s worst value
+over them, so the new design passes <strong>Check specs</strong> and not only the nominal simulation. The copy’s notes record where it came from and its new sizes.</p>
+<p>Specs only measure what they name, so the result also lists <strong>What else changed</strong>: comparing
+the operating points of the original and the new sizes, it flags transistors that left
+saturation or sit close to its edge, a large change in supply power or bias current, matched
+pairs with less gate area (more random offset) and channel lengths made shorter. The generic
+180 nm models scale the channel-length modulation with L (see
+<a href="learn/mosfet.html#w-l-and-the-parameters-in-ic-studio">The MOSFET</a>), so a longer L gives more
+gain as in silicon; for sign-off numbers, use the foundry PDK.</p>
+<p><strong>File &gt; Copy Cell as New…</strong> (or <strong>Copy as New Cell…</strong> on a cell in the Explorer) only
+copies a cell, with every view, specs and notes, when you want to change it by hand.</p>
+<h2 id="when-a-spec-fails"><a class="header" href="#when-a-spec-fails">When a spec fails</a></h2>
+<p>The Verification window lists failing specs under <strong>What to try</strong>, with advice in plain
+words: which way to move which parameter, and why (more gain needs longer L or less current
+per stage, more phase margin needs compensation, a slow edge needs a wider driver, …).
+The same advice is in <code>ics verify</code> (<code>try:</code> lines) and in the MCP <code>verify</code> result.</p>
+<h2 id="ask-the-copilot"><a class="header" href="#ask-the-copilot">Ask the copilot</a></h2>
+<p>The Design Copilot (<strong>Tools &gt; Design Copilot…</strong>) offers starter requests for the open
+cell: explain how it works, derive a new design from it, find out why it misses its specs,
+check its operating points. It reads the cell’s notes and specs, and its <code>derive_design</code>
+tool does what the wizard does in one call.</p>
+<h2 id="beginner-mode-and-language"><a class="header" href="#beginner-mode-and-language">Beginner mode and language</a></h2>
+<p>Beginner mode, on for a first start (an installation that saved its settings before keeps the
+full menus), keeps the menus to the everyday flow and hides specialist
+tools (process emulation, pixel optics, sign-off runsets, SKILL, rule decks, extensions).
+Every command stays in the command palette (<strong>Ctrl+K</strong> / <strong>⌘K</strong>). Turn it off with
+<strong>Help &gt; Beginner Mode</strong>.</p>
+<p>The welcome page switches the interface between English and Korean when a system font with
+Hangul is installed (Malgun Gothic on Windows, Apple SD Gothic Neo on macOS, Noto Sans CJK on
+Linux). <strong>Settings</strong> (Ctrl+, / ⌘,) and the palette have the same switch; the choice is kept
+for the next start.</p>
+<h2 id="from-the-command-line-and-agents"><a class="header" href="#from-the-command-line-and-agents">From the command line and agents</a></h2>
+<pre><code class="language-sh">ics copy-cell my_project ota5t my_ota                  # copy every view, specs and notes
+ics derive my_project ota5t --target gain_db&gt;=50 --target pm&gt;=60
+ics derive my_project current_mirror --name cm2x --target "iout=38u..42u"
+ics derive my_project ota5t --target bw&gt;=10meg --dry-run   # show what it would change
+</code></pre>
+<p><code>ics derive</code> prints the suggested parameters and targets, then each spec before and after,
+the new sizes and the layout checks, and saves. It exits with 1 when a target is missed.
+Targets name a spec of the cell or a common one (<code>gain_db</code>, <code>ugf</code>, <code>pm</code>, <code>bw</code>, <code>tphl</code>,
+<code>tplh</code>, <code>idd</code>); <code>--no-layout</code> skips the layout and <code>--free-power</code> drops the supply current
+guard. The health findings are printed as <code>Check:</code> and <code>Note:</code> lines.</p>
+<p>The MCP tools are <code>copy_cell</code> and <code>derive_design</code> (see <a href="mcp.html">MCP server</a>); <code>get_netlist</code>
+also returns a cell’s notes and specs.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="projects.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="course-authoring.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="projects.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="course-authoring.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

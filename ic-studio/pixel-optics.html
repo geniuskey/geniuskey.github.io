@@ -1,0 +1,716 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Image Sensor Pixel Optics: QE, Crosstalk, Photocurrent - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Simulate an image sensor pixel stack in IC Studio: microlens, colour filters, metal grid and anti-reflection films give quantum efficiency, optical crosstalk at a chief ray angle, and the photocurrent of the pixel circuit.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/pixel-optics.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Image Sensor Pixel Optics: QE, Crosstalk, Photocurrent - IC Studio">
+        <meta property="og:description" content="Simulate an image sensor pixel stack in IC Studio: microlens, colour filters, metal grid and anti-reflection films give quantum efficiency, optical crosstalk at a chief ray angle, and the photocurrent of the pixel circuit.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/pixel-optics.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/pixel-optics.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/pixel-optics.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/pixel-optics.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="pixel-optics"><a class="header" href="#pixel-optics">Pixel optics</a></h1>
+<p>IC Studio models the optics of an image sensor pixel from its stack: microlens, colour
+filters, dielectrics and metal grid, anti-reflection films and the silicon photodiode. It
+gives the quantum efficiency (QE) of each Bayer colour, the optical crosstalk at a chief ray
+angle (CRA), where the light is lost, and the photocurrent for an illuminance, which goes
+straight into the pixel circuit’s simulation.</p>
+<p><img src="screenshots/tool_pixel_optics.png" alt="Pixel Optics window" /></p>
+<ul>
+<li>GUI: <strong>Simulation &gt; Pixel Optics…</strong> (or the command palette). Edit the stack, set the CRA
+and the illumination, <strong>Run</strong>, then <strong>Apply to schematic</strong> to write the photocurrent of a
+colour into a current source of the open cell (undoable).</li>
+<li>CLI: <code>ics pixel pixels/bsi_1p4um.toml --cra 20 --lux 100 --cct 5000</code>, with <code>--json</code> for
+the full result and <code>--set PROJECT CELL I1 --color Gr</code> to write the photocurrent into a
+current source. <code>--method rcwa [--harmonics 11]</code> selects the rigorous solver.</li>
+</ul>
+<p>Example stacks ship in <code>pixels/</code>: a back-side illuminated 1.4 µm pixel, a front-side
+illuminated 2.8 µm pixel with three metal levels, the demo 4T pixel read from its layout, a
+2 µm BSI pixel with full-depth trenches and the <a href="#device-model">device model</a>
+(<code>bsi_fdti_2um.toml</code>), and the demo 2 × 2 Bayer cell <code>bayer_fdti</code> read from its layout.</p>
+<h2 id="from-the-layout"><a class="header" href="#from-the-layout">From the layout</a></h2>
+<p>A stack can take its pitch, metal patterns and photodiode from a pixel cell’s layout:</p>
+<pre><code class="language-toml">[layout]
+cell = "aps4t"
+boundary = "boundary"                 # the pixel frame; the pitch follows from it
+
+[microlens]
+height = 2.5
+center = "photodiode"                 # or offset = [dx, dy] in µm
+
+[[layers]]
+name = "metal 1"
+material = "sio2"
+thickness = 0.5
+pattern = { material = "al", layout = "metal1" }
+
+[photodiode]
+top = 0.1
+bottom = 3.0
+layout = "active wide 1"   # the diffusion at least 1 µm wide (not the transistors)
+</code></pre>
+<p><code>layout</code> takes a technology layer or a derived-layer expression of the DRC deck syntax
+(<code>and</code>, <code>not</code>, <code>interact</code>, <code>inside</code>, <code>size</code>, …). The shapes are clipped to the frame and
+repeated in every pixel. Patterns can also be written directly as
+<code>rects = [[x0, y0, x1, y1], ...]</code> (µm from the pixel’s corner). The photodiode area limits
+collection laterally; light absorbed beside it is reported as lost. <code>center = "photodiode"</code>
+shifts each microlens over the photodiode’s centre.</p>
+<ul>
+<li>CLI: <code>ics pixel pixels/aps4t_fsi.toml --project &lt;project&gt; --lux 100</code></li>
+<li>GUI: <strong>Demo pixel (layout)</strong> in the Pixel Optics window reads the open project. The plan
+view shows the patterns, the photodiode and the lens.</li>
+</ul>
+<p>On the demo pixel, whose photodiode sits at the edge of the 10.2 µm pixel, centring the
+lens raises the green QE at 530 nm from 0.106 to 0.176.</p>
+<p><img loading="lazy" decoding="async" src="screenshots/tool_pixel_optics_layout.png" alt="Pixel Optics with the demo pixel’s layout" /></p>
+<h2 id="from-the-pdk-cross-section"><a class="header" href="#from-the-pdk-cross-section">From the PDK cross section</a></h2>
+<p>A technology can describe its back-end cross section (<code>cross_section</code> in a
+<a href="technology.html#pixel-cross-section">PDK file</a>; generic180 has one). The stack of a pixel cell
+then follows from the PDK and the layout alone: the dielectric levels, the metals of each
+level from their layout layers, the photodiode area, the colour filter, planarisation and
+microlens, and the carrier diffusion in the silicon.</p>
+<ul>
+<li>CLI: <code>ics pixel --project &lt;project&gt; --cell aps4t --lux 100</code>, or <code>--emit-stack</code> to print the
+generated stack and edit it.</li>
+<li>GUI: <strong>From PDK</strong> in the Pixel Optics window (or <strong>Pixel stack of the open cell from the PDK
+cross section</strong> in the command palette) writes the open cell’s stack into the editor.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="screenshots/tool_pixel_optics_pdk.png" alt="Pixel Optics with the stack from the PDK" /></p>
+<h2 id="section-and-3-d-views-with-ray-tracing"><a class="header" href="#section-and-3-d-views-with-ray-tracing">Section and 3-D views with ray tracing</a></h2>
+<p>The <strong>Section</strong> and <strong>3D</strong> tabs of the Pixel Optics window draw the stack itself, with the
+rays of the ray model traced through it. Both work as soon as the stack text reads (no <strong>Run</strong>
+needed) and follow the CRA field, so tilting the light shows where the rays land.</p>
+<p><img loading="lazy" decoding="async" src="screenshots/tool_pixel_section.png" alt="Section of the FDTI pixel with rays at 20° CRA" /></p>
+<ul>
+<li><strong>Section</strong>: the cut along x or y through any point (default: the middle of the first
+lens), over the Bayer cell and half a pixel either side. It shows every region the model
+uses: the microlens profile, colour filters per pixel, metal grid lines and layout patterns,
+dielectrics, the anti-reflection films, the silicon with its deep trenches and photodiode,
+and the front-side layers and their metal. Hovering names the region and its material.
+<strong>Height scale</strong> stretches thin stacks.</li>
+<li><strong>Rays</strong>: rays enter along the cut at the CRA, tilted in the section’s plane. They refract
+at the lens and at every interface, stop on metal (a dot marks where), and in a modelled
+silicon (<code>[silicon]</code>) reflect off the trench walls and the silicon’s surfaces. A part that
+crosses a trench becomes a ray of its own. Opacity follows the power left along the ray, so
+you see the colour filter and the silicon absorbing. Choose one wavelength, <strong>RGB</strong> (450,
+530 and 620 nm together) or <strong>NIR</strong> (850 nm). A line below the drawing counts where the rays
+end: absorbed in silicon (and how many under a neighbouring pixel: optical crosstalk, marked
+by a ring where the ray’s power runs out), on metal, reflected, or past the silicon. These
+are counts of geometric rays, not the QE: the Response tab weighs the light by power, follows
+the Fresnel reflections and collects the carriers, and RCWA adds diffraction. The line under
+the counts says so, and turns into a warning when the pitch is under twice the wavelength,
+where diffraction matters most.</li>
+<li><strong>3D</strong>: the cell (2 × 2 or 4 × 4 pixels) as solids, with the lenses as curved surfaces.
+Drag to orbit, right-drag to pan, scroll to zoom, double-click to reset. <strong>Cut away</strong>
+removes the part in front of the section’s cut, so the rays in the cut plane run over the
+cut face. <strong>See-through layers</strong> keeps only metal opaque. Rays can be shown in the cut plane
+or over a grid on every pixel. With <strong>Fold rays</strong> on (the default), rays that leave the shown
+pixels come back on the opposite side, as in the periodic array. Turn it off to see them go on
+past the shown pixels, toward the neighbours. A small cross marks where a ray is absorbed under
+a neighbouring pixel.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="screenshots/tool_pixel_3d.png" alt="The FDTI pixel in 3-D with rays at 20° CRA" /></p>
+<p>The views draw the model’s own geometry (<code>ics_optics::structure</code>) and its ray paths
+(<code>ics_optics::pixel::trace_rays</code>), so what you see is what the QE was computed from. The rays
+are the ray model’s, though: Fresnel reflections are counted but not followed as rays, and
+diffraction (which RCWA includes) does not appear.</p>
+<h2 id="two-solvers"><a class="header" href="#two-solvers">Two solvers</a></h2>
+<ul>
+<li><strong>Ray</strong> (default): geometric rays with thin-film optics on the silicon. Fast (under a
+second), gives per-lens optical crosstalk and a detailed light budget. Accurate while the
+pitch is well above the wavelength.</li>
+<li><strong>RCWA</strong> (rigorous coupled-wave analysis): solves Maxwell’s equations over the 2 × 2 Bayer
+cell, so it includes diffraction, interference in every layer and the near field of the
+grid; use it for pixels around 1.5 µm and below. The microlens is staircased in 8 slices.
+Accuracy grows with the harmonics per direction (<code>--harmonics</code>, the <strong>Harmonics</strong> field):
+for the 1.4 µm example the green QE at 550 nm is 0.589, 0.596, 0.592 and 0.594 for 9, 11,
+15 and 19 harmonics. 11 harmonics over 63 wavelengths take about 8 s on 10 cores. In-plane
+permittivities follow Li’s factorisation rules, so metal patterns converge; a pattern needs
+enough harmonics to resolve its smallest opening against the 2 × 2 cell. RCWA reports no
+per-lens crosstalk, and absorption above the silicon is one figure.</li>
+</ul>
+<p>The solvers agree exactly without patterned layers (both reduce to thin-film optics); on the
+1.4 µm example the ray model gives a green peak of 0.71 and RCWA 0.61, the difference being
+diffraction and interference at that pitch.</p>
+<p><img loading="lazy" decoding="async" src="screenshots/tool_pixel_optics_rcwa.png" alt="Pixel Optics with RCWA" /></p>
+<h3 id="convergence-and-ray-versus-rcwa"><a class="header" href="#convergence-and-ray-versus-rcwa">Convergence and ray versus RCWA</a></h3>
+<p>RCWA converges with the harmonics; the number needed grows with the Bayer cell. Green /
+blue / red QE of their own pixels:</p>
+<div class="table-wrapper"><table><thead><tr><th>Pixel</th><th>Harmonics</th><th>450 nm B</th><th>550 nm Gr</th><th>650 nm R</th><th>750 nm R</th><th>850 nm R</th><th>Time (5 wavelengths)</th></tr></thead><tbody>
+<tr><td><code>bsi_fdti_2um</code> (4.0 µm cell)</td><td>7</td><td>0.51</td><td>0.54</td><td>0.37</td><td>0.19</td><td>0.11</td><td>3 s</td></tr>
+<tr><td></td><td>11</td><td>0.73</td><td>0.71</td><td>0.51</td><td>0.29</td><td>0.13</td><td>5 s</td></tr>
+<tr><td></td><td>15</td><td>0.76</td><td>0.71</td><td>0.51</td><td>0.29</td><td>0.14</td><td>15 s</td></tr>
+<tr><td></td><td>19</td><td>0.75</td><td>0.72</td><td>0.51</td><td>0.30</td><td>0.15</td><td>51 s</td></tr>
+<tr><td><code>bayer_fdti</code> (4.8 µm cell)</td><td>11</td><td>0.69</td><td>0.64</td><td>0.45</td><td>0.26</td><td>0.13</td><td>8 s</td></tr>
+<tr><td></td><td>15</td><td>0.74</td><td>0.67</td><td>0.46</td><td>0.24</td><td>0.14</td><td>18 s</td></tr>
+<tr><td></td><td>19</td><td>0.75</td><td>0.68</td><td>0.47</td><td>0.24</td><td>0.15</td><td>58 s</td></tr>
+<tr><td></td><td>23</td><td>0.75</td><td>0.68</td><td>0.48</td><td>0.25</td><td>0.16</td><td>180 s</td></tr>
+</tbody></table>
+</div>
+<p>Without <code>--harmonics</code>, <code>ics pixel --method rcwa</code> takes about 3.8 per µm of the cell (odd, at
+least 11: 11 for 1.4 µm pixels, 17 for 2.0 µm, 19 for 2.4 µm), which keeps QE within about
+0.01 of the converged value; the window shows that number when its Harmonics field is lower.</p>
+<p>The ray model runs in seconds but, at these pitches, overestimates: on <code>bsi_fdti_2um</code> (CRA 0)
+it gives blue 0.80, green 0.79, red 0.66 at 650 nm and 0.43 at 750 nm against RCWA’s 0.76,
+0.71, 0.51 and 0.29; on <code>bayer_fdti</code> it is 0.05 - 0.10 high from 450 to 750 nm. Geometric
+rays focus every lens perfectly through the grid’s openings, while diffraction spreads the
+light onto the tungsten grid and the trench tops, and the ray model misses the interference in
+the stack. Use rays to explore a design and RCWA for its figures. Both solvers are checked
+against thin-film optics (stacks without patterns, and a finite absorbing silicon: reflectance,
+transmittance and absorption within 2e-4) and for energy conservation in silicon cut by
+trenches (within 0.5 %). They are not yet calibrated against measured pixels: the colour
+filters are generic absorption curves.</p>
+<h2 id="carrier-collection-and-electrical-crosstalk"><a class="header" href="#carrier-collection-and-electrical-crosstalk">Carrier collection and electrical crosstalk</a></h2>
+<p>Without a <code>[silicon]</code> section, carriers count when they are generated inside the photodiode’s
+box (its area and depth range). With one, they diffuse:</p>
+<pre><code class="language-toml">[silicon]
+diffusion_length = 20     # µm, minority carriers in the neutral silicon
+epi = 4.0                 # epitaxial layer: carriers reaching its bottom are lost
+surface = "reflecting"    # or "recombining"
+dti = { depth = 2.0, width = 0.1 }   # deep trench isolation on the pixel boundaries
+# grid = 0.08             # voxel size (µm); default about pitch / 16
+</code></pre>
+<p>Each photodiode’s collection probability P(r) solves the diffusion equation ∇²P − P/L² = 0
+over the 2 × 2 cell (P = 1 in its depletion region, 0 in the other photodiodes’, 0 at the
+epi bottom, no flux through the trenches), and its signal is the optical generation G(r)
+weighted by P, by reciprocity. Both solvers deliver G on the voxel grid. QE then includes the
+carriers that diffuse in from beside and below the photodiode, and the <strong>electrical
+crosstalk</strong> is reported per colour: of the carriers generated under a pixel and collected,
+the fraction a neighbour collects. It grows with wavelength, as red and near-infrared light
+is absorbed deep where carriers spread; trenches cut it.</p>
+<p>With a very short diffusion length the model gives the box result again (checked in the
+tests for both solvers).</p>
+<h2 id="back-side-illumination-and-deep-trenches"><a class="header" href="#back-side-illumination-and-deep-trenches">Back-side illumination and deep trenches</a></h2>
+<p>A back-side illuminated (BSI) pixel has a thinned silicon: set <code>[silicon] thickness</code>. Light
+that crosses it leaves through its far side into the <code>[[front]]</code> layers (the front side’s
+dielectrics and the metal patterns of the transistors’ wiring, top to bottom, over the
+<code>carrier</code> medium, default <code>sio2</code>), and what they reflect comes back into the silicon. Deep
+trench isolation (<code>dti</code>) is optical as well as electrical: its fill (default <code>sio2</code>) cuts the
+silicon, light reflects off the walls (total internal reflection, frustrated through thin
+trenches) and stays in its pixel. <code>depth</code> at least the thickness makes a full-depth trench
+(FDTI); <code>side = "front"</code> etches it from the far side.</p>
+<pre><code class="language-toml">[silicon]
+thickness = 3.0
+dti = { depth = 3.0, width = 0.15, fill = "sio2" }
+
+[[front]]
+name = "metal 1"
+material = "sio2"
+thickness = 0.2
+pattern = { material = "al", layout = "metal1" }
+</code></pre>
+<ul>
+<li><strong>Ray model</strong>: rays in the silicon follow their path off the trench walls (the reflectance
+of silicon | fill | silicon at each angle), the far side (reflectance into the front layers,
+over metal where the layout has it) and back to the illuminated surface (through the
+anti-reflection films). The budget’s <code>transmitted</code> is the light that goes into the front side.</li>
+<li><strong>RCWA</strong>: the silicon becomes layers of the structure, the trenches a pattern in them, and
+the power absorbed in each voxel comes from the fields inside (rebuilt from the layer modes
+and scaled, slice by slice, to the exact drop of the power flux). The front layers and their
+metal patterns follow, over the carrier.</li>
+</ul>
+<p>At a 30° chief ray angle, the 2 µm example (<code>pixels/bsi_fdti_2um.toml</code>) collects 6 % of
+620 nm and 15 % of 850 nm light in the wrong pixel without trenches, none with full-depth
+ones; the electrical crosstalk goes to zero too.</p>
+<p>A stack can read a whole 2 × 2 Bayer cell, each pixel with its own layout (a 4-shared pixel):
+<code>[layout] bayer = true</code>. The frame is then the cell, the pitch half of it, and shapes keep their
+place in the cell (<code>pixels/bayer_fdti.toml</code> reads the demo cell <code>bayer_fdti</code>).</p>
+<p>When the cell is a PCell Designer master, <code>params</code> picks a variant, generated for the run:</p>
+<pre><code class="language-toml">[layout]
+cell = "bayer_fdti_pc"            # the demo's bayer_fdti as a PCell (see PCells)
+boundary = "boundary"
+bayer = true
+params = { pitch = 3.0, pd = 1.6 } # µm; tx_l keeps its default
+</code></pre>
+<p>Any-angle shapes (the PCell’s 45° corners) are read as a staircase of 10 nm bands.
+<code>--apply</code> then sizes the circuit’s photodiode from that variant. The device model keeps the
+stack’s doping, so a larger photodiode needs its own: at pitch 3.0 and pd 1.6 the same doping
+gives Vpin 2.43 V and full well 27.6k e-; with the surface n lowered to 2.5e16 cm⁻³, Vpin 1.63 V
+and 19.6k e-, but 2 % of the charge stays after a 20 ns transfer (the electrons cross a wider
+photodiode), which a doping gradient toward the transfer gate would have to fix.</p>
+<h2 id="corner-transfer-gate"><a class="header" href="#corner-transfer-gate">Corner transfer gate</a></h2>
+<p><code>bayer_fdti_ctx</code> (3.2 µm pitch) puts each transfer gate across a 45° cut of its photodiode’s
+inner corner, with a diagonal floating diffusion towards the cell’s centre (DRC / LVS clean;
+extraction measures the 45° gates as drawn, W 0.62, L 0.45 µm). <code>pixels/bayer_fdti_ctx.toml</code>
+reads it with the doping of <code>bayer_fdti</code>; any-angle shapes become a 10 nm staircase. Gr:</p>
+<div class="table-wrapper"><table><thead><tr><th>Photodiode surface n</th><th>Vpin</th><th>Full well</th><th>Left after 20 ns</th></tr></thead><tbody>
+<tr><td>4e16 cm⁻³ (as <code>bayer_fdti</code>)</td><td>1.95 V</td><td>7.8k e-</td><td>154 e- (2 %)</td></tr>
+<tr><td>4.5e16</td><td>2.23 V</td><td>8.9k e-</td><td>51 e-</td></tr>
+<tr><td>5e16</td><td>2.51 V</td><td>10.0k e-</td><td>6.5 e-</td></tr>
+<tr><td>3e16</td><td>1.53 V</td><td>6.2k e-</td><td>11 %</td></tr>
+</tbody></table>
+</div>
+<p>The empty-well barrier is 0.48 V (0.03 V on <code>bayer_fdti</code>). The narrower gate needs a deeper
+well to empty; 5e16 leaves only 0.3 V between Vpin and the 2.8 V reset.</p>
+<p>Its PCell <code>bayer_fdti_ctx_pc</code> (see <a href="pcells.html">PCells</a>) varies the photodiode and the gate.
+With the same doping (Gr):</p>
+<div class="table-wrapper"><table><thead><tr><th><code>params</code></th><th>Vpin</th><th>Full well</th><th>Empty-well barrier</th><th>Left after 20 ns</th></tr></thead><tbody>
+<tr><td>(drawn: pd 1.2, tx_w 0.62, tx_l 0.45)</td><td>1.95 V</td><td>7.8k e-</td><td>0.48 V</td><td>154 e-</td></tr>
+<tr><td><code>tx_w = 0.8</code></td><td>1.94 V</td><td>8.2k e-</td><td>0.44 V</td><td>151 e-</td></tr>
+<tr><td><code>pitch = 3.6, pd = 1.6</code></td><td>2.45 V</td><td>16.8k e-</td><td>0.51 V</td><td>14 e-</td></tr>
+<tr><td><code>pitch = 3.6, pd = 1.6, tx_w = 0.8</code></td><td>2.44 V</td><td>17.3k e-</td><td>0.47 V</td><td>0 e- (99 % in 0.85 ns)</td></tr>
+<tr><td><code>tx_l = 0.5</code></td><td>1.93 V</td><td>18.1k e-</td><td>0.03 V</td><td>71 e-</td></tr>
+<tr><td><code>tx_l = 0.6</code></td><td>1.92 V</td><td>27.0k e-</td><td>-0.33 V</td><td>407 e-</td></tr>
+</tbody></table>
+</div>
+<p>A wider gate helps once the well is deep enough to empty through it. A longer gate, held at
+-1 V, shuts the path under it so well that the well’s fill level passes 0 V before the
+electrons find a way out. The device model has no forward-bias limit to the grounded p regions,
+so those full wells are upper bounds: the real well blooms near 0 V. Transfer also gets worse
+(a 0.14 V barrier under the gate at 0.6 µm).</p>
+<h2 id="device-model"><a class="header" href="#device-model">Device model</a></h2>
+<p>With a <code>[device]</code> section the silicon is solved as a semiconductor device on the voxel grid of
+the 2 × 2 cell (<code>ics_optics::device</code>): the doping from implants, the electrostatic potential
+from Poisson’s equation, and the electrons’ drift and diffusion.</p>
+<ul>
+<li><strong>Doping</strong>: <code>[[device.doping]]</code> implants, Gaussian in depth (<code>peak</code> cm⁻³, <code>depth</code>, <code>straggle</code>)
+with a Gaussian spread at the mask’s edges (<code>lateral</code>), from the <code>front</code> (the transistors’
+side: the far side of a BSI silicon), the <code>back</code> (the illuminated surface) or along the
+trench walls (<code>side = "dti"</code>, <code>depth</code> = distance from the wall). Masks are <code>rects</code> or a
+<code>layout</code> layer / derived-layer expression. <code>photodiode = true</code> marks the storage wells (one
+per pixel); <code>contact = V</code> makes an n+ region an ohmic contact at that voltage (floating
+diffusions after reset, sources and drains). <code>background</code> is the epi doping.</li>
+<li><strong>Gates</strong>: <code>[[device.gate]]</code> on the front surface with their <code>oxide</code>, <code>off</code> and <code>on</code>
+voltages (transfer gates).</li>
+<li><strong>Potential</strong>: holes stay at the grounded p regions’ level, electrons at their contact’s
+voltage or their well’s fill level; damped Newton on finite volumes.</li>
+<li><strong>Collection</strong>: by reciprocity, the probability that an electron generated at a point ends
+in each photodiode solves the adjoint of the electron continuity equation with
+Scharfetter-Gummel fluxes: carriers drift down the potential into the wells and diffuse,
+recombine (SRH, doping-dependent <code>lifetime</code>, <code>surface_recombination</code> on the surfaces and
+walls) and are lost to n+ regions. QE and electrical crosstalk follow, and the mean
+collection time (first-passage time) per colour and wavelength.</li>
+<li><strong>Wells</strong>: the pinning voltage (the empty well’s potential), the full well (electrons held
+when the fill level reaches the lowest barrier to another sink, found as the best path
+through the potential), the storage capacitance and the barrier’s place. With each pixel’s
+gates on, the lowest point on the way out shows a transfer barrier (lag) before running it.</li>
+<li><strong>Charge transfer</strong> (<code>transfer = { pixel = "Gr", on_time = 20, settle = 5 }</code>, or <code>ics pixel  --transfer Gr</code>): a full well, the gates on and off again, Poisson and the continuity
+equation in time; electrons left in the well are the lag.</li>
+</ul>
+<pre><code class="language-text">$ ics pixel pixels/bsi_fdti_2um.toml --cra 15
+device model (48000 nodes): drift-diffusion collection, photodiode wells
+       Vpin (V)   full well  level (V)    C (fF) t_coll (ps)  lowest barrier (empty well)
+  R       1.153      3795 e     -0.176     0.458         4.0  -0.144 V to an n+ contact
+  ...
+  transfer of Gr (3794 e): 90 % in 0.85 ns, 99 % in -, 71.8 e left in the photodiode (1.892 %)
+</code></pre>
+<p><strong>Into the circuit simulation.</strong> <code>ics pixel &lt;stack&gt; --project &lt;project&gt; --apply</code> (or <strong>Apply to
+technology</strong> in the window) writes the photodiodes’ mean pinning voltage and storage
+capacitance into the technology’s photodiode (<code>pinning</code>, <code>cap_area</code> per area of its photodiode
+layer), which the pinned photodiode of <code>ics extract --pixel --characterize</code> and the Pixel
+Circuit window use. On <code>bayer_fdti</code> with its 2.8 V supply (<code>--vdd 2.8</code>) the circuit model then
+gives a full well of 8238 e-, against 8057 e- from the device model.</p>
+<p>The GUI shows the wells, the transfer and maps (potential, doping, collection probability and
+time, generation at 450 / 530 / 620 / 850 nm) under the QE; <strong>FDTI device</strong> loads the example.</p>
+<p><img loading="lazy" decoding="async" src="screenshots/tool_pixel_device.png" alt="Pixel Optics with the device model" /></p>
+<p>The model is first order: no velocity saturation or field-dependent mobility, holes in
+equilibrium, Boltzmann statistics, no interface charge or STI, gates over the front surface
+voxels only, contacts as ideal n+ conductors (a floating diffusion does not fall as it fills).
+The grid (<code>grid</code>, default the <code>[silicon]</code> grid) should resolve the transfer gate: a gate of a few
+voxels shows barriers that a finer grid lowers.</p>
+<h2 id="microlens-shape"><a class="header" href="#microlens-shape">Microlens shape</a></h2>
+<p>The default lens is a spherical cap of height h over a base of radius a (default p/√2, through
+the pixel’s corners), with sphere radius R = (a² + h²) / 2h. Reflowed and etched lenses are
+usually squarer than a circle in plan and not spherical in section; for those,
+<code>shape = "superellipse"</code> takes a superellipse footprint with a power-law sag:</p>
+<pre><code>ρ(x, y) = (|x/Rx|^n + |y/Ry|^n)^(1/n)
+z(x, y) = h · max(0, 1 − ρ^α)
+</code></pre>
+<p>with x, y from the lens centre. <code>n</code> (≥ 1, default 2) sets the plan: 2 is an ellipse, 4 a
+rounded square, large n a rectangle. <code>alpha</code> (&gt; 0, default 2) sets the section: 2 is a
+paraboloid (close to a shallow sphere), 1 a cone, above 2 a flatter top with steeper sides; the
+sides meet the base at a slope h·α/R, not vertically. <code>radius</code> is Rx and <code>radius_y</code> Ry (default
+Rx); the default Rx = 2^(1/n)·p/2 puts the footprint through the pixel’s corners, gapless. Every
+lens is cut at its pixel’s edges; for identical lenses on the pixel grid this is the same as
+the taller of overlapping lenses, so a lens wider than the pixel meets its neighbours in a
+valley. The CLI prints the lens and its fill factor (the pixel’s area under a lens).</p>
+<p>The ray model finds a ray’s hit on the surface by stepping down from the lenses’ top (256 steps)
+and bisecting, and refracts it about the normal from the analytic gradient. RCWA staircases the
+same height in its 8 slices. On <code>pixels/bsi_1p4um.toml</code> (green, 540 nm, QE):</p>
+<div class="table-wrapper"><table><thead><tr><th>Lens</th><th>ray, 0°</th><th>RCWA, 0°</th><th>ray, 25°</th><th>RCWA, 25°</th></tr></thead><tbody>
+<tr><td>sphere</td><td>0.750</td><td>0.665</td><td>0.634</td><td>0.543</td></tr>
+<tr><td>n = 2, α = 2</td><td>0.750</td><td>0.671</td><td>0.679</td><td>0.554</td></tr>
+<tr><td>n = 4, α = 2</td><td>0.748</td><td>0.694</td><td>0.646</td><td>0.558</td></tr>
+<tr><td>n = 4, α = 1.5</td><td>0.749</td><td>0.674</td><td>0.645</td><td>0.562</td></tr>
+<tr><td>n = 4, α = 3</td><td>0.745</td><td>0.710</td><td>0.630</td><td>0.544</td></tr>
+</tbody></table>
+</div>
+<p>At normal incidence the ray model hardly sees the shape (every lens focuses clear of the grid),
+while RCWA reads up to 0.045 more for the squarer, flatter lenses, which leave no flat corners to
+scatter from. Fit <code>lens_shape</code> against measured QE with <code>--method rcwa</code>.</p>
+<h2 id="the-ray-model"><a class="header" href="#the-ray-model">The ray model</a></h2>
+<p>Rays start uniformly over one 2 × 2 Bayer cell of an infinite array, as a plane wave at the
+chief ray angle. Each ray</p>
+<ol>
+<li>refracts at its pixel’s microlens (a spherical cap or a superellipsoid; between lenses it
+falls onto the lens base),</li>
+<li>passes the thick layers top to bottom, refracting at each interface and losing the
+Fresnel reflection; in the colour filter it is absorbed according to the filter it is in
+at each depth, so light crossing into a neighbour’s filter is filtered by that filter;
+metal grid lines stop it,</li>
+<li>enters silicon with the transmission of the anti-reflection films at its angle (coherent
+thin-film optics, s and p averaged),</li>
+<li>is absorbed along its path in silicon. Carriers generated between the photodiode’s top
+and bottom depth count for the pixel above the point of generation.</li>
+</ol>
+<p>QE is carriers collected per photon incident on the pixel. Crosstalk is the fraction of the
+light entering through a pixel’s microlens that another pixel collects. The budget splits the
+light into reflected, absorbed in the colour filter, metal, other layers, silicon above the
+photodiode, collected, and silicon below it (or transmitted).</p>
+<p>Limits of the ray model: geometric optics, so no diffraction (use RCWA for small pitches),
+no reflections back up from the grid or the silicon’s surface, no interference inside the thick
+layers. With a <code>[silicon]</code> section the rays in the silicon follow the walls and surfaces as
+described above.</p>
+<h2 id="stack-file"><a class="header" href="#stack-file">Stack file</a></h2>
+<pre><code class="language-toml">name = "BSI 1.4 um"
+pitch = 1.4                    # µm
+
+[microlens]
+height = 0.55                  # cap height
+# radius = 0.99                # base radius; default half the pixel diagonal (gapless)
+# material = "resin"
+# shape = "superellipse"       # instead of a spherical cap; see "Microlens shape"
+# n = 4                        # footprint exponent (2 ellipse, large = rectangle)
+# alpha = 2                    # sag exponent, z = h (1 - rho^alpha) (2 paraboloid, &gt; 2 flatter)
+# radius_y = 0.83              # Ry; default radius (Rx)
+
+[[layers]]                     # thick layers below the lens, top to bottom
+name = "colour filter"
+kind = "color_filter"          # takes each pixel's filter
+thickness = 0.6
+
+[[layers]]
+name = "metal grid"
+material = "sio2"
+thickness = 0.25
+grid = { material = "w", width = 0.1 }   # lines centred on the pixel boundaries
+
+[[arc]]                        # thin films on the silicon, top to bottom
+material = "ta2o5"
+thickness = 0.055
+
+[photodiode]
+top = 0.05                     # collection depth below the surface (µm)
+bottom = 3.0
+
+[color_filters]                # optional: own filter materials
+# red = "my_red"
+
+[materials.my_red]             # optional: own materials
+# n = 1.6, k = 0.0, or a table of [wavelength µm, n, k] rows:
+# table = [[0.40, 1.62, 0.30], [0.60, 1.60, 0.002], [0.80, 1.59, 0.0]]
+</code></pre>
+<p><code>ambient</code> sets the medium above the lens (default <code>air</code>).</p>
+<h2 id="materials"><a class="header" href="#materials">Materials</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Name</th><th>Data</th></tr></thead><tbody>
+<tr><td><code>si</code></td><td>crystalline silicon at 300 K, M. A. Green (2008)</td></tr>
+<tr><td><code>sio2</code></td><td>fused silica, I. H. Malitson (1965)</td></tr>
+<tr><td><code>si3n4</code></td><td>K. Luke et al. (2015)</td></tr>
+<tr><td><code>hfo2</code></td><td>M. F. Al-Kuhaili (2004)</td></tr>
+<tr><td><code>ta2o5</code></td><td>L. Gao et al. (2012)</td></tr>
+<tr><td><code>w</code>, <code>al</code></td><td>A. D. Rakić et al. (1998)</td></tr>
+<tr><td><code>resin</code></td><td>generic microlens resin, n = 1.55 + 0.005/λ²</td></tr>
+<tr><td><code>cf_red</code>, <code>cf_green</code>, <code>cf_blue</code></td><td>generic pigment filters (passbands with a few % leakage, transparent in the near infrared)</td></tr>
+<tr><td><code>air</code></td><td>1</td></tr>
+</tbody></table>
+</div>
+<p>Tabulated data come from the refractiveindex.info database (public domain), 0.30 - 1.20 µm.
+The colour filters are generic shapes, not a vendor’s dyes: use measured <code>n, k</code> of your filter
+materials for real designs.</p>
+<h2 id="calibration-against-measured-qe"><a class="header" href="#calibration-against-measured-qe">Calibration against measured QE</a></h2>
+<p>A measured QE table compares with the model and calibrates it. The table is CSV: a wavelength
+column (<code>wavelength</code>, <code>nm</code> or <code>lambda</code>; nm, or µm when all values are below 10) and any of <code>R</code>,
+<code>Gr</code>, <code>Gb</code>, <code>B</code> (or <code>G</code> for both greens), as fractions or percent; <code>#</code> starts a comment.</p>
+<ul>
+<li>CLI: <code>ics pixel &lt;stack&gt; --measured qe.csv</code> prints the RMS difference per colour;
+<code>--fit cf,cf_thickness</code> fits parameters of the stack to it (<code>--fit-evals</code>, default 200
+model runs) and reports the rest (QE table, photocurrent, device model, <code>--json</code> under
+<code>calibration</code>) for the fitted stack. <code>--write-stack fitted.toml</code> writes the stack file with
+the fitted values (comments and layout kept), <code>--compare-csv cmp.csv</code> the measured QE and the
+model before and after per wavelength, for plotting.</li>
+<li>GUI: <strong>Measured QE…</strong> under the plot shows the table as points with its RMS difference;
+<strong>Fit</strong> fits the listed parameters on a worker thread and plots the fitted stack; <strong>Write into
+the stack</strong> puts the fitted values into the stack text.</li>
+</ul>
+<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Changes</th><th>Range</th></tr></thead><tbody>
+<tr><td><code>cf_red</code>, <code>cf_green</code>, <code>cf_blue</code> (<code>cf</code> = all three)</td><td>a filter’s pigment density: its absorption k (<code>[color_filters] density</code>)</td><td>× 0.2 - 5</td></tr>
+<tr><td><code>cf_density</code></td><td>the three densities by one factor</td><td>× 0.2 - 5</td></tr>
+<tr><td><code>cf_thickness</code></td><td>the colour filter layers’ thickness</td><td>× 0.5 - 1.5</td></tr>
+<tr><td><code>arc</code></td><td>the anti-reflection films’ thickness</td><td>× 0.5 - 1.5</td></tr>
+<tr><td><code>si_thickness</code></td><td>a thinned silicon’s thickness (and a full-depth trench with it)</td><td>× 0.7 - 1.3</td></tr>
+<tr><td><code>lens</code></td><td>the microlens height</td><td>× 0.5 - 1.5</td></tr>
+<tr><td><code>lens_n</code>, <code>lens_alpha</code> (<code>lens_shape</code> = both)</td><td>a superellipse microlens’s exponents n and α, at its fitted size (the written stack gets <code>radius</code> too)</td><td>× 0.5 - 4 (n at least 1), × 0.33 - 3</td></tr>
+<tr><td><code>qe_scale</code></td><td>not the stack: a factor on the model’s QE against the measurement, for an error of its absolute calibration</td><td>× 0.7 - 1.3</td></tr>
+</tbody></table>
+</div>
+<p>With <code>--method rcwa</code> the fit runs in two stages: the ray model fits first (fast), then RCWA
+refines from there with a third of the runs on at most 15 of the measured wavelengths, and
+the result is judged on all of them. Use it for pixels near the wavelength in size, where the
+ray model reads 0.05 - 0.15 high (see above): fitted with rays alone, the stack’s parameters
+(and a <code>qe_scale</code>) bend to hide that bias. A parameter that ends at its bound is reported as a
+warning: the stack probably lacks something the measurement shows.</p>
+<p>The fit is Nelder-Mead on the factors’ logarithms, with the RMS difference over all measured
+colours and wavelengths as its objective, run with the chosen solver (rays by default: RCWA fits
+are slow). The carrier and device models are solved once, unless <code>si_thickness</code> is fitted.
+A filter’s absorption goes with density × thickness, so fitting both mostly fixes their
+product. <code>pixels/bsi_1p4um_synthetic_qe.csv</code> is a synthetic table (not a measurement: the 1.4 µm
+stack with other filter densities and a thinner filter layer, plus a small ripple); fitting
+<code>cf,cf_thickness</code> brings the RMS difference from 0.031 to 0.0035, the ripple’s size, in 78 runs
+and recovers the density × thickness products within 0.01.</p>
+<h3 id="with-your-measurement"><a class="header" href="#with-your-measurement">With your measurement</a></h3>
+<p><code>pixels/measured_qe_template.csv</code> is the table’s template. A calibration then goes:</p>
+<ol>
+<li>Match the conditions: the stack as built (thicknesses from the process, the CF materials’
+n, k if you have them, <code>[materials.name]</code>), <code>--cra</code> as measured, the IR-cut filter as in the
+measurement (the stack has none; <code>--ir-cut</code> only affects the photocurrent).</li>
+<li>Look first: <code>ics pixel stack.toml --measured qe.csv --compare-csv cmp.csv</code>. A gap of the same
+ratio at every wavelength is the measurement’s scale (or the fill of the light); a shifted or
+wider passband is the filters; ripples are the films; red / NIR too low or high is the silicon.</li>
+<li>Fit what the look suggests, few at a time: <code>--fit qe_scale,cf</code> with rays, then add
+<code>cf_thickness</code>, <code>arc</code>, <code>si_thickness</code> as the curves need, and finish with <code>--method rcwa</code>.
+Watch the warnings (parameters at their bounds) and the per-colour RMS.</li>
+<li>Keep it: <code>--write-stack calibrated.toml</code>, then use the calibrated stack for the photocurrent
+(<code>--lux</code>, <code>--set</code>) and, with a device model, <code>--apply</code> into the technology.</li>
+</ol>
+<h2 id="photocurrent"><a class="header" href="#photocurrent">Photocurrent</a></h2>
+<p>The illuminant is a blackbody at the colour temperature, scaled to the illuminance at the
+pixel with the CIE 1924 photopic curve; light above the IR-cut edge (default 650 nm, 0 for
+none) is removed. The photocurrent of a pixel is q ∫ QE(λ) E(λ) λ / (hc) dλ times its area.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="tools.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="process.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="tools.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="process.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

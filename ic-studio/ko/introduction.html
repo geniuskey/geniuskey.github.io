@@ -1,0 +1,383 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>IC Studio: 풀커스텀 IC 설계 소프트웨어</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="회로도 입력, SPICE 시뮬레이션, 레이아웃, 자동 배치 배선, DRC, LVS, 기생 성분 추출을 하나의 네이티브 앱에서 다루는 IC 설계 환경.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="IC Studio: 풀커스텀 IC 설계 소프트웨어">
+        <meta property="og:description" content="회로도 입력, SPICE 시뮬레이션, 레이아웃, 자동 배치 배선, DRC, LVS, 기생 성분 추출을 하나의 네이티브 앱에서 다루는 IC 설계 환경.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/">
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "IC Studio", "description": "회로도 입력, SPICE 시뮬레이션, 레이아웃, 자동 배치 배선, DRC, LVS, 기생 성분 추출을 하나의 네이티브 앱에서 다루는 IC 설계 환경.", "url": "https://pages.euiyun.com/ic-studio/ko/", "image": "https://pages.euiyun.com/ic-studio/images/og-image.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "Electronic design automation (EDA)", "operatingSystem": "Windows, macOS, Linux", "downloadUrl": "https://github.com/geniuskey/ic-studio-releases/releases", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <div class="ics-hero">
+<span class="ics-eyebrow">풀 커스텀 IC 설계</span>
+<h1 id="회로도부터-사인오프까지하나의-네이티브-앱에서" class="ics-title"><a class="header" href="#회로도부터-사인오프까지하나의-네이티브-앱에서">회로도부터 사인오프까지,<br>하나의 네이티브 앱에서.</a></h1>
+<p class="ics-lede">IC Studio는 회로도 입력, SPICE 시뮬레이션, 레이아웃, 자동 배치 배선, DRC, LVS,
+기생 성분 추출을 하나의 설계 데이터베이스 위에서 제공합니다. 회로를 그리고, 레이아웃을
+생성하고, 검증한 뒤 기생 성분을 포함해 다시 시뮬레이션하기까지 창을 벗어나거나 파일을
+하나도 변환할 필요가 없습니다.</p>
+<div class="ics-actions">
+<a class="ics-button primary" href="quick-tour.html">빠른 둘러보기</a>
+<a class="ics-button" href="learn/index.html">반도체 설계가 처음이라면</a>
+<a class="ics-button" href="demos.html">데모 보기</a>
+<a class="ics-button" href="install.html">설치</a>
+<a class="ics-button" href="https://github.com/geniuskey/ic-studio-releases/releases">GitHub</a>
+</div>
+</div>
+<p><img width="1440" height="900" src="../screenshots/demo_pnr_routed.webp" alt="자동 배치 배선: 회로도에서 생성한 28 트랜지스터 전가산기, LVS 통과" /></p>
+<div class="ics-stats">
+<div class="ics-stat"><b>28T</b><span>전가산기를 자동으로 배치 배선, DRC와 LVS 통과</span></div>
+<div class="ics-stat"><b>8,192</b><span>개 인버터(약 25만 개 도형)를 끊김 없이 탐색</span></div>
+<div class="ics-stat"><b>3</b><span>가지 프런트엔드, 하나의 코어: 데스크톱 앱, CLI, AI 에이전트용 MCP</span></div>
+<div class="ics-stat"><b>3 OS</b><span>Windows, Linux, macOS 지원, wgpu로 GPU 렌더링</span></div>
+</div>
+<h2 id="하나의-데이터베이스-전체-설계-루프"><a class="header" href="#하나의-데이터베이스-전체-설계-루프">하나의 데이터베이스, 전체 설계 루프</a></h2>
+<p>대부분의 오픈 소스 플로는 넷리스트와 GDS 파일로 별개의 도구를 이어 붙입니다. IC Studio에서는
+회로도, 시뮬레이터, 레이아웃이 하나의 설계 데이터베이스를 공유하므로 각 단계가 서로의 정보를
+알고 있습니다.</p>
+<div class="ics-flow">
+<span>회로도</span><i>→</i>
+<span>시뮬레이션</span><i>→</i>
+<span>레이아웃 생성</span><i>→</i>
+<span>배선</span><i>→</i>
+<span>DRC · LVS</span><i>→</i>
+<span>기생 성분 추출</span><i>→</i>
+<span class="loop">다시 시뮬레이션 ↺</span>
+</div>
+<p><img loading="lazy" decoding="async" width="800" height="420" src="../images/design-loop.svg" alt="설계 루프: 회로도, 시뮬레이션, 레이아웃 생성, 배선, DRC와 LVS, 기생 성분 추출, 다시 시뮬레이션" /></p>
+<ul>
+<li>레이아웃은 <strong>회로도에서 생성</strong>되고 <strong>자동으로 배선</strong>됩니다.</li>
+<li>레이아웃은 <strong>회로도와 대조 검사</strong>(LVS)되며, 차이 항목을 클릭해 바로 찾아갈 수 있습니다.</li>
+<li><strong>레이아웃에서 추출한 기생 성분</strong>이 곧바로 시뮬레이션에 반영됩니다.</li>
+</ul>
+<h2 id="주요-기능"><a class="header" href="#주요-기능">주요 기능</a></h2>
+<div class="ics-grid">
+<div class="ics-card">
+<span class="ics-icon">SCH</span>
+<h3 id="회로도와-시뮬레이션"><a class="header" href="#회로도와-시뮬레이션">회로도와 시뮬레이션</a></h3>
+<p>실시간 연결성, 동작점 주석 표시, ngspice와 결과를 맞춘 내장 시뮬레이터(필요하면
+ngspice를 자동 선택)로 DC / AC / 과도 / 잡음 해석, Bode 플롯과 자동 측정을 제공합니다.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">P&amp;R</span>
+<h3 id="자동-배치-배선"><a class="header" href="#자동-배치-배선">자동 배치 배선</a></h3>
+<p>트랜지스터를 확산 공유, common-centroid 매칭, 더미를 적용한 PCell로 배치하고,
+rip-up-and-reroute 미로 라우터가 모든 넷을 DRC 위반 없이 배선합니다.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">LAY</span>
+<h3 id="계층형-레이아웃"><a class="header" href="#계층형-레이아웃">계층형 레이아웃</a></h3>
+<p>인스턴스와 어레이, 대형 설계를 위한 LOD 렌더링, 임의 각도에서도 정확한 레이어 불리언
+연산, 비아, PCell, GDSII, OASIS, LEF, DEF 입출력을 지원합니다.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">DRC</span>
+<h3 id="검증"><a class="header" href="#검증">검증</a></h3>
+<p>증분 실시간 검사를 지원하는 룰 덱 기반 DRC, 트랜지스터·저항·커패시터 추출과 LVS,
+IR 드롭과 일렉트로마이그레이션, KLayout·Calibre·netgen을 통한 사인오프 실행을 제공합니다.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">ADE</span>
+<h3 id="분석-도구"><a class="header" href="#분석-도구">분석 도구</a></h3>
+<p>파형 계산기, 코너 및 파라메트릭 스윕, 공정 편차와 Pelgrom 미스매치를 반영한 몬테카를로,
+스펙·수율·데이터시트, 실행 간 결과 비교를 제공합니다.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">GEN</span>
+<h3 id="레이아웃-생성기"><a class="header" href="#레이아웃-생성기">레이아웃 생성기</a></h3>
+<p>가드 링, 비아 어레이, common-centroid 매칭 배치, 밀도 필, 모델 기반 OPC에 더해
+시각적 DRC 룰 디자이너와 Virtuoso 호환 SKILL을 제공합니다.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">PDK</span>
+<h3 id="실제-pdk"><a class="header" href="#실제-pdk">실제 PDK</a></h3>
+<p>범용 180 nm 테크놀로지로 시작해 SKY130이나 IHP SG13G2로 전환할 수 있습니다. 레이어,
+소자 인식, 모델, 코너를 PDK 파일 하나로 설정합니다.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">AI</span>
+<h3 id="스크립트와-ai-에이전트-지원"><a class="header" href="#스크립트와-ai-에이전트-지원">스크립트와 AI 에이전트 지원</a></h3>
+<p>모든 동작은 명령입니다. <code>ics</code> CLI는 CI에서 실행되고, MCP 서버를 통해 AI
+에이전트가 여러분이 보고 있는 창에서 직접 설계합니다.</p>
+</div>
+</div>
+<h2 id="1분-만에-실행해-보기"><a class="header" href="#1분-만에-실행해-보기">1분 만에 실행해 보기</a></h2>
+<p><a href="install.html#%EB%A6%B4%EB%A6%AC%EC%8A%A4-%EC%84%A4%EC%B9%98">릴리스를 설치</a>한 뒤 다음을 실행합니다.</p>
+<pre><code class="language-sh">ic-studio --demo --cell full_adder --workspace layout
+</code></pre>
+<p>데모 프로젝트가 자동으로
+배치 배선된 전가산기를 연 상태로 시작합니다. <a href="demos.html">데모 갤러리</a>에서 모든 예제를 살펴볼 수
+있으며, IC Studio를 실시간으로 시연하기 위한 스크립트도 준비되어 있습니다.</p>
+<h2 id="구성"><a class="header" href="#구성">구성</a></h2>
+<p>두 프로그램이 함께 설치됩니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>프로그램</th><th>용도</th></tr></thead><tbody>
+<tr><td><code>ic-studio</code></td><td>데스크톱 애플리케이션</td></tr>
+<tr><td><code>ics</code></td><td>스크립트와 CI용 명령줄 인터페이스</td></tr>
+<tr><td><code>ics mcp</code></td><td>같은 <code>ics</code> 프로그램을 AI 에이전트용 Model Context Protocol 서버로 실행</td></tr>
+</tbody></table>
+</div>
+<p>세 프런트엔드는 모두 같은 코어 라이브러리를 사용합니다. 따라서 앱에서 편집한 프로젝트를
+명령줄에서 시뮬레이션·검사·내보내기 하거나 에이전트로 조작할 수 있습니다.</p>
+<h2 id="주요-개념"><a class="header" href="#주요-개념">주요 개념</a></h2>
+<ul>
+<li><strong>프로젝트</strong>: <code>ic-studio.json</code>, 테크놀로지(<code>tech.json</code>), 라이브러리별 폴더를 담은 폴더입니다.
+모든 내용이 사람이 읽을 수 있는 JSON이라 git에서 diff가 잘 됩니다.</li>
+<li><strong>라이브러리</strong>: 이름이 붙은 셀 묶음입니다(데모 프로젝트에는 <code>work</code>와 <code>pcells</code>가 있습니다).</li>
+<li><strong>셀</strong>: 최대 세 개의 뷰를 갖는 설계 단위입니다. <strong>schematic</strong>(회로도), <strong>simulation</strong>(회로도에
+설정된 해석), <strong>layout</strong>(레이아웃) 뷰가 있습니다.</li>
+<li><strong>워크스페이스</strong>: 앱에는 Home, Schematic, Simulation, Layout의 네 워크스페이스가 있습니다.
+열린 셀은 모든 워크스페이스가 공유하는 탭으로 표시되며, 워크스페이스를 전환하면 같은 셀을
+다른 뷰로 보여 줍니다.</li>
+<li><strong>테크놀로지(PDK)</strong>: 레이어, GDS 번호, 표시 스타일, 디자인 룰, 전기적 계수입니다. 새 프로젝트는
+범용 180 nm급 테크놀로지로 시작합니다.</li>
+</ul>
+<h2 id="이-가이드-읽는-법"><a class="header" href="#이-가이드-읽는-법">이 가이드 읽는 법</a></h2>
+<ul>
+<li>반도체 설계가 처음인 경우: <a href="learn/index.html">IC 설계 배우기</a> 과정이 회로, 트랜지스터,
+논리 게이트, 레이아웃, 증폭기를 애니메이션 그림과 세 개의 실습으로 처음부터 설명합니다.</li>
+<li>처음 사용하는 경우: <a href="install.html">설치</a> 후 <a href="quick-tour.html">빠른 둘러보기</a>, 또는 앱에서
+<strong>Help &gt; Interactive Tutorial</strong>.</li>
+<li>IC Studio를 다른 사람에게 시연하는 경우: <a href="demos.html">데모 갤러리</a>.</li>
+<li>회로 설계: <a href="schematic.html">회로도</a>와 <a href="simulation.html">시뮬레이션</a>.</li>
+<li>레이아웃 작성과 검사: <a href="layout.html">레이아웃</a>, <a href="verification.html">검증</a>,
+<a href="schematic-driven-layout.html">회로도 기반 레이아웃</a>.</li>
+<li>측정, 코너, 몬테카를로, 레이아웃 생성기: <a href="tools.html">도구</a>.</li>
+<li>실제 PDK 사용: <a href="technology.html">테크놀로지</a>.</li>
+<li>자동화: <a href="cli.html">명령줄</a>과 <a href="mcp.html">MCP 서버</a>.</li>
+</ul>
+<p>단축키는 Windows와 Linux 기준(<code>Ctrl</code>)으로 표기합니다. macOS에서는 <code>Cmd</code>를 사용합니다.
+앱에서 <code>F1</code>을 누르면 전체 단축키 목록이 표시되며, <a href="shortcuts.html">단축키</a> 페이지에서도 볼 수 있습니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+                            <a rel="next prefetch" href="learn/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+                    <a rel="next prefetch" href="learn/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

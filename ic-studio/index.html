@@ -1,0 +1,385 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>IC Studio: Full-Custom IC Design Software</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Full-custom IC design in one native app: schematic capture, SPICE simulation, layout, auto place and route, DRC, LVS and parasitic extraction.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="IC Studio: Full-Custom IC Design Software">
+        <meta property="og:description" content="Full-custom IC design in one native app: schematic capture, SPICE simulation, layout, auto place and route, DRC, LVS and parasitic extraction.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/">
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "IC Studio", "description": "Full-custom IC design in one native app: schematic capture, SPICE simulation, layout, auto place and route, DRC, LVS and parasitic extraction.", "url": "https://pages.euiyun.com/ic-studio/", "image": "https://pages.euiyun.com/ic-studio/images/og-image.jpg", "applicationCategory": "DesignApplication", "applicationSubCategory": "Electronic design automation (EDA)", "operatingSystem": "Windows, macOS, Linux", "downloadUrl": "https://github.com/geniuskey/ic-studio-releases/releases", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <div class="ics-hero">
+<span class="ics-eyebrow">Full-custom IC design</span>
+<h1 id="from-schematic-to-sign-offin-one-native-app" class="ics-title"><a class="header" href="#from-schematic-to-sign-offin-one-native-app">From schematic to sign-off,<br>in one native app.</a></h1>
+<p class="ics-lede">IC Studio puts schematic capture, SPICE simulation, layout, automatic place and route,
+DRC, LVS and parasitic extraction on one design database. Draw a circuit, generate its
+layout, verify it and simulate it again with the parasitics, without leaving the window
+or converting a single file.</p>
+<div class="ics-actions">
+<a class="ics-button primary" href="quick-tour.html">Take the quick tour</a>
+<a class="ics-button" href="learn/index.html">New to chip design? Start here</a>
+<a class="ics-button" href="demos.html">See the demos</a>
+<a class="ics-button" href="install.html">Install</a>
+<a class="ics-button" href="https://github.com/geniuskey/ic-studio-releases/releases">GitHub</a>
+</div>
+</div>
+<p><img width="1440" height="900" src="screenshots/demo_pnr_routed.webp" alt="Auto place and route: a 28-transistor full adder generated from its schematic, LVS clean" /></p>
+<div class="ics-stats">
+<div class="ics-stat"><b>28T</b><span>full adder placed and routed automatically, DRC and LVS clean</span></div>
+<div class="ics-stat"><b>8,192</b><span>inverters (about 250k shapes) browsed interactively</span></div>
+<div class="ics-stat"><b>3</b><span>front ends on one core: desktop app, CLI, MCP for AI agents</span></div>
+<div class="ics-stat"><b>3 OS</b><span>Windows, Linux and macOS, GPU rendered with wgpu</span></div>
+</div>
+<h2 id="one-database-the-whole-loop"><a class="header" href="#one-database-the-whole-loop">One database, the whole loop</a></h2>
+<p>Most open-source flows chain separate tools through netlists and GDS files. In IC Studio
+the schematic, the simulator and the layout share one design database, so every step
+knows about the others:</p>
+<div class="ics-flow">
+<span>Schematic</span><i>→</i>
+<span>Simulate</span><i>→</i>
+<span>Generate layout</span><i>→</i>
+<span>Route</span><i>→</i>
+<span>DRC · LVS</span><i>→</i>
+<span>Extract parasitics</span><i>→</i>
+<span class="loop">Simulate again ↺</span>
+</div>
+<p><img loading="lazy" decoding="async" width="800" height="420" src="images/design-loop.svg" alt="The design loop: schematic, simulate, generate layout, route, DRC and LVS, extract parasitics, simulate again" /></p>
+<ul>
+<li>Layouts are <strong>generated from schematics</strong> and <strong>routed automatically</strong>.</li>
+<li>Layouts are <strong>checked against schematics</strong> (LVS) with clickable differences.</li>
+<li><strong>Parasitics extracted from the layout</strong> flow straight back into simulation.</li>
+</ul>
+<h2 id="what-you-get"><a class="header" href="#what-you-get">What you get</a></h2>
+<div class="ics-grid">
+<div class="ics-card">
+<span class="ics-icon">SCH</span>
+<h3 id="schematic-and-simulation"><a class="header" href="#schematic-and-simulation">Schematic and simulation</a></h3>
+<p>Live connectivity, operating-point annotation, DC / AC / transient / noise analyses
+on a built-in simulator correlated against ngspice (or ngspice itself, picked
+automatically when needed), Bode plots and automatic measurements.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">P&amp;R</span>
+<h3 id="automatic-place-and-route"><a class="header" href="#automatic-place-and-route">Automatic place and route</a></h3>
+<p>Transistors placed as PCells with shared diffusion, common-centroid matching and
+dummies; a rip-up-and-reroute maze router wires every net DRC-clean.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">LAY</span>
+<h3 id="hierarchical-layout"><a class="header" href="#hierarchical-layout">Hierarchical layout</a></h3>
+<p>Instances and arrays, level-of-detail rendering for large designs, exact any-angle
+Boolean layer operations, vias, PCells, GDSII, OASIS, LEF and DEF in and out.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">DRC</span>
+<h3 id="verification"><a class="header" href="#verification">Verification</a></h3>
+<p>Rule-deck DRC with incremental live checking, extraction and LVS of transistors,
+resistors and capacitors, IR drop and electromigration, and sign-off runs through
+KLayout, Calibre or netgen.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">ADE</span>
+<h3 id="analysis-tools"><a class="header" href="#analysis-tools">Analysis tools</a></h3>
+<p>A waveform calculator, corner and parametric sweeps, Monte Carlo with process
+variation and Pelgrom mismatch, specs, yield and datasheets, and run-to-run comparison.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">GEN</span>
+<h3 id="layout-generators"><a class="header" href="#layout-generators">Layout generators</a></h3>
+<p>Guard rings, via arrays, common-centroid matched placement, density fill and
+model-based OPC, plus a visual DRC rule designer and Virtuoso-compatible SKILL.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">PDK</span>
+<h3 id="real-pdks"><a class="header" href="#real-pdks">Real PDKs</a></h3>
+<p>Start on the generic 180 nm technology, then switch to SKY130 or IHP SG13G2: layers,
+device recognition, models and corners from one PDK file.</p>
+</div>
+<div class="ics-card">
+<span class="ics-icon">AI</span>
+<h3 id="scriptable-and-agent-ready"><a class="header" href="#scriptable-and-agent-ready">Scriptable and agent-ready</a></h3>
+<p>Every action is a command. The <code>ics</code> CLI runs in CI, and the MCP server
+lets an AI agent design in the window you are watching.</p>
+</div>
+</div>
+<h2 id="try-it-in-one-minute"><a class="header" href="#try-it-in-one-minute">Try it in one minute</a></h2>
+<p><a href="install.html#install-a-release">Install a release</a>, then run</p>
+<pre><code class="language-sh">ic-studio --demo --cell full_adder --workspace layout
+</code></pre>
+<p>The demo project opens on an automatically placed and routed full adder. The
+<a href="demos.html">demo gallery</a> walks through every example and has ready-made scripts for
+presenting IC Studio live.</p>
+<h2 id="what-is-in-the-box"><a class="header" href="#what-is-in-the-box">What is in the box</a></h2>
+<p>Two programs, installed together:</p>
+<div class="table-wrapper"><table><thead><tr><th>Program</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>ic-studio</code></td><td>The desktop application</td></tr>
+<tr><td><code>ics</code></td><td>Command-line interface for scripting and CI</td></tr>
+<tr><td><code>ics mcp</code></td><td>The same <code>ics</code> program run as a Model Context Protocol server for AI agents</td></tr>
+</tbody></table>
+</div>
+<p>All three front ends use the same core library, so a project edited in the app can be
+simulated, checked or exported from the command line, or driven by an agent.</p>
+<h2 id="main-concepts"><a class="header" href="#main-concepts">Main concepts</a></h2>
+<ul>
+<li><strong>Project</strong>: a folder holding <code>ic-studio.json</code>, the technology (<code>tech.json</code>) and one
+folder per library. Everything is human-readable JSON that diffs well in git.</li>
+<li><strong>Library</strong>: a named group of cells (the demo project has <code>work</code> and <code>pcells</code>).</li>
+<li><strong>Cell</strong>: a design unit with up to three views: <strong>schematic</strong>, <strong>simulation</strong> (the
+analyses set up for the schematic) and <strong>layout</strong>.</li>
+<li><strong>Workspace</strong>: the app has four workspaces, Home, Schematic, Simulation and Layout.
+The open cells appear as tabs shared by all workspaces; switching workspace shows the
+same cell in a different view.</li>
+<li><strong>Technology (PDK)</strong>: layers, GDS numbers, display styles, design rules and electrical
+coefficients. New projects start with a generic 180 nm-class technology.</li>
+</ul>
+<h2 id="how-to-read-this-guide"><a class="header" href="#how-to-read-this-guide">How to read this guide</a></h2>
+<ul>
+<li>New to chip design: the <a href="learn/index.html">Learn IC design</a> course explains circuits,
+transistors, logic gates, layout and amplifiers from scratch, with animated figures and
+three hands-on tutorials.</li>
+<li>New users: <a href="install.html">Installation</a>, then the <a href="quick-tour.html">Quick tour</a>, or
+<strong>Help &gt; Interactive Tutorial</strong> in the app.</li>
+<li>Showing IC Studio to others: the <a href="demos.html">Demo gallery</a>.</li>
+<li>Designing a circuit: <a href="schematic.html">Schematic</a> and <a href="simulation.html">Simulation</a>.</li>
+<li>Drawing and checking layout: <a href="layout.html">Layout</a>, <a href="verification.html">Verification</a> and
+<a href="schematic-driven-layout.html">Schematic-driven layout</a>.</li>
+<li>Measurements, corners, Monte Carlo and layout generators: <a href="tools.html">Tools</a>.</li>
+<li>Using a real PDK: <a href="technology.html">Technology</a>.</li>
+<li>Automation: <a href="cli.html">Command line</a> and <a href="mcp.html">MCP server</a>.</li>
+</ul>
+<p>Keyboard shortcuts are written for Windows and Linux (<code>Ctrl</code>). On macOS use <code>Cmd</code> instead.
+Press <code>F1</code> in the app for the full shortcut list, or see <a href="shortcuts.html">Keyboard shortcuts</a>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+                            <a rel="next prefetch" href="learn/index.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+                    <a rel="next prefetch" href="learn/index.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

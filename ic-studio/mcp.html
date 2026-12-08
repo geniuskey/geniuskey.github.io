@@ -1,0 +1,388 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>MCP Server for AI Agents - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Connect AI agents to IC Studio over MCP: create projects, edit schematics, run simulations and verify layouts from Claude or other MCP clients.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/mcp.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="MCP Server for AI Agents - IC Studio">
+        <meta property="og:description" content="Connect AI agents to IC Studio over MCP: create projects, edit schematics, run simulations and verify layouts from Claude or other MCP clients.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/mcp.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/mcp.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/mcp.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/mcp.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="mcp-server-for-ai-agents"><a class="header" href="#mcp-server-for-ai-agents">MCP server for AI agents</a></h1>
+<p><code>ics mcp</code> (the <code>mcp</code> command of the <code>ics</code> command line tool) exposes IC Studio to AI agents
+through the Model Context Protocol (stdio). An agent can create and open projects, read
+netlists, simulate, edit layouts, generate and route layout from a schematic, and run DRC,
+extraction and LVS.</p>
+<p><img width="800" height="440" src="images/mcp-agent.svg" alt="An AI agent calls ics mcp tools, which edit and check the project, and reads the results back" /></p>
+<h2 id="setup"><a class="header" href="#setup">Setup</a></h2>
+<p>The <a href="install.html#install-a-release">release installer</a> registers the server with Claude
+Code when <code>claude</code> is on the <code>PATH</code>. In the app, <strong>File &gt; Settings… &gt; AI</strong>
+has <strong>Add to Claude Code</strong>, which does the same, and <strong>Copy MCP config</strong>, which copies the JSON
+below for other clients.</p>
+<p>To register it by hand:</p>
+<pre><code class="language-sh">claude mcp add --scope user ic-studio -- /path/to/ics mcp
+</code></pre>
+<p>For other MCP clients, add a stdio server whose command is the <code>ics</code> binary with the
+argument <code>mcp</code>:</p>
+<pre><code class="language-json">{ "mcpServers": { "ic-studio": { "command": "/path/to/ics", "args": ["mcp"] } } }
+</code></pre>
+<p>From source, build it with <code>cargo build --release -p ics-cli</code> and use
+<code>target/release/ics</code>.</p>
+<p>Then ask, for example: “create a demo project in ./demo and run LVS on cmos_inverter”.</p>
+<h2 id="agent-skill"><a class="header" href="#agent-skill">Agent skill</a></h2>
+<p>The tools tell an agent what it can do; the <code>ic-studio</code> skill in <code>skills/ic-studio</code> tells
+it how to design with them: the schematic → simulation → layout → DRC → LVS → post-layout
+flow, units, how to read LVS / DRC results, the <code>schematic.json</code> format and the <code>ics</code> CLI
+as a fallback. Install it with:</p>
+<pre><code class="language-sh">npx skills add geniuskey/ic-studio-releases
+</code></pre>
+<p>or copy <code>skills/ic-studio</code> into <code>~/.claude/skills/</code>.</p>
+<h2 id="conventions"><a class="header" href="#conventions">Conventions</a></h2>
+<ul>
+<li>Coordinates are in <strong>µm</strong>, y pointing up, snapped to the technology grid.</li>
+<li>A <code>cell</code> argument is a cell name or <code>lib/cell</code>. Layout edit tools create the cell (in
+library <code>work</code>) and its layout view if they do not exist.</li>
+<li>Edits stay in memory until <code>save_project</code>.</li>
+<li>Tools of installed <a href="extensions.html">extensions</a> are listed after the built-in ones as
+<code>&lt;extension id&gt;__&lt;tool&gt;</code> and are called the same way (in live mode they run in the app).</li>
+</ul>
+<h2 id="tools"><a class="header" href="#tools">Tools</a></h2>
+<p>The server has 79 tools:</p>
+<div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>open_project</code>, <code>new_project</code>, <code>save_project</code>, <code>project_info</code></td><td>Project management; <code>project_info</code> lists the technology layers, vias and all cells</td></tr>
+<tr><td><code>get_netlist</code></td><td>Netlist of a cell: SPICE deck, Spectre or CDL (<code>format</code>)</td></tr>
+<tr><td><code>write_schematic</code></td><td>Create or replace a cell’s schematic from a SPICE netlist, arranged and wired (<code>tidy: false</code> keeps rows of labelled pins); its analysis lines set the simulation setup</td></tr>
+<tr><td><code>edit_schematic</code></td><td>Change part of a schematic and keep the rest: <code>set</code> device parameters (nothing moves), <code>add</code> devices as SPICE lines on the netlist’s net names (a line naming an existing device replaces it), <code>remove</code> devices. Pins, cell instances and the other devices’ connections stay (checked). Adding or removing re-arranges and re-wires; <code>tidy: false</code> keeps a hand-made drawing and puts new devices below it on net labels</td></tr>
+<tr><td><code>set_simulation</code></td><td>Change a cell’s analyses (<code>op</code>, <code>dc</code>, <code>ac</code>, <code>tran</code>, <code>noise</code>), backend, temperature, extra lines, parasitics (<code>hierarchical_pex</code>: cell by cell) or corner</td></tr>
+<tr><td><code>simulate</code></td><td>Run the cell’s saved analyses (optional <code>backend</code>: <code>builtin</code>, <code>ngspice</code> or <code>auto</code>; <code>parasitics</code>); returns a compact summary with the warnings of what the built-in engine approximates</td></tr>
+<tr><td><code>measure</code></td><td>Simulate a cell and evaluate waveform-calculator expressions on the results (<code>measures</code>: <code>analysis</code>, <code>expr</code>): a number (<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) or, for a waveform, its extremes with where they are, first and final value and up to 200 <code>points</code> samples over <code>from</code>..<code>to</code>. Several measures share one simulation</td></tr>
+<tr><td><code>run_spice</code></td><td>Simulate a raw SPICE deck</td></tr>
+<tr><td><code>layout_summary</code></td><td>Bounding box, shapes per layer, labels and instances</td></tr>
+<tr><td><code>add_rect</code>, <code>add_path</code>, <code>add_label</code></td><td>Draw shapes; a label on a routing layer names the net under it</td></tr>
+<tr><td><code>place_instance</code>, <code>place_pcell</code></td><td>Place a cell or a <a href="pcells.html">PCell</a>: a built-in <code>kind</code> (<code>nmos</code>, <code>pmos</code> with an optional PDK <code>device</code>, <code>poly_res</code>, <code>mom_cap</code>, <code>ntap</code>, <code>ptap</code>, guard rings) or a PCell Designer <code>master</code> with its parameters by name</td></tr>
+<tr><td><code>pcell_design_create</code>, <code>pcell_design_edit</code></td><td><a href="pcells.html#pcell-designer">PCell Designer</a>: make a parametric cell from a drawn cell (<code>source</code>, <code>suggest</code>) or from nothing (<code>add_shapes</code>, <code>set_params</code>, <code>add_ops</code>), then change it; placed variants follow</td></tr>
+<tr><td><code>pcell_design_check</code></td><td>A designer master’s template, lint, DRC corner check and a preview at given <code>values</code></td></tr>
+<tr><td><code>pcell_design_export_skill</code></td><td>A designer master as a SKILL <code>pcDefinePCell</code> for Virtuoso</td></tr>
+<tr><td><code>delete_items</code></td><td>Delete shapes / instances by id</td></tr>
+<tr><td><code>generate_layout</code></td><td>Schematic-driven placement with matching (no wiring)</td></tr>
+<tr><td><code>flylines</code></td><td>List unrouted connections</td></tr>
+<tr><td><code>route</code></td><td>Route the flylines on the metal layers</td></tr>
+<tr><td><code>check_against_source</code></td><td>Compare a layout with its schematic: missing, extra and changed devices, shorts, opens</td></tr>
+<tr><td><code>abut</code></td><td>Abut MOS PCell instances on their shared source / drain nets</td></tr>
+<tr><td><code>update_from_source</code></td><td>Place new schematic devices, resize changed ones in place, optionally delete extra ones</td></tr>
+<tr><td><code>run_drc</code></td><td>DRC with the technology deck</td></tr>
+<tr><td><code>hv_neighbors</code>, <code>set_net_voltages</code></td><td>High-voltage neighbours: the net voltage table, nets near high-voltage nets, voltage-dependent spacing</td></tr>
+<tr><td><code>fix_drc</code></td><td>Apply verified quick fixes to the cell’s top-level geometry until nothing more can be fixed</td></tr>
+<tr><td><code>compact</code></td><td>Slide top-level items toward each direction until the rules stop them; constraints hold</td></tr>
+<tr><td><code>verify</code></td><td>Run the verification plan: per spec worst value, corner, margin and status, with changes and regressions against the latest saved run</td></tr>
+<tr><td><code>predict_yield</code></td><td>Monte Carlo yield prediction: simulated and predicted yield per condition, per spec Cpk, model Q² and sensitivities; <code>process</code> also draws the measured process variation</td></tr>
+<tr><td><code>correlate_silicon</code></td><td>Compare measured curves (CSV) with the simulation; fit model, instance or design parameters</td></tr>
+<tr><td><code>import_cdl</code></td><td>Import a hierarchical CDL netlist (Virtuoso auCdl) as a cell’s flat schematic</td></tr>
+<tr><td><code>export_skill_schematic</code></td><td>A schematic as a SKILL script that recreates it in Virtuoso (analogLib or mapped PDK symbols)</td></tr>
+<tr><td><code>export_skill_layout</code></td><td>A layout and the cells it places as a SKILL script that recreates them in Virtuoso (PCells as geometry or mapped PDK PCells)</td></tr>
+<tr><td><code>import_virtuoso</code></td><td>Import a Virtuoso library dump (icsDump.il): schematics and layouts with their masters</td></tr>
+<tr><td><code>process_cross_section</code></td><td>Process emulation: material stacks, doped layers (type, depth, peak, sheet resistance) and junction depths along a cut through the layout after a process flow; optional SVG</td></tr>
+<tr><td><code>process_data</code></td><td>WAT / PCM data against the process spec: capability, control alarms, corner coverage, correlated parameters</td></tr>
+<tr><td><code>extract_mismatch</code></td><td>Mismatch from matched pairs: Pelgrom Avt / Abeta per device with standard errors (<code>apply</code> stores them in the technology for Monte Carlo)</td></tr>
+<tr><td><code>extract_corners</code></td><td>Corner models from WAT data: tt / ff / ss / fs / sf model cards, the process variation for Monte Carlo (<code>apply</code> stores it in the technology) and the corner library</td></tr>
+<tr><td><code>optimize</code></td><td>Size device parameters to meet specs (optionally after layout); <code>apply</code> writes the best values</td></tr>
+<tr><td><code>place_like</code></td><td>Layout by example: place a cell like a finished cell with the same circuit topology, optionally route</td></tr>
+<tr><td><code>copy_cell</code></td><td>Copy a cell as a new cell with every view, specs and design notes (and an optional note line)</td></tr>
+<tr><td><code>derive_design</code></td><td>Start a new design from a finished cell in one call: copy with new targets, size the suggested parameters, lay out like the original, fix DRC, run LVS (<code>dry_run</code> shows the plan); see <a href="derive.html">Start from an earlier design</a></td></tr>
+<tr><td><code>diff_layout</code></td><td>XOR a cell’s layout per layer against a git revision (default <code>HEAD</code>) or the saved files</td></tr>
+<tr><td><code>extract</code></td><td>Extracted nets and devices (each with the role found from its connections and any name you gave it), photodiodes and the pixels around them (TG / FD / RST / SF / SEL), plus SPICE</td></tr>
+<tr><td><code>trace_net</code></td><td>A net followed along its wires from a point (a metal line) to every transistor terminal on it, nearest first: length along the wires, layers walked, vias</td></tr>
+<tr><td><code>tag_device</code></td><td>Name a transistor and say what it does (kept on its gate in the layout; with <code>every_placement</code>, in the placed cell it is drawn in, for every placement); extraction, LVS and <code>schematic_from_layout</code> use the name</td></tr>
+<tr><td><code>schematic_from_layout</code></td><td>Schematic drawn from the layout extraction (pixels in the textbook arrangement, other devices in columns), signal nets wired, optionally with a test bench</td></tr>
+<tr><td><code>tidy_schematic</code></td><td>Auto-arrange (columns: supply to ground, PMOS over NMOS, signal flow left to right) and auto-wire a schematic; connectivity is kept, rails and unroutable nets stay labelled</td></tr>
+<tr><td><code>design_report</code></td><td>Design review report of a cell as HTML, PDF or PPTX that replaces a hand-made review deck: findings and actions, drawings, sizing and matched groups, simulation evidence (operating point table, waveform / Bode / noise charts, specs, corners and Monte Carlo, post-layout), floorplan, layer views, pin map, matching check, parasitics, DRC, LVS, sign-off; <code>kind</code>, <code>simulate</code>, <code>corners</code>, <code>post_layout</code>, <code>template</code>, <code>classification</code></td></tr>
+<tr><td><code>run_lvs</code></td><td>Compare layout and schematic (<code>top_level</code> also compares MOS bodies; <code>hierarchical</code> names placed cells that differ on their own; <code>black_box</code> compares bottom-up with matching cells as black boxes)</td></tr>
+<tr><td><code>run_signoff</code></td><td>Run an external KLayout / Calibre / netgen runset of the technology</td></tr>
+<tr><td><code>post_layout_parasitics</code></td><td>Extracted parasitics and the largest net and coupling capacitances; <code>hierarchical</code> extracts cell by cell and lists the black boxes</td></tr>
+<tr><td><code>emir</code></td><td>IR drop and electromigration of a net: worst drop and where, loads, highest current densities, EM violations</td></tr>
+<tr><td><code>opc</code></td><td>Optical proximity correction of a layer: EPE statistics without and with correction, mask area, worst fragments; <code>apply</code> writes the mask to <code>&lt;layer&gt;_opc</code>, replacing the previous one (the drawn layer is never changed)</td></tr>
+<tr><td><code>load_pdk</code></td><td>Replace the technology with a PDK file</td></tr>
+<tr><td><code>export_gds</code>, <code>import_gds</code></td><td>GDSII / OASIS export and import (import skips layers the technology lacks); both apply the technology’s stream layer map; <code>import_gds</code> takes an optional Virtuoso <code>layermap</code> file</td></tr>
+<tr><td><code>export_lef</code>, <code>import_lef</code></td><td>Write a cell’s LEF abstract (<code>obs</code>: <code>detailed</code>, <code>block</code> or <code>none</code>; <code>class</code>), or import LEF macros as layout cells of a new library (see <a href="layout.html#lef-and-def">LEF and DEF</a>)</td></tr>
+<tr><td><code>export_def</code>, <code>import_def</code></td><td>Write a top cell as DEF (optional <code>lef_path</code> for the placed cells’ abstracts), or import a DEF as a new top cell</td></tr>
+<tr><td><code>run_skill</code></td><td>Run Cadence SKILL code (<code>code</code>) or a <code>.il</code> file (<code>file</code>); returns <code>output</code>, <code>value</code> and the <code>modified</code> cells</td></tr>
+<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">Platform builder</a>: reverse engineer a layer specification, design rules, conventions and PCell candidates from a corpus of hand-drawn GDS files, put them into the technology and write the development guide</td></tr>
+<tr><td><code>docs_search</code>, <code>docs_read</code></td><td>Search and read the user manual (English and Korean): menus, shortcuts, workflows, file formats; work without a project</td></tr>
+<tr><td><code>gui_status</code></td><td>Whether a desktop app is connected, and its project</td></tr>
+</tbody></table>
+</div>
+<h3 id="run_skill"><a class="header" href="#run_skill">run_skill</a></h3>
+<p><code>run_skill</code> takes either <code>code</code> (SKILL source) or <code>file</code> (a <code>.il</code> path, also the base of
+relative <code>load()</code> paths) and returns the following. The optional <code>cell</code> names the cell that
+<code>geGetEditCellView()</code> returns.</p>
+<pre><code class="language-json">{ "output": "what the script printed", "value": "value of the last form", "modified": ["work/pads"] }
+</code></pre>
+<p>On a SKILL error the tool fails with <code>SKILL error: &lt;file or line&gt;: &lt;message&gt;</code>, followed by
+the cells already modified (their edits are kept) and the output printed so far. In live
+mode the app records undo history for every changed layout and opens the first one when no
+cell is open.</p>
+<h2 id="live-mode"><a class="header" href="#live-mode">Live mode</a></h2>
+<p>While the desktop app is running, the MCP server (<code>ics mcp</code>) forwards every tool call to
+it, and the agent works on the project open in the window:</p>
+<ul>
+<li>edits appear immediately and layout edits can be undone with <code>Ctrl+Z</code>,</li>
+<li>the window opens the affected cell in the matching workspace; <code>simulate</code> shows the
+waveforms, and DRC / extraction / LVS results appear in the layout panels with markers,</li>
+<li>the status bar shows <strong>MCP live</strong>, and each call is logged in the console as
+<code>MCP · &lt;tool&gt; &lt;cell&gt; -&gt; &lt;summary&gt;</code>,</li>
+<li>long calls run in the background, so the window stays responsive: checks, simulation and
+exports, and the edits <code>optimize</code>, <code>generate_layout</code>, <code>route</code>, <code>fix_drc</code>, <code>compact</code> and
+<code>place_like</code>. An edit works on a copy of the cell and comes back as one undo step; if you
+change the same cell in the window meanwhile, the call fails and changes nothing.</li>
+</ul>
+<p>The app listens on 127.0.0.1 with a per-session token and writes the discovery file
+<code>live.json</code> to <code>%LOCALAPPDATA%\ic-studio</code> (Windows) or <code>$XDG_RUNTIME_DIR/ic-studio</code>, falling
+back to <code>~/.local/state/ic-studio</code> (Linux, macOS). <code>ics mcp</code> checks for a running app on
+every call, so you can start or close the app at any time.</p>
+<p>Without a running app, or with <code>ICS_MCP_STANDALONE=1</code>, the server works on its own
+in-memory project; start with <code>open_project</code> or <code>new_project</code>. <code>ICS_LIVE_DIR</code> overrides
+the folder of the discovery file.</p>
+<p><strong>Folders an agent may use.</strong> File arguments (<code>path</code>, <code>file</code>, <code>lef_path</code>, <code>svg_path</code>, …)
+must lie inside the folder <code>ics mcp</code> was started in, or the open project’s folder; other
+paths are refused, <code>..</code> and symbolic links included. Relative paths resolve against that
+folder, also in live mode. To allow more folders, list them in <code>ICS_MCP_ROOTS</code> (separated
+like <code>PATH</code>). The copilot inside the app is held to the open project’s folder the same way.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="cli.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="python.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="cli.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="python.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

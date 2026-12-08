@@ -1,0 +1,744 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>DRC, LVS and Parasitic Extraction - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Verify IC layouts in IC Studio: design rule check (DRC), connectivity extraction, layout versus schematic (LVS), parasitic extraction and IR drop / EM analysis.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/verification.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="DRC, LVS and Parasitic Extraction - IC Studio">
+        <meta property="og:description" content="Verify IC layouts in IC Studio: design rule check (DRC), connectivity extraction, layout versus schematic (LVS), parasitic extraction and IR drop / EM analysis.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/verification.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/verification.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/verification.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/verification.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="verification-drc-extraction-and-lvs"><a class="header" href="#verification-drc-extraction-and-lvs">Verification: DRC, extraction and LVS</a></h1>
+<p>The verification tools are in the <strong>Verify</strong> menu and in the right panel of the Layout
+workspace. They run in the background on the flattened layout of the active cell; while
+one runs, the panel shows its progress and a <strong>Cancel</strong> button. After you edit the layout,
+the panel notes that results are out of date.</p>
+<h2 id="design-rule-check-drc"><a class="header" href="#design-rule-check-drc">Design rule check (DRC)</a></h2>
+<p><img width="800" height="320" src="images/drc-check.svg" alt="A spacing violation is marked, the shape is moved and the check comes back clean" /></p>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/11_layout_drc.webp" alt="DRC" /></p>
+<ol>
+<li>Open the cell’s layout.</li>
+<li>Press <strong>Run DRC</strong> in the <strong>Design Rule Check</strong> section (or <strong>Verify &gt; Run DRC</strong>).</li>
+<li>The result is either <strong>No violations</strong> or a list grouped by rule, with a count per
+rule. Markers are drawn on the canvas.</li>
+<li>Expand a rule to see its description and the violation locations; click one to zoom to
+it.</li>
+<li><strong>Clear</strong> removes the results and markers.</li>
+</ol>
+<p>The rules come from the technology’s deck. Expand <strong>Rule deck</strong> to view and edit it in
+place: <strong>Run DRC</strong> uses the edited text right away, <strong>Save to technology</strong> stores it in
+the project’s <code>tech.json</code>, and <strong>Reset</strong> replaces it with the deck derived from the
+technology’s layer and via rules. Syntax errors are listed by line. See
+<a href="technology.html#drc-rule-deck">Technology</a> for the deck syntax. <strong>Rule Designer…</strong> (also
+<strong>Tools &gt; DRC Rule Designer</strong>) edits the deck as forms and self-tests every rule on
+generated patterns; see <a href="tools.html#drc-rule-designer">DRC Rule Designer</a>.</p>
+<p>A layer that fails a <code>density</code> rule can be filled with <strong>Tools &gt; Dummy Fill</strong> (see
+<a href="tools.html#dummy-fill">Dummy Fill</a>).</p>
+<p>Distances between corners are Euclidean. Any-angle (for example 45°) shapes are checked
+exactly by <code>width</code>, <code>space</code>, <code>separation</code>, <code>enclosure</code> and <code>extension</code>: distances are
+measured edge to edge on the true polygons, distances within 3/4 dbu of the limit pass
+(vertices off 45° lines are rounded to the grid) and acute corners are flagged. The other
+rules (<code>area</code>, <code>density</code>, <code>antenna</code> and derived selections) see any-angle shapes as a
+staircase of 10 dbu bands.</p>
+<h3 id="live-drc"><a class="header" href="#live-drc">Live DRC</a></h3>
+<p>The <strong>Live DRC</strong> checkbox in the layout toolbar re-checks the deck around every edit in the
+background and draws the violations as dashed boxes as they appear; hover one to see its
+rule. <strong>Quick Fix</strong> (<code>Ctrl+.</code>) on a violation offers candidate edits of top-level shapes
+(reshape, move or add), each checked with DRC first and marked <strong>clean</strong> or with the number
+of new violations it causes; it turns live DRC on when it is off. <strong>Fix All Violations</strong>
+(command palette) applies fixes until none helps any more, as one undoable step. Geometry
+inside placed cells is not changed.</p>
+<p>Live DRC is incremental and hierarchical, so it stays fast on large layouts:</p>
+<ul>
+<li>It keeps the result of the last check and, after an edit, re-checks only the area within
+the deck’s reach of the changed region.</li>
+<li>Each placed cell is checked once and its result reused for every placement. In a parent
+cell, only the interaction zones are checked again on the flattened geometry: where
+placements overlap or come near each other or the parent’s own shapes. Rules on whole
+pieces (<code>area</code>, <code>separation</code>, <code>enclosure</code>) widen the zone until every piece in it is
+complete, so the violations equal those of a flat check.</li>
+<li>Arrays (AREFs, also several interleaved and mirrored ones with the same pitch, as memory
+and pixel arrays are drawn) are checked as a lattice: one small block of elements is
+checked and its result repeated over every element away from the array’s edge. Only the
+edge ring and the places where other geometry comes near are checked again.</li>
+<li>Global rules (<code>antenna</code>, <code>density</code>) are left to <strong>Run DRC</strong>.</li>
+</ul>
+<h3 id="large-layouts"><a class="header" href="#large-layouts">Large layouts</a></h3>
+<p><strong>Run DRC</strong> (and <code>ics drc</code>, sign-off) checks a hierarchical layout of more than 500,000
+flattened shapes the same hierarchical way, so the chip is never flattened as a whole. The
+<code>antenna</code> rules then run band by band: the layout is cut into horizontal bands that are
+flattened one per thread, and nets that run across bands are joined by their edges, so only
+a few numbers per piece of wire are kept. Smaller layouts are checked flat. On a 256 x 256
+6T SRAM array (7.7 million shapes, the generic technology’s full deck) this takes 1.5 s and
+0.7 GB instead of 9.7 s and 5.1 GB. <code>density</code> and rules on derived selections still read
+their layers of the whole layout.</p>
+<h2 id="high-voltage-neighbours"><a class="header" href="#high-voltage-neighbours">High-voltage neighbours</a></h2>
+<p><strong>Verify &gt; High-Voltage Neighbors…</strong> finds the wires of other nets near each net and the
+voltage difference between them, for high-voltage spacing reviews.</p>
+<ol>
+<li>Enter the <strong>net voltages</strong>: a name pattern per row (<code>*</code> and <code>?</code> match any text, case is
+ignored, the first matching row wins) with its minimum and maximum voltage, and the
+range of the <strong>other nets</strong>. The table is stored in the project (<code>ic-studio.json</code>).</li>
+<li>Set the search distance (<strong>Within</strong>), the smallest voltage difference to list
+(<strong>ΔV at least</strong>) and the layers (by default the metals of the via stack).</li>
+<li>Press <strong>Find Neighbors</strong>. Each pair lists the layer, the two nets, the closest distance
+and ΔV, the largest difference the two ranges allow (<code>max(a.max − b.min, b.max − a.min)</code>).
+Click a row to zoom the layout to the gap.</li>
+</ol>
+<p>Nets are named by their top-level labels; a pattern that matches no labelled net is
+reported, since an unlabelled high-voltage net cannot be found by name.</p>
+<p>To make the spacing a rule, add <code>vspace</code> lines to the DRC deck, for example
+<code>hv_m1: vspace metal1 0:0.23 5:0.6 20:1.5</code> (ΔV in volts : minimum spacing in µm). <strong>Run DRC</strong>
+then flags each pair of nets closer than the step their ΔV reaches requires, naming both
+nets. The DRC Rule Designer offers it as <strong>Voltage-dependent spacing</strong>.</p>
+<p>From the command line and MCP:</p>
+<pre><code class="language-sh">ics hv myproj top --voltages "VPP*=0..18, *=0..1.8" --save   # store the table in the project
+ics hv myproj top --within 2 --dv 5 [--layers metal1,metal2] [--json]
+</code></pre>
+<p>MCP tools: <code>hv_neighbors</code>, <code>set_net_voltages</code>.</p>
+<h2 id="connectivity-extraction"><a class="header" href="#connectivity-extraction">Connectivity extraction</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="420" src="images/pex-backannotate.svg" alt="Layout wires turn into an RC network of parasitics, and the resimulated waveform is slower" /></p>
+<ol>
+<li>Press <strong>Extract</strong> in the <strong>Connectivity</strong> section (or <strong>Verify &gt; Extract Nets</strong>).</li>
+<li>The summary shows the number of nets and NMOS / PMOS transistors.</li>
+<li>Click a net in <strong>Nets</strong> to highlight it. Check <strong>Pick nets</strong> and click a shape on the
+canvas to highlight the net it belongs to.</li>
+<li><strong>Transistors</strong> lists each transistor with its name, type and role; click one to zoom to
+its gate and open its card (see <a href="#which-transistor-is-which">Which transistor is which</a>).</li>
+</ol>
+<p><strong>Tools &gt; Net Browser</strong> lists the extracted nets in a sortable table with their layers,
+area, transistor terminals and wire capacitance; click one to highlight it and zoom to it
+(see <a href="tools.html#net-browser">Net Browser</a>).</p>
+<p>How the extractor works:</p>
+<ul>
+<li>Conducting layers are the layers joined by vias. Diffusion is <code>active</code> minus <code>poly</code>.</li>
+<li>A transistor is <code>poly</code> over <code>active</code>. It is PMOS when it is inside <code>pplus</code> (or inside
+<code>nwell</code> when there is no implant). L is measured across the gate; W is area / L. Bent,
+ring and 45° gates take W from the mean of the source and drain edge lengths, with the
+PDK’s <code>bend_corner</code> correction (see
+<a href="pcells.html#device-shapes-extraction-understands">Device shapes</a>).</li>
+<li>Any-angle shapes are approximated by a fine staircase for connectivity; gate W / L use
+the exact geometry.</li>
+<li><strong>Resistors</strong> are the technology’s <code>[[resistor]]</code> bodies: a conducting layer under its
+marker layers, between two terminal pieces. R = sheet resistance × squares (L / W, bent
+bodies measured like bent gates).</li>
+<li><strong>Capacitors</strong> are the <code>[[capacitor]]</code> overlaps of a bottom and a top plate under the
+marker layers. C = area × area capacitance (+ perimeter × perimeter capacitance). See
+<a href="technology.html#pdk-files">Technology</a> and the <code>poly_res</code> / <code>mom_cap</code>
+<a href="pcells.html">PCells</a>.</li>
+<li><strong>Bipolar transistors</strong> are the technology’s <code>[[bjt]]</code> devices under their marker layers:
+vertical PNPs (a p+ emitter inside an <code>nwell</code>, the well as base, the substrate as
+collector) and, in a triple-well technology (a <code>dnwell</code> role), vertical NPNs (an n+
+emitter inside an isolated p-well, the p-well as base, the deep n-well as collector). The
+area factor is the emitter area over <code>unit_area</code> (1 per emitter without it). LVS compares
+them with the schematic’s <code>Npn</code> / <code>Pnp</code> instances: base, emitter and collector, area, and
+the model unless the schematic keeps the generic <code>npn</code> / <code>pnp</code>.</li>
+<li><strong>Triple well</strong>: with a <code>dnwell</code> role, the area inside the deep n-well and outside <code>nwell</code>
+is an isolated p-well (<code>pwellN</code> when unlabelled). Its p+ taps and the bodies of the NMOS
+inside it go to the p-well instead of the substrate, and the nwell over the deep n-well
+joins it.</li>
+<li><strong>Well taps are soft connections</strong>: an n+ tap in an <code>nwell</code> (or a p+ tap in the substrate)
+gives the well the net it is on, but never joins two nets through the well, as Calibre’s
+<code>SOFT CONNECT</code>. A well or substrate tapped from several nets (<code>vss</code> and <code>agnd</code>, two
+supplies in one well) is taken as the net with the most taps, and LVS warns
+<code>soft connection: ... is tapped from nets ...</code>.</li>
+<li>Net names come from labels in the top cell on conducting layers. Unnamed nets are called
+<code>netN</code>.</li>
+<li>Warnings report labels not on conducting geometry, two labels shorted together, and a
+label on several unconnected pieces.</li>
+</ul>
+<p>Highlighting a net (click it in <strong>Nets</strong>, or <strong>Mark Net</strong>) shows its electrical view under
+<strong>Net …: electrical</strong>: capacitance to substrate, the largest coupling capacitances to
+other nets, the worst resistance of its wiring from the first device terminal to the others
+(solved on the extracted RC network), and R x C as a rough delay bound.</p>
+<h3 id="which-transistor-is-which"><a class="header" href="#which-transistor-is-which">Which transistor is which</a></h3>
+<p>A layout drawn by hand or imported as GDS has no schematic to say what each transistor is
+for. <strong>Verify &gt; Show Transistors</strong> (or <strong>Show on canvas</strong> under <strong>Transistors</strong>) extracts the
+cell if needed and outlines every gate on the canvas, green for NMOS and red for PMOS, with
+its name, its role and the source (<strong>S</strong>) and drain (<strong>D</strong>) sides.</p>
+<p>The role is found from the connections, so it works on an unlabelled layout too: image
+sensor pixel transistors (TG, RST, DCG, SF, SEL), inverter pull-up / pull-down, transmission
+gate, input pair and the tail feeding it, current mirror reference (diode-connected) and
+output, current source (gate on a <code>vb*</code> / <code>bias*</code> net), CMOS logic pull-up / pull-down, MOS
+capacitor (source and drain on one net) and switch (neither side on a supply). Supplies are
+the nets the PMOS wells and the NMOS substrate are tapped to, and nets named <code>vdd*</code>, <code>vcc*</code>,
+<code>gnd*</code>, <code>vss*</code> or <code>0</code>.</p>
+<p>Click a gate (with the transistors shown) or a row of <strong>Transistors</strong> to open its card:</p>
+<ul>
+<li><strong>Name</strong> and <strong>Role</strong>: what you call the transistor and what it does, in your words. <strong>Save</strong>
+keeps them with the layout, on the gate (undoable; saved with the project, GDS libraries
+included, not written to GDSII). Extraction then names the device after it: <code>INP</code> becomes
+<code>MINP</code>, a name already starting with <code>M</code> stays as it is. The extracted netlist, LVS reports
+and <strong>Verify &gt; Schematic from Layout</strong> use the name. A name with other characters (spaces,
+Korean) stays a label next to the generated <code>M3</code>; a name used twice keeps the generated
+names, with a warning. A tag whose gate was moved or deleted is reported, with <strong>Remove</strong>.</li>
+<li><strong>In a placed cell</strong>: for a transistor drawn in a cell placed in this one, the card says which
+cell and placement (<code>I3</code>, an array element as <code>I3_1_0</code>). <strong>Name this placement only</strong> keeps
+the name in this cell, for that one placement. <strong>Name it in <em>cell</em>: every placement</strong> keeps
+it in the placed cell (an undo step in that cell’s editor), so every placement of the cell,
+at any depth, takes the name with its path as CDL writes it: <code>INP</code> in placement <code>I3</code> is
+<code>MI3/MINP</code>. A name given in the placing cell wins over the placed cell’s. PCell variants are
+not tagged themselves: their transistors belong to the cell placing them.</li>
+<li><strong>Found</strong>: the role found from the connections, with the transistors it works with.</li>
+<li><strong>drain / gate / source</strong>: the terminal nets. Click one to follow that net from the
+transistor.</li>
+</ul>
+<h3 id="net-trace"><a class="header" href="#net-trace">Net trace</a></h3>
+<p>Turn on <strong>Pick nets</strong> (<strong>Mark Net</strong>, Shift+N) and click a metal line: besides highlighting the
+net, the editor walks it from the click along the wires and through the via cuts to every
+transistor terminal on it. On the canvas each way is drawn from the click (blue ring) to the
+terminal (gate amber, drain cyan, source violet), with dots moving along it while <strong>Animate
+trace</strong> is on. <strong>Net …: transistors along the wires</strong> lists the terminals nearest first:
+<code>M2.D 3.535 µm metal3 → metal2 → metal1 → active</code> is the drain of M2, 3.5 µm along the wires,
+reached through metal3, metal2 and metal1 down to the diffusion. Click a row to draw only that
+way and zoom to it. Terminals joined to the net only through a well, or through a placed
+cell’s connection the walk does not see, are listed as not reached.</p>
+<p>The walk cuts the wires into pieces at most ten squares long, joins pieces of a layer where
+they share an edge and pieces of two layers where a via cut lands on both, and goes from
+meeting point to meeting point, so the length is the length along the wires (Manhattan
+within a piece), not a straight line. The MCP tools <code>trace_net</code> and <code>tag_device</code> do the same
+for the copilot and scripts.</p>
+<h3 id="photodiodes-and-pixels-image-sensors"><a class="header" href="#photodiodes-and-pixels-image-sensors">Photodiodes and pixels (image sensors)</a></h3>
+<p>With a photodiode in the technology’s cross section (<code>photodiode</code> of the
+<a href="technology.html#pixel-cross-section">pixel cross section</a>), extraction also finds the photodiodes, and from them the
+pixel transistors, by connectivity alone:</p>
+<ul>
+<li><strong>Photodiode</strong>: the diffusion under the photodiode <code>layer</code>, one per diffusion piece: n+ in
+a p-well or the substrate (anode = well, cathode = the piece), or p+ in an nwell. A layer
+of its own (a PD marker or implant, as image sensor PDKs have) is taken as drawn, and
+conducts as diffusion even where no active is drawn under it. A
+derived expression such as the demo’s <code>active wide 1</code> is a heuristic: then only
+uncontacted diffusion without a MOS capacitor plate counts, as a pinned photodiode is.
+The photodiode is listed with its area and perimeter (<code>* photodiode D1 sub pd area=...</code>
+in the SPICE); its junction is already the source junction of the transfer gate.</li>
+<li><strong>TG</strong>: a transistor with its source or drain on the photodiode; the other side is the
+floating diffusion <strong>FD</strong>. Photodiodes whose TGs share one FD are one shared pixel. Other
+gates on the photodiode (anti-blooming, overflow) are listed as <code>other</code>. Without a TG, a
+photodiode that drives a gate itself is a 3T pixel.</li>
+<li><strong>SF</strong> is gated by FD; <strong>RST</strong> runs from FD to one side of SF, the supply; <strong>SEL</strong> runs
+from the follower output to the column line. When RST reaches FD only through another
+device (FD, a switch, a node, RST, the supply), that switch is the dual conversion gain
+gate <strong>DCG</strong>; the test bench holds it off (high gain).</li>
+</ul>
+<p><strong>Verify &gt; Schematic from Layout</strong> draws the extraction as a schematic: each pixel in the
+textbook arrangement (devices named <code>M1_TG</code>, <code>M4_RST</code>, … with W / L and <code>as ps ad pd</code>
+from the layout, each photodiode as its photocurrent source <code>IPH_D1</code>), other devices arranged in
+columns with their signal nets wired (see <a href="schematic.html#auto-arrange-and-auto-wire">Auto arrange and auto wire</a>), and a test bench: the supply, reset and transfer pulses, row
+select, a column current load, the FD wire capacitance as a setup line and a transient
+analysis, so the cell simulates at once. It goes into the cell when it has no schematic yet
+(then LVS compares the two) and into a new <code>&lt;cell&gt;_from_layout</code> otherwise. From the command
+line:</p>
+<pre><code class="language-bash">ics extract demo aps4t --pixel                      # roles, W / L, junctions, PD and FD geometry
+ics extract demo aps4t --pixel --characterize       # + C_FD, conversion gain, SF gain, C_PD, ...
+ics extract demo aps4t --pixel --characterize --temp 60 --ccol 2e-12
+ics extract demo aps4t --schematic --into aps4t_sch # draw it, with the test bench
+ics sim demo aps4t_sch
+</code></pre>
+<p><code>--characterize</code> (MCP <code>extract</code> with <code>characterize: true</code>; in the app <strong>Verify &gt; Pixel
+Circuit…</strong>, which <strong>Schematic from Layout</strong> also opens: tables of the pixels and the
+photodiodes, worked out in the background with the temperature, supply and column
+capacitance set there) simulates each pixel alone with the device models of the technology (one pixel of an array
+keeps its column load: the column line’s wire capacitance and the other rows’ select
+transistors, off):
+FD and every photodiode are reset, RST and TX turn off, then 500 electrons are taken out of
+FD and out of each photodiode in turn (every one of a shared pixel). C = Q / ΔV includes every junction, overlap and gate
+capacitance on the node and its wire capacitance from the layout:</p>
+<pre><code>pixel 1 FD: reset 0.991 V, C = 1.496 fF, CG = 107.1 uV/e- at FD, 89.6 uV/e- at the column (SF gain 0.836)
+  Noise: kTC at FD 15.5 e- rms (removed by CDS); readout 58.5 uV rms = 0.65 e- rms per sample from 1 kHz, CDS 82.8 uV = 0.92 e- (2 us apart), 1 pF on the column
+  D1 dark current: 3.87 aA = 24.1 e-/s at 27 C (doubles every 9.0 C)
+  D1 (pd, pinned): reset 0.478 V, C = 6.511 fF; transfer of 500 e-: 494.3 e- out, lag 5.7 e-; full well 34177 e- (saturates at -0.363 V)
+</code></pre>
+<p><strong>Pinned photodiodes.</strong> With <code>pinning</code> set on the technology’s photodiode, the drawing and
+the simulations model it as pinned: its charge sits on a storage node <code>&lt;pd&gt;_q</code> with the
+storage capacitance (<code>cap_area</code> × area + <code>cap_perimeter</code> × perimeter, <code>CPD_D1</code>), joined to the
+photodiode node by a conductance that never charges it above the pinning voltage
+(<code>BPIN_D1 pd pd_q I=1m*(min(V(pd),0.5)-V(pd_q))</code>). Emptied, it holds no charge whatever TX
+and FD do, so it resets to the pinning voltage without kTC noise and transfers completely;
+the TG keeps only the junction of the diffusion outside the photodiode region. Blooming
+(over TX, or forward bias into the substrate) comes from the device models.</p>
+<p>The characterisation then also reports, for each photodiode:</p>
+<ul>
+<li><strong>Transfer and lag</strong>: TX transfers the 500 electrons; against a run without them (same TX
+feedthrough and channel charge) the photodiode’s remaining charge is the lag, left behind
+or spilled back when TX turns off. A plain junction shares its charge with FD instead and
+keeps most of it, about C_PD / (C_PD + C_FD). The spill-back depends on how the channel
+charge splits at turn-off, which Meyer capacitances do not conserve: the characterisation
+runs level-1 models of the deck with <code>capmod=1</code> (charge-conserving gate charges, see
+<a href="simulation.html">Simulation</a>); PDK BSIM4 models are charge based already.</li>
+<li><strong>Noise</strong>: the reset (kTC) noise of FD, sqrt(k T C_FD) / q, which correlated double
+sampling removes in a 4T pixel (a pinned photodiode resets without it); and the readout
+noise from a noise analysis at the reset levels (RST and TX off, SEL on, FD and the
+photodiode held by a noiseless 1 nS transconductance), at the column with the column line
+capacitance (<code>--ccol</code>, 1 pF by default) setting the bandwidth, in µV and in electrons
+through the column conversion gain: one sample, integrated from 1 kHz to 1 GHz, and the
+correlated double sample, two samples <code>--cds-dt</code> apart (2 µs by default), integrated from
+1 Hz with |H(f)|² = 4 sin²(π f Δt). For white noise that is √2 times one sample; flicker
+noise (when the models have <code>kf</code>) it cancels at low frequencies.</li>
+<li><strong>Dark current</strong> (with the photodiode’s <code>dark_area</code> / <code>dark_perimeter</code>): the densities at
+<code>dark_temp</code> scaled to the bench temperature (<code>--temp</code>, 27 °C by default) by
+exp(Ea / k (1 / T_ref − 1 / T)), in aA and electrons per second, with the temperature step
+that doubles it (about 9 °C for 0.6 eV). The drawn test bench adds it as <code>IDK_D1</code> from the
+charge node, at the bench temperature (a later change of the setup temperature does not
+update it).</li>
+<li><strong>Full well</strong>: FD held in reset, the photodiode filled by light at three times the rate
+needed to empty it in 1.5 µs; FWC = C × (reset − saturated voltage). <code>not yet saturated</code>
+warns when it still moves at the end.</li>
+</ul>
+<p>With a PDK the same characterisation runs on the foundry models. On the demo pixel’s devices
+with the SkyWater SKY130 models (BSIM4), the built-in engine and ngspice agree within 1-3 %
+on every figure (FD capacitance, gains, noise, lag, full well); the models add flicker
+noise (some 5 electrons rms with CDS for the 0.42 x 0.35 µm follower) and the 1.8 V
+transfer gate of a logic process leaves about 100 of 500 electrons behind. The tests
+<code>sky130_models</code> and <code>sky130_builtin_matches_ngspice</code> run them with an installed PDK
+(<code>PDK_ROOT=... cargo test -p ics-sim -- --ignored sky130</code>).</p>
+<p>On a real layout drawn elsewhere, the TopmetalSe-DPS pixel of the SKY130 MPW-7 shuttle
+(15 µm charge-sensing pixel with an in-pixel amplifier, comparator and 8-bit DRAM), the
+extraction of its tape-out GDS matches the Magic netlist of the design in LVS: 41 transistors
+(standard and low-Vt), the MIM capacitor and every net. With the demo’s heuristic
+photodiode expression switched on, it finds no photodiode in the pixel nor in the whole
+user project (2437 transistors): the strips of diffusion between the gates of series stacks
+are uncontacted and lie in wide diffusion, but are too narrow themselves.</p>
+<p>A transfer gate with its own threshold implant takes its PDK model when the technology lists
+that device with the implant as a marker layer (<code>[[device]]</code> <code>layers</code>), as any transistor does.</p>
+<h2 id="layout-versus-schematic-lvs"><a class="header" href="#layout-versus-schematic-lvs">Layout versus schematic (LVS)</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="400" src="images/lvs-compare.svg" alt="The layout and schematic netlists side by side, devices matched one by one" /></p>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/12_layout_lvs.webp" alt="LVS" /></p>
+<ol>
+<li>
+<p>The cell needs both a schematic and a layout. Device names do not have to match, but
+labels on the layout’s pins (<code>in</code>, <code>out</code>, <code>vdd</code>, …) help: equal net names anchor
+the comparison.</p>
+</li>
+<li>
+<p>Press <strong>Run LVS</strong> (or <strong>Verify &gt; Run LVS</strong>).</p>
+</li>
+<li>
+<p>The result is <strong>Layout matches schematic</strong> or a list of differences, each tagged:</p>
+<ul>
+<li><code>[missing]</code>: a schematic device not found in the layout,</li>
+<li><code>[extra]</code>: a layout device not in the schematic,</li>
+<li><code>[param]</code>: W or L, a resistance or capacitance, or the device model differ (sizes
+and values by more than 1 %),</li>
+<li><code>[net]</code>: a net whose connections differ.</li>
+</ul>
+<p>Click a difference with a location to zoom to it.</p>
+</li>
+</ol>
+<p>Comparison rules:</p>
+<ul>
+<li>MOS transistors, resistors and capacitors are compared. Voltage and current sources are
+ignored; other schematic devices (diodes, inductors) are reported as not extracted.</li>
+<li>Parallel devices with the same terminals (and L for MOS) are merged: MOS widths and
+capacitances add, resistances combine as conductances. Multi-finger layouts match
+single schematic devices; the schematic <code>m</code> multiplies W.</li>
+<li>Identical series stacks between the same nets, with the same gates, are joined at their
+inner nets and then merge as parallel devices, so a stack drawn twice in the layout matches
+one stack with <code>m=2</code> in the schematic (as netgen and Calibre reduce). An inner net is one
+that only joins the source / drain of two MOS devices: unnamed in the layout, and in the
+schematic neither a pin nor a name the layout labels.</li>
+<li>Resistors of one model in series through an unnamed net that nothing else touches merge
+into one, so a resistor drawn as several segments matches one schematic resistor. A
+labelled net between them stops the merge. Merged devices are reported with their names
+joined by <code>+</code>.</li>
+<li>A resistor’s or capacitor’s model is compared only when the schematic names one.</li>
+<li>Bulk terminals are compared only in a top-level check (<code>ics lvs --top-level</code>, MCP
+<code>run_lvs</code> with <code>top_level</code>): a cell’s wells are often tapped by the cell that places it.
+A cell-level match carries a warning that bodies were not compared, so it is not read as
+sign-off.</li>
+<li>Devices that are always off (gate tied to bulk), such as dummy fingers, are left out of
+the matching, and layout ones need no schematic counterpart. A schematic one whose drain
+or source is on another net, such as a GGNMOS ESD clamp, must still have off layout
+devices of its type between the same nets with the same total W; otherwise it is reported
+<code>[missing]</code> (or <code>[param]</code> for the W).</li>
+<li>Net names are compared case-insensitively; <code>0</code>, <code>gnd</code> and <code>vss</code> are treated as the same.</li>
+</ul>
+<p>The demo cell <code>cmos_inverter</code> deliberately has LVS findings (a PMOS width and the load
+capacitor); <code>nand2</code>, <code>nor2</code>, <code>ring_osc5</code>, <code>current_mirror</code>, <code>ota5t</code>, <code>sram6t</code>, <code>aps4t</code>, <code>aps2s</code>, <code>full_adder</code> and <code>ota2s</code> are clean.</p>
+<h2 id="ir-drop-and-electromigration"><a class="header" href="#ir-drop-and-electromigration">IR drop and electromigration</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="420" src="images/emir-heatmap.svg" alt="IR drop heatmap of a power grid: blue near the pins, red where the drop is largest" /></p>
+<p>The <strong>IR Drop / EM</strong> section of the right panel (also <strong>IR drop / EM analysis</strong> in the
+command palette) analyses one net, typically a supply such as <code>vdd</code> or <code>gnd</code>:</p>
+<ol>
+<li>Type the <strong>Net</strong> name. The net needs labels in the top cell: they are its pads, held at
+the pad voltage.</li>
+<li>Set <strong>mA / device</strong>: the current every device on the net draws. With <code>0</code>, the
+schematic’s operating point is simulated and each MOS draws its own drain current.</li>
+<li>Press <strong>Run IR / EM</strong>.</li>
+</ol>
+<p>The net’s wires on layers with a sheet resistance are cut into tiles, joined by the
+resistance between them and by the resistance of each via cut. Every MOS with its source or
+drain on the net draws its current from the tile nearest to its gate, and the network is
+solved for the voltage drop from the pads. A current returned into a ground net gives the
+same rise as a drawn current gives drop.</p>
+<ul>
+<li>The summary lists nodes, resistors, pads, loads and their total current, and the worst
+drop and where it is. Tiles not connected to any pad are reported.</li>
+<li>The canvas shows a heatmap of the drop, from blue (0 V) to red (the worst drop).</li>
+<li><strong>EM</strong> checks the current per µm of wire width against the layer’s limit and the current
+per via cut against the via’s limit. Violations are listed (click one to zoom to it) and
+outlined in red on the canvas.</li>
+</ul>
+<p>The limits come from the technology: <code>em</code> (A per µm of width) and <code>resistance</code> (Ω per
+square) in the parasitic coefficients of a layer (<code>[[cap]]</code> in a PDK file), and <code>em</code>
+(A per cut) and <code>resistance</code> (Ω per cut) of a <code>[[via]]</code>. A limit of 0 is not checked. The
+generic technology has illustrative values. From the command line:
+<code>ics emir &lt;project&gt; &lt;cell&gt; --net vdd [--currents FILE] [--json]</code> (exit code 1 on EM
+violations), and over MCP the <code>emir</code> tool.</p>
+<h2 id="design-review-report"><a class="header" href="#design-review-report">Design review report</a></h2>
+<p><strong>Verify &gt; Design Review Report…</strong> (also <strong>File &gt; Export</strong>) writes the review document of one
+design element, the deck people used to assemble by hand in PowerPoint for a schematic or
+layout review. Pick the cell (in the Layout workspace it starts on the master of the selected
+instance, else the active cell), the review (<strong>Design Review</strong> covers what the cell has,
+<strong>Schematic Review</strong> the circuit, <strong>Layout Review</strong> the layout), the format, and what to run:
+DRC, LVS, the simulation (operating point, waveforms and specs), the corner / Monte Carlo
+setup and a post-layout comparison. Simulating corners takes a while, so the report is
+written in the background, with its progress and a Cancel button at the bottom right.</p>
+<ul>
+<li><strong>HTML</strong>: one self-contained page (drawings and charts as SVG), prints cleanly;</li>
+<li><strong>PDF</strong>: A4 with a contents list (page numbers) and bookmarks, vector drawings; Korean text
+uses a system font, embedded as a subset;</li>
+<li><strong>PPTX</strong>: a deck with an agenda slide, native PowerPoint tables (status cells coloured),
+each drawing a picture with its labels as text boxes. A long table or code block continues
+on the next slide; a sub-heading goes on the slide when there is room, else starts one.</li>
+</ul>
+<p>What it contains, in order:</p>
+<ul>
+<li><strong>Summary</strong>: key numbers (size, area, devices, supply power, yield) and PASS / WARN / FAIL
+checks (schematic check, DRC, LVS, pins, matching, operating point, specs, corners,
+post-layout).</li>
+<li><strong>Findings and actions</strong>: every FAIL and WARN with what to do about it (the menu to use,
+what to change), numbered, with empty Owner and Due columns to fill in at the review.</li>
+<li><strong>Schematic</strong>: the drawing, transistor sizing, the matched groups found from the
+connections (differential pairs, current mirrors, matched bias, parallel devices) with
+their W / L and ratio, other devices, and a page per placed sub-block.</li>
+<li><strong>Simulation evidence</strong> (with a schematic): test conditions (simulator, corner,
+temperature, analyses, sources and stimuli); the operating point of every transistor
+(region, Id, Vgs, Vth, Vds, Vov, the room left before it leaves saturation, gm/Id, gm/gds),
+flagging devices of a differential pair or mirror that are not saturated or sit near the
+edge, node voltages and supply power; charts of the transient (one lane per signal), the
+frequency response (magnitude and phase stacked, unity-gain frequency and phase margin
+marked, gain limits drawn) and noise; the spec table with values and margins; with
+<strong>Corners</strong>, every corner point, a per-spec summary with the worst point, Monte Carlo
+histograms with the limits, the yield and the failing runs.</li>
+<li><strong>Layout</strong>: the drawing with DRC / LVS markers, the floorplan of placed cells with their
+area, layer usage and density against the density rules, a view per metal layer, a pin map
+with each pin’s side, the hierarchy, extracted devices, the matching check (are matched
+devices drawn alike around a common centroid, with the same orientation), substrate and
+coupling capacitance per net, and with <strong>Post-layout</strong> each spec before and after
+parasitics with the waveforms overlaid (dashed: post-layout).</li>
+<li>DRC by rule, LVS matches and differences, the cell’s design notes (Markdown: headings,
+lists, tables), optionally the netlist as an appendix, and a sign-off table.</li>
+</ul>
+<p><strong>Company style</strong>: under <em>Company style</em> the dialog keeps, with the project (<code>settings.report</code>
+in the project file), the organisation on the title page, a classification printed on every
+page and slide (e.g. Confidential), a document number (<code>{cell}</code>, <code>{lib}</code> and <code>{date}</code> are
+filled in), the sign-off roles and a <strong>PowerPoint template</strong> (<code>.pptx</code> or <code>.potx</code>). With a
+template the deck takes its slide masters, layouts, theme and slide size: the title slide
+uses its title layout, the other slides its <em>Title Only</em> layout (else <em>Title and Content</em>)
+with the slide title in its title placeholder, and the content keeps clear of the bands,
+logos and footers the master draws.</p>
+<p>Headings follow the app’s language. From the command line:
+<code>ics report &lt;project&gt; &lt;cell&gt; out.pptx [--kind full|schematic|layout] [--corners]  [--post-layout] [--no-sim] [--no-drc] [--no-lvs] [--brief] [--netlist] [--template FILE]  [--classification TEXT] [--revision REV] [--author NAME]</code> (<code>--lang ko</code> for Korean); over MCP
+the <code>design_report</code> tool with the same options, so the copilot can write one too.</p>
+<h2 id="sign-off-with-external-tools"><a class="header" href="#sign-off-with-external-tools">Sign-off with external tools</a></h2>
+<p>The built-in checks are fast and good for iterating. For sign-off, a technology can list
+<strong>runsets</strong> that run a foundry or PDK deck in an external tool:</p>
+<div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Checks</th><th>Deck</th></tr></thead><tbody>
+<tr><td>KLayout</td><td>DRC, LVS</td><td>KLayout <code>.drc</code> / <code>.lvs</code> script</td></tr>
+<tr><td>Siemens Calibre</td><td>DRC, LVS</td><td>SVRF rule file</td></tr>
+<tr><td>netgen</td><td>LVS</td><td>netgen setup file (compares IC Studio’s extraction with the schematic)</td></tr>
+<tr><td>built-in</td><td>DRC</td><td>IC Studio or SVRF deck file, run on the built-in engine</td></tr>
+</tbody></table>
+</div>
+<p>In the Layout workspace, the <strong>Sign-off</strong> section appears when the technology has
+runsets. Pick a <strong>Runset</strong> and press <strong>Run <tool></strong> (or <strong>Verify &gt; Run Sign-off Runset</strong>). IC Studio
+writes the cell and every cell it places to <code>&lt;cell&gt;.gds</code> in a new temporary folder, plus
+the schematic as a <code>.subckt</code> for LVS, runs the tool there and reads its report:</p>
+<ul>
+<li>DRC violations appear as markers on the canvas, like the built-in DRC. Violations the
+tool reports inside sub-cells keep sub-cell coordinates and name the cell.</li>
+<li>LVS shows whether the layout matches and the tool’s messages.</li>
+<li>The folder (shown under the result) keeps the inputs, reports and the tool’s log.</li>
+</ul>
+<p>How each tool is called:</p>
+<ul>
+<li>KLayout: <code>klayout -b -r DECK -rd input=CELL.gds -rd topcell=CELL -rd report=FILE</code>, plus
+<code>-rd schematic=CELL_sch.cir</code> for LVS and the runset’s <code>vars</code>. The variable names can be
+changed with <code>klayout = { input = "...", topcell = "...", report = "...", schematic = "..." }</code>.</li>
+<li>Calibre: a control file sets <code>LAYOUT PATH</code>, <code>LAYOUT PRIMARY</code>, <code>LAYOUT SYSTEM</code>, the ASCII
+results database (DRC) or <code>SOURCE PATH</code> / <code>LVS REPORT</code> (LVS), adds <code>#DEFINE</code> for each var
+and <code>INCLUDE</code>s the deck. The deck itself must not set these statements. Then
+<code>calibre -drc -hier</code> or <code>calibre -lvs -hier -spice</code>.</li>
+<li>netgen: <code>netgen -batch lvs "CELL_lay.cir CELL" "CELL_sch.cir CELL" SETUP REPORT</code>.</li>
+</ul>
+<p>The schematic netlist leaves out the element letters in the runset’s <code>skip</code> (default
+<code>V</code> and <code>I</code>) and names the ground net <code>ground</code> (default <code>gnd</code>). Executables are found on
+the usual install paths and <code>PATH</code>; set <code>ICS_KLAYOUT</code>, <code>ICS_CALIBRE</code> or <code>ICS_NETGEN</code> to
+override them.</p>
+<p>Runsets come from a <a href="technology.html#pdk-files">PDK file</a> (<code>[[signoff]]</code>) or the <code>signoff</code>
+array in <code>tech.json</code>:</p>
+<pre><code class="language-json">"signoff": [
+  {"name": "KLayout DRC", "tool": "klayout", "check": "drc", "deck": "/pdk/rules.drc",
+   "vars": {"feol": "true"}},
+  {"name": "Calibre LVS", "tool": "calibre", "check": "lvs", "deck": "/pdk/calibre.lvs",
+   "skip": ["V", "I", "C"]}
+]
+</code></pre>
+<h3 id="results-of-runs-made-elsewhere"><a class="header" href="#results-of-runs-made-elsewhere">Results of runs made elsewhere</a></h3>
+<p>DRC and LVS often run on a compute farm. Their results show on the cell like a local run:</p>
+<ul>
+<li>GUI: <strong>Import Sign-off Results…</strong> in the Sign-off section (or the command palette)</li>
+<li>CLI: <code>ics results &lt;project&gt; &lt;cell&gt; &lt;file&gt;</code>, non-zero exit on violations or an LVS mismatch</li>
+</ul>
+<p>The format is recognised from the file: a Calibre ASCII DRC results database, a Calibre LVS
+report, a KLayout report database (<code>.lyrdb</code>) or LVS database (<code>.lvsdb</code>), or a netgen
+report. DRC markers are placed in the cell’s coordinates.</p>
+<h2 id="from-the-command-line"><a class="header" href="#from-the-command-line">From the command line</a></h2>
+<pre><code class="language-sh">ics drc myproj nand2 [--deck rules.drc]   # exit code 1 on violations
+ics extract myproj nand2                  # extracted SPICE netlist
+ics lvs myproj nand2                      # exit code 1 on differences
+ics lvs myproj top --top-level            # compare MOS bodies and fail on unresolved warnings
+ics emir myproj nand2 --net vdd           # exit code 1 on EM violations
+ics signoff myproj nand2                  # list the sign-off runsets
+ics signoff myproj nand2 "KLayout DRC"    # run one; exit code 1 on violations / mismatch
+</code></pre>
+<p>These exit codes make the checks usable in CI. See <a href="cli.html">Command line</a>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="pcells.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="schematic-driven-layout.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="pcells.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="schematic-driven-layout.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

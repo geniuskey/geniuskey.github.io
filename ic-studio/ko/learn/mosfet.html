@@ -1,0 +1,432 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>MOSFET 동작 원리: 그림으로 보는 입문 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="MOS 트랜지스터의 동작을 그림으로 설명합니다: 실리콘과 도핑, 게이트와 채널, 문턱 전압, 트라이오드와 포화 영역, 제곱 법칙, W/L, 그리고 PMOS.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/learn/mosfet.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="MOSFET 동작 원리: 그림으로 보는 입문 - IC Studio">
+        <meta property="og:description" content="MOS 트랜지스터의 동작을 그림으로 설명합니다: 실리콘과 도핑, 게이트와 채널, 문턱 전압, 트라이오드와 포화 영역, 제곱 법칙, W/L, 그리고 PMOS.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/learn/mosfet.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/learn/mosfet.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/learn/mosfet.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/learn/mosfet.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="mosfet"><a class="header" href="#mosfet">MOSFET</a></h1>
+<p>현대 칩의 트랜지스터는 거의 모두 <strong>MOSFET</strong>(metal-oxide-semiconductor field-effect transistor,
+금속-산화막-반도체 전계 효과 트랜지스터)입니다. 이 장에서는 MOSFET이 무엇으로 만들어지는지,
+게이트 전압이 어떻게 트랜지스터를 켜는지, 그리고 설계자가 실제로 쓰는 몇 가지 식을 설명합니다.</p>
+<h2 id="실리콘과-도핑"><a class="header" href="#실리콘과-도핑">실리콘과 도핑</a></h2>
+<p>순수한 실리콘은 전기가 잘 통하지 않습니다. 다른 원소를 아주 조금 섞어 전도도를 조절하는데, 이를
+<strong>도핑</strong>(doping)이라고 합니다.</p>
+<ul>
+<li><strong>n형</strong> 실리콘은 인(P)이나 비소(As)로 도핑하며, 여분의 <strong>전자</strong>(음의 캐리어)가 생깁니다.</li>
+<li><strong>p형</strong> 실리콘은 붕소(B)로 도핑하며, <strong>정공</strong>(hole: 전자가 빠진 자리로, 양의 캐리어처럼
+행동)이 생깁니다.</li>
+</ul>
+<p>고농도로 도핑한 영역은 <strong>n+</strong>, <strong>p+</strong>로 표기합니다. n형과 p형이 만나는 곳에는 <strong>pn 접합</strong>이
+생기는데, 한 방향으로만 전류가 흐르는 다이오드입니다. 정상 동작에서 MOSFET의 접합은 역방향
+바이어스되어 있어 전류를 막고, 트랜지스터를 주변 실리콘과 분리합니다.</p>
+<!-- quiz
+? 붕소로 도핑한 실리콘은 …
+- n형이며 전자가 많다
++ p형이며 정공이 캐리어다
+- 절연체다
+- 변하지 않는다: 도핑은 금속에만 의미가 있다
+> 붕소는 양의 캐리어처럼 행동하는 정공을 남기므로 p형입니다. 인과 비소는 전자를 더해 n형을 만듭니다.
+-->
+<h2 id="구조"><a class="header" href="#구조">구조</a></h2>
+<p><img width="800" height="360" src="../../images/learn-mosfet-channel.svg" alt="NMOS 단면: 게이트 전압이 문턱 전압을 넘으면 게이트 아래에 채널이 생기고 전자가 소스에서 드레인으로 흐름" /></p>
+<p><strong>NMOS</strong> 트랜지스터는 p형 실리콘(<strong>기판</strong>(substrate) 또는 <strong>바디</strong>(body)) 위에 만들어집니다.</p>
+<ul>
+<li><strong>n+</strong> 영역 두 개: <strong>소스</strong>(source, S)와 <strong>드레인</strong>(drain, D)</li>
+<li>그 사이에 얇은 절연막인 <strong>게이트 산화막</strong>(gate oxide, 수 나노미터의 SiO₂)</li>
+<li>산화막 위에 <strong>게이트</strong>(gate, G). 예전 공정에서는 폴리실리콘(“poly”)으로 만듭니다.</li>
+</ul>
+<p>게이트, 산화막, 그 아래 실리콘이 커패시터를 이룹니다. 이것이 핵심 원리의 전부입니다.</p>
+<h2 id="게이트가-트랜지스터를-켜는-방법"><a class="header" href="#게이트가-트랜지스터를-켜는-방법">게이트가 트랜지스터를 켜는 방법</a></h2>
+<ol>
+<li><strong>게이트가 0 V일 때.</strong> 소스와 드레인은 p형 실리콘 속 두 개의 n+ 섬으로, 서로 등을 맞댄
+다이오드입니다. 전류가 흐르지 않습니다. 스위치가 <strong>꺼짐</strong>(off) 상태입니다.</li>
+<li><strong>게이트 전압이 올라갈 때.</strong> 양의 게이트 전압이 표면의 정공을 밀어내, 자유 캐리어가 없는
+<strong>공핍</strong>(depletion) 영역이 생깁니다.</li>
+<li><strong>게이트 전압이 문턱 전압(threshold voltage, V<sub>th</sub>)을 넘을 때.</strong> 이제 게이트가 표면으로
+전자를 충분히 끌어당겨 표면을 <strong>반전</strong>(inversion)시킵니다. 얇은 n형 <strong>채널</strong>(channel)이 소스와
+드레인을 잇습니다. 드레인과 소스 사이에 전압을 걸면 전자가 흐릅니다. 스위치가 <strong>켜짐</strong>(on)
+상태입니다.</li>
+</ol>
+<p>게이트 전압이 문턱보다 높을수록 채널의 전자가 많아지고 전류도 커집니다. V<sub>GS</sub>가
+V<sub>th</sub>를 넘는 양을 <strong>오버드라이브 전압</strong>(overdrive voltage), V<sub>ov</sub> =
+V<sub>GS</sub> − V<sub>th</sub>라고 합니다. 아날로그 설계에서 가장 중요한 숫자입니다.</p>
+<div class="callout">
+<p><strong>게이트로는 전류가 흐르지 않습니다.</strong> 게이트는 산화막으로 절연되어 있어서 DC에서는 전류를 전혀
+끌어가지 않습니다. 그래서 MOS 로직은 스위칭하지 않을 때 전력을 거의 쓰지 않고, 게이트 하나가 여러
+게이트를 구동할 수 있습니다.</p>
+</div>
+<!-- quiz
+? 범용 테크놀로지의 NMOS에 V<sub>GS</sub> = 1.0 V를 걸었습니다. 오버드라이브 전압은 몇 V일까요?
+= 0.55 ±0.01 V
+> V<sub>ov</sub> = V<sub>GS</sub> − V<sub>th</sub> = 1.0 − 0.45 = 0.55 V입니다.
+-->
+<h2 id="네-단자와-중요한-전압"><a class="header" href="#네-단자와-중요한-전압">네 단자와 중요한 전압</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>단자</th><th>역할</th><th>NMOS 연결</th></tr></thead><tbody>
+<tr><td>게이트(G)</td><td>채널을 제어</td><td>입력 신호</td></tr>
+<tr><td>소스(S)</td><td>캐리어가 나오는 곳</td><td>낮은 전압(흔히 접지)</td></tr>
+<tr><td>드레인(D)</td><td>캐리어가 들어가는 곳</td><td>높은 전압</td></tr>
+<tr><td>바디 / 벌크(B)</td><td>아래쪽 실리콘</td><td>가장 낮은 전압: 접지</td></tr>
+</tbody></table>
+</div>
+<p>모든 것은 소스를 기준으로 한 전압으로 표현합니다: V<sub>GS</sub>(게이트-소스)와
+V<sub>DS</sub>(드레인-소스). 채널을 지나는 전류가 <strong>드레인 전류</strong> I<sub>D</sub>입니다.</p>
+<h2 id="세-가지-동작-영역"><a class="header" href="#세-가지-동작-영역">세 가지 동작 영역</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="380" src="../../images/learn-mosfet-iv.svg" alt="게이트 전압 0.8~1.8 V에서 NMOS의 드레인 전압에 대한 드레인 전류" /></p>
+<p>위의 출력 특성 곡선은 V<sub>DS</sub>에 대한 I<sub>D</sub>를 게이트 전압마다 하나씩 그린 것으로,
+범용 180 nm NMOS를 시뮬레이션한 결과입니다. 세 영역이 보입니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>영역</th><th>조건</th><th>동작</th><th>드레인 전류</th></tr></thead><tbody>
+<tr><td><strong>차단</strong>(cut-off)</td><td>V<sub>GS</sub> &lt; V<sub>th</sub></td><td>열린 스위치</td><td>≈ 0</td></tr>
+<tr><td><strong>트라이오드</strong>(triode, 선형)</td><td>V<sub>DS</sub> &lt; V<sub>ov</sub></td><td>게이트로 제어되는 저항</td><td>k’·(W/L)·(V<sub>ov</sub>·V<sub>DS</sub> − V<sub>DS</sub>²/2)</td></tr>
+<tr><td><strong>포화</strong>(saturation)</td><td>V<sub>DS</sub> ≥ V<sub>ov</sub></td><td>게이트로 제어되는 전류원</td><td>½·k’·(W/L)·V<sub>ov</sub>²·(1 + λ·V<sub>DS</sub>)</td></tr>
+</tbody></table>
+</div>
+<p>점선 V<sub>DS</sub> = V<sub>ov</sub>가 트라이오드와 포화 영역을 나눕니다. 포화 영역에서는 채널이
+드레인 근처에서 “핀치오프”(pinch-off)되어 전류가 V<sub>DS</sub>에 거의 의존하지 않습니다. 곡선이
+평평해지는 이유입니다. 남아 있는 작은 기울기는 λ로 정해지는 <strong>채널 길이 변조</strong>(channel-length
+modulation)입니다.</p>
+<ul>
+<li><strong>디지털</strong> 회로는 차단(스위치 꺼짐)과 트라이오드(스위치 켜짐, 저항) 사이를 오갑니다.</li>
+<li><strong>아날로그</strong> 회로는 트랜지스터를 <strong>포화</strong> 영역에 바이어스합니다. 여기서 트랜지스터는 전압으로
+제어되는 전류원으로 동작하며, 모든 증폭기의 기본이 됩니다.</li>
+</ul>
+<!-- quiz
+? NMOS(V<sub>th</sub> = 0.45 V)에 V<sub>GS</sub> = 1.2 V, V<sub>DS</sub> = 0.3 V가 걸려 있습니다. 어느 영역일까요?
+- 차단
++ 트라이오드
+- 포화
+> V<sub>ov</sub> = 1.2 − 0.45 = 0.75 V입니다. V<sub>DS</sub> = 0.3 V가 V<sub>ov</sub>보다 작아 채널이 핀치오프되지 않으므로 트랜지스터가 저항처럼 동작하는 트라이오드 영역입니다. V<sub>GS</sub> > V<sub>th</sub>이므로 차단은 아닙니다.
+-->
+<h3 id="제곱-법칙"><a class="header" href="#제곱-법칙">제곱 법칙</a></h3>
+<p>포화 영역의 식을 <strong>제곱 법칙</strong>(square law)이라고 합니다.</p>
+<pre><code class="language-text">I_D = ½ · k' · (W/L) · (V_GS − V_th)²
+</code></pre>
+<ul>
+<li><strong>k’</strong> = µ·C<sub>ox</sub>는 공정 상수입니다. 캐리어의 이동도에 단위 면적당 산화막 커패시턴스를
+곱한 값으로, 설계자가 바꿀 수 없습니다.</li>
+<li><strong>W/L</strong>(채널 폭/길이)은 <strong>여러분이 고르는 값</strong>입니다. 폭이 넓을수록 전류가 많이 흐르고, 길이가
+길수록 전류는 적지만 더 이상적으로 동작합니다.</li>
+<li><strong>V<sub>th</sub></strong>는 공정이 정합니다. 범용 테크놀로지에서는 0.45 V입니다.</li>
+</ul>
+<p>실제 단채널 트랜지스터는 제곱 법칙에서 벗어납니다(속도 포화, DIBL, 문턱 이하 누설 전류). BSIM4 같은
+파운드리 모델이 이를 반영하며, IC Studio의 내장 엔진도 이 모델을 계산합니다. 그래도 설계를
+<em>생각할</em> 때는 제곱 법칙이 맞는 도구입니다. 제곱 법칙으로 계산하고, 시뮬레이터로 확인하세요.</p>
+<h3 id="계산-예제"><a class="header" href="#계산-예제">계산 예제</a></h3>
+<p>범용 NMOS는 k’ = 280 µA/V², V<sub>th</sub> = 0.45 V입니다. W = 2 µm, L = 1 µm,
+V<sub>GS</sub> = 0.7 V일 때:</p>
+<pre><code class="language-text">V_ov = 0.7 − 0.45 = 0.25 V
+I_D  = ½ · 280µ · (2/1) · 0.25² = 17.5 µA      (simulator: 18.1 µA, with λ)
+</code></pre>
+<p>(시뮬레이터 결과가 18.1 µA로 조금 더 큰 것은 λ 때문입니다.) 이 트랜지스터는
+<a href="tutorial-amplifier.html">증폭기 튜토리얼</a>에서 다시 만나게 됩니다.</p>
+<!-- explore: mosfet -->
+<!-- quiz
+? 계산 예제의 NMOS(k' = 280 µA/V², W/L = 2 µm / 1 µm)에 V<sub>GS</sub> = 0.95 V를 겁니다. 제곱 법칙으로 예측한 드레인 전류는 몇 µA일까요?
+= 70 ±2 µA
+> V<sub>ov</sub> = 0.95 − 0.45 = 0.5 V이므로 I<sub>D</sub> = ½ · 280 µ · 2 · 0.5² = 70 µA입니다. 오버드라이브가 두 배이므로 17.5 µA인 예제의 네 배입니다.
+-->
+<h2 id="pmos-상보적인-쌍둥이"><a class="header" href="#pmos-상보적인-쌍둥이">PMOS: 상보적인 쌍둥이</a></h2>
+<p><strong>PMOS</strong>는 거울상입니다. <strong>n-웰</strong>(n-well: p형 기판 속 n형 섬) 안에 p+ 소스와 드레인이 있고,
+정공이 채널을 이룹니다. 모든 것이 반대입니다.</p>
+<div class="table-wrapper"><table><thead><tr><th></th><th>NMOS</th><th>PMOS</th></tr></thead><tbody>
+<tr><td>채널 캐리어</td><td>전자</td><td>정공</td></tr>
+<tr><td>켜지는 게이트 조건</td><td>높음(V<sub>GS</sub> &gt; V<sub>th</sub>)</td><td>낮음(V<sub>GS</sub> &lt; −|V<sub>th</sub>|)</td></tr>
+<tr><td>소스의 일반적 위치</td><td>접지</td><td>V<sub>DD</sub></td></tr>
+<tr><td>바디 연결</td><td>접지(기판)</td><td>V<sub>DD</sub>(n-웰)</td></tr>
+<tr><td>k’(범용 180 nm)</td><td>280 µA/V²</td><td>70 µA/V²</td></tr>
+</tbody></table>
+</div>
+<p>정공은 전자보다 느리기 때문에, 이 테크놀로지에서 같은 크기의 PMOS는 NMOS 전류의 약 4분의 1만
+흘립니다. NMOS와 맞추려면 PMOS를 더 넓게 만들어야 합니다. 이 비율이
+<a href="cmos-logic.html#%ED%8A%B8%EB%9E%9C%EC%A7%80%EC%8A%A4%ED%84%B0-%ED%81%AC%EA%B8%B0-%EC%A0%95%ED%95%98%EA%B8%B0">크기 정하기</a>의 주제입니다.</p>
+<p>회로도에서 PMOS는 게이트에 작은 원(“버블”)을 붙여 그립니다. 낮은 입력에서 켜진다는 표시입니다.</p>
+<!-- quiz
+? 같은 길이의 1 µm NMOS와 같은 전류를 흘리려면 PMOS 폭은 몇 µm여야 할까요?
+= 4 ±0.1 µm
+> PMOS의 k'(70 µA/V²)는 NMOS(280 µA/V²)의 4분의 1이므로 PMOS는 W/L이 네 배여야 합니다.
+-->
+<h2 id="ic-studio에서의-w-l과-파라미터"><a class="header" href="#ic-studio에서의-w-l과-파라미터">IC Studio에서의 W, L과 파라미터</a></h2>
+<p>회로도 편집기에서 배치한 MOSFET(NMOS는 <code>N</code>, PMOS는 <code>P</code>)에는 다음 파라미터가 있습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>인스펙터 필드</th><th>SPICE 파라미터</th><th>기본값</th><th>의미</th></tr></thead><tbody>
+<tr><td><strong>Model</strong></td><td><code>model</code></td><td><code>nmos</code> / <code>pmos</code></td><td>소자 모델(PDK가 여러 개를 제공할 수 있음)</td></tr>
+<tr><td><strong>Width (W)</strong></td><td><code>w</code></td><td><code>1u</code> / <code>2u</code></td><td>채널 폭 W</td></tr>
+<tr><td><strong>Length (L)</strong></td><td><code>l</code></td><td><code>180n</code></td><td>채널 길이 L</td></tr>
+<tr><td><strong>Multiplier (M)</strong></td><td><code>m</code></td><td><code>1</code></td><td>병렬로 연결된 동일 소자의 개수</td></tr>
+</tbody></table>
+</div>
+<p>넷리스트 줄은 <code>M1 d g s b nmos w=1u l=180n</code>입니다. 그 뒤에 있는 범용 모델은 SPICE level-1(제곱
+법칙) 모델입니다.</p>
+<pre><code class="language-spice">.model nmos nmos (level=1 vto=0.45 kp=280u lambda=0.08 ...)
+.model pmos pmos (level=1 vto=-0.45 kp=70u lambda=0.1 ...)
+</code></pre>
+<p>level 1만으로는 L과 관계없이 모든 트랜지스터가 같은 채널 길이 변조 <code>lambda</code>를 갖습니다. 실제
+실리콘에서는 채널이 길수록 변조가 작습니다. 긴 트랜지스터가 더 좋은 전류원이 되고 이득이 큰 이유가
+이것입니다. 그래서 위의 <code>lambda</code>는 L = 0.5 µm에서의 값이고, 시뮬레이션 덱에는 그린 길이마다 카드
+복사본이 들어가며 <code>lambda</code>가 0.5 µm / L배로 조정됩니다(180 nm는 <code>nmos__l180</code>, <code>lambda</code> 약 0.22;
+1 µm는 <code>nmos__l1000</code>, 0.04). 따라서 L을 늘리면 실제 칩처럼 출력 저항과 이득이 커집니다.</p>
+<p><strong>동작점</strong> 시뮬레이션 후 <strong>동작점</strong> 결과 탭에는 MOSFET마다 동작 영역(cutoff, triode,
+saturation), I<sub>D</sub>, V<sub>GS</sub>, V<sub>DS</sub>, V<sub>th</sub>, g<sub>m</sub>,
+g<sub>ds</sub>가 표시됩니다. 아날로그 설계자는 무언가를 바꿀 때마다 가장 먼저 여기서 동작 영역을
+확인합니다.</p>
+<!-- quiz
+? 범용 모델은 `lambda`를 0.08에서 0.5 µm / L 비율로 조정합니다. L = 2 µm인 NMOS의 `lambda`는 얼마일까요?
+= 0.02 ±0.002
+> 0.08 · 0.5 µm / 2 µm = 0.02입니다. 채널이 길수록 변조가 적어 출력 저항과 이득이 커집니다.
+-->
+<div class="callout say">
+<p><strong>직접 해 보기:</strong> 데모 셀 <code>nmos_curves</code>가 바로 이 트랜지스터의 테스트벤치입니다. NMOS 하나(<code>W</code> =
+<code>1u</code>, <code>L</code> = <code>180n</code>)의 게이트에 1.2 V 소스 <code>VG</code>가, 드레인에 0에서 1.8 V까지 스윕하는 소스 <code>VD</code>가
+있습니다. 시뮬레이션하고 <strong>DC 스윕</strong> 탭을 열면 <code>i(vd)</code>가 위 그림의 1.2 V 곡선입니다(SPICE는 소스의
+<code>+</code> 단자로 <em>들어가는</em> 전류를 양으로 세므로 음수입니다). 이어서 **시뮬레이션 &gt; 코너 / 스윕
+관리자…**를 열면 <code>VG.dc</code>를 <code>0.8 1.0 1.2 1.4 1.6 1.8</code>로 바꾸도록 이미 설정되어 있습니다. <strong>스윕
+실행</strong>을 누르면 <strong>오버레이</strong>가 곡선 전체를 그려 줍니다. **폭 (W)**을 <code>2u</code>로 바꿔 다시 실행하면 모든
+전류가 두 배가 됩니다.</p>
+</div>
+<!-- try: NMOS 테스트벤치 열기 | open nmos_curves schematic -->
+<!-- try: nmos_curves 시뮬레이션 | simulate nmos_curves -->
+<p><a href="tutorial-inverter.html">인버터 실습</a>에서 회로를 그려 본 뒤에는 새 셀에 이 테스트벤치를 직접 만들어
+보세요. 새 트랜지스터를 만나면 가장 먼저 하는 일입니다.</p>
+<p>다음: NMOS와 PMOS를 짝지어 논리 게이트를 만드는 <a href="cmos-logic.html">CMOS 로직</a>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../learn/circuits.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../learn/cmos-logic.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../learn/circuits.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../learn/cmos-logic.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Tutorial: Lay Out, Verify and Extract a CMOS Inverter - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Step-by-step tutorial: generate the layout of a CMOS inverter from its schematic, route it, run DRC and LVS, simulate with extracted parasitics and export GDSII in IC Studio.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/learn/tutorial-layout.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Tutorial: Lay Out, Verify and Extract a CMOS Inverter - IC Studio">
+        <meta property="og:description" content="Step-by-step tutorial: generate the layout of a CMOS inverter from its schematic, route it, run DRC and LVS, simulate with extracted parasitics and export GDSII in IC Studio.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/learn/tutorial-layout.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/learn/tutorial-layout.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/learn/tutorial-layout.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/learn/tutorial-layout.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="hands-on-lay-out-the-inverter"><a class="header" href="#hands-on-lay-out-the-inverter">Hands-on: lay out the inverter</a></h1>
+<p>This tutorial takes the inverter from <a href="tutorial-inverter.html">the first hands-on</a> to a
+verified layout: generate it from the schematic, route it, check it with DRC and LVS,
+simulate it with the parasitics of the real wires, and write the GDSII file a fab would
+receive. Read <a href="layout-basics.html">From circuit to silicon</a> first. Allow about 20 minutes.</p>
+<p>Start from your <code>my_inv</code> cell with the PMOS at <strong>2 µm</strong> (set it back if you tried 4 µm).
+No project at hand? Open the demo and use <code>cmos_inverter</code> after deleting its layout
+(open it with <code>Ctrl+4</code>, then <code>Ctrl+A</code>, <code>Delete</code>).</p>
+<!-- try: Open the demo project | demo -->
+<h2 id="step-1-generate-the-layout"><a class="header" href="#step-1-generate-the-layout">Step 1: generate the layout</a></h2>
+<ol>
+<li>With <code>my_inv</code> open, choose <strong>Verify &gt; Generate Layout from Schematic</strong>.</li>
+<li>The cell gets a layout view and the Layout workspace opens. You see:
+<ul>
+<li>the PMOS as a PCell in the top row, the NMOS in the bottom row, gates facing each
+other;</li>
+<li>an <strong>n-well</strong> around the PMOS, and bulk <strong>taps</strong> at the row ends (an <code>ntap</code> on
+<code>vdd</code>, a <code>ptap</code> on ground);</li>
+<li>dashed <strong>flylines</strong>: the connections still to make.</li>
+</ul>
+</li>
+<li>The console lists what happened: the two transistors placed, and the capacitor and the
+sources skipped (<code>no layout generator</code>). They are testbench parts, not part of the
+circuit.</li>
+</ol>
+<p>Press <code>F</code> to fit the view. Zoom with <code>Ctrl</code>+wheel and pan with the wheel or the middle
+mouse button.</p>
+<div class="callout">
+<p><strong>Look before you route.</strong> Click the PMOS and look at the inspector: its W and L come from
+the schematic. Move it with the mouse and watch its flylines follow: the instance name
+(<code>MP</code>, or <code>M1</code> in your schematic) links it to the schematic device. <code>Ctrl+Z</code> puts it
+back.</p>
+</div>
+<!-- check: my_inv has a layout | my_inv layout -->
+<!-- quiz
+? The console says the capacitor and the sources were skipped (`no layout generator`). Why is that right?
+- Capacitors cannot be drawn on a chip
++ They are testbench parts that model the surroundings, not part of the circuit
+- The generator only places PMOS
+- They are placed later by the router
+> The supply, the input source and the 20 fF load stand for the world around the inverter. Only the two transistors (and their taps) belong in its layout.
+-->
+<h2 id="step-2-route"><a class="header" href="#step-2-route">Step 2: route</a></h2>
+<ol>
+<li>Choose <strong>Verify &gt; Route Flylines</strong>.</li>
+<li>The flylines become metal wires and vias. The console reports the nets routed (4 nets,
+12 vias for this inverter) and <code>0 flyline(s) left</code>.</li>
+</ol>
+<p>The router works on a grid aligned to the device terminals and labels the named nets
+(<code>in</code>, <code>out</code>, <code>vdd</code>), so what it draws is DRC clean by construction and ready for LVS.</p>
+<h2 id="step-3-drc"><a class="header" href="#step-3-drc">Step 3: DRC</a></h2>
+<ol>
+<li>In the right panel, press <strong>Run DRC</strong> (or <strong>Verify &gt; Run DRC</strong>).</li>
+<li>Result: <strong>No violations</strong>.</li>
+</ol>
+<p>Now break a rule on purpose, to see what a violation looks like:</p>
+<ol>
+<li>Select a metal1 wire near another metal1 shape and nudge it towards it with
+<code>Shift</code>+arrow keys.</li>
+<li><strong>Live DRC</strong> (on by default) draws a dashed box as soon as the gap is below the
+230 nm metal1 spacing. Hover it to read the rule.</li>
+<li>Press <code>Ctrl+.</code> (<strong>Quick Fix</strong>) on the violation, or simply <code>Ctrl+Z</code>.</li>
+</ol>
+<!-- check: DRC: no violations | my_inv drc -->
+<h2 id="step-4-lvs"><a class="header" href="#step-4-lvs">Step 4: LVS</a></h2>
+<ol>
+<li>
+<p>Press <strong>Run LVS</strong>.</p>
+</li>
+<li>
+<p>The result lists one difference:</p>
+<pre><code class="language-text">[missing] schematic device CL (capacitor C=20fF) has no layout counterpart
+</code></pre>
+</li>
+</ol>
+<p>This is expected. The 20 fF load models <em>the next gate</em>, which is not part of this cell.
+LVS compares everything in the schematic, so it reports it. The nets <code>in</code>, <code>out</code>, <code>vdd</code>
+and ground all match, and so do both transistors.</p>
+<p>In a real project, the testbench (sources, load) lives in a separate cell that <em>places</em>
+the inverter as an instance, and the inverter cell itself contains only the circuit.
+Then LVS is fully clean. Try it: delete <code>CL</code> from the schematic and run LVS again:
+<strong>Layout matches schematic</strong>. (Undo with <code>Ctrl+Z</code> before continuing; the simulation
+needs the load.)</p>
+<!-- check: LVS matches (after deleting CL from the schematic) | my_inv lvs -->
+<!-- quiz
+? LVS reports the schematic's 20 fF capacitor `CL` as missing in the layout. What is the right fix in a real project?
+- Draw a 20 fF capacitor in the layout
+- Ignore LVS for this cell
++ Keep the testbench in a separate cell that places the inverter
+- Make the load bigger
+> The load models the next gate, which is not part of this cell. With the sources and load in a testbench cell, the inverter cell holds only the circuit and LVS is fully clean.
+-->
+<h2 id="step-5-post-layout-simulation"><a class="header" href="#step-5-post-layout-simulation">Step 5: post-layout simulation</a></h2>
+<ol>
+<li>
+<p>Press <code>Ctrl+3</code> for the Simulation workspace.</p>
+</li>
+<li>
+<p>Tick <strong>Include layout parasitics</strong> and press <code>F5</code>.</p>
+</li>
+<li>
+<p>The console summarises the extraction, for example:</p>
+<pre><code class="language-text">post-layout: 3 nets annotated, 2.434 fF to ground, 5 coupling caps (0.547 fF),
+junctions on 2 devices, 40 resistors on 4 nets
+</code></pre>
+</li>
+<li>
+<p>Measure the delays again with the Waveform Calculator (as in the
+<a href="tutorial-inverter.html#step-8-the-delay-transient">first tutorial</a>):</p>
+</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th></th><th>t<sub>pHL</sub></th><th>t<sub>pLH</sub></th></tr></thead><tbody>
+<tr><td>Schematic</td><td>35.0 ps</td><td>49.0 ps</td></tr>
+<tr><td>Post-layout</td><td>36.5 ps</td><td>50.8 ps</td></tr>
+</tbody></table>
+</div>
+<p>The schematic already counts the transistors’ drain and source junctions, estimated from
+the PCell sizes. The layout adds the wires (about 2.4 fF to ground and 0.5 fF of coupling)
+and their resistance: about 4 % slower. For a single inverter that is small; for long wires
+across a chip, parasitics can dominate the delay entirely.</p>
+<p>Under <strong>Compare runs</strong>, tick the schematic run to overlay the two waveforms.</p>
+<!-- check: Post-layout t_pHL is below 55 ps | my_inv measure tran "delay(v(in), 0.9, v(out), 0.9, rise, fall)" 20p 55p -->
+<!-- quiz
+? t<sub>pHL</sub> went from 35.0 ps (schematic) to 36.5 ps (post-layout). How much slower is it, in percent?
+= 4.3 ±1 %
+> (36.5 − 35.0) / 35.0 = 4.3 %: the wires' capacitance and resistance. The junctions were already in the schematic's estimate.
+-->
+<h2 id="step-6-export-gdsii"><a class="header" href="#step-6-export-gdsii">Step 6: export GDSII</a></h2>
+<p>GDSII is the file format fabs accept.</p>
+<ul>
+<li>In the layout toolbar, press <strong>GDS</strong> and choose a file name, or</li>
+<li>from a terminal: <code>ics gds &lt;project&gt; my_inv -o my_inv.gds</code>.</li>
+</ul>
+<p>The file holds the polygons of every layer, with the GDS layer numbers of the technology
+(<code>poly</code> is 5/0, <code>metal1</code> 7/0, and so on). Any layout viewer, KLayout for example, can open
+it.</p>
+<h2 id="what-you-have-done"><a class="header" href="#what-you-have-done">What you have done</a></h2>
+<p>You have been through the full custom-design loop:</p>
+<div class="ics-flow">
+<span>Schematic</span><i>→</i>
+<span>Simulate</span><i>→</i>
+<span>Generate layout</span><i>→</i>
+<span>Route</span><i>→</i>
+<span>DRC · LVS</span><i>→</i>
+<span>Extract parasitics</span><i>→</i>
+<span class="loop">Simulate again ↺</span>
+</div>
+<h2 id="exercises"><a class="header" href="#exercises">Exercises</a></h2>
+<ol>
+<li>
+<p><strong>Draw it by hand.</strong> Create a cell <code>inv_hand</code> with a layout view only and draw an
+inverter with the Rectangle tool (<code>R</code>): active, poly, contacts (Via tool <code>O</code>), metal1,
+n-well and implants. Use the demo <code>cmos_inverter</code> layout as a model. Run DRC until it
+is clean. Hand layout teaches you why the rules exist.</p>
+</li>
+<li>
+<p><strong>NAND2.</strong> Draw a NAND2 schematic (two NMOS in series, two PMOS in parallel, see
+<a href="cmos-logic.html#nand-and-nor">CMOS logic</a>), then generate and route it. Compare with the
+demo’s <code>nand2</code>. Did the generator share diffusion between the series NMOS?</p>
+</li>
+<li>
+<p><strong>A bigger circuit.</strong> Open the demo <code>full_adder</code>, delete its layout (<code>Ctrl+A</code>,
+<code>Delete</code>) and run the two commands again: 28 transistors placed and routed, DRC and
+LVS clean.</p>
+</li>
+<li>
+<p><strong>From the command line.</strong> The same flow, scripted:</p>
+<pre><code class="language-sh">ics route myproj my_inv --place     # generate, route, save
+ics drc myproj my_inv
+ics lvs myproj my_inv
+ics sim myproj my_inv --parasitics
+ics gds myproj my_inv -o my_inv.gds
+</code></pre>
+</li>
+</ol>
+<!-- try: Open the cmos_inverter layout | open cmos_inverter layout -->
+<!-- try: Open the nand2 layout | open nand2 layout -->
+<!-- quiz
+? In a NAND2 layout, which transistors can share a diffusion region between them?
++ The two series NMOS, at their common middle node
+- An NMOS and a PMOS
+- None: every transistor needs its own source and drain
+> The two series NMOS meet at a node that connects to nothing else, so one diffusion strip serves as the drain of one and the source of the other. The parallel PMOS can share their output drain too. NMOS and PMOS sit in different wells and cannot share.
+-->
+<!-- try: Open the full_adder layout | open full_adder layout -->
+<p>Next: the other half of chip design, <a href="analog-basics.html">analog building blocks</a>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../learn/layout-basics.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../learn/analog-basics.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../learn/layout-basics.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../learn/analog-basics.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Command Line Interface (ics) - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Script IC Studio from the terminal with the ics CLI: create projects, netlist, simulate, run DRC and LVS and export GDS in batch or CI, with JSON output.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/cli.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Command Line Interface (ics) - IC Studio">
+        <meta property="og:description" content="Script IC Studio from the terminal with the ics CLI: create projects, netlist, simulate, run DRC and LVS and export GDS in batch or CI, with JSON output.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/cli.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/cli.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/cli.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/cli.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="command-line-ics"><a class="header" href="#command-line-ics">Command line (<code>ics</code>)</a></h1>
+<p><code>ics</code> works on the same project folders as the desktop app. Use it for scripting, batch
+runs and CI; <code>ics mcp</code> also runs the <a href="mcp.html">MCP server</a> for AI agents. The
+<a href="install.html#install-a-release">release installer</a> puts it on the <code>PATH</code>. From source, build
+it with <code>cargo build --release -p ics-cli</code> (binary <code>target/release/ics</code>) or run it with
+<code>cargo run -p ics-cli -- &lt;args&gt;</code>.</p>
+<p><img width="800" height="420" src="images/cli-pipeline.svg" alt="A terminal running ics commands one after another, each answering with JSON" /></p>
+<ul>
+<li><code>&lt;CELL&gt;</code> is <code>lib/cell</code> or just the cell name (the first cell with that name is used).</li>
+<li>Exit code 0 means success. Errors print <code>error: &lt;message&gt;</code> to stderr and exit with 1.</li>
+<li><code>ics --help</code> and <code>ics &lt;command&gt; --help</code> describe every option.</li>
+<li>Messages and help are in English or Korean: <code>--lang en|ko</code>, else the <code>ICS_LANG</code>
+environment variable, else the system locale (a Korean Windows or <code>LANG=ko_KR.UTF-8</code>
+gives Korean). Errors then start with <code>오류:</code>. <code>--json</code> output, netlists and other data
+stay as they are in every language, as does <code>ics mcp</code>. Scripts that read the text output
+can pin it with <code>--lang en</code>.</li>
+</ul>
+<h2 id="commands"><a class="header" href="#commands">Commands</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>ics mcp</code></td><td>Run the MCP server for AI agents on stdio (see <a href="mcp.html">MCP server</a>)</td></tr>
+<tr><td><code>ics ext list|install|update|remove|enable|disable|search|new|check|call|run</code></td><td>Manage, create and run <a href="extensions.html">extensions</a>: <code>install &lt;folder|git URL|index id&gt; [--path P] [--rev R] [--force]</code>, <code>call &lt;PROJECT&gt; &lt;TOOL&gt; [JSON]</code>, <code>run &lt;PROJECT&gt; &lt;ID&gt;/&lt;COMMAND&gt; [--cell C]</code></td></tr>
+<tr><td><code>ics new &lt;DIR&gt; [--template empty|demo]</code></td><td>Create a project (default template <code>demo</code>)</td></tr>
+<tr><td><code>ics examples [DIR] [--force]</code></td><td>Write the example projects, one per topic, to <code>DIR/&lt;topic&gt;</code> (existing ones are kept unless <code>--force</code>); without <code>DIR</code>, list the topics</td></tr>
+<tr><td><code>ics info &lt;PROJECT&gt;</code></td><td>List libraries, cells and views</td></tr>
+<tr><td><code>ics netlist &lt;PROJECT&gt; &lt;CELL&gt; [--format spice|spectre|cdl]</code></td><td>Print the cell’s netlist: SPICE deck (default), the same deck in Spectre, or CDL for LVS (<code>.SUBCKT</code> with <code>*.PININFO</code>, no sources)</td></tr>
+<tr><td><code>ics schematic &lt;PROJECT&gt; &lt;CELL&gt; &lt;NETLIST&gt; [--overwrite] [--no-tidy]</code></td><td>Create or replace a cell’s schematic from a SPICE netlist file, arranged and wired, and save</td></tr>
+<tr><td><code>ics tidy &lt;PROJECT&gt; &lt;CELL&gt; [--wire-only]</code></td><td>Auto-arrange and auto-wire a cell’s schematic (connectivity kept) and save</td></tr>
+<tr><td><code>ics sim &lt;PROJECT&gt; &lt;CELL&gt; [--backend builtin|ngspice|auto] [--json] [--parasitics] [--hier-pex] [--compare [--tol T]]</code></td><td>Simulate with the cell’s saved setup; <code>--compare</code> correlates the built-in engine against ngspice</td></tr>
+<tr><td><code>ics spice &lt;FILE&gt; [--backend builtin|ngspice|auto] [--json] [--compare [--tol T]]</code></td><td>Simulate a SPICE or Spectre file (<code>.scs</code>, or <code>simulator lang=spectre</code>) with its own analyses</td></tr>
+<tr><td><code>ics mc &lt;PROJECT&gt; &lt;CELL&gt; --measure ANALYSIS:EXPR... [--runs N] [--seed S] [--avt V] [--abeta V] [--vto-sigma V] [--kp-sigma V] [--variation FILE] [--generic] [--parasitics] [--json]</code></td><td>Monte Carlo on the built-in engine with process variation and Pelgrom mismatch</td></tr>
+<tr><td><code>ics gds &lt;PROJECT&gt; &lt;CELL&gt; -o &lt;FILE&gt;</code></td><td>Export the cell and every cell it places to GDSII, or to OASIS when <code>FILE</code> ends in <code>.oas</code> / <code>.oasis</code></td></tr>
+<tr><td><code>ics gds-info &lt;FILE&gt;</code></td><td>Print hierarchy statistics and timings of a GDSII or OASIS file</td></tr>
+<tr><td><code>ics import-gds &lt;PROJECT&gt; &lt;FILE&gt; [--lib NAME] [--skip-unknown-layers] [--json] [--layermap FILE]</code></td><td>Import a GDSII or OASIS file as a new library</td></tr>
+<tr><td><code>ics lef export &lt;PROJECT&gt; &lt;CELL&gt;... [-o FILE] [--obs detailed|block|none] [--class CLASS]</code></td><td>Write LEF abstracts of cells with a technology header (stdout without <code>-o</code>)</td></tr>
+<tr><td><code>ics lef import &lt;PROJECT&gt; &lt;FILE&gt; [--lib NAME]</code></td><td>Import LEF macros as layout cells of a new library and save</td></tr>
+<tr><td><code>ics def export &lt;PROJECT&gt; &lt;CELL&gt; [-o FILE] [--lef FILE]</code></td><td>Write a top cell as DEF; <code>--lef</code> also writes the placed cells’ abstracts</td></tr>
+<tr><td><code>ics def import &lt;PROJECT&gt; &lt;FILE&gt; [--lib NAME]</code></td><td>Import a DEF as a new top cell placing the project’s cells and save</td></tr>
+<tr><td><code>ics lib-storage &lt;PROJECT&gt; &lt;LIB&gt; gds|json</code></td><td>Change how a library is stored on disk</td></tr>
+<tr><td><code>ics import-tech &lt;PROJECT&gt; &lt;FILE&gt; [--lyt FILE] [--drf FILE] [--layermap FILE]</code></td><td>Replace the technology from a KLayout <code>.lyp</code> or a Virtuoso <code>.tf</code> (with its <code>display.drf</code> and layer map)</td></tr>
+<tr><td><code>ics load-pdk &lt;PROJECT&gt; &lt;PDK&gt;</code></td><td>Replace the technology with a PDK file (see Technology)</td></tr>
+<tr><td><code>ics drc &lt;PROJECT&gt; &lt;CELL&gt; [--deck FILE] [--fix]</code></td><td>Run DRC (the deck may be SVRF); exit 1 on violations</td></tr>
+<tr><td><code>ics extract &lt;PROJECT&gt; &lt;CELL&gt;</code></td><td>Print the extracted netlist as SPICE; <code>--pixel</code> lists image sensor pixels (PD, TG, FD, RST, SF, SEL; <code>--characterize</code> adds conversion gain by simulation), <code>--schematic</code> draws a schematic with a test bench</td></tr>
+<tr><td><code>ics lvs &lt;PROJECT&gt; &lt;CELL&gt; [--top-level] [--hierarchical | --black-box]</code></td><td>Compare layout and schematic; exit 1 on differences. <code>--hierarchical</code> also compares each placed cell with its own schematic, children first, and names the cells that differ on their own. <code>--black-box</code> compares bottom-up with the cells that match as black boxes (only their pins in the cells placing them), so the top is not flattened; it lists the boxes and the cells extracted in full, and why</td></tr>
+<tr><td><code>ics report &lt;PROJECT&gt; &lt;CELL&gt; &lt;OUT&gt; [--format html|pdf|pptx] [--kind full|schematic|layout] [--corners] [--post-layout] [--no-sim] [--no-drc] [--no-lvs] [--brief] [--netlist] [--template FILE] [--classification TEXT] [--revision REV] [--author NAME]</code></td><td>Design review report of a cell as HTML, PDF or PPTX: findings and actions, drawings, sizing and matching, simulation evidence (operating point, waveforms, specs, corners, post-layout), parasitics, DRC, LVS, sign-off; on the company PowerPoint template</td></tr>
+<tr><td><code>ics pixel --project P --cell CELL [--emit-stack]</code></td><td>Pixel optics of a cell with the stack built from the technology’s cross section (see <a href="pixel-optics.html#from-the-pdk-cross-section">Pixel optics</a>); <code>--emit-stack</code> prints the stack and stops</td></tr>
+<tr><td><code>ics pixel &lt;STACK&gt; [--project P] [--method ray|rcwa [--harmonics N]] [--cra DEG] [--lux L --cct K --ir-cut NM] [--set PROJECT CELL INST --color C] [--json]</code></td><td>Image sensor pixel optics: QE, crosstalk, photocurrent (see <a href="pixel-optics.html">Pixel optics</a>)</td></tr>
+<tr><td><code>ics results &lt;PROJECT&gt; &lt;CELL&gt; &lt;FILE&gt;</code></td><td>Show sign-off results made elsewhere (Calibre, KLayout, netgen); exit 1 on violations or a mismatch</td></tr>
+<tr><td><code>ics emir &lt;PROJECT&gt; &lt;CELL&gt; --net NET [--currents FILE] [--json]</code></td><td>IR drop and electromigration of a net from its labelled pins; currents per layout device (JSON) or from the schematic’s operating point; exit 1 on EM violations</td></tr>
+<tr><td><code>ics opc &lt;PROJECT&gt; &lt;CELL&gt; --layer LAYER [--apply] [--sigma UM] [--threshold T] [--fragment UM] [--max-out UM] [--max-in UM] [--iterations N] [--gain G] [--json]</code></td><td>Optical proximity correction of a layer: EPE without and with correction; <code>--apply</code> writes the mask to <code>&lt;LAYER&gt;_opc</code> (replacing the previous mask; the drawn layer is never changed) and saves</td></tr>
+<tr><td><code>ics signoff &lt;PROJECT&gt; &lt;CELL&gt; [RUNSET]</code></td><td>Run an external KLayout / Calibre / netgen runset (list them without RUNSET); exit 1 on violations or a mismatch</td></tr>
+<tr><td><code>ics route &lt;PROJECT&gt; &lt;CELL&gt; [--place]</code></td><td>Route flylines and save; exit 1 if nets stay unrouted</td></tr>
+<tr><td><code>ics eco &lt;PROJECT&gt; &lt;CELL&gt; [--update] [--remove-extra] [--allow-opens]</code></td><td>Check the layout against its schematic (missing, extra, changed devices, shorts, opens); <code>--update</code> places and resizes devices and saves; exit 1 on differences</td></tr>
+<tr><td><code>ics compact &lt;PROJECT&gt; &lt;CELL&gt; [--dir left,down] [--no-infer]</code></td><td>Compact the layout toward the given directions and save</td></tr>
+<tr><td><code>ics diff &lt;PROJECT&gt; &lt;CELL&gt; [--rev REV | --against DIR]</code></td><td>Compare the layout with a git revision (default <code>HEAD</code>) or another project; exit 1 if they differ</td></tr>
+<tr><td><code>ics verify &lt;PROJECT&gt; [--test NAME]... [--junit FILE] [--against RUN] [--no-history] [--json]</code></td><td>Run the verification plan (every test’s corners, sweeps and Monte Carlo), summarise each spec, compare with the previous run; <code>--add CELL</code> adds a test, <code>--list</code> lists them; exit 1 on a failing or unmeasured spec</td></tr>
+<tr><td><code>ics yield &lt;PROJECT&gt; &lt;CELL&gt; [--runs N] [--samples N] [--target Y] [--process] [--json]</code></td><td>Run the cell’s Monte Carlo sweep setup and predict the yield of every condition with each spec’s sensitivities (<code>--process</code> also draws the technology’s measured process variation); exit 1 below <code>--target</code></td></tr>
+<tr><td><code>ics correlate &lt;PROJECT&gt; &lt;CELL&gt; [--data CSV] [--x COL] [--analysis A] [--trace COL=EXPR[@BIAS]]... [--param TARGET=MIN:MAX[:log]]... [--log] [--fit] [--write-models FILE] [--apply] [--save] [--json]</code></td><td>Compare measured curves with the simulation and fit model, instance or design parameters to them</td></tr>
+<tr><td><code>ics import-cdl &lt;PROJECT&gt; &lt;CDL&gt; [--top NAME] [--cell LIB/CELL] [--all | --hier] [--overwrite]</code></td><td>Import a hierarchical CDL netlist (Virtuoso auCdl) as a flat schematic, or with <code>--hier</code> as a cell per subcircuit (see <a href="schematic.html#exchanging-schematics-with-virtuoso">Virtuoso</a>)</td></tr>
+<tr><td><code>ics dump-skill [-o FILE]</code></td><td>Write <code>icsDump.il</code>, the SKILL script that dumps a Virtuoso library (schematics and layouts)</td></tr>
+<tr><td><code>ics export-skill-layout &lt;PROJECT&gt; &lt;CELL&gt; -o FILE [--lib L] [--map TOML]</code></td><td>Write a layout and every cell it places as a SKILL script that recreates them in a Virtuoso library; PCells as geometry, or as the PDK PCells of a map (see <a href="virtuoso-users.html#back-to-virtuoso">For Virtuoso users</a>)</td></tr>
+<tr><td><code>ics import-virtuoso &lt;PROJECT&gt; &lt;DUMP or cds.lib&gt; [--lib NAME] [--map TOML] [--scale S] [--overwrite]</code></td><td>Import a Virtuoso library dump, or a library of a <code>cds.lib</code> dumped by Virtuoso in batch mode: schematics (flattened, placement kept when possible) and layouts with their masters (see <a href="schematic.html#whole-libraries-the-virtuoso-dump">Virtuoso</a>)</td></tr>
+<tr><td><code>ics xsection &lt;PROJECT&gt; &lt;CELL&gt; [--flow FILE] [--cut x0,y0,x1,y1] [--steps N] [--at X]... [--svg FILE] [--profile CSV] [--pinned-pd X [--apply]] [--json]</code></td><td>Process emulation: the layout’s cross-section along a cut after a process flow, with doped layers, junction depths and sheet resistance; <code>--profile</code> writes the dopant depth profile, <code>--pinned-pd</code> the pinning voltage and storage capacitance of a pinned photodiode (see <a href="process.html">Process emulation</a>)</td></tr>
+<tr><td><code>ics process-data &lt;CSV&gt; [--spec FILE] [--json]</code></td><td>WAT / PCM data against the process spec: Cp / Cpk, out-of-spec sites, control-chart alarms, corner coverage (see <a href="process.html#process-data">Process data</a>); exit 1 on out-of-spec sites or alarms</td></tr>
+<tr><td><code>ics mismatch [CSV] [--project P] [--apply] [--json]</code></td><td>Mismatch from matched pairs: Pelgrom Avt and Abeta per device with standard errors; <code>--apply</code> stores them for Monte Carlo (see <a href="process.html#mismatch-from-matched-pairs">Mismatch</a>)</td></tr>
+<tr><td><code>ics corners &lt;CSV&gt; [--spec FILE] [--project P] [--lib FILE] [--variation FILE] [--apply] [--json]</code></td><td>Corner models from WAT data: fit tt and ff / ss / fs / sf model cards to the data and write a corner library, with the process variation for Monte Carlo (see <a href="process.html#corner-models-from-silicon">Corner models</a>)</td></tr>
+<tr><td><code>ics optimize &lt;PROJECT&gt; &lt;CELL&gt; [--post-layout] [--nominal] [--apply] [--json]</code></td><td>Size devices to meet the cell’s specs; exit 1 if no point meets every spec</td></tr>
+<tr><td><code>ics place-like &lt;PROJECT&gt; &lt;CELL&gt; --from &lt;CELL&gt; [--route]</code></td><td>Place the cell like a finished cell with the same circuit and save</td></tr>
+<tr><td><code>ics copy-cell &lt;PROJECT&gt; &lt;CELL&gt; [NEW_NAME] [--lib LIB]</code></td><td>Copy a cell as a new cell (schematic, layout, simulation setup, specs and notes) and save</td></tr>
+<tr><td><code>ics derive &lt;PROJECT&gt; &lt;CELL&gt; [--name N] [--target SPEC&gt;=V|SPEC&lt;=V|SPEC=LO..HI]... [--no-layout] [--max-evals N] [--dry-run] [--free-power]</code></td><td>Derive a new design: copy with new targets, size the suggested parameters, lay out like the original, check and save; exit 1 when a target is missed (see <a href="derive.html">Start from an earlier design</a>)</td></tr>
+<tr><td><code>ics skill &lt;PROJECT&gt; &lt;FILE.il&gt; [--no-save] [--json]</code></td><td>Run a Cadence SKILL script on the project and save; exit 1 on a SKILL error</td></tr>
+<tr><td><code>ics pcell-skill &lt;PROJECT&gt; &lt;CELL&gt; [--lib L] [-o FILE]</code></td><td>Export a <a href="pcells.html#pcell-designer">PCell Designer</a> master as a SKILL <code>pcDefinePCell</code> for Virtuoso</td></tr>
+<tr><td><code>ics platform add|analyze|layers|rules|cells|check|guide|export &lt;PROJECT&gt; ...</code></td><td><a href="platform.html">Platform builder</a>: add hand-drawn GDS files to the corpus, measure them, list layer role guesses, rule candidates and cell families, run the spec’s rules over the corpus (exit 1 when a confirmed rule finds violations), print or export the development guide</td></tr>
+</tbody></table>
+</div>
+<h2 id="details"><a class="header" href="#details">Details</a></h2>
+<h3 id="schematic-from-a-netlist"><a class="header" href="#schematic-from-a-netlist">Schematic from a netlist</a></h3>
+<p><code>ics schematic</code> reads a flat SPICE netlist (R, C, L, V, I, D, M, Q, E, F, G and H lines, and X lines for
+PDK MOS subcircuits; B, K, S and W lines, which have no symbol, go to the simulation setup
+as SPICE lines) and draws it as the cell’s schematic: every pin gets a net label
+(node <code>0</code> or <code>gnd</code> gets a ground symbol) and devices are laid out in rows (PMOS, NMOS,
+passives, sources). Analysis lines (<code>.op</code>, <code>.dc</code>, <code>.ac dec</code>, <code>.tran</code>) and <code>.temp</code> set the
+cell’s simulation setup; other dot lines (<code>.model</code>, <code>.include</code>, <code>.param</code>, <code>.ic</code>, <code>.meas</code>)
+become its extra lines. Lengths are SPICE metres (<code>w=2u</code>); a bare <code>w=2</code> is read as µm with
+a warning. The cell is created in library <code>work</code> unless <code>lib/cell</code> is given. It prints the
+generated deck and saves the project.</p>
+<pre><code class="language-sh">ics schematic myproj ota ota.cir &amp;&amp; ics route myproj ota --place &amp;&amp; ics lvs myproj ota
+</code></pre>
+<h3 id="simulation"><a class="header" href="#simulation">Simulation</a></h3>
+<p><code>ics sim</code> uses the analyses, temperature, extra lines and backend saved for the cell in the
+app. <code>--backend</code> overrides the backend (<code>auto</code> picks ngspice only when the built-in engine
+would not evaluate the deck as written, see <a href="simulation.html#auto">Backends</a>);
+<code>--parasitics</code> adds layout parasitics (also enabled when the saved setup has them on). <code>--hier-pex</code> extracts them
+cell by cell, with matched placed cells as black boxes (see <a href="limits.html">limits</a>).
+Without <code>--json</code>, it prints each dataset’s title and point count, operating-point values
+and device regions, and the vector names of sweeps. The backend and any warnings about what
+the built-in engine approximates go to stderr.</p>
+<p>With <code>--json</code>, the full results go to stdout:</p>
+<pre><code class="language-json">{
+  "backend": "built-in",
+  "elapsed_ms": 3.1,
+  "warnings": [],
+  "datasets": [
+    { "analysis": "tran", "title": "...", "vectors": { "time": [0, 1e-11], "v(out)": [0, 0.01] } }
+  ]
+}
+</code></pre>
+<p>AC vectors are <code>{ "re": [...], "im": [...] }</code>.</p>
+<p><code>ics spice deck.cir</code> simulates any SPICE file with the analyses in the file
+(default backend built-in).</p>
+<p><code>--compare</code> runs the deck on ngspice (the reference) and on the built-in engine and prints
+the worst disagreement of every vector; it exits with 1 when the largest relative error is
+above <code>--tol</code> (default <code>0.05</code>). See
+<a href="simulation.html#built-in-engine-versus-ngspice">Built-in engine versus ngspice</a>.</p>
+<p><code>ics mc</code> runs the cell’s analyses <code>--runs</code> times (default 100, reproducible with <code>--seed</code>)
+with a global threshold and transconductance shift per polarity (<code>--vto-sigma</code> default
+<code>20m</code> V, <code>--kp-sigma</code> default <code>0.03</code>) and per-device mismatch σ(ΔVth) = <code>avt</code> / √(W L),
+σ(Δβ/β) = <code>abeta</code> / √(W L) (<code>--avt</code> default <code>5n</code> = 5 mV·µm, <code>--abeta</code> default <code>10n</code> =
+1 %·µm). When the technology has a measured process variation
+(<a href="process.html#statistical-models-the-process-variation">from WAT data</a>), or <code>--variation FILE</code>
+gives one, it replaces the two global sigmas; <code>--generic</code> ignores it. Each <code>--measure</code> is an analysis and a
+<a href="tools.html#waveform-calculator">calculator</a> expression with a scalar result; the command
+prints mean, sigma, min and max of each. The same runs from the app’s
+<a href="simulation.html#monte-carlo-window">Monte Carlo window</a>.</p>
+<pre><code class="language-sh">ics mc demo ota5t --runs 200 --measure "op:v(out)" --measure "ac:bandwidth(v(out))"
+</code></pre>
+<h3 id="gds"><a class="header" href="#gds">GDS</a></h3>
+<ul>
+<li><code>ics import-gds</code> adds layers the technology lacks, unless <code>--skip-unknown-layers</code> is
+given. The library name defaults to the file name. By default the library is stored as
+one GDS file in the project; <code>--json</code> stores one JSON folder per cell instead (editable,
+diff-friendly, larger). <code>ics lib-storage</code> converts an existing library between the two.</li>
+<li><code>ics gds</code> and <code>ics import-gds</code> apply the technology’s
+<a href="tools.html#stream-layer-map">stream layer map</a> when it has one. <code>--layermap FILE</code> first
+merges a Virtuoso layer map file (<code>RX drawing 2 0</code> per line) into it, adding the layers it
+names that the technology lacks.</li>
+<li><code>ics gds-info</code> reads a GDS file without writing anything and prints the top cells with
+their sizes and the read / parse / index times.</li>
+</ul>
+<h3 id="verification-and-routing"><a class="header" href="#verification-and-routing">Verification and routing</a></h3>
+<ul>
+<li><code>ics drc</code> prints each rule with its violation count and up to 50 marker boxes in µm.
+<code>--deck FILE</code> uses a deck file instead of the technology’s deck. <code>--fix</code> first applies
+verified quick fixes to the cell’s top-level geometry and saves the project, then
+reports what is left.</li>
+<li><code>ics lvs</code> prints the device and net pairs and the differences.</li>
+<li><code>ics route --place</code> first places the schematic devices missing from the layout
+(schematic-driven layout), then routes, then saves the project.</li>
+</ul>
+<h3 id="layout-editing"><a class="header" href="#layout-editing">Layout editing</a></h3>
+<ul>
+<li><code>ics compact</code> slides the cell’s top-level items toward each <code>--dir</code> in turn (<code>left</code>,
+<code>right</code>, <code>down</code>, <code>up</code>; default <code>left,down</code>) until the rules stop them, and saves. Fixed
+items stay, constraints hold and moves that would add DRC violations are undone.
+Symmetry constraints are first inferred from the schematic’s matched devices unless
+<code>--no-infer</code> is given.</li>
+<li><code>ics diff</code> XORs the cell’s flattened layout per layer against the version at a git
+revision of the project (<code>--rev</code>, default <code>HEAD</code>) or against the same cell in another
+project directory (<code>--against DIR</code>), and prints the differences.</li>
+<li><code>ics place-like</code> matches the cell’s devices by circuit topology to a finished reference
+cell (<code>--from</code>) and places them like it, sized from the cell’s own schematic; <code>--route</code>
+then routes it.</li>
+</ul>
+<h3 id="optimizer"><a class="header" href="#optimizer">Optimizer</a></h3>
+<p><code>ics optimize</code> uses the cell’s specs (<code>sim.sweep.specs</code>) and optimizer variables
+(<code>sim.optimize</code>), as set up in the app (<strong>Tools &gt; Optimizer…</strong>). It prints each evaluation on stderr and
+the best values and spec results on stdout (<code>--json</code>: one object with <code>passed</code>,
+<code>evaluations</code>, <code>conditions</code>, <code>vars</code> and <code>specs</code>). Every candidate is simulated at every
+corner, temperature and swept value of the cell’s sweep setup, and each spec is reported with
+its worst value and the condition it comes from; <code>--nominal</code> checks the cell’s own corner and
+temperature alone. <code>--post-layout</code> places, routes and extracts every candidate first; <code>--apply</code> writes the best values into the schematic and saves.</p>
+<h3 id="verification"><a class="header" href="#verification">Verification</a></h3>
+<p><code>ics verify</code> runs the project’s verification plan (see
+<a href="simulation.html#verification-all-tests">Verification</a>). Without a plan, every cell with specs
+is a test:</p>
+<pre><code class="language-text">$ ics verify myproj
+verify 2026-11-16T13:37:55Z: 1 test(s)
+ota5t (work/ota5t): 3 point(s), 0.0 s
+  FAIL  gain_db  &gt;= 40          worst 38.02 (margin -1.98) at 125°C  2/3
+  pass  ugf      &gt;= 100meg      worst 1.616G (margin 1.516G) at 125°C  3/3
+  pass  pm       &gt;= 45          worst 74.86 (margin 29.86) at 27°C  3/3
+changes since 20261116-133722.json:
+  ota5t gain_db: pass -&gt; FAIL (worst 38.02 -&gt; 38.02)  REGRESSION
+FAIL: 2 pass, 1 fail, 0 error, 0 info
+</code></pre>
+<p>Each run is saved in <code>results/verify/</code> (<code>--no-history</code> skips this). It is compared with the
+latest saved run, or with <code>--against FILE</code>. <code>--junit report.xml</code> writes JUnit XML, which CI
+systems show as test results: one suite per test and one case per spec. The exit code is 1
+when a spec fails or cannot be measured. <code>--add work/ota5t</code> adds a test to the plan, which is
+stored in <code>ic-studio.json</code>. <code>--list</code> shows the tests, and <code>--test NAME</code> runs only some of
+them.</p>
+<h3 id="yield-prediction"><a class="header" href="#yield-prediction">Yield prediction</a></h3>
+<p><code>ics yield</code> runs the cell’s corner / sweep / Monte Carlo setup (<code>sim.sweep</code>, set up in
+<strong>Tools &gt; Corner / Sweep Manager</strong>), fits a model of every spec over the random inputs and
+samples it (see <a href="tools.html#yield-prediction">Yield prediction</a>):</p>
+<pre><code class="language-text">$ ics yield myproj current_mirror
+work/current_mirror: 300 point(s) in 0.1 s, 100000 surrogate samples per condition
+
+-40°C: simulated 85/100 (85.00%, 95% CI 76.72% to 90.69%), predicted 83.56%
+  iout         mean     20.27µ  sigma     669.2n  yield   83.56%  cpk   0.36  Q2 1.000  [M2.w 37%, M1.w 36%, M2.l 9%]
+</code></pre>
+<p>The brackets list the inputs with the largest share of the spec’s variance. <code>--runs</code>
+overrides the number of runs, <code>--target 0.99</code> exits 1 when a condition’s predicted yield is
+lower, and <code>--json</code> gives every condition with its specs and sensitivities.</p>
+<h3 id="silicon-correlation"><a class="header" href="#silicon-correlation">Silicon correlation</a></h3>
+<p><code>ics correlate</code> compares measured curves with the cell’s simulation (see
+<a href="tools.html#silicon-correlation">Silicon Correlation</a>) and with <code>--fit</code> fits the parameters. The
+setup is the cell’s (<code>sim.silicon</code>, made in the app); the options replace parts of it, and
+<code>--save</code> stores them:</p>
+<pre><code class="language-text">$ ics schematic myproj nmos_iv silicon/nmos_iv.sp
+$ ics correlate myproj nmos_iv --data silicon/nmos_idvd.csv --x vd \
+    --trace "id_vg0.7=-i(vd)@VG.dc=0.7" --trace "id_vg0.9=-i(vd)@VG.dc=0.9" --trace "id_vg1.2=-i(vd)@VG.dc=1.2" \
+    --param model:nmos.vto=0.3:0.7 --param model:nmos.kp=100u:500u:log --param model:nmos.lambda=0.01:0.3:log \
+    --fit --write-models fitted.lib
+work/nmos_iv: 3 trace(s) against silicon/nmos_idvd.csv
+  id_vg0.7         error  120.268% -&gt; 0.541%
+  id_vg0.9         error   60.649% -&gt; 0.440%
+  id_vg1.2         error   39.027% -&gt; 0.439%
+RMS error 80.965% -&gt; 0.476% in 5 iteration(s)
+  model:nmos.vto                 450m -&gt; 519.9m
+  model:nmos.kp                  280µ -&gt; 240.7µ
+  model:nmos.lambda               80m -&gt; 47.74m
+</code></pre>
+<p><code>--write-models</code> writes the fitted <code>.model</code> cards to a file, <code>--apply</code> writes fitted instance
+parameters into the schematic and saves, <code>--json</code> prints the errors, values and cards.</p>
+<h3 id="skill-scripts"><a class="header" href="#skill-scripts">SKILL scripts</a></h3>
+<p><code>ics skill</code> runs a Cadence SKILL (<code>.il</code>) file against the project (layout calls such as
+<code>dbOpenCellViewByType</code>, <code>dbCreateRect</code> and <code>dbCreateInst</code>, coordinates in µm). It prints
+what the script printed, lists the modified cells on stderr, and saves the project unless
+<code>--no-save</code> is given. With <code>--json</code>, stdout is one object:</p>
+<pre><code class="language-json">{ "output": "...", "value": "t", "modified": ["work/inv_layout"] }
+</code></pre>
+<p>On a SKILL error it prints the script output, then <code>error: &lt;file&gt;:&lt;line&gt;: &lt;message&gt;</code>, exits
+with 1 and does not save.</p>
+<h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
+<pre><code class="language-sh">ics new demo --template demo
+ics info demo
+ics netlist demo cmos_inverter
+ics sim demo rc_lowpass --json &gt; rc.json
+ics sim demo nand2 --backend ngspice
+ics sim demo cmos_inverter --compare
+ics sim demo ring_osc5 --parasitics
+ics drc demo nand2 &amp;&amp; ics lvs demo nand2
+ics extract demo inv_chain
+ics gds demo inv_tiles -o tiles.gds
+ics def export demo inv_chain -o chain.def --lef chain.lef
+ics import-gds demo chip.gds --lib chip
+ics import-tech demo sky130A.lyp --lyt sky130A.lyt
+ics skill demo make_pads.il --json
+ics drc demo cmos_inverter --fix
+ics diff demo nand2 --rev HEAD~1
+</code></pre>
+<p>A CI check of a cell:</p>
+<pre><code class="language-sh">ics drc myproj work/opamp &amp;&amp; ics lvs myproj work/opamp
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="process.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="mcp.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="process.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="mcp.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

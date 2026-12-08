@@ -1,0 +1,382 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>AI 에이전트용 MCP 서버 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Model Context Protocol로 AI 에이전트를 IC Studio에 연결: Claude 등 MCP 클라이언트에서 프로젝트 생성, 회로도 편집, 시뮬레이션, 레이아웃 검증.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/mcp.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="AI 에이전트용 MCP 서버 - IC Studio">
+        <meta property="og:description" content="Model Context Protocol로 AI 에이전트를 IC Studio에 연결: Claude 등 MCP 클라이언트에서 프로젝트 생성, 회로도 편집, 시뮬레이션, 레이아웃 검증.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/mcp.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/mcp.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/mcp.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/mcp.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="ai-에이전트용-mcp-서버"><a class="header" href="#ai-에이전트용-mcp-서버">AI 에이전트용 MCP 서버</a></h1>
+<p><code>ics mcp</code>(<code>ics</code> 명령줄 도구의 <code>mcp</code> 명령)는 Model Context Protocol(stdio)을 통해 IC Studio를 AI
+에이전트에 제공합니다. 에이전트는 프로젝트를 만들고 열고, 넷리스트를 읽고, 시뮬레이션하고, 레이아웃을
+편집하고, 회로도로부터 레이아웃을 생성하고 배선하며, DRC, 추출, LVS를 실행할 수 있습니다.</p>
+<p><img width="800" height="440" src="../images/mcp-agent.svg" alt="AI 에이전트가 ics mcp 도구를 호출해 프로젝트를 편집하고 검사한 뒤 결과를 다시 읽는 흐름" /></p>
+<h2 id="설정"><a class="header" href="#설정">설정</a></h2>
+<p><a href="install.html#%EB%A6%B4%EB%A6%AC%EC%8A%A4-%EC%84%A4%EC%B9%98">릴리스 설치 프로그램</a>은 <code>claude</code>가 <code>PATH</code>에 있으면 서버를 Claude Code에
+등록합니다. 앱의 <strong>File &gt; Settings… &gt; AI</strong>에는 같은 일을 하는 <strong>Add to Claude
+Code</strong>와, 다른 클라이언트용으로 아래 JSON을 복사하는 <strong>Copy MCP config</strong>가 있습니다.</p>
+<p>직접 등록하려면 다음을 실행합니다.</p>
+<pre><code class="language-sh">claude mcp add --scope user ic-studio -- /path/to/ics mcp
+</code></pre>
+<p>다른 MCP 클라이언트에서는 명령이 <code>ics</code> 바이너리이고 인자가 <code>mcp</code>인 stdio 서버를 추가합니다.</p>
+<pre><code class="language-json">{ "mcpServers": { "ic-studio": { "command": "/path/to/ics", "args": ["mcp"] } } }
+</code></pre>
+<p>소스에서는 <code>cargo build --release -p ics-cli</code>로 빌드하고 <code>target/release/ics</code>를 사용합니다.</p>
+<p>그런 다음 예를 들어 이렇게 요청합니다. “create a demo project in ./demo and run LVS on
+cmos_inverter”(./demo에 데모 프로젝트를 만들고 cmos_inverter에 LVS를 실행해 줘).</p>
+<h2 id="에이전트-스킬"><a class="header" href="#에이전트-스킬">에이전트 스킬</a></h2>
+<p>도구는 에이전트에게 무엇을 할 수 있는지 알려 주고, <code>skills/ic-studio</code>에 있는 <code>ic-studio</code> 스킬은 그
+도구로 어떻게 설계하는지 알려 줍니다. 회로도 → 시뮬레이션 → 레이아웃 → DRC → LVS → 포스트 레이아웃
+흐름, 단위, LVS / DRC 결과 읽는 법, <code>schematic.json</code> 형식, 대안으로서의 <code>ics</code> CLI를 다룹니다.
+다음 명령으로 설치합니다.</p>
+<pre><code class="language-sh">npx skills add geniuskey/ic-studio-releases
+</code></pre>
+<p>또는 <code>skills/ic-studio</code>를 <code>~/.claude/skills/</code>에 복사합니다.</p>
+<h2 id="규칙"><a class="header" href="#규칙">규칙</a></h2>
+<ul>
+<li>좌표는 <strong>µm</strong> 단위이고, y는 위쪽이 양수이며, 테크놀로지 그리드에 스냅됩니다.</li>
+<li><code>cell</code> 인자는 셀 이름 또는 <code>lib/cell</code>입니다. 레이아웃 편집 도구는 셀(<code>work</code> 라이브러리)과 그
+레이아웃 뷰가 없으면 새로 만듭니다.</li>
+<li>편집 내용은 <code>save_project</code>를 호출할 때까지 메모리에만 있습니다.</li>
+<li>설치된 <a href="extensions.html">확장</a>의 도구는 기본 도구 뒤에 <code>&lt;확장 id&gt;__&lt;도구&gt;</code> 이름으로 나오고 같은
+방법으로 호출합니다(라이브 모드에서는 앱에서 실행됩니다).</li>
+</ul>
+<h2 id="도구"><a class="header" href="#도구">도구</a></h2>
+<p>서버에는 79개의 도구가 있습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>도구</th><th>용도</th></tr></thead><tbody>
+<tr><td><code>open_project</code>, <code>new_project</code>, <code>save_project</code>, <code>project_info</code></td><td>프로젝트 관리. <code>project_info</code>는 테크놀로지 레이어, 비아, 모든 셀을 나열</td></tr>
+<tr><td><code>get_netlist</code></td><td>셀의 넷리스트: SPICE 덱, Spectre, CDL(<code>format</code>)</td></tr>
+<tr><td><code>write_schematic</code></td><td>SPICE 넷리스트로 셀의 회로도를 만들거나 교체. 자동 정렬·배선됨(<code>tidy: false</code>면 핀마다 라벨을 단 행 배치). 해석 줄은 시뮬레이션 설정이 됨</td></tr>
+<tr><td><code>edit_schematic</code></td><td>회로도의 일부만 바꾸고 나머지는 유지: 소자 파라미터 <code>set</code>(아무것도 움직이지 않음), 넷리스트의 넷 이름으로 쓴 SPICE 줄로 소자 <code>add</code>(기존 소자 이름을 쓰면 그 소자를 교체), 소자 <code>remove</code>. 핀, 셀 인스턴스, 다른 소자의 연결은 그대로(검사함). 추가·삭제 시 자동 정렬·배선하며, <code>tidy: false</code>면 손으로 그린 도면을 유지하고 새 소자를 그 아래에 넷 라벨로 연결</td></tr>
+<tr><td><code>set_simulation</code></td><td>셀의 해석(<code>op</code>, <code>dc</code>, <code>ac</code>, <code>tran</code>, <code>noise</code>), 백엔드, 온도, 추가 줄, 기생 성분(<code>hierarchical_pex</code>: 셀별 추출), 코너 변경</td></tr>
+<tr><td><code>simulate</code></td><td>셀에 저장된 해석 실행(선택: <code>backend</code>는 <code>builtin</code>, <code>ngspice</code>, <code>auto</code>; <code>parasitics</code>). 내장 엔진이 근사하는 부분에 대한 경고와 함께 간결한 요약을 반환</td></tr>
+<tr><td><code>measure</code></td><td>셀을 시뮬레이션하고 결과에 파형 계산기 수식을 적용(<code>measures</code>: <code>analysis</code>, <code>expr</code>): 숫자(<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) 또는 파형의 경우 최솟값·최댓값과 그 위치, 처음·마지막 값, <code>from</code>..<code>to</code> 구간의 샘플 최대 200개(<code>points</code>). 여러 측정이 시뮬레이션 한 번을 공유</td></tr>
+<tr><td><code>run_spice</code></td><td>원시 SPICE 덱 시뮬레이션</td></tr>
+<tr><td><code>layout_summary</code></td><td>경계 상자, 레이어별 도형, 라벨, 인스턴스</td></tr>
+<tr><td><code>add_rect</code>, <code>add_path</code>, <code>add_label</code></td><td>도형 그리기. 배선 레이어의 라벨은 그 아래 넷의 이름이 됨</td></tr>
+<tr><td><code>place_instance</code>, <code>place_pcell</code></td><td>셀 또는 <a href="pcells.html">PCell</a> 배치. 내장 <code>kind</code>(<code>nmos</code>, <code>pmos</code>(선택적으로 PDK <code>device</code>), <code>poly_res</code>, <code>mom_cap</code>, <code>ntap</code>, <code>ptap</code>, 가드링) 또는 PCell Designer <code>master</code>와 이름별 파라미터 값</td></tr>
+<tr><td><code>pcell_design_create</code>, <code>pcell_design_edit</code></td><td><a href="pcells.html#pcell-designer">PCell Designer</a>: 그린 셀(<code>source</code>, <code>suggest</code>)이나 빈 상태(<code>add_shapes</code>, <code>set_params</code>, <code>add_ops</code>)에서 파라메트릭 셀을 만들고 수정. 배치된 변형도 따라 바뀜</td></tr>
+<tr><td><code>pcell_design_check</code></td><td>디자이너 마스터의 템플릿, lint, DRC 코너 검사, 주어진 <code>values</code>에서의 미리보기</td></tr>
+<tr><td><code>pcell_design_export_skill</code></td><td>디자이너 마스터를 Virtuoso용 SKILL <code>pcDefinePCell</code>로 내보내기</td></tr>
+<tr><td><code>delete_items</code></td><td>id로 도형 / 인스턴스 삭제</td></tr>
+<tr><td><code>generate_layout</code></td><td>매칭을 고려한 회로도 기반 배치(배선 없음)</td></tr>
+<tr><td><code>flylines</code></td><td>배선되지 않은 연결 목록</td></tr>
+<tr><td><code>route</code></td><td>메탈 레이어에서 플라이라인 배선</td></tr>
+<tr><td><code>check_against_source</code></td><td>레이아웃을 회로도와 비교: 누락, 잉여, 변경된 소자, short, open</td></tr>
+<tr><td><code>abut</code></td><td>MOS PCell 인스턴스를 공유 소스 / 드레인 넷으로 맞붙임</td></tr>
+<tr><td><code>update_from_source</code></td><td>새 회로도 소자 배치, 변경된 소자를 제자리에서 재사이징, 선택적으로 잉여 소자 삭제</td></tr>
+<tr><td><code>run_drc</code></td><td>테크놀로지 덱으로 DRC</td></tr>
+<tr><td><code>hv_neighbors</code>, <code>set_net_voltages</code></td><td>고전압 이웃: 넷 전압표, 고전압 넷 근처의 넷, 전압에 따른 간격</td></tr>
+<tr><td><code>fix_drc</code></td><td>더 고칠 것이 없을 때까지 셀의 최상위 지오메트리에 검증된 빠른 수정 적용</td></tr>
+<tr><td><code>compact</code></td><td>최상위 항목을 각 방향으로 룰에 막힐 때까지 밀기. 제약 조건 유지</td></tr>
+<tr><td><code>verify</code></td><td>검증 계획 실행: 스펙별 worst 값, 코너, 마진, 상태와 최근 저장 실행 대비 변경·regression</td></tr>
+<tr><td><code>predict_yield</code></td><td>몬테카를로 수율 예측: 조건별 시뮬레이션·예측 수율, 스펙별 Cpk, 모델 Q², 민감도. <code>process</code>는 측정 공정 변동도 뽑음</td></tr>
+<tr><td><code>correlate_silicon</code></td><td>측정 곡선(CSV)과 시뮬레이션 비교, 모델·인스턴스·설계 파라미터 피팅</td></tr>
+<tr><td><code>import_cdl</code></td><td>계층 CDL 넷리스트(Virtuoso auCdl)를 셀의 평탄한 회로도로 가져오기</td></tr>
+<tr><td><code>export_skill_schematic</code></td><td>회로도를 Virtuoso에서 다시 만드는 SKILL 스크립트(analogLib 또는 매핑한 PDK 심볼)</td></tr>
+<tr><td><code>export_skill_layout</code></td><td>레이아웃과 그 셀이 배치한 셀들을 Virtuoso에서 다시 만드는 SKILL 스크립트(PCell은 도형 또는 매핑한 PDK PCell)</td></tr>
+<tr><td><code>import_virtuoso</code></td><td>Virtuoso 라이브러리 덤프(icsDump.il) 가져오기: 마스터를 포함한 회로도와 레이아웃</td></tr>
+<tr><td><code>process_cross_section</code></td><td>공정 에뮬레이션: 공정 흐름 후 레이아웃 컷의 재료 스택, 도핑된 층(형, 깊이, 최대 농도, 면저항)과 접합 깊이, 선택적으로 SVG</td></tr>
+<tr><td><code>process_data</code></td><td>WAT / PCM 데이터와 공정 사양 비교: 공정 능력, 관리 경보, 코너 포함 여부, 상관된 파라미터</td></tr>
+<tr><td><code>extract_mismatch</code></td><td>매칭 쌍에서 미스매치: 소자별 Pelgrom Avt / Abeta와 표준오차(<code>apply</code>는 Monte Carlo용으로 테크놀로지에 저장)</td></tr>
+<tr><td><code>extract_corners</code></td><td>WAT 데이터로 코너 모델 생성: tt / ff / ss / fs / sf 모델 카드, Monte Carlo용 공정 변동(<code>apply</code>는 테크놀로지에 저장), 코너 라이브러리</td></tr>
+<tr><td><code>optimize</code></td><td>스펙을 만족하도록 소자 파라미터 사이징(선택적으로 레이아웃 이후). <code>apply</code>는 최적 값을 씀</td></tr>
+<tr><td><code>place_like</code></td><td>예제 기반 레이아웃: 같은 회로 토폴로지를 가진 완성된 셀처럼 배치, 선택적으로 배선</td></tr>
+<tr><td><code>copy_cell</code></td><td>셀을 모든 뷰, 스펙, 설계 노트와 함께 새 셀로 복사(노트 한 줄 추가 가능)</td></tr>
+<tr><td><code>derive_design</code></td><td>완성된 셀에서 새 설계를 한 번에 시작: 새 목표로 복사, 제안된 파라미터로 크기 조정, 원본처럼 레이아웃, DRC 수정, LVS 실행(<code>dry_run</code>은 계획만 보여 줌). <a href="derive.html">이전 설계에서 시작하기</a> 참고</td></tr>
+<tr><td><code>diff_layout</code></td><td>셀의 레이아웃을 레이어별로 git 리비전(기본 <code>HEAD</code>) 또는 저장된 파일과 XOR</td></tr>
+<tr><td><code>extract</code></td><td>추출된 넷과 소자(연결로 판별한 역할과 붙인 이름 포함), 포토다이오드와 그 주변 픽셀(TG / FD / RST / SF / SEL), 그리고 SPICE</td></tr>
+<tr><td><code>trace_net</code></td><td>한 점(메탈 라인)에서 배선을 따라 넷의 모든 트랜지스터 단자까지 추적, 가까운 순: 배선을 따른 길이, 지나는 레이어, 비아 수</td></tr>
+<tr><td><code>tag_device</code></td><td>트랜지스터에 이름과 역할을 붙임(레이아웃의 게이트 위에 저장, <code>every_placement</code>면 트랜지스터가 그려진 배치된 셀에 저장해 모든 배치에 적용). 추출, LVS, <code>schematic_from_layout</code>이 그 이름을 사용</td></tr>
+<tr><td><code>schematic_from_layout</code></td><td>레이아웃 추출 결과로 그린 회로도(픽셀은 교과서 배치, 나머지 소자는 열 배치), 신호 넷은 배선, 선택적으로 테스트벤치 포함</td></tr>
+<tr><td><code>tidy_schematic</code></td><td>회로도 자동 정렬(전원→접지 열, PMOS 위·NMOS 아래, 신호 흐름 왼쪽→오른쪽)과 자동 배선. 연결은 그대로 유지, 전원 넷과 배선 못 한 넷은 라벨로 남음</td></tr>
+<tr><td><code>design_report</code></td><td>손으로 만들던 리뷰 자료를 대신하는 셀의 설계 리뷰 보고서를 HTML, PDF, PPTX로: 지적 사항과 조치, 그림, 사이징과 정합 그룹, 시뮬레이션 근거(동작점 표, 파형·보드·잡음 차트, 스펙, 코너와 몬테카를로, 포스트 레이아웃), 평면 배치, 층별 보기, 핀 지도, 매칭 검사, 기생 성분, DRC, LVS, 서명표. <code>kind</code>, <code>simulate</code>, <code>corners</code>, <code>post_layout</code>, <code>template</code>, <code>classification</code></td></tr>
+<tr><td><code>run_lvs</code></td><td>레이아웃과 회로도 비교(<code>top_level</code>이면 MOS 바디도 비교, <code>hierarchical</code>이면 그 자체로 다른 배치 셀을 알려 줌, <code>black_box</code>이면 일치한 셀을 블랙박스로 두고 아래에서부터 비교)</td></tr>
+<tr><td><code>run_signoff</code></td><td>테크놀로지의 외부 KLayout / Calibre / netgen 런셋 실행</td></tr>
+<tr><td><code>post_layout_parasitics</code></td><td>추출된 기생 성분과 가장 큰 넷 커패시턴스 및 커플링 커패시턴스. <code>hierarchical</code>은 셀별로 추출하고 블랙박스 목록을 줍니다</td></tr>
+<tr><td><code>emir</code></td><td>넷의 IR 드롭과 일렉트로마이그레이션: 최악 드롭과 위치, 부하, 가장 높은 전류 밀도, EM 위반</td></tr>
+<tr><td><code>opc</code></td><td>레이어의 광근접 보정: 보정 전후 EPE 통계, 마스크 면적, 최악 조각. <code>apply</code>는 마스크를 <code>&lt;layer&gt;_opc</code>에 쓰고 이전 마스크를 교체(그린 레이어는 바뀌지 않음)</td></tr>
+<tr><td><code>load_pdk</code></td><td>테크놀로지를 PDK 파일로 교체</td></tr>
+<tr><td><code>export_gds</code>, <code>import_gds</code></td><td>GDSII / OASIS 내보내기와 가져오기(가져올 때 테크놀로지에 없는 레이어는 건너뜀). 둘 다 테크놀로지의 스트림 레이어 맵을 적용</td></tr>
+<tr><td><code>export_lef</code>, <code>import_lef</code></td><td>셀의 LEF 추상 쓰기(<code>obs</code>: <code>detailed</code>, <code>block</code>, <code>none</code>; <code>class</code>), 또는 LEF 매크로를 새 라이브러리의 레이아웃 셀로 가져오기(<a href="layout.html#lef%EC%99%80-def">LEF와 DEF</a> 참고)</td></tr>
+<tr><td><code>export_def</code>, <code>import_def</code></td><td>최상위 셀을 DEF로 쓰기(배치된 셀의 추상용 선택 인자 <code>lef_path</code>), 또는 DEF를 새 최상위 셀로 가져오기</td></tr>
+<tr><td><code>run_skill</code></td><td>Cadence SKILL 코드(<code>code</code>) 또는 <code>.il</code> 파일(<code>file</code>) 실행. <code>output</code>, <code>value</code>, <code>modified</code> 셀을 반환</td></tr>
+<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">플랫폼 빌더</a>: 손으로 그린 GDS 코퍼스에서 레이어 명세, 디자인 룰, 규약, PCell 후보를 역으로 추출하고, 테크놀로지에 적용하고, 개발 가이드를 작성</td></tr>
+<tr><td><code>docs_search</code>, <code>docs_read</code></td><td>사용자 매뉴얼(영어, 한국어) 검색과 읽기: 메뉴, 단축키, 작업 흐름, 파일 형식. 프로젝트 없이도 동작</td></tr>
+<tr><td><code>gui_status</code></td><td>데스크톱 앱 연결 여부와 그 프로젝트</td></tr>
+</tbody></table>
+</div>
+<h3 id="run_skill"><a class="header" href="#run_skill">run_skill</a></h3>
+<p><code>run_skill</code>은 <code>code</code>(SKILL 소스) 또는 <code>file</code>(<code>.il</code> 경로. 상대 경로 <code>load()</code>의 기준이기도 함) 중
+하나를 받아 다음을 반환합니다. 선택 인자 <code>cell</code>은 <code>geGetEditCellView()</code>가 반환할 셀을 지정합니다.</p>
+<pre><code class="language-json">{ "output": "what the script printed", "value": "value of the last form", "modified": ["work/pads"] }
+</code></pre>
+<p>SKILL 오류가 나면 도구는 <code>SKILL error: &lt;file or line&gt;: &lt;message&gt;</code>로 실패하며, 이미 수정된 셀(편집
+내용은 유지됨)과 그때까지 출력된 내용이 뒤따릅니다. 라이브 모드에서는 앱이 변경된 모든 레이아웃의
+되돌리기 기록을 남기고, 열린 셀이 없으면 첫 번째 셀을 엽니다.</p>
+<h2 id="라이브-모드"><a class="header" href="#라이브-모드">라이브 모드</a></h2>
+<p>데스크톱 앱이 실행 중이면 MCP 서버(<code>ics mcp</code>)는 모든 도구 호출을 앱으로 전달하고, 에이전트는 창에
+열린 프로젝트를 대상으로 작업합니다.</p>
+<ul>
+<li>편집 내용이 즉시 나타나고, 레이아웃 편집은 <code>Ctrl+Z</code>로 되돌릴 수 있습니다.</li>
+<li>창은 해당 셀을 맞는 워크스페이스에서 엽니다. <code>simulate</code>는 파형을 보여 주고, DRC / 추출 / LVS
+결과는 마커와 함께 레이아웃 패널에 나타납니다.</li>
+<li>상태 표시줄에 <strong>MCP live</strong>가 표시되고, 각 호출은 콘솔에 <code>MCP · &lt;tool&gt; &lt;cell&gt; -&gt; &lt;summary&gt;</code>로
+기록됩니다.</li>
+<li>오래 걸리는 호출은 백그라운드에서 실행되어 창이 멈추지 않습니다. 검사, 시뮬레이션, 내보내기와
+편집 도구 <code>optimize</code>, <code>generate_layout</code>, <code>route</code>, <code>fix_drc</code>, <code>compact</code>, <code>place_like</code>가 그렇습니다.
+편집 도구는 셀의 사본에서 작업한 뒤 되돌리기 한 단계로 반영됩니다. 그사이 창에서 같은 셀을 고치면
+호출은 실패하고 아무것도 바꾸지 않습니다.</li>
+</ul>
+<p>앱은 세션별 토큰으로 127.0.0.1에서 수신하며, 검색용 파일 <code>live.json</code>을 <code>%LOCALAPPDATA%\ic-studio</code>
+(Windows) 또는 <code>$XDG_RUNTIME_DIR/ic-studio</code>에 쓰고, 없으면 <code>~/.local/state/ic-studio</code>(Linux,
+macOS)에 씁니다. <code>ics mcp</code>는 호출할 때마다 실행 중인 앱을 확인하므로 언제든 앱을 시작하거나 닫을 수
+있습니다.</p>
+<p>앱이 실행 중이 아니거나 <code>ICS_MCP_STANDALONE=1</code>이면 서버는 자체 메모리 내 프로젝트로 동작합니다.
+<code>open_project</code> 또는 <code>new_project</code>로 시작합니다. <code>ICS_LIVE_DIR</code>은 검색용 파일의 폴더를 바꿉니다.</p>
+<p><strong>에이전트가 쓸 수 있는 폴더.</strong> 파일 인자(<code>path</code>, <code>file</code>, <code>lef_path</code>, <code>svg_path</code> 등)는 <code>ics mcp</code>를
+시작한 폴더나 열린 프로젝트 폴더 안이어야 하며, 그 밖의 경로는 <code>..</code>와 심볼릭 링크를 포함해 거부합니다.
+상대 경로는 live 모드에서도 그 폴더를 기준으로 합니다. 폴더를 더 허용하려면 <code>ICS_MCP_ROOTS</code>에
+나열합니다(<code>PATH</code>와 같은 구분자). 앱 안의 copilot도 같은 방식으로 열린 프로젝트 폴더로 제한됩니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="cli.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="python.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="cli.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="python.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

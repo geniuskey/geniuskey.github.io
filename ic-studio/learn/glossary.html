@@ -1,0 +1,371 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>IC Design Glossary: Terms Explained - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="A glossary of integrated circuit design terms for beginners: from active and bias to tape-out, threshold voltage and well taps, with books for further reading.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/learn/glossary.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="IC Design Glossary: Terms Explained - IC Studio">
+        <meta property="og:description" content="A glossary of integrated circuit design terms for beginners: from active and bias to tape-out, threshold voltage and well taps, with books for further reading.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/learn/glossary.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/learn/glossary.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/learn/glossary.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/learn/glossary.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="glossary"><a class="header" href="#glossary">Glossary</a></h1>
+<p>Terms used in this course and in the rest of the guide, in alphabetical order.</p>
+<div class="table-wrapper"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>AC analysis</strong></td><td>Small-signal simulation over frequency: gain and phase of every node for a 1 V sine at the input. Gives Bode plots.</td></tr>
+<tr><td><strong>Active</strong> (diffusion, OD)</td><td>The layout layer where silicon is left exposed for transistors and taps. A transistor is poly crossing active.</td></tr>
+<tr><td><strong>Bias</strong></td><td>The DC voltages and currents that set where transistors operate.</td></tr>
+<tr><td><strong>Bode plot</strong></td><td>Gain (dB) and phase (°) against frequency on a log axis.</td></tr>
+<tr><td><strong>Body</strong> (bulk, B)</td><td>The fourth MOSFET terminal: the silicon under the channel. Substrate (ground) for NMOS, n-well (V<sub>DD</sub>) for PMOS.</td></tr>
+<tr><td><strong>BSIM4</strong></td><td>The industry-standard compact MOSFET model used by most foundry PDKs.</td></tr>
+<tr><td><strong>Channel</strong></td><td>The thin inverted layer under the gate that conducts when the transistor is on.</td></tr>
+<tr><td><strong>Channel-length modulation</strong> (λ)</td><td>The small rise of drain current with V<sub>DS</sub> in saturation; sets r<sub>o</sub>.</td></tr>
+<tr><td><strong>CMOS</strong></td><td>Complementary MOS: logic built from NMOS pull-down and PMOS pull-up networks.</td></tr>
+<tr><td><strong>Common centroid</strong></td><td>Interleaving matched devices (<code>ABBA</code>) so they share the same centre, cancelling process gradients.</td></tr>
+<tr><td><strong>Contact</strong></td><td>A metal-filled hole connecting metal1 to active or poly.</td></tr>
+<tr><td><strong>Corner</strong></td><td>A model set for a process extreme: <code>tt</code> (typical), <code>ff</code> (fast), <code>ss</code> (slow), <code>fs</code>, <code>sf</code>.</td></tr>
+<tr><td><strong>dB</strong> (decibel)</td><td>20·log₁₀ of a voltage ratio. ×10 = 20 dB, ×0.707 = −3 dB.</td></tr>
+<tr><td><strong>dbu</strong></td><td>Database unit of layout coordinates; 1 dbu = 1 nm in the generic technology.</td></tr>
+<tr><td><strong>DC sweep</strong></td><td>A series of operating points while one source is stepped.</td></tr>
+<tr><td><strong>Design rules</strong></td><td>The fab’s geometric limits: width, spacing, enclosure, extension, area, density.</td></tr>
+<tr><td><strong>Die</strong></td><td>One chip, cut from the wafer.</td></tr>
+<tr><td><strong>Differential pair</strong></td><td>Two matched transistors with a shared tail current; amplifies the difference of two inputs.</td></tr>
+<tr><td><strong>Doping</strong></td><td>Adding impurities to silicon: n-type (extra electrons) or p-type (holes).</td></tr>
+<tr><td><strong>DRC</strong></td><td>Design Rule Check: verifies a layout against the design rules.</td></tr>
+<tr><td><strong>Drain, source</strong></td><td>The two ends of the channel. Carriers flow from source to drain.</td></tr>
+<tr><td><strong>Dummy</strong></td><td>An unused device placed at the end of a matched row so every active device has the same surroundings.</td></tr>
+<tr><td><strong>Fab</strong> (foundry)</td><td>The factory that manufactures the chips.</td></tr>
+<tr><td><strong>Finger</strong></td><td>One of several parallel narrow gates that together form a wide transistor.</td></tr>
+<tr><td><strong>Flyline</strong></td><td>A straight dashed line in a layout showing a connection still to be routed.</td></tr>
+<tr><td><strong>g<sub>m</sub></strong> (transconductance)</td><td>Change of drain current per volt of gate voltage: 2·I<sub>D</sub>/V<sub>ov</sub>.</td></tr>
+<tr><td><strong>g<sub>ds</sub></strong>, <strong>r<sub>o</sub></strong></td><td>Output conductance and resistance of a transistor in saturation; g<sub>ds</sub> ≈ λ·I<sub>D</sub>.</td></tr>
+<tr><td><strong>GDSII</strong></td><td>The binary file format of layouts sent to the fab (OASIS is its newer, smaller successor).</td></tr>
+<tr><td><strong>Gate</strong></td><td>The control terminal of a MOSFET, insulated from the channel by the gate oxide. Also: a logic gate (NAND, NOR …).</td></tr>
+<tr><td><strong>Gate oxide</strong></td><td>The thin insulator (a few nm of SiO₂) between gate and channel.</td></tr>
+<tr><td><strong>Ground</strong></td><td>The 0 V reference net, <code>0</code> in SPICE.</td></tr>
+<tr><td><strong>Guard ring</strong></td><td>A ring of taps around a device or block that collects stray carriers.</td></tr>
+<tr><td><strong>Inverter</strong></td><td>The NOT gate: one PMOS and one NMOS.</td></tr>
+<tr><td><strong>KCL / KVL</strong></td><td>Kirchhoff’s current and voltage laws, the equations a simulator solves.</td></tr>
+<tr><td><strong>Latch-up</strong></td><td>A parasitic thyristor in CMOS that can short the supply; prevented by taps and guard rings.</td></tr>
+<tr><td><strong>Layout</strong></td><td>The physical drawing of a circuit: polygons on mask layers.</td></tr>
+<tr><td><strong>LVS</strong></td><td>Layout Versus Schematic: verifies the layout is the same circuit as the schematic.</td></tr>
+<tr><td><strong>Mask</strong></td><td>A stencil for one lithography step; one layout layer.</td></tr>
+<tr><td><strong>Matching</strong></td><td>Making devices that must be equal as identical as possible, by size and layout.</td></tr>
+<tr><td><strong>Metal1, metal2 …</strong></td><td>The wiring layers, stacked above the transistors, joined by vias.</td></tr>
+<tr><td><strong>Monte Carlo</strong></td><td>Many simulations with random process variation, to see the spread of a result.</td></tr>
+<tr><td><strong>MOSFET</strong></td><td>Metal-oxide-semiconductor field-effect transistor.</td></tr>
+<tr><td><strong>Net</strong> (node)</td><td>A set of connected wires and pins, all at one voltage.</td></tr>
+<tr><td><strong>Netlist</strong></td><td>The text description of a circuit: one line per device, listing its nets and values.</td></tr>
+<tr><td><strong>NMOS / PMOS</strong></td><td>MOSFET with an n-type (electron) or p-type (hole) channel.</td></tr>
+<tr><td><strong>Noise margin</strong></td><td>How much noise a logic input tolerates before it is read wrongly.</td></tr>
+<tr><td><strong>N-well</strong></td><td>An n-type region in the p-substrate that holds PMOS transistors.</td></tr>
+<tr><td><strong>Operating point (OP)</strong></td><td>The DC solution of a circuit with all inputs held still.</td></tr>
+<tr><td><strong>OTA</strong></td><td>Operational transconductance amplifier: differential input, high-impedance output.</td></tr>
+<tr><td><strong>Overdrive</strong> (V<sub>ov</sub>)</td><td>V<sub>GS</sub> − V<sub>th</sub>.</td></tr>
+<tr><td><strong>Parasitics</strong></td><td>Unwanted resistance and capacitance of real wires and junctions.</td></tr>
+<tr><td><strong>PCell</strong></td><td>Parameterised cell: a layout generator that draws a device from parameters such as W and L.</td></tr>
+<tr><td><strong>PDK</strong></td><td>Process Design Kit: layers, rules, device models and PCells of a fab process.</td></tr>
+<tr><td><strong>PEX</strong></td><td>Parasitic extraction: computing parasitics from a layout.</td></tr>
+<tr><td><strong>Pelgrom’s law</strong></td><td>Random mismatch falls as 1/√(W·L).</td></tr>
+<tr><td><strong>Poly</strong> (polysilicon)</td><td>The gate layer.</td></tr>
+<tr><td><strong>Post-layout simulation</strong></td><td>Simulation with extracted parasitics included.</td></tr>
+<tr><td><strong>Propagation delay</strong> (t<sub>p</sub>)</td><td>Time from the input crossing 50 % to the output crossing 50 %.</td></tr>
+<tr><td><strong>Saturation</strong></td><td>The MOSFET region where V<sub>DS</sub> ≥ V<sub>ov</sub> and the current depends mainly on V<sub>GS</sub>.</td></tr>
+<tr><td><strong>Schematic</strong></td><td>The circuit drawn as symbols and wires.</td></tr>
+<tr><td><strong>Square law</strong></td><td>I<sub>D</sub> = ½·k’·(W/L)·V<sub>ov</sub>² in saturation.</td></tr>
+<tr><td><strong>SPICE</strong></td><td>The standard circuit simulator family and its netlist format.</td></tr>
+<tr><td><strong>Substrate</strong></td><td>The wafer silicon under all devices; p-type in the generic process.</td></tr>
+<tr><td><strong>Supply</strong> (V<sub>DD</sub>)</td><td>The positive power net, 1.8 V in the generic technology.</td></tr>
+<tr><td><strong>Tap</strong></td><td>A contact to the substrate or well that ties the transistor bodies to their supply.</td></tr>
+<tr><td><strong>Tape-out</strong></td><td>Sending the final layout to the fab.</td></tr>
+<tr><td><strong>Testbench</strong></td><td>The sources, loads and analyses around a circuit that exercise it in simulation.</td></tr>
+<tr><td><strong>Threshold voltage</strong> (V<sub>th</sub>)</td><td>The gate voltage at which the channel forms; 0.45 V for the generic NMOS.</td></tr>
+<tr><td><strong>Transient analysis</strong></td><td>Simulation over time.</td></tr>
+<tr><td><strong>Triode</strong> (linear)</td><td>The MOSFET region where V<sub>DS</sub> &lt; V<sub>ov</sub>; the channel acts as a resistor.</td></tr>
+<tr><td><strong>Unity-gain frequency</strong></td><td>The frequency where the gain falls to 1 (0 dB).</td></tr>
+<tr><td><strong>Via</strong></td><td>A metal-filled hole connecting two metal layers.</td></tr>
+<tr><td><strong>VTC</strong></td><td>Voltage transfer curve: a gate’s output against its input.</td></tr>
+<tr><td><strong>W, L</strong></td><td>Channel width and length, the sizes a designer chooses.</td></tr>
+<tr><td><strong>Wafer</strong></td><td>The silicon disc, up to 300 mm across, on which chips are made.</td></tr>
+</tbody></table>
+</div><!-- quiz
+? A voltage gain of 1000 is how many dB?
+= 60 ±0.5 dB
+> 20 · log₁₀(1000) = 60 dB. Each factor of 10 adds 20 dB.
+-->
+<!-- quiz
+? What does a tap do?
+- Connects metal1 to metal2
++ Ties the substrate or a well to its supply, keeping the transistor bodies biased
+- Measures a voltage in simulation
+- Splits a wide transistor into fingers
+> A tap is a contact to the substrate (ground) or the n-well (V<sub>DD</sub>). Taps and guard rings also prevent latch-up. Metal layers are joined by vias.
+-->
+<!-- quiz
+? By Pelgrom's law, a transistor with four times the gate area has a threshold mismatch …
+- four times smaller
++ half as large
+- the same
+- twice as large
+> Mismatch falls as 1/√(W·L): √4 = 2, so σ halves.
+-->
+<!-- quiz
+? What is a PCell?
+- A memory cell of the PDK
++ A layout generator that draws a device from parameters such as W and L
+- A cell that has passed LVS
+- A power cell for the supply rails
+> Parameterised cell: change W or L and the layout redraws itself. Schematic-driven layout places PCells for the schematic's devices.
+-->
+<h2 id="further-reading"><a class="header" href="#further-reading">Further reading</a></h2>
+<ul>
+<li>Behzad Razavi, <em>Design of Analog CMOS Integrated Circuits</em> — the standard analog text,
+very readable.</li>
+<li>Neil Weste and David Harris, <em>CMOS VLSI Design: A Circuits and Systems Perspective</em> —
+digital CMOS, layout and design rules.</li>
+<li>Jan Rabaey, Anantha Chandrakasan and Borivoje Nikolić, <em>Digital Integrated Circuits</em> —
+inverters, gates, delay and power in depth.</li>
+<li>Tony Chan Carusone, David Johns and Ken Martin, <em>Analog Integrated Circuit Design</em>.</li>
+<li>R. Jacob Baker, <em>CMOS: Circuit Design, Layout, and Simulation</em> — with many practical
+layout examples.</li>
+<li>Open PDKs to practise on real processes: SKY130 (SkyWater 130 nm) and IHP SG13G2, both
+supported by IC Studio (see <a href="../technology.html">Technology</a>).</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../learn/tutorial-derive.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../install.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../learn/tutorial-derive.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../install.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,757 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Design Tools: Waveform Calculator, Sweeps, Optimizer - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="IC Studio design tools: waveform calculator, corner and sweep manager, optimizer, results and net browsers, layout generators, dummy fill and OPC.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/tools.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Design Tools: Waveform Calculator, Sweeps, Optimizer - IC Studio">
+        <meta property="og:description" content="IC Studio design tools: waveform calculator, corner and sweep manager, optimizer, results and net browsers, layout generators, dummy fill and OPC.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/tools.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/tools.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/tools.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/tools.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="tools"><a class="header" href="#tools">Tools</a></h1>
+<p>The <strong>Tools</strong> menu collects the sub-tools, modelled on their Cadence Virtuoso
+counterparts. Each opens as a window docked inside the main window and works on the
+project open there, usually on the active cell. The pop-out button left of a window’s
+close button moves it into its own OS window, and <strong>Dock</strong> in that window brings it
+back; the choice is remembered per tool. Every tool is also in the command palette (<code>Ctrl+K</code>).</p>
+<div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Virtuoso counterpart</th><th>Works on</th></tr></thead><tbody>
+<tr><td><a href="#design-copilot">Design Copilot</a>, AI Models</td><td>-</td><td>An AI agent working on the open project through the <a href="mcp.html">MCP</a> tools, which also answers how-to questions from this manual; AI Models sets its provider, model and API key</td></tr>
+<tr><td><a href="#optimizer">Optimizer</a></td><td>ADE GXL Optimization</td><td>Active cell’s schematic and specs</td></tr>
+<tr><td><a href="#waveform-calculator">Waveform Calculator</a></td><td>ViVA Calculator</td><td>Simulation results of the active cell</td></tr>
+<tr><td><a href="#corner--sweep-manager">Corner / Sweep Manager</a></td><td>ADE Explorer</td><td>Active cell’s schematic</td></tr>
+<tr><td><a href="simulation.html#verification-all-tests">Verification</a></td><td>ADE Assembler</td><td>Every testbench cell with specs</td></tr>
+<tr><td><a href="#silicon-correlation">Silicon Correlation</a></td><td>Model calibration / correlation to measurements</td><td>Active cell’s schematic and measured data</td></tr>
+<tr><td><a href="#results-browser">Results Browser</a></td><td>Results Browser</td><td>Earlier simulation runs of the active cell</td></tr>
+<tr><td><a href="#check-schematic">Check Schematic</a></td><td>Check and Save</td><td>Active schematic</td></tr>
+<tr><td><a href="#hierarchy-browser">Hierarchy Browser</a></td><td>Design Hierarchy</td><td>Every layout of the project</td></tr>
+<tr><td><a href="#net-browser">Net Browser</a></td><td>Annotation / net browser</td><td>Extraction of the active layout</td></tr>
+<tr><td><a href="#layout-generators">Layout Generators</a></td><td>Create Guard Ring, Create Via Array, Modgen</td><td>Active layout</td></tr>
+<tr><td><a href="pcells.html#pcell-designer">PCell Designer</a></td><td>PCell Designer</td><td>A drawn layout cell, or an empty drawing</td></tr>
+<tr><td><a href="#drc-rule-designer">DRC Rule Designer</a></td><td>Rule deck editing</td><td>The technology’s DRC deck</td></tr>
+<tr><td><a href="#stream-layer-map">Stream Layer Map</a></td><td>XStream layer map</td><td>GDSII / OASIS import and export</td></tr>
+<tr><td><a href="#dummy-fill">Dummy Fill</a></td><td>Metal fill</td><td>Active layout</td></tr>
+<tr><td><a href="#opc">OPC</a></td><td>Optical proximity correction</td><td>Active layout</td></tr>
+<tr><td>SKILL CIW, Load SKILL (.il)</td><td>CIW</td><td>The project (see <a href="layout.html#skill-scripts">SKILL scripts</a>)</td></tr>
+</tbody></table>
+</div>
+<h2 id="design-copilot"><a class="header" href="#design-copilot">Design Copilot</a></h2>
+<p><strong>Tools › Design Copilot…</strong> opens an AI chat that works on the open project through the
+same tools as the <a href="mcp.html">MCP server</a>. It needs a model: <strong>Tools › AI Models…</strong> sets the
+provider (Gemini, OpenAI, Anthropic Claude or any OpenAI-compatible server, including a
+local one such as Ollama), the model and the API key. Four modes sit at the top of the
+window:</p>
+<ul>
+<li><strong>Do it</strong>: the copilot does the task (place and route, fix DRC, size for a spec, derive a
+new design) and every edit appears live and stays undoable.</li>
+<li><strong>Auto</strong>: the copilot does the whole task without stopping. It asks nothing: a question it
+would have asked is shown in the chat, and it picks the most reasonable answer itself and
+says which. Tools that otherwise wait for your go-ahead (below) run without asking. When it
+stops with tasks in its list still open, it is sent back to them (up to three times).</li>
+<li><strong>Plan mode</strong>: it investigates with read-only tools and presents a numbered plan; nothing
+is edited until you approve it.</li>
+<li><strong>Tutor</strong>: for learning. The copilot edits nothing; it splits the task into small steps
+and gives you one at a time. Each step points at the place in the window where it is done
+(a pulsing outline with the instruction), shows up as <strong>Your step</strong> above the message box,
+and finishes by itself when its check passes on your design (the cell exists, the
+simulation ran, a transistor is in saturation, the gain meets a target, DRC is clean).
+<strong>Done</strong> says you finished a step that has no check, <strong>I’m stuck</strong> asks for a hint, and
+anything you type goes to the tutor as your answer. Before a simulation it may ask you to
+predict the result.</li>
+</ul>
+<p>Except in Auto, a tool whose effect undo cannot take back waits for you: saving the project,
+exporting files (GDS, LEF/DEF, SKILL), running a SKILL script, a sign-off runset or a Virtuoso
+import, writing or editing a file, and extension tools that are not declared read-only. A shell
+command waits for you in every mode, Auto included. <strong>Allow</strong> runs it once, <strong>Always
+allow in this conversation</strong> stops asking for that tool, and anything you type declines it.
+Design notes reach the copilot marked as the project’s data, not as instructions, and SPICE
+decks it writes may only include files inside the project folder (or <code>ICS_MCP_ROOTS</code>).</p>
+<p>A request has no limit on model turns, so a long task can run unattended (use Auto mode so
+it does not wait for replies). <strong>Stop</strong> ends it at any time, also while the model server is
+silent or a shell command is running (the command is stopped with every program it started).
+When a tool call or
+a short sequence repeats with the same arguments and results, the copilot gets a warning
+on the third repetition and pauses on the sixth. Tell it what to do next, or say “continue”.</p>
+<p>The tokens the conversation has used are shown next to the model; hover for input, cached
+input, output and the number of model requests (an estimate, marked <code>~</code>, when the server
+reports no counts). So that a run left alone cannot spend without end, it pauses once it has
+used the <strong>Copilot run limit</strong> set in <strong>Tools &gt; AI Models…</strong>: 50 million tokens by default
+(input and output together, cached input included), 0 for no limit. Say “continue” to go on
+with a new allowance. A model request that gets no data for five minutes counts as failed
+and is tried again.
+Opening or closing a project ends its Copilot conversation and cancels pending calls.</p>
+<h3 id="working-like-a-coding-agent"><a class="header" href="#working-like-a-coding-agent">Working like a coding agent</a></h3>
+<p>The copilot works on the project the way a coding agent works on a repository:</p>
+<ul>
+<li><strong>Files and shell.</strong> Besides the design tools it reads, lists and searches the files of the
+project folder (<code>read_file</code>, <code>list_files</code>, <code>search_files</code>: decks, logs, scripts, model and
+technology files, reports), writes and edits them (<code>write_file</code>, <code>edit_file</code>) and runs shell
+commands there (<code>run_command</code>: your scripts, git, external simulators and sign-off tools;
+<code>sh</code> on macOS and Linux, PowerShell on Windows). Paths are held to the project folder (or
+<code>ICS_MCP_ROOTS</code>), and a project never saved has no folder to work in. The design itself is
+still changed only through the design tools.</li>
+<li><strong>Project instructions (<code>COPILOT.md</code>).</strong> A <code>COPILOT.md</code> in the project folder is given to the
+copilot at the start of every request: conventions, preferred layers, how the design is
+verified, how you want it to work. <code>/init</code> has the copilot survey the project and write the
+file; <code>/memory</code> shows it. When you state a lasting preference (“always run LVS after
+routing”) or tell it to remember something, it adds a line with its <code>remember</code> tool. Edit
+the file freely. It cannot lift a mode’s limits or a tool’s confirmation.</li>
+<li><strong>Sub-agents.</strong> For a broad investigation (survey every cell, read long logs, compare
+variants) the copilot starts a sub-agent with <code>task</code>: a copy of itself with a fresh context
+that works with the tools and returns only its report, so the main conversation stays
+short. An exploring sub-agent only reads; none of them can ask you or run a tool that needs
+your go-ahead. Its tool calls show in the chat.</li>
+<li><strong>Steering while it works.</strong> The message box stays open during a run. What you send is
+queued (shown as <strong>Queued</strong>) and reaches the copilot at its next step, as a correction or an
+addition to the request. <strong>Stop</strong> puts queued messages back into the message box.</li>
+<li><strong>Resuming.</strong> The conversation of a project is kept (per user, outside the project folder)
+after every run. <strong>Resume the last conversation</strong> in an empty chat, or <code>/resume</code>, brings it
+back after the project or the app was closed.</li>
+<li><strong>Retries.</strong> A model request that fails for a passing reason (rate limit, overloaded or
+failing server, network) is tried again up to three times before the run stops with the error.
+With Anthropic Claude the long, unchanging start of each request (tools, instructions, the
+conversation so far) is cached, which makes long runs faster and cheaper.</li>
+</ul>
+<p>Slash commands, typed in the message box (typing <code>/</code> lists them):</p>
+<div class="table-wrapper"><table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody>
+<tr><td><code>/help</code></td><td>Lists the commands</td></tr>
+<tr><td><code>/clear</code></td><td>Starts a new conversation</td></tr>
+<tr><td><code>/compact [what to keep]</code></td><td>Summarizes the conversation (below)</td></tr>
+<tr><td><code>/init</code></td><td>Writes <code>COPILOT.md</code> for the project</td></tr>
+<tr><td><code>/memory</code></td><td>Shows <code>COPILOT.md</code></td></tr>
+<tr><td><code>/resume</code></td><td>Brings back the project’s last conversation</td></tr>
+<tr><td><code>/do</code>, <code>/auto</code>, <code>/plan</code>, <code>/tutor</code> <code>[request]</code></td><td>Switches the mode, and sends the request if one follows</td></tr>
+<tr><td><code>/&lt;name&gt; [arguments]</code></td><td>Your own command: the text of <code>.copilot/commands/&lt;name&gt;.md</code> in the project folder is sent as the request, with <code>$ARGUMENTS</code> replaced by what follows the name</td></tr>
+</tbody></table>
+</div>
+<p>Long conversations are compacted. <strong>Compact</strong> has the model summarize the conversation so far
+(the requests, decisions, changes, results and what is left), and the summary takes its place;
+the chat in the window stays as it was, with the summary under <strong>Conversation compacted</strong>.
+Type <code>/compact</code> with what the summary must keep (<code>/compact keep the DRC numbers</code>) to steer it.
+The copilot also compacts by itself when the conversation fills its budget (the Compact button’s
+tooltip shows how full it is), in the middle of a run too: the older turns are summarized and
+the last few stay word for word, so the work goes on where it was. When the model answers that a
+request is too long, it compacts and tries again. It can shorten older tool results and
+trim recent results when the provider’s context limit still requires it.</p>
+<p>In the <a href="learn/index.html">Learn course</a>, <strong>Ask the tutor</strong> under a failed check or a wrong
+quiz answer opens the copilot in Tutor mode with that question.</p>
+<p>The copilot starts every conversation with a primer on IC Studio. The primer covers:</p>
+<ul>
+<li>the window and the everyday flow;</li>
+<li>every menu item, with its exact label, in Korean too when the window is in Korean;</li>
+<li>the layout bindkeys;</li>
+<li>a summary of <a href="formulas.html">Formulas and models</a>.</li>
+</ul>
+<p>So it can say where a command is and how a number comes about without searching first. It
+reads the manual for anything more detailed.</p>
+<h2 id="waveform-calculator"><a class="header" href="#waveform-calculator">Waveform Calculator</a></h2>
+<p><img width="1440" height="900" src="screenshots/tool_calculator.webp" alt="Waveform Calculator" /></p>
+<p><strong>Tools &gt; Waveform Calculator</strong> (also <strong>Simulation &gt; Waveform Calculator</strong>) evaluates
+expressions on the active cell’s simulation results.</p>
+<ol>
+<li>Simulate the cell (<code>F5</code>), then open the calculator.</li>
+<li>Pick the <strong>Dataset</strong> (<code>op</code>, <code>dc</code>, <code>ac</code>, <code>tran</code>).</li>
+<li>Type an expression, or click a signal or a function on the left to insert it.</li>
+<li><strong>Evaluate</strong> (or Enter) shows the result in <strong>Results</strong>: a number for measurements, or
+the point count of a waveform. <strong>Plot</strong> adds a waveform to the Simulation plot as a new
+signal named after the expression.</li>
+</ol>
+<p>Plotted expressions are evaluated again after every simulation run, so they stay on the
+plot. Click an expression in <strong>Results</strong> to edit it again.</p>
+<p>Expressions use <code>+ - * / ^</code>, parentheses and numbers with SPICE suffixes (<code>1n</code>, <code>10k</code>,
+<code>2meg</code>). Signals are <code>v(node)</code>, <code>v(a,b)</code> (= <code>v(a) - v(b)</code>), <code>i(source)</code> or any vector name
+of the dataset (<code>time</code>, <code>frequency</code>); quote names with special characters (<code>"v-sweep"</code>).
+AC signals are complex, so <code>v(out)/v(in)</code> is the transfer function.</p>
+<div class="table-wrapper"><table><thead><tr><th>Kind</th><th>Functions</th></tr></thead><tbody>
+<tr><td>Waveform</td><td><code>abs</code> <code>mag</code> <code>db</code> <code>db10</code> <code>phase</code> <code>real</code> <code>imag</code> <code>conj</code> <code>sqrt</code> <code>exp</code> <code>ln</code> <code>log10</code> <code>sin</code> <code>cos</code> <code>deriv</code> <code>integ</code> <code>xval()</code></td></tr>
+<tr><td>Statistics</td><td><code>min</code> <code>max</code> <code>xmin</code> <code>xmax</code> <code>pp</code> <code>avg</code> <code>rms</code> <code>value(w, x)</code></td></tr>
+<tr><td>Timing</td><td><code>cross(w, level [, n [, edge]])</code> <code>delay(w1, l1, w2, l2 [, e1 [, e2]])</code> <code>risetime(w [, lo%, hi%])</code> <code>falltime(w [, hi%, lo%])</code> <code>overshoot(w)</code> <code>settling(w [, pct])</code></td></tr>
+<tr><td>Frequency</td><td><code>bandwidth(w [, db])</code> <code>ugf(w)</code> <code>phasemargin(w)</code> <code>gainmargin(w)</code></td></tr>
+</tbody></table>
+</div>
+<p><code>edge</code> is <code>rise</code>, <code>fall</code> or <code>either</code>; <code>n &lt; 0</code> counts crossings from the end. <code>bandwidth</code>
+drops <code>db</code> below the first point, by default the half-power 3.0103 dB, the same point as the
+f -3 dB column of the Simulation measurements (for one pole it is exactly the pole frequency). In the
+Simulation plot, a real-valued result on an AC dataset (such as <code>db(v(out))</code>) is drawn as
+it is rather than converted to dB again.</p>
+<p>Examples on the <code>rc_lowpass</code> demo: <code>bandwidth(v(out)/v(in))</code> is about 159 kHz;
+<code>risetime(v(out))</code> on <code>tran</code> is the 10-90 % rise time of the filtered pulse.</p>
+<h2 id="corner--sweep-manager"><a class="header" href="#corner--sweep-manager">Corner / Sweep Manager</a></h2>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/tool_sweep.webp" alt="Corner / Sweep Manager" /></p>
+<p><strong>Tools &gt; Corner / Sweep Manager</strong> runs the active cell’s simulation setup over every
+combination of:</p>
+<ul>
+<li><strong>Model corners</strong>: the PDK model library’s corners (none checked = the setup’s corner);</li>
+<li><strong>Temperatures</strong>: a list such as <code>-40 27 125</code> or a range <code>-40:55:125</code> (start:step:stop);
+empty = the setup’s temperature;</li>
+<li><strong>Variables</strong>: each with a value list. <code>INST.param</code> sets an instance parameter
+(<code>R1.r</code>, <code>M1.w</code>); any other name is a design variable that replaces <code>{name}</code> in the
+deck, for example a source’s DC value <code>{vdd}</code>.</li>
+</ul>
+<p>The toolbar shows the number of points (at most 2000). <strong>Run Sweep</strong> runs them in parallel
+on every CPU core with the setup’s backend, analyses and layout parasitics.</p>
+<p><strong>Specs</strong> measure each point: a name, the dataset, a <a href="#waveform-calculator">calculator</a>
+expression that gives a number (<code>bandwidth(v(out))</code>, <code>max(v(out))</code>) and optional <strong>Min</strong> /
+<strong>Max</strong> limits. The results table lists every point with its spec values, green when they
+meet the limits and red when not, and the toolbar counts the points that meet every spec.</p>
+<p><strong>Overlay</strong> draws one signal or expression of every point on one plot; select a row of the
+table to highlight its trace. The setup is saved with the cell (<code>sim.json</code>).</p>
+<h3 id="monte-carlo"><a class="header" href="#monte-carlo">Monte Carlo</a></h3>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/tool_monte_carlo.webp" alt="Monte Carlo" /></p>
+<p>The <strong>Monte Carlo</strong> section repeats every point <strong>Runs</strong> times with random parameter
+values (the same samples at every corner and temperature, reproducible with <strong>Seed</strong>).
+Each <strong>varied parameter</strong> has:</p>
+<ul>
+<li><strong>Target</strong>: <code>INST.param</code> with <code>*</code> / <code>?</code> wildcards in the instance name (<code>M*.w</code>, <code>R?.r</code>),
+or a design variable with its <strong>Nominal</strong> value;</li>
+<li><strong>Sigma</strong>: a percentage of the nominal (<code>5%</code>) or an absolute value;</li>
+<li><strong>Dist</strong>: Gauss (sigma is the standard deviation) or Uniform (sigma is the half range);</li>
+<li><strong>Mismatch</strong>: draw every matching instance independently. Off, all of them share one draw
+per run (process variation).</li>
+</ul>
+<p><strong>Measured process variation</strong> also draws the technology’s process variation measured on
+silicon (<a href="process.html#statistical-models-the-process-variation">from WAT data</a>). It varies
+the model parameters it covers (<code>nmos.vto</code>, <code>nmos.kp</code> …) with their measured σ and
+correlations, one draw per run for every device. The yield prediction lists them as inputs
+such as <code>nmos.vto (process)</code>, so its sensitivities show which process parameter limits a
+spec. The models must be inline in the deck (the generic models, or a PDK whose
+<code>[models]</code> text holds the cards), not loaded with <code>.lib</code>. The checkbox is greyed out until
+the technology has a variation (Process Data &gt; Extract corners &gt; Use for Monte Carlo).</p>
+<p>With Monte Carlo results, <strong>Statistics</strong> lists mean, σ, min, max, count and yield of every
+spec, and a histogram of the selected spec marks the bins outside its limits in red.</p>
+<h3 id="yield-prediction"><a class="header" href="#yield-prediction">Yield prediction</a></h3>
+<p>A few hundred simulated runs pin a yield down only roughly: 40 passing runs out of 40 still
+allow a yield of 91 %. After a Monte Carlo run, <strong>Predicted yield</strong> fits a response-surface
+model of every spec over the random inputs (one per varied parameter, and one per instance
+for mismatch): quadratic when there are at least twice as many runs as terms, linear
+otherwise. It then samples the model 100 000 times per condition (corner, temperature and
+swept values), adding the model’s leave-one-out error as noise so the prediction claims no
+more than the model knows.</p>
+<ul>
+<li><strong>Simulated (95% CI)</strong>: the share of simulated runs meeting every spec, with its Wilson
+interval.</li>
+<li><strong>Predicted</strong>: the share of model samples meeting every spec.</li>
+<li><strong>Sensitivity</strong>: for the selected spec at its worst condition, each input’s share of the
+spec’s variance and whether the spec rises or falls with it. Below the bars: the model
+kind, its leave-one-out Q² (trust the prediction above about 0.9) and its error.</li>
+</ul>
+<p>A low Q² means the spec does not follow the inputs smoothly (an amplifier driven to the
+rails, a failed measurement). Simulate more runs or check the spec expression.</p>
+<p><img loading="lazy" decoding="async" src="screenshots/tool_yield_prediction.png" alt="Predicted yield and sensitivity of the RC filter’s bandwidth" /></p>
+<p>The same runs headless: <code>ics yield &lt;project&gt; &lt;cell&gt; [--runs N] [--target 0.99]</code> (see
+<a href="cli.html#yield-prediction">CLI</a>) and the MCP tool <code>predict_yield</code>.</p>
+<h3 id="datasheet"><a class="header" href="#datasheet">Datasheet</a></h3>
+<p><strong>Export datasheet…</strong> writes an HTML page of the last run: the spec summary (limits,
+min / mean / max / σ and yield), the predicted yield of each condition and the table of every point with pass / fail colours.</p>
+<h2 id="optimizer"><a class="header" href="#optimizer">Optimizer</a></h2>
+<p><strong>Tools &gt; Optimizer</strong> sizes device parameters of the active cell until the specs of its
+<a href="#corner--sweep-manager">Corner / Sweep Manager</a> setup are met (at least one spec needs a
+<strong>Min</strong> or <strong>Max</strong> limit).</p>
+<ul>
+<li><strong>Variables</strong>: each <strong>Target</strong> (<code>INST.param</code> such as <code>M1.w</code>, or a design variable) with
+<strong>Min</strong>, <strong>Max</strong>, an optional <strong>Step</strong> and <strong>Log</strong> for a log-scale search; <strong>+ Variable</strong>
+adds one.</li>
+<li><strong>Evaluations</strong>: the number of candidates to try. Each candidate is simulated at every
+corner, temperature and swept value of the Corner / Sweep Manager (the conditions the
+Verification window runs, without its Monte Carlo runs), and a spec counts with its worst
+value over them, so sizes that pass here pass verification too. The window lists the
+conditions; hovering a value in the table names the condition it comes from. A swept value
+of a parameter that is itself a variable is left out.</li>
+<li><strong>Goal</strong>: <strong>Best margin</strong> (the largest worst-case margin to the limits), <strong>Least area</strong>
+(the smallest MOS gate area once every spec passes) or <strong>Least change</strong> (the point closest
+to the current sizes that passes, with up to 5 % margin: what
+<a href="derive.html">Derive New Design</a> uses, so a proven design changes only as much as the new
+targets need).</li>
+<li><strong>Post-layout</strong>: place, route and extract every candidate and simulate it with its
+parasitics, so the specs hold after layout.</li>
+<li><strong>Nominal only</strong>: check candidates at the cell’s own corner and temperature alone. It is
+faster, and the result may then fail at another corner.</li>
+</ul>
+<p><strong>Run optimizer</strong> plots the objective of every evaluation; <strong>Stop</strong> ends the run early and
+<strong>Apply best to schematic</strong> writes the best values into the schematic.</p>
+<h2 id="silicon-correlation"><a class="header" href="#silicon-correlation">Silicon Correlation</a></h2>
+<p><img loading="lazy" decoding="async" src="screenshots/tool_silicon_correlation.png" alt="Silicon Correlation: Id-Vd curves before and after fitting the NMOS model" /></p>
+<p><strong>Tools &gt; Silicon Correlation</strong> sets measured curves against the active cell’s simulation and
+fits parameters until they agree. Typical uses: calibrate a model card to a test structure’s
+Id-Vd / Id-Vg curves, check a PDK model against wafer data, or fit a parasitic to a measured
+frequency response.</p>
+<ul>
+<li><strong>Measured data</strong>: a CSV file with a header row (comma, semicolon or tab separated; <code>#</code>
+comment lines; SPICE suffixes allowed). <strong>Load CSV…</strong> stores its path relative to the
+project.</li>
+<li><strong>X column</strong> and <strong>Analysis</strong>: the column holding the swept quantity and the analysis whose
+sweep it is (<code>dc</code>, <code>ac</code> or <code>tran</code>); set up that sweep in the cell’s simulation setup.</li>
+<li><strong>Traces</strong>: one measured column each, the <strong>simulated expression</strong> it is compared with
+(waveform calculator, e.g. <code>-i(vd)</code>) and the <strong>bias</strong> it was measured at, as
+<code>INST.param=value</code> or <code>variable=value</code> pairs (<code>VG.dc=0.9</code>). <strong>Log</strong> compares on a log
+scale (currents over decades).</li>
+<li><strong>Parameters</strong>: <code>model:NAME.PARAM</code> for a model card parameter (every card of that name,
+binned cards <code>NAME.1</code>, <code>NAME.2</code>, … included; PDK libraries are flattened first),
+<code>INST.param</code> for an instance parameter or a design variable, each with <strong>Min</strong> / <strong>Max</strong>
+and <strong>Log</strong> for a log-scale search.</li>
+</ul>
+<p><strong>Compare</strong> simulates every bias and lists the RMS error of each trace: relative to the
+trace’s largest measured value, or the log ratio on a log trace. <strong>Fit</strong> runs
+Levenberg-Marquardt within the bounds (forward-difference Jacobian, simulated in parallel)
+from the present values. The plot shows the measured points, the model before (dashed) and
+after the fit, and each fitted value has its standard error (from the residuals and the
+Jacobian; about ±2 of them is a 95 % interval). <strong>Copy model cards</strong> copies the fitted <code>.model</code> cards; <strong>Apply to schematic</strong>
+writes fitted instance parameters.</p>
+<p><code>silicon/</code> has an example: <code>nmos_iv.sp</code> (an NMOS with gate and drain sources) and
+<code>nmos_idvd.csv</code>, synthetic Id-Vd curves of a level-1 NMOS with vto = 0.52 V, kp = 240 µA/V²
+and lambda = 0.05 V⁻¹ plus noise. Fitting vto, kp and lambda from the generic model brings
+the error from 81 % to 0.5 % (the noise) and recovers 0.520 V, 241 µA/V² and 0.048 V⁻¹.</p>
+<p>The same from the command line: <code>ics correlate</code> (see <a href="cli.html#silicon-correlation">CLI</a>) and
+the MCP tool <code>correlate_silicon</code>.</p>
+<h2 id="results-browser"><a class="header" href="#results-browser">Results Browser</a></h2>
+<p>Every successful simulation keeps the previous results: the current run is <strong>Run N</strong>, and
+up to 12 earlier runs are listed in <strong>Tools &gt; Results Browser</strong> and in <strong>Compare runs</strong>
+above the signal list of the Simulation workspace. Rename a run (for example
+“pre-layout”), tick it to overlay it, or <strong>Delete</strong> it.</p>
+<p>A ticked run is drawn dashed in the colour of each plotted signal, labelled
+<code>&lt;run&gt;: &lt;signal&gt;</code>, and gets its own rows in <strong>Measurements</strong>. A typical use is to compare
+the schematic with the post-layout simulation: run once, tick <strong>Include layout
+parasitics</strong>, run again and tick the first run.</p>
+<h2 id="check-schematic"><a class="header" href="#check-schematic">Check Schematic</a></h2>
+<p><strong>Tools &gt; Check Schematic</strong> checks the active schematic; <strong>File &gt; Check and Save</strong> does the
+same and saves the project when there are no errors. The findings appear in the
+<strong>Problems</strong> tab of the bottom panel (also kept up to date while you edit); click one to
+select its devices in the schematic.</p>
+<div class="table-wrapper"><table><thead><tr><th>Code</th><th>Severity</th><th>Finding</th></tr></thead><tbody>
+<tr><td><code>no-ground</code></td><td>Error</td><td>Devices but no ground</td></tr>
+<tr><td><code>duplicate-name</code>, <code>empty-name</code>, <code>bad-name</code></td><td>Error</td><td>Instance names SPICE cannot use</td></tr>
+<tr><td><code>missing-param</code>, <code>invalid-value</code></td><td>Error</td><td>A required value (R, C, L, W, L, model, source value) missing or not a number (<code>{param}</code> references are allowed)</td></tr>
+<tr><td><code>parallel-vsource</code>, <code>vsource-loop</code></td><td>Error</td><td>Voltage sources in parallel or in a loop</td></tr>
+<tr><td><code>shorted-device</code></td><td>Warning (Error for sources)</td><td>Both pins of a two-terminal device on one net</td></tr>
+<tr><td><code>unconnected-pin</code></td><td>Warning (Info for a MOS bulk)</td><td>A pin touching nothing</td></tr>
+<tr><td><code>floating-net</code></td><td>Warning</td><td>A net on a single pin with no label</td></tr>
+<tr><td><code>dangling-wire</code></td><td>Warning</td><td>A wire end touching nothing</td></tr>
+<tr><td><code>label-conflict</code></td><td>Warning</td><td>Two different labels on one net</td></tr>
+<tr><td><code>overlapping-instances</code></td><td>Warning</td><td>Two devices of the same kind at the same place</td></tr>
+<tr><td><code>isolated-net</code></td><td>Info</td><td>No DC path to ground</td></tr>
+</tbody></table>
+</div>
+<h2 id="hierarchy-browser"><a class="header" href="#hierarchy-browser">Hierarchy Browser</a></h2>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/tool_hierarchy.webp" alt="Hierarchy Browser" /></p>
+<p><strong>Tools &gt; Hierarchy Browser</strong> shows every layout of the project as a tree from its top
+cells (layouts no other layout places), with placement counts (arrays count every
+element). <strong>Filter</strong> finds a cell by name.</p>
+<p>For the selected cell it shows shapes, instances, flat shapes, extent and views, the cells
+it places throughout its hierarchy with their total counts, and the cells that use it.
+<strong>Open layout</strong> / <strong>Open schematic</strong> open it. The layout editor’s <strong>Hierarchy Tree</strong>
+form (<strong>Edit &gt; Hierarchy Tree</strong>, <code>Shift+T</code>) lists only the cells under the current cell.</p>
+<h2 id="net-browser"><a class="header" href="#net-browser">Net Browser</a></h2>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/tool_net_browser.webp" alt="Net Browser" /></p>
+<p><strong>Tools &gt; Net Browser</strong> lists the nets of the active layout’s extraction (it extracts the
+nets when there is no extraction yet; <strong>Extract</strong> runs it again):</p>
+<div class="table-wrapper"><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>NET</td><td>Label name (bold), or a generated name for unlabelled nets</td></tr>
+<tr><td>LAYERS</td><td>Conducting layers the net uses</td></tr>
+<tr><td>AREA</td><td>Conductor area in µm²</td></tr>
+<tr><td>TERMINALS</td><td>Transistor terminals (drain, gate, source, bulk) on the net</td></tr>
+<tr><td>WIRE CAP</td><td>Capacitance to substrate from the technology’s coefficients</td></tr>
+</tbody></table>
+</div>
+<p>Sort by name, capacitance, area or terminals. Click a net to highlight it in the layout and
+zoom to it. A note warns when the layout changed after the extraction.</p>
+<h2 id="layout-generators"><a class="header" href="#layout-generators">Layout Generators</a></h2>
+<p><strong>Tools &gt; Layout Generators</strong> (<strong>Guard Ring…</strong>, <strong>Via Array…</strong>, <strong>Matched
+Placement…</strong>) opens one window with four tabs. Each adds to the active layout as one step
+that <code>u</code> / <code>Ctrl+Z</code> undoes.</p>
+<h3 id="guard-ring"><a class="header" href="#guard-ring">Guard Ring</a></h3>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/tool_guard_ring.webp" alt="Guard ring around a cell" /></p>
+<p>Surrounds an area with a diffusion ring: a <strong>p+ substrate ring</strong> (for NMOS) or an <strong>n+
+ring in nwell</strong> (for PMOS, with an nwell covering the ring and the area). The ring has its
+implant, optional <strong>Contacts</strong> along every side and an optional <strong>Metal1 strap</strong>. <strong>Width</strong>
+and <strong>Gap to area</strong> of 0 use the minimum from the layer and contact rules. Set the area in
+µm, or press <strong>Use selection</strong> to take the bounding box of the selected shapes and
+instances. With contacts and the strap, the ring is DRC clean on its own.</p>
+<p>With contacts and the strap (the default) the ring is placed as a guard ring PCell
+(<code>pring</code> / <code>nring</code>, like a Virtuoso fluid guard ring): select it and stretch (<code>S</code>) any side
+to resize the area it surrounds, or change <strong>Inner W</strong>, <strong>Inner H</strong>, <strong>Ring width</strong> and
+<strong>Gap</strong> in its properties. Without them it is added as plain shapes.</p>
+<p>For a ring of any Manhattan outline (a Virtuoso multi-part path), draw its centre line as a
+path (open ring) or a polygon or rectangle (closed ring), select it and choose <strong>Edit &gt;
+Modify Shapes &gt; P+ Guard Ring Along Shape</strong> or <strong>N+ Guard Ring Along Shape</strong> (also in the
+Assist menu). The shape becomes a ring path PCell (<code>pring_path</code> / <code>nring_path</code>) with the
+diffusion band, implant, contacts along every segment, the metal1 strap and, for n+, the
+nwell over the band and everything a closed ring encloses. Stretching a side moves the
+vertices on that side; its properties edit the band width and whether it is closed. MCP
+<code>place_pcell</code> takes <code>pring_path</code> / <code>nring_path</code> with <code>points</code>.</p>
+<h3 id="via-array"><a class="header" href="#via-array">Via Array</a></h3>
+<p>Pick a via, then either:</p>
+<ul>
+<li><strong>Every overlap of the via’s layers</strong>: a via array in each overlap of its bottom and top
+layers (through the hierarchy), optionally only within the area; or</li>
+<li><strong>Fill the area</strong>: as many cuts as fit, centred, with enclosing pads on both layers.</li>
+</ul>
+<p>Cut size, spacing and enclosure come from the via definition.</p>
+<h3 id="matched-placement"><a class="header" href="#matched-placement">Matched Placement</a></h3>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/tool_matched.webp" alt="Matched placement" /></p>
+<p>Re-places matched MOS devices of the layout (for example a differential pair or a current
+mirror) as unit devices in a pattern:</p>
+<div class="table-wrapper"><table><thead><tr><th>Pattern</th><th>Example</th></tr></thead><tbody>
+<tr><td>Common centroid</td><td><code>A B B A</code>, one row, mirror-symmetric</td></tr>
+<tr><td>Interdigitated</td><td><code>A B A B</code></td></tr>
+<tr><td>2-D common centroid</td><td><code>A B / B A</code>, <strong>Rows</strong> rows, point-symmetric</td></tr>
+</tbody></table>
+</div>
+<p>Tick the devices, set <strong>Fingers per unit</strong> and whether to add <strong>dummy devices</strong> at both
+row ends. The devices must have the same type, L and finger width, and every device’s
+fingers must be a multiple of the unit. Each device keeps its total W; its units are named
+<code>&lt;device&gt;.&lt;k&gt;</code>, so flylines, routing and LVS still map them to the schematic device (LVS
+merges the parallel units). Dummies have gate, source and drain tied to the bulk net and
+are dropped by LVS. Neighbouring devices are moved aside to make room.</p>
+<p>Run it before routing: wires crossing the block are not moved. Common centroid allows at
+most one device with an odd number of units; with single-finger devices use
+interdigitated, or more fingers per device.</p>
+<h3 id="by-example"><a class="header" href="#by-example">By Example</a></h3>
+<p>Reuses the placement of a finished cell with the same circuit. Pick the <strong>Reference</strong> (a
+cell with a schematic and a placed layout) and press <strong>Place like reference</strong>: devices are
+matched by topology, placed where their counterparts are and sized from this cell’s
+schematic. Wells, implants and taps are copied; wires are not, so tick <strong>Route the flylines
+afterwards</strong> to route them again.</p>
+<h2 id="drc-rule-designer"><a class="header" href="#drc-rule-designer">DRC Rule Designer</a></h2>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/tool_rule_designer.webp" alt="DRC Rule Designer" /></p>
+<p><strong>Tools &gt; DRC Rule Designer</strong> (also <strong>Rule Designer…</strong> in the <strong>Rule deck</strong> section of
+the layout inspector) edits the technology’s <a href="technology.html#drc-rule-deck">DRC deck</a> as
+forms instead of text.</p>
+<p>It also works on deck files, with or without a project. <strong>Open…</strong> reads a deck file (an
+IC Studio deck, or an SVRF deck, which is translated; <strong>Save as…</strong> then writes it as an
+IC Studio deck), <strong>Save</strong> writes the draft back to the file and <strong>Save as…</strong> to a new
+one. When no project is open, the <strong>Technology</strong> menu in the toolbar picks the technology
+the rules are written for: the <strong>Generic technology</strong> or a PDK file (<strong>Load PDK…</strong>); a
+dot marks a draft that differs from the deck file.</p>
+<ul>
+<li><strong>Start here</strong>: a step-by-step guide for people new to DRC (start from a deck, fill the
+gaps, fix problems, add rules, try the deck on the active cell, apply), a glossary and a
+picture of every kind of check.</li>
+<li><strong>Rule list</strong> (left): rules grouped by layer with their values; <strong>+ Rule</strong> opens a
+gallery of checks drawn as pictures with the question each answers, marking the ones
+recommended for the chosen layer; <strong>+ Derived layer</strong> offers presets (transistor gates,
+poly outside active, wide metal) or a custom expression; <strong>Filter</strong> finds a rule.</li>
+<li><strong>Design</strong>: the selected rule’s check, layers, value, name and description, with the
+technology’s value next to the field and a <strong>Use</strong> button when they differ. Every rule
+is <strong>self-tested</strong> on generated pass and fail patterns with the real DRC engine, drawn
+side by side, so you see that the engine accepts the limit and flags a violation one grid
+step inside it.</li>
+<li><strong>Coverage</strong>: a matrix of which checks each layer has.</li>
+<li><strong>Deck text</strong>: the generated deck.</li>
+<li><strong>Issues</strong>: lint findings, such as duplicate rule names, rules that can never fire,
+values off the manufacturing grid, unused derived layers and routing layers without a
+width or space rule. Most come with a one-click fix (snap to the grid, rename, remove a
+redundant rule, add the missing rule); <strong>Fix automatically</strong> applies all fixes of errors
+and warnings and adds the missing rules.</li>
+</ul>
+<p>The toolbar has <strong>Reload</strong> (the technology’s deck), <strong>Layer defaults</strong> (the deck derived
+from the layer and via rules), <strong>Fill gaps</strong> (adds missing width / space rules of routing
+layers and via enclosures with technology values), <strong>Check active cell</strong> (runs the draft
+deck and counts violations per rule), <strong>Apply to technology</strong> and <strong>Apply &amp; run DRC</strong>.</p>
+<h2 id="stream-layer-map"><a class="header" href="#stream-layer-map">Stream Layer Map</a></h2>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/tool_stream_map.webp" alt="Stream Layer Map" /></p>
+<p><strong>Tools &gt; Stream Layer Map</strong> sets which GDSII / OASIS layer and datatype each technology
+layer is written as and read from, like a Virtuoso XStream layer map. Each row maps a
+stream layer / datatype to a technology layer:</p>
+<ul>
+<li>on export, a layer is written with the numbers of its first row (layers without a row
+keep their own numbers; <strong>Written as</strong> previews the result);</li>
+<li>on import, shapes on the row’s numbers go to that layer, so several stream numbers can
+map to one layer; <strong>(drop on import)</strong> discards them.</li>
+</ul>
+<p><strong>Load map file…</strong> reads a Virtuoso layer map (<code>layerName purpose streamLayer  streamDatatype</code> per line, <code>#</code> comments). Purpose <code>drawing</code> names the layer <code>name</code>; other
+purposes (<code>pin</code>, <code>exclude</code>, <code>dummy</code>, <code>fill</code>, …) name <code>name.purpose</code>, <code>namepurpose</code> or
+<code>name_purpose</code>. Purpose <code>label</code> (or <code>text</code>) does too, and otherwise becomes a <strong>Labels only</strong>
+row of <code>name</code> itself: texts on its numbers are read onto the drawn layer, so they name its
+nets in extraction and LVS, and the layer’s labels are written back with those numbers. <strong>Save map file…</strong> writes one, <strong>From
+technology</strong> starts with one row per layer, <strong>Clear</strong> removes the map. Problems (unknown
+layers, a number pair mapped twice, two layers written as the same numbers) are listed
+above the table. <strong>Apply</strong> stores the map in <code>tech.json</code> (<code>stream_map</code>).</p>
+<p>The map applies to <strong>File &gt; Import / Export</strong>, <code>ics gds</code>, <code>ics import-gds</code> and the MCP
+<code>import_gds</code> / <code>export_gds</code> tools. The project’s own library files are not affected.</p>
+<p><strong>File &gt; Import &gt; GDSII / OASIS with Layer Map…</strong> imports through a Virtuoso layer map
+file, as XStream In does with <code>-layerMap</code> (<code>ics import-gds --layermap FILE</code>, the MCP
+<code>import_gds</code> <code>layermap</code> argument). Each row (<code>RX drawing 2 0</code>) reads its stream numbers onto
+that layer and purpose as above; a layer the technology lacks is added with those numbers
+(<code>RX</code> for <code>drawing</code> and <code>label</code>, <code>RX.exclude</code> for <code>exclude</code>, and so on). The file’s rows are put in front of the stream map, replacing rows for
+the same numbers, so later exports write the same numbers back.</p>
+<h2 id="dummy-fill"><a class="header" href="#dummy-fill">Dummy Fill</a></h2>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/tool_dummy_fill.webp" alt="Dummy Fill" /></p>
+<p><strong>Tools &gt; Dummy Fill</strong> adds grid-aligned fill squares to a layer, to meet a
+<a href="technology.html#rules">density rule</a>.</p>
+<ol>
+<li>Pick the <strong>Fill layer</strong>. The defaults come from its rules: squares of four times the min
+width (at least 1 µm), spacing twice the min spacing, keepout of at least 1 µm, and the
+window, step and a target just above the minimum of the deck’s density rule on the
+layer, if there is one.</li>
+<li>Set <strong>Square size</strong>, <strong>Spacing</strong>, <strong>Keepout</strong> and the layers to <strong>Avoid</strong> (fill keeps
+the keepout from their shapes, through the hierarchy).</li>
+<li>Optionally tick <strong>Stop at a target density per window</strong>: each window is filled only up
+to the target, and never above the rule’s maximum.</li>
+<li>Fill the <strong>Whole cell</strong> (its bounding box) or a <strong>Region</strong> in µm.</li>
+<li><strong>Preview</strong> shows the square count, the density before and after, and whether every
+window passes the rule; <strong>Add Fill</strong> adds the squares (undoable).</li>
+</ol>
+<p>A compact cell may have no room for fill inside its bounding box; fill a larger region
+around it instead.</p>
+<h2 id="opc"><a class="header" href="#opc">OPC</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="400" src="images/opc.svg" alt="The drawn target, its printed contour with rounded corners and pulled-back ends, and the corrected mask with serifs" /></p>
+<p><strong>Tools &gt; OPC</strong> corrects one layer of the active layout for optical proximity effects.</p>
+<p>The litho model is a Gaussian blur of the mask (<strong>Blur sigma</strong>) followed by a resist
+<strong>Threshold</strong>: wide shapes print at their drawn size, while narrow lines shrink, line ends
+pull back and corners round. Every edge of the layer (flattened through the hierarchy;
+Manhattan shapes only) is cut into fragments of at most <strong>Fragment length</strong>, with half-length
+fragments at the corners. Each iteration measures the edge placement error (EPE: printed
+minus drawn edge position, positive outward) at the middle of each fragment and moves the
+fragment along its normal against it, at most <strong>Max outward move</strong> / <strong>Max inward move</strong>,
+snapped to the grid. Where both edges of a corner move out (or in), a square is added
+(or removed), which gives serifs and mouse bites.</p>
+<ol>
+<li>Pick the layer to <strong>Correct</strong>. The defaults come from its min width <code>w</code> and spacing <code>s</code>:
+sigma 0.45 <code>w</code>, fragments 2 <code>w</code>, at most <code>s</code> / 3 outward and <code>w</code> / 4 inward.</li>
+<li><strong>Preview</strong> shows the EPE without and with correction (rms, max and the fragments within
+the <strong>EPE tolerance</strong>) and a view of the drawn shapes, the mask and the printed contours
+without (red) and with (green) correction. Scroll to zoom, drag to pan.</li>
+<li><strong>Apply OPC</strong> writes the mask to the layer <code>&lt;layer&gt;_opc</code> (undoable). It is added to the
+technology the first time, on the same GDS layer with the next free datatype. The drawn
+shapes are never changed, so every run starts from them: to try other settings, change
+them and apply again, which replaces the cell’s previous mask.</li>
+</ol>
+<p>The same correction runs from the command line (<code>ics opc</code>) and over MCP (<code>opc</code>).</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="platform.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="pixel-optics.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="platform.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="pixel-optics.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Schematic Editor for IC Design - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Draw transistor-level schematics in IC Studio: device library, wires, labels, symbols, hierarchy and netlisting for SPICE simulation.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/schematic.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Schematic Editor for IC Design - IC Studio">
+        <meta property="og:description" content="Draw transistor-level schematics in IC Studio: device library, wires, labels, symbols, hierarchy and netlisting for SPICE simulation.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/schematic.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/schematic.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/schematic.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/schematic.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="schematic-editor"><a class="header" href="#schematic-editor">Schematic editor</a></h1>
+<p>Open a cell’s schematic view (or press <code>Ctrl+2</code> with a cell open) to edit it.</p>
+<p><img width="1440" height="900" src="screenshots/03_schematic.webp" alt="Schematic editor" /></p>
+<ul>
+<li><strong>Left panel</strong>: the <strong>Device Library</strong> with one tile per primitive and its shortcut
+letter, and a short shortcut reminder. With the label tool, the net name to place.</li>
+<li><strong>Toolbar</strong>: Select, Wire and Label, the current tool, undo / redo, rotate, mirror, duplicate, fit, the <strong>Grid</strong>
+and <strong>Annotate OP</strong> checkboxes, and <strong>Simulate</strong> (<code>F5</code>).</li>
+<li><strong>Right panel</strong>: the property inspector.</li>
+</ul>
+<p>Schematic coordinates are integer grid points. Keys act on the canvas only while the
+mouse is over it and no text field has focus.</p>
+<p><img loading="lazy" decoding="async" width="800" height="440" src="images/schematic-wiring.svg" alt="Placing devices, drawing wires, highlighting a net and annotating the operating point" /></p>
+<h2 id="devices"><a class="header" href="#devices">Devices</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Key</th><th>Device</th><th>Name prefix</th><th>Pins</th><th>Default parameters</th></tr></thead><tbody>
+<tr><td><code>R</code></td><td>Resistor</td><td>R</td><td>p, n</td><td><code>r=1k</code></td></tr>
+<tr><td><code>C</code></td><td>Capacitor</td><td>C</td><td>p, n</td><td><code>c=1p</code></td></tr>
+<tr><td><code>L</code></td><td>Inductor</td><td>L</td><td>p, n</td><td><code>l=1n</code></td></tr>
+<tr><td><code>V</code></td><td>Voltage Source</td><td>V</td><td>p, n</td><td><code>dc=1</code></td></tr>
+<tr><td><code>I</code></td><td>Current Source</td><td>I</td><td>p, n</td><td><code>dc=1m</code></td></tr>
+<tr><td><code>D</code></td><td>Diode</td><td>D</td><td>a, k</td><td><code>model=dmod</code></td></tr>
+<tr><td><code>N</code></td><td>NMOS</td><td>M</td><td>d, g, s, b</td><td><code>model=nmos w=1u l=180n m=1</code></td></tr>
+<tr><td><code>P</code></td><td>PMOS</td><td>M</td><td>d, g, s, b</td><td><code>model=pmos w=2u l=180n m=1</code></td></tr>
+<tr><td><code>Q</code></td><td>NPN</td><td>Q</td><td>c, b, e</td><td><code>model=npn area=1</code></td></tr>
+<tr><td></td><td>PNP</td><td>Q</td><td>e, b, c</td><td><code>model=pnp area=1</code></td></tr>
+<tr><td></td><td>VCVS (E)</td><td>E</td><td>p, n, cp, cn</td><td><code>gain=1</code></td></tr>
+<tr><td></td><td>VCCS (G)</td><td>G</td><td>p, n, cp, cn</td><td><code>gm=1m</code></td></tr>
+<tr><td></td><td>CCCS (F)</td><td>F</td><td>p, n</td><td><code>vctl=V1 gain=1</code> (the current of voltage source <code>vctl</code>)</td></tr>
+<tr><td></td><td>CCVS (H)</td><td>H</td><td>p, n</td><td><code>vctl=V1 r=1k</code></td></tr>
+<tr><td><code>G</code></td><td>Ground</td><td>GND</td><td>gnd</td><td>(net <code>0</code>)</td></tr>
+<tr><td><code>S</code></td><td>Supply Net</td><td>VDD</td><td>net</td><td><code>net=vdd</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="placing-a-device"><a class="header" href="#placing-a-device">Placing a device</a></h3>
+<ol>
+<li>Press the device key (for example <code>N</code>) or click its tile in the Device Library.</li>
+<li>A ghost follows the cursor. Press <code>Space</code> to rotate or <code>X</code> to mirror it before placing.</li>
+<li>Click to place. The device snaps to the grid, gets the next free name (<code>M1</code>, <code>M2</code>, …)
+and is selected. The tool stays active, so further clicks place more copies.</li>
+<li>Press <code>Esc</code> or right-click to return to Select.</li>
+</ol>
+<h2 id="wires"><a class="header" href="#wires">Wires</a></h2>
+<ol>
+<li>Press <code>W</code> (or choose <strong>Wire</strong>).</li>
+<li>Click the start point, usually a pin.</li>
+<li>Click the next point. Each click adds an L-shaped pair of segments, horizontal first;
+press <code>/</code> to bend vertical first.</li>
+<li>The wire ends automatically when a click lands on a pin, a wire end or the interior of
+another wire. Otherwise keep clicking, and end with double-click, right-click or <code>Esc</code>.</li>
+</ol>
+<p>Connections are live: pins that are not connected are drawn as small squares, and a
+junction dot appears where three or more connections meet. Hovering or selecting a wire
+highlights its whole net.</p>
+<h2 id="net-labels-and-net-names"><a class="header" href="#net-labels-and-net-names">Net labels and net names</a></h2>
+<ol>
+<li>Press <code>T</code> (or choose <strong>Label</strong>). A <strong>Net:</strong> field appears in the left panel (default
+<code>net1</code>).</li>
+<li>Type the name and click on a pin or wire to attach the label. Labels connect only at
+their exact grid point.</li>
+<li>A trailing number is incremented after each placement (<code>net1</code>, <code>net2</code>, …), which is
+handy for buses of labels.</li>
+</ol>
+<p>Labels with the same name are the same net, so labels connect parts of a schematic
+without wires. Net names are chosen in this order: the <strong>Ground</strong> symbol (net <code>0</code>), the
+<strong>Supply Net</strong> symbol’s <code>net</code> parameter (blank means <code>vdd</code>), net labels, then automatic
+names (<code>net1</code>, <code>net2</code>, …).</p>
+<h3 id="pins"><a class="header" href="#pins">Pins</a></h3>
+<p>A label becomes a <strong>pin</strong> of the cell (a Virtuoso schematic pin) when you set <strong>Pin</strong> to
+<code>input</code>, <code>output</code> or <code>inputOutput</code> in its inspector; it is drawn with a pin outline. Pins
+are the cell’s ports:</p>
+<ul>
+<li>The CDL netlist (and LVS) uses them as the <code>.SUBCKT</code> ports, sorted by name, with their
+<code>*.PININFO</code> directions. Without pins, every named net is a port.</li>
+<li>CDL import (and Virtuoso library import) turns <code>*.PININFO</code> pins into schematic pins, and
+the SKILL export creates <code>basic</code> <code>ipin</code> / <code>opin</code> / <code>iopin</code> pins.</li>
+<li>Check Against Source asks for a layout pin label on each pin’s net (on every named net
+when there are no pins).</li>
+<li>MCP <code>write_schematic</code> takes <code>pins</code>, e.g. <code>{"in": "input", "out": "output"}</code>.</li>
+</ul>
+<p>Notes:</p>
+<ul>
+<li>Only the Ground symbol makes net <code>0</code>. A label called <code>gnd</code> is an ordinary net.</li>
+<li>A Supply Net symbol only names a net. Place a voltage source on it to power it.</li>
+<li>Two different names on one net produce the warning
+“Net names ‘a’ and ‘b’ are shorted together”.</li>
+</ul>
+<h2 id="auto-arrange-and-auto-wire"><a class="header" href="#auto-arrange-and-auto-wire">Auto arrange and auto wire</a></h2>
+<p>A schematic whose devices are connected only by net labels (one imported from a netlist,
+drawn from a layout, or written by the copilot) is hard to read. <strong>Edit &gt; Auto Arrange and
+Wire</strong> (also the <strong>Auto Arrange</strong> button of the toolbar) re-places the devices and draws the
+wires:</p>
+<ul>
+<li>current branches become columns, stacked from the supply down to ground: PMOS over NMOS,
+a tail current source below the pair it feeds, loads next to the node they load;</li>
+<li>columns follow the signal flow from left to right; test-bench sources stand on the left;</li>
+<li>cell pins move to the edges: inputs on the left, outputs on the right;</li>
+<li>CMOS logic (gates like NAND, AOI, a mirror full adder, clocked C2MOS stages; transmission
+gates and pass transistors; latches, flip-flops, an SRAM cell; a load capacitor may hang on
+an output) is drawn gate by gate instead: each gate’s pull-up network over its pull-down
+network, series transistors stacked and parallel ones side by side, gates in columns by
+logic depth. A transmission gate lies on its side, P over N, joined at both ends, passing
+from the net a gate drives to the one gates sense. In a latch the forward gate stays in line
+and the inverter and pass gate that hold its state go under it. The bodies of each stack are
+tied by one wire down its right side. An input that drives more than four transistor gates,
+gates in more than two blocks, or pass gates in more than one (a clock) keeps a label at
+each gate. Clocked inverters sharing an output (the two halves of a C2MOS latch, a
+tristate-inverter mux) are split into separate gates; which transistors make one half is read
+from the circuit (the clocks are an inverter’s input and output, the data transistors sit at
+the rails, data is often another gate’s output) before net names like <code>clk</code>. When nothing outside reads a latch, the weaker of its gates is taken as
+the feedback. <strong>Schematic from Layout</strong> gives logic its pins from how the nets are used
+(only gates take a net: input; a gate output no gate takes: output; only pass-device ends
+reach a net: inout, like a bit line), so inputs stand left and outputs right;</li>
+<li>every signal net is routed as wires around the devices, with few bends; wires of different
+nets only cross straight through, never touch.</li>
+</ul>
+<p><strong>Edit &gt; Auto Wire</strong> keeps the placement and only draws the wires. Both keep the circuit
+exactly: supply and ground nets stay as labels and ground symbols, and a net with more than
+16 pins, or one no route is found for, keeps its labels. Each is one undo step. From the
+command line: <code>ics tidy &lt;project&gt; &lt;cell&gt; [--wire-only]</code>; over MCP the <code>tidy_schematic</code> tool.
+<code>write_schematic</code>, <code>ics schematic</code> and <strong>Schematic from Layout</strong> tidy what they draw.</p>
+<h2 id="hierarchical-schematics"><a class="header" href="#hierarchical-schematics">Hierarchical schematics</a></h2>
+<p>A schematic can place other cells: their schematic pins (see <strong>Pins</strong>) become the pins of
+a box symbol, inputs on the left, outputs on the right and inouts on top and bottom. The
+demo cell <code>buffer_tb</code> places two <code>inv</code> cells.</p>
+<ul>
+<li><strong>Place Cell Instance…</strong> (<code>Shift+I</code>, <strong>Tools</strong> menu, or <strong>Place in Active Schematic</strong> on
+a cell in the Explorer) lists the cells whose schematic has pins. Click to place, <code>Space</code>
+/ <code>X</code> rotate and mirror, <code>Esc</code> ends. Instances are named <code>X1</code>, <code>X2</code>, …</li>
+<li><strong>Descend into Cell</strong> (<code>Shift+X</code> on a selected instance, or its context menu) opens the
+placed cell’s schematic; <strong>Return to Parent</strong> (<code>Shift+B</code>) goes back.</li>
+<li><strong>Update Cell Instance Pins</strong> gives the instances the current pins of their cells after
+pins were added or renamed. Until then the netlist warns that the pins changed.</li>
+<li><strong>Edit Symbol Pins…</strong> (<strong>Tools</strong> menu, on the placed cell’s own schematic) sets each pin’s
+side and its order along it, with a preview of the box; <strong>Apply</strong> updates every instance
+of the cell in the project, <strong>Default</strong> goes back to the automatic arrangement.</li>
+<li>The SKILL export writes cell instances as instances of the cell’s <code>symbol</code> view in the
+target library, creating it from the schematic’s pins when it is missing (export the
+placed cells first). Cross-probing selects instance <code>X1</code> for the layout’s <code>X1/M1</code>.</li>
+</ul>
+<p>Simulation, sweeps, Monte Carlo, LVS, schematic-driven layout and ECO use the flattened
+circuit: device <code>M1</code> of instance <code>X1</code> is <code>X1/M1</code>, a net inside it <code>X1/n3</code>. A placed cell’s
+pins take the nets wired to the instance; ground and the nets of supply symbols are
+global. A cell that places itself, directly or through other cells, is an error.</p>
+<h2 id="selecting-and-editing"><a class="header" href="#selecting-and-editing">Selecting and editing</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Action</th><th>How</th></tr></thead><tbody>
+<tr><td>Select one object</td><td>Click it (labels take priority over wires, wires over devices)</td></tr>
+<tr><td>Add or remove from selection</td><td><code>Shift</code>+click or <code>Ctrl</code>+click</td></tr>
+<tr><td>Box select</td><td>Drag on empty space (selects objects fully inside; <code>Shift</code> adds)</td></tr>
+<tr><td>Select all</td><td><code>Ctrl+A</code></td></tr>
+<tr><td>Deselect all</td><td><code>Ctrl+D</code></td></tr>
+<tr><td>Move</td><td>Drag a selected object; attached wires stretch with moved pins</td></tr>
+<tr><td>Rotate / mirror</td><td><code>Space</code> / <code>X</code>, or the toolbar buttons</td></tr>
+<tr><td>Duplicate</td><td><code>Ctrl+Shift+D</code> (copies offset by two grid points, renamed)</td></tr>
+<tr><td>Delete</td><td><code>Del</code> or <code>Backspace</code></td></tr>
+<tr><td>Undo / redo</td><td><code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code> or <code>Ctrl+Y</code></td></tr>
+<tr><td>Fit to window</td><td><code>F</code></td></tr>
+<tr><td>Cancel</td><td><code>Esc</code> cancels a wire, then returns to Select, then clears the selection</td></tr>
+</tbody></table>
+</div>
+<h2 id="property-inspector"><a class="header" href="#property-inspector">Property inspector</a></h2>
+<p>Select a single device to edit it in the right panel. Values are SPICE strings typed as
+they would appear in a netlist, with SPICE scale suffixes: <code>10k</code>, <code>2.2p</code>, <code>180n</code>, <code>1meg</code>.</p>
+<ul>
+<li><strong>Name</strong>: the instance name. It must be unique; it also ties the device to its layout
+instance.</li>
+<li>Device fields: <strong>Resistance</strong>, <strong>Capacitance</strong>, <strong>Inductance / L</strong>, <strong>Model</strong>,
+<strong>Width</strong>, <strong>Multiplier</strong>, <strong>Net name</strong> (supply).</li>
+<li>Sources: <strong>DC value</strong>, <strong>AC magnitude</strong> (for AC analysis, e.g. <code>1</code>) and <strong>Transient</strong>
+(e.g. <code>PULSE(0 1 0 1n 1n 5n 10n)</code>; <code>SIN(...)</code> and <code>PWL(...)</code> also work).</li>
+<li><strong>Orientation</strong> and <strong>Position</strong>, and a <strong>Connections</strong> list showing the net on each pin.</li>
+</ul>
+<p>With nothing selected, the inspector shows statistics (instances, wires, nets), the list
+of nets with their pin counts, and any <strong>Warnings</strong> (unconnected pins, duplicate names,
+shorted net names).</p>
+<p>The <strong>Problems</strong> tab of the bottom panel runs the schematic checker on the active cell as
+you edit: missing ground, bad or duplicate names, missing or invalid values, shorted
+devices, voltage-source loops, floating nets, dangling wires and more. Click a finding to
+select its devices. <strong>Tools &gt; Check Schematic</strong> runs the check on demand, and <strong>File &gt;
+Check and Save</strong> saves only when there are no errors. See
+<a href="tools.html#check-schematic">Check Schematic</a> for every check.</p>
+<h2 id="netlist"><a class="header" href="#netlist">Netlist</a></h2>
+<p>The <strong>Netlist</strong> tab of the bottom panel shows the SPICE deck of the active cell, updated
+as you edit. Export it with <strong>File &gt; Export &gt; SPICE netlist…</strong>. The netlister writes:</p>
+<ul>
+<li><code>R1 p n value</code>, <code>C...</code>, <code>L...</code></li>
+<li><code>V1 p n DC &lt;dc&gt; [AC &lt;ac&gt;] [&lt;tran&gt;]</code>, likewise for current sources</li>
+<li><code>D1 a k dmod</code></li>
+<li><code>M1 d g s b &lt;model&gt; w=... l=... [m=...]</code>; an unconnected bulk pin is tied to the source</li>
+<li>default level-1 models <code>nmos</code>, <code>pmos</code> and <code>dmod</code> when they are used, with a copy of the
+MOS card per channel length whose <code>lambda</code> is scaled by 0.5 µm / L (<code>nmos__l180</code>), so
+longer devices have a higher output resistance as in silicon. With a PDK model
+library, MOS models map to the PDK devices (subcircuit devices get an <code>X</code> prefix) and the
+library is loaded at the chosen corner.</li>
+</ul>
+<h2 id="exchanging-schematics-with-virtuoso"><a class="header" href="#exchanging-schematics-with-virtuoso">Exchanging schematics with Virtuoso</a></h2>
+<p>OpenAccess is a binary C++ database, so schematics move between IC Studio and Cadence
+Virtuoso through the text formats Virtuoso writes and reads itself:</p>
+<ul>
+<li>
+<p><strong>From Virtuoso: CDL.</strong> Export a CDL netlist in Virtuoso (the auCdl netlister, as for
+Calibre LVS). In IC Studio, use <strong>File &gt; Import &gt; CDL netlist (Virtuoso)…</strong> (or
+<code>ics import-cdl</code>, MCP <code>import_cdl</code>). The importer reads:</p>
+<ul>
+<li><code>.SUBCKT</code> with <code>*.PININFO</code> directions;</li>
+<li><code>X</code> instances with or without <code>/ cell</code>;</li>
+<li>subcircuit parameters with expressions (<code>W='wp/2'</code>);</li>
+<li><code>.GLOBAL</code> and <code>!</code> global nets (<code>gnd!</code> is ground);</li>
+<li><code>$</code> annotations.</li>
+</ul>
+<p>When its subcircuits place each other, <strong>File &gt; Import</strong> keeps the hierarchy: a new
+library named after the file gets a cell per subcircuit, with the subcircuit’s pins as
+schematic pins and each <code>X</code> instance as an instance of that cell (<code>ics import-cdl --hier</code>,
+MCP <code>import_cdl</code> with <code>hierarchical</code>). An instance that passes other parameter values
+places a variant cell (<code>inv_wp4u</code>). Otherwise, and with <code>ics import-cdl</code> without <code>--hier</code>,
+it flattens the netlist from the top subcircuit into one schematic. Element names carry
+the instance path (<code>MI0/M0</code> is <code>MM0</code> inside <code>XI0</code>), and local nets get it too
+(<code>I0/net7</code>). Every pin gets a net label, as with SPICE netlists. A resistor or capacitor
+given only by a <code>$[model]</code> and its size gets a placeholder value and a warning.
+<code>ics import-cdl --all</code> imports every subcircuit as its own cell.</p>
+</li>
+<li>
+<p><strong>To Virtuoso: SKILL.</strong> <strong>File &gt; Export &gt; Virtuoso schematic (SKILL)…</strong> (or
+<code>ics export-skill</code>, MCP <code>export_skill_schematic</code>) writes a script. Loaded in the CIW
+(<code>load("inv.il")</code>), it creates the schematic with analogLib symbols (<code>nmos4</code>, <code>pmos4</code>,
+<code>res</code>, <code>cap</code>, <code>ind</code>, <code>vdc</code>, <code>idc</code>, <code>diode</code>) and sets their parameters. Each terminal gets a
+short wire and a wire label with its net, placed at the pin the symbol defines (looked up
+when the script runs), so connectivity does not depend on symbol geometry. Run
+<strong>Check and Save</strong> afterwards and tidy the placement if you like.</p>
+<p>For PDK symbols, put a <code>virtuoso_symbols.toml</code> next to the project (or pass <code>--map</code>):</p>
+<pre><code class="language-toml">[[symbol]]
+kind = "nmos"            # nmos, pmos, resistor, capacitor, inductor, vsource, isource, diode
+model = "nch"            # optional: only instances of this model
+lib = "gpdk180"
+cell = "nmos1v"
+terms = { d = "D", g = "G", s = "S", b = "B" }
+params = { w = "w", l = "l", m = "m" }   # IC Studio parameter = CDF parameter
+</code></pre>
+<p>IC Studio’s own <strong>CDL</strong> netlist (<code>ics netlist --format cdl</code>) also goes the other way
+through Virtuoso’s CDL import.</p>
+</li>
+</ul>
+<h3 id="whole-libraries-the-virtuoso-dump"><a class="header" href="#whole-libraries-the-virtuoso-dump">Whole libraries: the Virtuoso dump</a></h3>
+<p>CDL carries connectivity only. To bring schematics <em>and</em> layouts over together, run a small
+SKILL script inside Virtuoso that writes the library as text, then import that file:</p>
+<ol>
+<li>
+<p>Save the script with <strong>File &gt; Export &gt; Virtuoso dump script (icsDump.il)…</strong> (or
+<code>ics dump-skill -o icsDump.il</code>).</p>
+</li>
+<li>
+<p>In the Virtuoso CIW:</p>
+<pre><code class="language-skill">load("icsDump.il")
+icsDumpLib("myLib" "/tmp/myLib.icsdump")                          ; every cell
+icsDumpLib("myLib" "/tmp/amp.icsdump" ?cells list("amp" "bias"))  ; some cells
+icsDumpLib("myLib" "/tmp/sch.icsdump" ?views list("schematic"))   ; schematics only
+</code></pre>
+</li>
+<li>
+<p>In IC Studio: <strong>File &gt; Import &gt; Virtuoso library dump…</strong> (or
+<code>ics import-virtuoso &lt;project&gt; /tmp/myLib.icsdump [--map virtuoso_symbols.toml] [--scale S] [--overwrite]</code>,
+MCP <code>import_virtuoso</code>).</p>
+</li>
+</ol>
+<p><strong>In one step, with Virtuoso installed</strong>: pick the library’s <code>cds.lib</code> in <strong>File &gt; Import &gt;
+Virtuoso library (dump or cds.lib)…</strong> and choose a library, or run
+<code>ics import-virtuoso &lt;project&gt; path/to/cds.lib --lib myLib</code> (also a directory holding a
+<code>cds.lib</code>, or the library directory itself). IC Studio runs Virtuoso in batch mode
+(<code>virtuoso -nograph -replay</code>) in a scratch directory whose <code>cds.lib</code> includes yours, with the
+dump script, and imports the dump; steps 1 to 3 happen on their own. Virtuoso is
+<code>$ICS_VIRTUOSO</code>, else <code>virtuoso</code> on the <code>PATH</code>; <code>cds.lib</code> files may use <code>INCLUDE</code>,
+<code>SOFTINCLUDE</code>, <code>UNDEFINE</code> and environment variables. OpenAccess itself is not linked.</p>
+<p>What comes over:</p>
+<ul>
+<li><strong>Schematics</strong>: each one becomes a cell. Instances are matched to IC Studio devices by
+the same symbol map as the SKILL export, read in reverse (analogLib by default). Their
+parameters are the instance’s CDF values, so defaults the instance does not override are
+included. The net on each terminal comes from Virtuoso’s own connectivity. An instance of
+another dumped schematic stays an instance of that schematic’s cell (a hierarchical
+schematic); one passing other CDF values places a variant cell. <code>pPar("wp")</code> takes the
+parent’s value, or the cell’s CDF default.
+A schematic with no subcircuits keeps the Virtuoso placement and orientation, at <code>--scale</code>
+user units per grid point, as long as that gives the same connectivity. Otherwise its
+devices are laid out in rows, and a warning says so. Pin, supply and <code>basic</code> symbols are
+not imported as devices, because their nets are already on the terminals. Iterated
+instances (<code>I0&lt;0:3&gt;</code>) are skipped with a warning.</li>
+<li><strong>Layouts</strong>: rectangles, polygons, paths (<code>path</code> and <code>pathSeg</code>), labels, instances and
+mosaics (as arrays). Layer-purpose pairs map to technology layers. A purpose other than
+<code>drawing</code> looks for <code>metal1.pin</code> / <code>metal1_pin</code> first; <code>pin</code>, <code>net</code>, <code>label</code> and
+<code>boundary</code> purposes then fall back to the layer itself. Shapes on unknown layers are
+counted and skipped. Masters from other libraries (standard cells, PDK devices) come in as
+cells of their own libraries. Each PCell variant becomes a fixed cell named <code>&lt;cell&gt;_pc&lt;n&gt;</code>.
+Load the PDK’s technology (<code>.tf</code>, <code>display.drf</code>, layer map) first, so the layers and the
+database units match.</li>
+</ul>
+<p>Existing schematics and layouts are kept unless you pass <code>--overwrite</code>.</p>
+<p>The CDL import is tested on hierarchical auCdl-style netlists and on CDL round trips of the
+demo cells. The dump reader is tested on dumps in the script’s format. The layout half of
+the script (<code>icsDumpLay</code>) is also run by IC Studio’s SKILL interpreter on the demo layouts,
+and the result reads back as the same shapes and instances. Neither the SKILL export nor
+the dump script has been run in a Virtuoso session yet. The schematic half uses
+<code>cdfGetInstCDF</code>, <code>instTerms</code> and <code>terminals</code>, which the built-in interpreter does not
+emulate.</p>
+<h2 id="operating-point-annotation"><a class="header" href="#operating-point-annotation">Operating point annotation</a></h2>
+<p>After an operating point simulation, <strong>Annotate OP</strong> (on by default) shows each node
+voltage as a tag on the schematic and the current <code>id=...</code> under each transistor and
+diode.</p>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/07_schematic_op.webp" alt="OP annotation" /></p>
+<h2 id="cross-probing"><a class="header" href="#cross-probing">Cross-probing</a></h2>
+<p>When a cell has both a schematic and a layout, selecting devices in one editor selects the
+devices with the same names in the other. Unit fingers of a matched device (<code>M1.1</code>,
+<code>M1.2</code>, …) map back to <code>M1</code>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="course-authoring.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="simulation.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="course-authoring.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="simulation.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

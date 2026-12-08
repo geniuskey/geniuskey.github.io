@@ -1,0 +1,350 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Projects, Libraries and Cells - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="How IC Studio organizes designs into projects, libraries, cells and views, plus a tour of the window, menus, command palette and project files.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/projects.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Projects, Libraries and Cells - IC Studio">
+        <meta property="og:description" content="How IC Studio organizes designs into projects, libraries, cells and views, plus a tour of the window, menus, command palette and project files.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/projects.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/projects.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/projects.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/projects.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="projects-libraries-and-cells"><a class="header" href="#projects-libraries-and-cells">Projects, libraries and cells</a></h1>
+<p><img width="800" height="380" src="images/hierarchy.svg" alt="A project holds libraries, a library holds cells, and each cell has schematic, simulation and layout views" /></p>
+<h2 id="the-window"><a class="header" href="#the-window">The window</a></h2>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/02_project_home.webp" alt="Project home" /></p>
+<ul>
+<li><strong>Menu bar</strong> (see <strong>Menus</strong> below) with a breadcrumb <code>project &gt; library &gt; cell</code>. A dot after the cell name means unsaved changes. On the
+right, <strong>Search commands…</strong> opens the command palette.</li>
+<li><strong>Activity bar</strong> (far left): the four workspaces Home, Schematic, Simulation and Layout
+(<code>Ctrl+1</code> to <code>Ctrl+4</code>), and the Settings gear at the bottom.</li>
+<li><strong>Explorer</strong>: libraries, cells and their views.</li>
+<li><strong>Cell tabs</strong> above the editor. <code>Ctrl+W</code> closes the active tab.</li>
+<li><strong>Bottom panel</strong> (<code>Ctrl+J</code>): <strong>Console</strong> (log), <strong>CIW</strong> (SKILL prompt), <strong>Problems</strong>
+(schematic checker findings) and <strong>Netlist</strong> (the SPICE netlist of the active cell).</li>
+<li><strong>Menus</strong>: File, Edit, View, Simulation, Verify, <strong>Tools</strong> (design copilot, optimizer,
+calculator, sweeps, results and browsers, generators, DRC rule designer, stream layer
+map, dummy fill, SKILL; see <a href="tools.html">Tools</a>) and Help (interactive tutorial, user
+guide, shortcuts, check for updates). In the Layout workspace the Create and Options
+menus are added.</li>
+<li><strong>Tool windows</strong> open docked inside the main window. The pop-out button left of a
+window’s close button moves it into its own OS window, and <strong>Dock</strong> brings it back; the
+choice is remembered per tool.</li>
+<li><strong>Status bar</strong>: workspace, zoom, selection, technology name, ngspice status and, while
+an agent is connected, “MCP live”.</li>
+</ul>
+<h2 id="creating-and-opening-projects"><a class="header" href="#creating-and-opening-projects">Creating and opening projects</a></h2>
+<p>The welcome page (shown when no project is open) has four cards: <strong>Take the tutorial</strong>
+(see <a href="quick-tour.html">Quick tour</a>), <strong>Open demo project</strong>, <strong>New project…</strong> and
+<strong>Open project…</strong>, then a card per <a href="demos.html#example-projects">example project</a> topic
+and a list of recent projects.</p>
+<ul>
+<li><strong>File &gt; New Project…</strong>: enter a name (letters, digits, <code>_</code> and <code>-</code>) and a parent
+folder. The project is created in <code>&lt;folder&gt;/&lt;name&gt;</code> with the generic 180 nm technology.
+Check the demo option to start from the demo designs instead.</li>
+<li><strong>File &gt; New Demo Project</strong>: creates the demo project in memory. Use <strong>File &gt; Save</strong> to
+choose a folder.</li>
+<li><strong>File &gt; Open Project…</strong> (<code>Ctrl+O</code>): pick the project folder (the one containing
+<code>ic-studio.json</code>). <strong>File &gt; Open Recent</strong> lists recent projects.</li>
+<li><strong>File &gt; Save</strong> (<code>Ctrl+S</code>) and <strong>Save As…</strong> (<code>Ctrl+Shift+S</code>). When saving to a
+folder that is neither empty nor an existing project, a subfolder named after the
+project is created.</li>
+<li><strong>File &gt; Close Project</strong>. Closing, quitting, creating or opening another project with
+unsaved changes asks whether to <strong>Save</strong>, <strong>Discard</strong> or <strong>Cancel</strong>.</li>
+<li><strong>Autosave and recovery.</strong> While there are unsaved changes, a copy of the project is
+written every two minutes to a recovery folder in the user’s data folder (never into the
+project). If IC Studio closes without saving, opening the project again offers to
+<strong>Recover</strong> the copy (then save it) or <strong>Discard copy</strong>. A crash also writes <code>crash.log</code>
+there (<code>ICS_RECOVERY_DIR</code> moves the folder).</li>
+<li><strong>Changes made elsewhere are not overwritten.</strong> When another program (git, the <code>ics</code>
+command line, an AI agent) changed project files after the project was opened, <strong>Save</strong>
+writes nothing and lists the files; <strong>Overwrite</strong> replaces them with the project in the
+window, or cancel and reopen the project to keep their version. Files whose content did
+not change are not rewritten, so a save touches only what changed.</li>
+</ul>
+<h2 id="cells-and-views"><a class="header" href="#cells-and-views">Cells and views</a></h2>
+<ul>
+<li><strong>New cell</strong> (<code>Ctrl+N</code>, the <code>+</code> in the Explorer header or <strong>+ New cell</strong> on the Home
+page): choose the library, a cell name, an optional description and which views to
+create (schematic, layout).</li>
+<li>Click a cell in the Explorer to open it. Expand it to see its <strong>schematic</strong>,
+<strong>simulation</strong> and <strong>layout</strong> views; a missing view is shown dimmed with <strong>+ create</strong>,
+and clicking it creates an empty view.</li>
+<li>Right-click a cell for <strong>Open schematic</strong>, <strong>Open layout</strong>, <strong>Rename…</strong> and
+<strong>Delete…</strong>. Deleting removes the cell’s files from disk when the project is saved.</li>
+<li>The <strong>Home</strong> workspace shows the project overview: a thumbnail card per cell, plus
+<strong>+ New cell</strong>, <strong>Import GDS / OASIS…</strong> and <strong>Export library GDS…</strong> buttons.</li>
+</ul>
+<h2 id="command-palette"><a class="header" href="#command-palette">Command palette</a></h2>
+<p><code>Ctrl+K</code> or <code>Ctrl+Shift+P</code> opens the palette. Type words to filter (all words must
+match), use the arrow keys and <code>Enter</code> to run a command, <code>Esc</code> to close. It contains every
+menu action plus <strong>Open <code>&lt;lib&gt;/&lt;cell&gt;</code> · schematic</strong> and <strong>· layout</strong> entries for every
+cell, which makes it the fastest way to jump between cells.</p>
+<h2 id="on-disk-format"><a class="header" href="#on-disk-format">On-disk format</a></h2>
+<p>A project is a folder of plain JSON files that work well with version control:</p>
+<pre><code class="language-text">myproj/
+  ic-studio.json          project manifest
+  tech.json               technology: layers, rules, DRC deck, coefficients
+  work/                   one folder per library
+    cmos_inverter/        one folder per cell
+      cell.json           cell metadata (name, description)
+      schematic.json      schematic view (if present)
+      layout.json         layout view (if present)
+      sim.json            simulation setup
+</code></pre>
+<p>Libraries imported from GDS are stored differently (as a GDS file in the library folder
+with a <code>library.json</code>), so large imports stay compact.</p>
+<h2 id="import-and-export"><a class="header" href="#import-and-export">Import and export</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Action</th><th>Menu</th></tr></thead><tbody>
+<tr><td>Import a GDSII or OASIS file as a new library</td><td><strong>File &gt; Import &gt; GDSII / OASIS…</strong></td></tr>
+<tr><td>Import a KLayout layer properties file as the technology</td><td><strong>File &gt; Import &gt; KLayout layer properties…</strong></td></tr>
+<tr><td>Replace the technology with a PDK file</td><td><strong>File &gt; Import &gt; PDK…</strong></td></tr>
+<tr><td>Export the active cell’s SPICE netlist</td><td><strong>File &gt; Export &gt; SPICE netlist…</strong></td></tr>
+<tr><td>Export the active cell and everything it places to GDSII / OASIS</td><td><strong>File &gt; Export &gt; Cell GDSII…</strong> / <strong>Cell OASIS…</strong></td></tr>
+<tr><td>Export every layout in the project to one GDSII / OASIS file</td><td><strong>File &gt; Export &gt; Library GDSII…</strong> / <strong>Library OASIS…</strong></td></tr>
+<tr><td>Import LEF macros / a DEF placement</td><td><strong>File &gt; Import &gt; LEF abstracts…</strong> / <strong>DEF placement…</strong></td></tr>
+<tr><td>Export the active cell’s LEF abstract / DEF</td><td><strong>File &gt; Export &gt; Cell LEF abstract…</strong> / <strong>Cell DEF…</strong></td></tr>
+</tbody></table>
+</div>
+<p>GDS / OASIS import keeps the hierarchy. Layers that are not in the technology are added to it
+(and reported in the console). After import, the top cell opens in the Layout workspace.
+See <a href="technology.html">Technology</a> for <code>.lyp</code> and PDK import, and
+<a href="layout.html#lef-and-def">LEF and DEF</a> for abstracts and placements.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="demos.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="derive.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="demos.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="derive.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,974 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Formulas and Models - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="The equations IC Studio computes with: the built-in SPICE engine&#x27;s device and noise models, measurement functions, the optimizer, Monte Carlo and yield, parasitic extraction, IR drop and EM, mismatch, process emulation and pixels.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/formulas.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Formulas and Models - IC Studio">
+        <meta property="og:description" content="The equations IC Studio computes with: the built-in SPICE engine&#x27;s device and noise models, measurement functions, the optimizer, Monte Carlo and yield, parasitic extraction, IR drop and EM, mismatch, process emulation and pixels.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/formulas.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/formulas.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/formulas.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/formulas.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="formulas-and-models"><a class="header" href="#formulas-and-models">Formulas and models</a></h1>
+<p>This page lists the equations behind the numbers IC Studio shows: the built-in simulator’s
+models, the measurement functions specs are written in, the optimizer and statistics, and
+the layout-side models (extraction, IR drop, process emulation). Each section names the
+source module. The generic technology’s coefficients are illustrative 180 nm-class
+numbers, not foundry data. A PDK replaces them.</p>
+<p>The Design Copilot knows a summary of this page. Ask it how a number comes about and it
+works your own values through the formula.</p>
+<h2 id="numbers-and-units"><a class="header" href="#numbers-and-units">Numbers and units</a></h2>
+<ul>
+<li>SPICE values are SI (V, A, F, Ω, s, m). Scale suffixes are not case sensitive: <code>t</code> 1e12,
+<code>g</code> 1e9, <code>meg</code> 1e6, <code>k</code> 1e3, <code>m</code> 1e-3, <code>mil</code> 25.4e-6, <code>u</code>/<code>µ</code> 1e-6, <code>n</code> 1e-9,
+<code>p</code> 1e-12, <code>f</code> 1e-15, <code>a</code> 1e-18. Any other trailing letter is a unit and is ignored.
+<strong><code>M</code> is milli, as in SPICE.</strong> Write mega as <code>meg</code>. The app’s displays use <code>M</code> for
+1e6, so do not copy a displayed value such as <code>1M</code> into a field. (<code>ics-core/src/units.rs</code>)</li>
+<li>Displayed values have 4 significant digits and a prefix T, G, M, k, m, µ, n, p, f or a.</li>
+<li>Layout: 1 dbu = 1 nm (<code>dbu_per_um</code> 1000, grid 10 dbu in generic180), and y points up.
+Schematic coordinates are grid points, and y points down.</li>
+<li>Netlist lengths are in metres (<code>w=1u</code>), or in µm for model libraries that set
+<code>.option scale=1e-6</code>.</li>
+</ul>
+<h2 id="built-in-simulator-device-models"><a class="header" href="#built-in-simulator-device-models">Built-in simulator: device models</a></h2>
+<p>The built-in engine is in <code>ics-sim/src/engine.rs</code>, <code>circuit.rs</code> and <code>bsim4.rs</code>.</p>
+<ul>
+<li>V<sub>t</sub> = kT/q at the circuit temperature. The temperature is set by <code>.temp</code> or
+<code>.option temp</code>, and defaults to 27 °C.</li>
+<li>MOS levels other than 1, 14 and 54 are refused, so <strong>Auto</strong> switches to ngspice.</li>
+<li><strong>Not supported:</strong> <code>.tf</code>, <code>.sens</code>, <code>.pz</code>, <code>.four</code>, <code>.meas</code> (use the calculator instead),
+EXP and SFFM sources, Gear integration, MOS levels 2, 3, 8 and 49, voltage- or
+temperature-dependent C and L, and lossy lines.</li>
+</ul>
+<p><strong>Passive elements and sources:</strong></p>
+<ul>
+<li><strong>Resistor:</strong> R(T) = R·(1 + tc1·ΔT + tc2·ΔT²), with ΔT = T − 27 °C. Its noise is 4kT/R.</li>
+<li><strong>Capacitor:</strong> C, constant.</li>
+<li><strong>Inductor:</strong> L, with a branch row. Mutual inductance is M = k·√(L1·L2), with |k| ≤ 1.</li>
+<li><strong>Sources:</strong>
+<ul>
+<li><code>PULSE(v1 v2 td tr tf pw per)</code>: tr and tf default to the time step.</li>
+<li><code>SIN(vo va f td θ φ)</code> = vo + va·e<sup>−θ(t−td)</sup>·sin(2πf(t−td) + φ).</li>
+<li><code>PWL(...)</code> accepts <code>td=</code> and <code>r=</code>.</li>
+<li><code>ac mag [phase]</code>: <code>ac</code> alone means 1.</li>
+</ul>
+</li>
+<li><strong>Controlled sources:</strong> E, F, G and H are linear. <code>POLY</code> and <code>VALUE=</code> become B sources.</li>
+<li><strong>B sources:</strong> linearised each Newton iteration by central differences.</li>
+<li><strong>Switch:</strong> the conductance moves between 1/roff and 1/ron along a tanh in log G, with
+hysteresis vh.</li>
+<li><strong>T line:</strong> lossless (Z0, Td).</li>
+</ul>
+<p><strong>Diode</strong> (defaults: is 1e-14, n 1, cjo 0, vj 1, m 0.5, fc 0.5, tt 0, rs 0, bv ∞, ibv 1 mA,
+eg 1.11, xti 3):</p>
+<pre><code>I = is·(exp(V/(n·Vt)) − 1)              linear above 40·n·Vt; breakdown −ibv·exp(−(V+bv)/(n·Vt))
+Q_dep = vj·cjo·(1 − (1 − V/vj)^(1−m))/(1 − m)      (SPICE linearisation above fc·vj)
+Q_diff = tt·I
+is(T) = is·exp( (T/Tnom − 1)·eg/(n·Vt) + (xti/n)·ln(T/Tnom) )
+noise: 2q|I| + kf·|I|^af / f
+</code></pre>
+<p><strong>MOSFET level 1</strong> (the default level). V and I are for NMOS; a PMOS is evaluated with
+every sign flipped. Defaults: vto 0, kp from u0·ε<sub>ox</sub>/tox (else 2e-5), lambda 0,
+gamma 0, phi 0.6, ld 0, nlev 2. An instance without W and L gets 100 µm.</p>
+<pre><code>Leff = L − 2·ld          β = kp·W/Leff·m
+Vth  = vto + γ·( sqrt(φ − Vbs) − sqrt(φ) )         Vov = Vgs − Vth
+cutoff     Vov ≤ 0       Id = 0                      (no subthreshold current)
+triode     Vds &lt; Vov     Id = β·(Vov·Vds − Vds²/2)·(1 + λ·Vds)
+saturation               Id = ½·β·Vov²·(1 + λ·Vds)
+gm  = β·Vov·(1 + λ·Vds)  (sat)        gds = λ·½·β·Vov²  (sat)
+gmb = gm·γ / (2·sqrt(φ − Vbs))        (used in the solve, not reported)
+</code></pre>
+<p>Level 1 has no mobility degradation, velocity saturation or short-channel effects. The
+generic cards make up for the length dependence of λ: the netlister writes one card per
+drawn L, with λ = λ<sub>card</sub>·0.5 µm/L.</p>
+<div class="table-wrapper"><table><thead><tr><th>generic180 card</th><th>vto</th><th>kp</th><th>λ (at 0.5 µm)</th><th>γ</th><th>φ</th><th>tox</th><th>cgso = cgdo</th><th>cj</th><th>cjsw</th></tr></thead><tbody>
+<tr><td>nmos</td><td>0.45</td><td>280 µA/V²</td><td>0.08</td><td>0.4</td><td>0.8</td><td>4 nm</td><td>0.3 nF/m</td><td>1 mF/m²</td><td>0.3 nF/m</td></tr>
+<tr><td>pmos</td><td>−0.45</td><td>70 µA/V²</td><td>0.1</td><td>0.4</td><td>0.8</td><td>4 nm</td><td>0.3 nF/m</td><td>1 mF/m²</td><td>0.3 nF/m</td></tr>
+</tbody></table>
+</div>
+<p>Level 1 capacitances:</p>
+<ul>
+<li>The overlaps are constant: C<sub>gs</sub> = cgso·W·m and C<sub>gd</sub> = cgdo·W·m.</li>
+<li>The junctions are cj·AD + cjsw·PD (and the same for the source), using SPICE depletion
+with pb and fc. When a schematic MOS does not give AD/AS/PD/PS, simulation decks estimate
+them from its PCell (see <a href="#layout-geometry">Layout geometry</a>).</li>
+<li><code>capmod=0</code> (the default) uses Meyer’s gate capacitances, with C<sub>ox</sub> =
+ε<sub>ox</sub>/tox·W·L<sub>eff</sub>·m. In saturation C<sub>gs</sub> = ⅔C<sub>ox</sub> and
+C<sub>gd</sub> = 0. In triode, C<sub>gs</sub> = ⅔C<sub>ox</sub>[1 − ((V<sub>gst</sub> −
+V<sub>ds</sub>)/(2V<sub>gst</sub> − V<sub>ds</sub>))²]. Meyer is not charge conserving.</li>
+<li><code>capmod=1</code> uses charge-conserving Ward–Dutton charges, with a 40/60 split in saturation.</li>
+</ul>
+<p>Level 1 temperature: kp(T) = kp·(T/Tnom)<sup>−1.5</sup>, and vto and φ follow SPICE’s
+band-gap rule. λ is not scaled.</p>
+<p><strong>BSIM4</strong> (<code>level=14</code> or <code>54</code>) follows the BSIM4.8 equations as ngspice has them:</p>
+<ul>
+<li>binning, short-channel and narrow-width V<sub>th</sub>, DIBL, V<sub>gsteff</sub>;</li>
+<li>mobility (mobmod 0–2), velocity saturation, CLM, DIBL, DITS and SCBE output resistance;</li>
+<li>Isub, GIDL/GISL, gate tunnelling;</li>
+<li>capmod 2 charges, and diomod 1 junctions.</li>
+</ul>
+<p>Derivatives are exact, computed with dual numbers. It does not evaluate rdsmod ≠ 0, rbodymod,
+rgatemod, NQS, or stress and WPE (<code>sa</code>, <code>sb</code>). It warns about each. Junction area and
+perimeter come from AD/AS/PD/PS, or else from dmcg/dmci, which default to 0.</p>
+<p><strong>BJT</strong> (a Gummel–Poon subset; defaults: is 1e-16, bf 100, br 1, vaf = ikf = ∞):</p>
+<pre><code>If = is·(exp(Vbe/(nf·Vt)) − 1)     Ir = is·(exp(Vbc/(nr·Vt)) − 1)
+qb = q1·½·(1 + sqrt(1 + 4·q2)),  q1 = 1/(1 − Vbc/vaf − Vbe/var),  q2 = If/ikf + Ir/ikr
+Ic = (If − Ir)/qb − Ibc            Ib = If/bf + ise·(…) + Ir/br + isc·(…)
+</code></pre>
+<p>The BJT has no rb current dependence, no tf modulation and no quasi-saturation.</p>
+<p><strong>JFET level 1</strong> (SPICE convention, with no ½): in saturation
+I<sub>D</sub> = β(1 + λV<sub>DS</sub>)(V<sub>GS</sub> − vto)².</p>
+<h2 id="built-in-simulator-analyses"><a class="header" href="#built-in-simulator-analyses">Built-in simulator: analyses</a></h2>
+<p><strong>MNA.</strong> The unknowns are the node voltages, plus branch currents for V, L, E, H and B(V)
+elements. gmin (1e-12 S) is placed from every node to ground in DC, transient and AC. <code>.ic</code>
+and <code>.nodeset</code> hold a node through 1e10 S.</p>
+<p><strong>DC Newton.</strong> An unknown has converged when</p>
+<pre><code>|Δx| ≤ (vntol or abstol) + reltol·max(|x_new|, |x_old|)
+reltol 1e-4, vntol 1 µV, abstol 1 pA (.option reltol=x also sets the transient tolerance)
+</code></pre>
+<ul>
+<li>With any MOS in the circuit, node steps are clipped to ±0.5 V.</li>
+<li>Diodes and BJTs use SPICE <code>pnjlim</code>.</li>
+<li>If the operating point fails, the engine tries in turn:
+<ol>
+<li>gmin stepping (1e-2 down to 1e-12 S);</li>
+<li>source stepping (k/20).</li>
+</ol>
+</li>
+<li>A DC sweep starts each point from the previous solution.</li>
+</ul>
+<p><strong>Transient:</strong></p>
+<ul>
+<li>Integration is trapezoidal, except backward Euler at the start, after each breakpoint,
+after a Newton failure and when ringing is detected. There is no Gear.</li>
+<li>The step is controlled by the local truncation error, ngspice style:</li>
+</ul>
+<pre><code>tol = max(abstol + lte_reltol·|i|, lte_reltol·max(|q|, chgtol)/h)     lte_reltol 1e-3, trtol 7
+del = trtol·tol / (factor·|DD|)        factor 1/12 (trap), ½ (BE); DD a divided difference of q
+h_LTE = sqrt(del) (trap), del (BE)     next h = min(h_LTE, 2·h)
+</code></pre>
+<ul>
+<li>The maximum step is min(tstep, tstop/100, tmax).</li>
+<li>On a Newton failure the step is divided by 8.</li>
+<li>Every accepted point is output, with no resampling.</li>
+<li><code>uic</code> skips the operating point.</li>
+</ul>
+<p><strong>AC</strong> is linearised at the operating point. Frequencies run f<sub>k</sub> =
+f<sub>start</sub>·b<sup>k/n</sup> (dec or oct), with the stop frequency appended, or <code>lin</code>.</p>
+<p><strong>Noise</strong> uses the adjoint method: S<sub>out</sub> = Σ|z<sub>a</sub> −
+z<sub>b</sub>|²·S<sub>i</sub>.</p>
+<ul>
+<li><code>onoise_spectrum</code> is √S<sub>out</sub> (V/√Hz).</li>
+<li><code>inoise_spectrum</code> is √S<sub>out</sub>/|H| at the input source. For a current source it is
+in A/√Hz.</li>
+<li>The integrated output noise is written to the log.</li>
+</ul>
+<div class="table-wrapper"><table><thead><tr><th>Source</th><th>PSD (A²/Hz)</th></tr></thead><tbody>
+<tr><td>resistor</td><td>4kT/R</td></tr>
+<tr><td>MOS level 1, channel</td><td>(8/3)·kT·g<sub>m</sub></td></tr>
+<tr><td>MOS level 1 flicker, <code>nlev=2</code> (default)</td><td>kf·g<sub>m</sub>²/(f<sup>af</sup>·W·L<sub>eff</sub>·C<sub>ox</sub>’)</td></tr>
+<tr><td><code>nlev=1</code></td><td>kf·I<sub>D</sub><sup>af</sup>/(f·W·L<sub>eff</sub>·C<sub>ox</sub>’)</td></tr>
+<tr><td><code>nlev=0</code></td><td>kf·I<sub>D</sub><sup>af</sup>/(f·C<sub>ox</sub>’·L<sub>eff</sub>²)</td></tr>
+<tr><td>diode, BJT</td><td>2q|I| + kf|I|<sup>af</sup>/f</td></tr>
+<tr><td>BSIM4</td><td>thermal tnoimod 0 (4kT·μ|Q<sub>inv</sub>|/L<sub>eff</sub>² with R<sub>ds</sub>); flicker fnoimod 1 (unified noia/noib/noic) or 0; gate shot 2q|I<sub>g</sub>|</td></tr>
+</tbody></table>
+</div>
+<p>With <code>nlev</code> 2 or 3, <code>af</code> is the frequency exponent, so kf has different units than with
+nlev 0 or 1. C<sub>ox</sub>’ = ε<sub>ox</sub>/tox, and is taken as 3.453e-4 F/m² when tox is
+not given.</p>
+<p><strong>Operating point report:</strong></p>
+<ul>
+<li>MOS: region, id, vgs, vds, vth, gm, gds, cgs/cgd/cgb (overlaps included).</li>
+<li>BJT: ic, ib, vbe, vce, gm, β = ic/ib.</li>
+<li>Diode: vd, id, gd.</li>
+<li>Resistor: v, i, p = v²/R.</li>
+</ul>
+<h2 id="expressions"><a class="header" href="#expressions">Expressions</a></h2>
+<p>These apply to <code>.param</code>, <code>{…}</code> and B sources (<code>ics-sim/src/expr.rs</code>).</p>
+<ul>
+<li>Operator precedence, from lowest to highest: <code>?:</code>, <code>||</code>, <code>&amp;&amp;</code>, comparisons (giving 1 or 0),
+<code>+ −</code>, <code>* / %</code>, unary <code>− + !</code>, then <code>^</code> or <code>**</code>. The power operators are
+right-associative, so −2^2 = −4.</li>
+<li>Functions:
+<ul>
+<li>sqrt, exp, <code>log</code> (= ln), ln, log10, abs;</li>
+<li>trigonometric and hyperbolic functions, atan2;</li>
+<li>floor, ceil, int, nint/round;</li>
+<li>sgn, sign, pow, pwr(x,y) = sgn(x)·|x|<sup>y</sup>;</li>
+<li>min and max (any number of arguments), limit(x,a,b), if(c,a,b).</li>
+</ul>
+</li>
+<li><strong><code>agauss</code>, <code>gauss</code>, <code>aunif</code> and <code>unif</code> return their nominal value.</strong> Statistical
+variation comes from Monte Carlo, not from the deck.</li>
+</ul>
+<h2 id="measurement-functions"><a class="header" href="#measurement-functions">Measurement functions</a></h2>
+<p>These are the functions of the Waveform Calculator and of spec expressions
+(<code>ics-sim/src/calc.rs</code>). Measurements of complex (AC) data use the magnitude. A rising
+crossing of level L is a &lt; L ≤ b, and a falling one is a &gt; L ≥ b. Crossings are interpolated
+linearly, or in log f for the AC functions.</p>
+<div class="table-wrapper"><table><thead><tr><th>Function</th><th>Definition</th></tr></thead><tbody>
+<tr><td><code>db(w)</code> / <code>db10(w)</code></td><td>20·log10|w| / 10·log10|w|</td></tr>
+<tr><td><code>phase(w)</code></td><td>atan2 in degrees, unwrapped wherever consecutive points jump by more than 180°</td></tr>
+<tr><td><code>deriv(w)</code> / <code>integ(w)</code></td><td>central differences / cumulative trapezoid</td></tr>
+<tr><td><code>avg(w)</code> / <code>rms(w)</code></td><td>∫y dx / span, and √(∫y² dx / span), by the trapezoid rule</td></tr>
+<tr><td><code>min</code>, <code>max</code>, <code>pp</code>, <code>xmin</code>, <code>xmax</code></td><td>extremes, pp = max − min, and where they occur</td></tr>
+<tr><td><code>value(w, x)</code></td><td>linear interpolation at x</td></tr>
+<tr><td><code>cross(w, L[, n[, edge]])</code></td><td>x of the n-th crossing (n &lt; 0 counts from the end)</td></tr>
+<tr><td><code>delay(w1,L1,w2,L2[,e1,e2])</code></td><td>t(first crossing of w2 at L2) − t(first crossing of w1 at L1)</td></tr>
+<tr><td><code>risetime(w[,p1,p2])</code> / <code>falltime</code></td><td>between 10 % and 90 % (default) of the <strong>whole waveform’s</strong> min..max</td></tr>
+<tr><td><code>overshoot(w)</code></td><td>100·(peak − y<sub>final</sub>)/(y<sub>final</sub> − y<sub>0</sub>)</td></tr>
+<tr><td><code>settling(w[,pct])</code></td><td>the <strong>absolute time</strong> when w last leaves ±pct % (default 2 %) of the step around y<sub>final</sub></td></tr>
+<tr><td><code>bandwidth(w[,drop])</code></td><td>first falling crossing of g<sub>0</sub> − drop, where g<sub>0</sub> is the gain in dB at the <strong>lowest frequency</strong> (not the peak) and drop defaults to 3.0103 dB</td></tr>
+<tr><td><code>ugf(w)</code></td><td>first 0 dB crossing</td></tr>
+<tr><td><code>phasemargin(w)</code></td><td>180 + φ(w) at the ugf</td></tr>
+<tr><td><code>gainmargin(w)</code></td><td>−db(w) where φ(w) first crosses −180°</td></tr>
+</tbody></table>
+</div>
+<p>For the margins, φ is the unwrapped phase minus the multiple of 180° nearest its value at the
+lowest frequency. A response measured from the inverting input (about ±180° at DC) then
+reads as the loop gain (0° at DC), and both inputs give the same margin.</p>
+<p>A spec passes when its value is finite and min ≤ v ≤ max. An empty limit is no limit.
+The measurement table under the plots shows MIN, MAX, PEAK-PEAK and FINAL. For AC it shows
+GAIN @ fstart, PEAK, f −3 dB and UNITY GAIN f.</p>
+<h2 id="spec-advice-and-derive"><a class="header" href="#spec-advice-and-derive">Spec advice and derive</a></h2>
+<p><strong>Spec advice</strong> (<code>ics-core/src/advice.rs</code>) classifies a spec from its expression:
+phasemargin, gainmargin, ugf/bandwidth, gain (<code>db(</code>, <code>mag(</code>), delay
+(<code>delay(</code>/<code>risetime(</code>/<code>falltime(</code>), period, overshoot, settling, current (<code>i(</code>) and
+voltage (<code>v(</code>). It then gives text rules for the direction of the miss. For example, low
+gain means: first check that every amplifying device is saturated, then use a longer L
+(higher r<sub>o</sub>) or less current per stage. Low bandwidth means more tail current,
+wider input devices or less C<sub>L</sub>. A current mirror gives
+I<sub>out</sub> = I<sub>ref</sub>·(W/L)<sub>out</sub>/(W/L)<sub>ref</sub>. No sensitivity is
+computed; the optimizer and sweeps find the numbers.</p>
+<p>Operating-point regions:</p>
+<ul>
+<li>Level 1: cutoff when V<sub>ov</sub> ≤ 0, triode when V<sub>DS</sub> &lt; V<sub>ov</sub>,
+otherwise saturation.</li>
+<li>BSIM4 also reports subthreshold.</li>
+<li>The advice warns when the saturation margin |V<sub>DS</sub>| − (|V<sub>GS</sub>| − |V<sub>th</sub>|)
+is below 0.1 V.</li>
+</ul>
+<p><strong>Derive</strong> (<code>ics-core/src/derive.rs</code>, <code>ics-sim/src/derive.rs</code>) picks the knobs.</p>
+<ul>
+<li>MOS devices with the same polarity, source net, W, L and m form a group. A group is then
+given a role:
+<ul>
+<li><strong>input pair:</strong> two devices with different gates and a source that is not a rail;</li>
+<li><strong>mirror:</strong> devices sharing a gate, one of them diode connected;</li>
+<li><strong>current source:</strong> source on a rail, gate not driven by a drain;</li>
+<li><strong>device:</strong> anything else.</li>
+</ul>
+</li>
+<li>Matched devices share one variable (<code>M1.w,M2.w</code>).</li>
+<li>All variables are log scaled. MOS values snap to 10 nm.
+<ul>
+<li>W ranges over [max(W<sub>0</sub>/4, W<sub>min</sub>), 4·W<sub>0</sub>].</li>
+<li>L is offered only when L<sub>0</sub> ≥ 1.2·L<sub>min</sub>. Its range is
+[L<sub>0</sub>, 4·L<sub>0</sub>], so it never shrinks.</li>
+<li>Circuit R and C range over [x/4, 4x]. A capacitor to ground is a load, not a knob.</li>
+</ul>
+</li>
+<li>The power guard adds an <code>idd</code> spec with the limits [0.5·I<sub>0</sub>, 2·I<sub>0</sub>].</li>
+</ul>
+<p>After sizing, derive checks the result:</p>
+<ul>
+<li>It warns about devices that left saturation or whose margin fell below 0.1 V.</li>
+<li>It warns when supply power rose more than 1.5×. Power is
+P = Σ −(V<sub>p</sub> − V<sub>n</sub>)·I over the sources, counting positive terms only.</li>
+<li>It warns about matched pairs that shrank. The offset grows by
+k = √(W<sub>0</sub>L<sub>0</sub>/(W<sub>1</sub>L<sub>1</sub>)) (Pelgrom), and k &gt; 1.2 warns.</li>
+<li>The tphl/tplh presets measure at half the DC value of the supply source (the source on a
+<code>vdd*</code> net), so 0.9 V for 1.8 V. Without a supply source they use 0.9 V.</li>
+</ul>
+<h2 id="optimizer"><a class="header" href="#optimizer">Optimizer</a></h2>
+<p>The optimizer is in <code>ics-core/src/optimize.rs</code>, and its evaluation in
+<code>ics-sim/src/optimize.rs</code>.</p>
+<p>Only specs with a limit count. With norm(l) = |l| (or 1 when l = 0):</p>
+<ul>
+<li><strong>Score</strong> (how far it fails):
+S = Σ (min − v)/norm(min) [v &lt; min] + (v − max)/norm(max) [v &gt; max].
+A failed measurement adds 1e3.</li>
+<li><strong>Margin:</strong> M = min over specs of min((v − min)/norm(min), (max − v)/norm(max)).</li>
+</ul>
+<p>The objective is minimised. A failing point scores f = S. A passing point scores in
+[−1, 0], depending on the goal:</p>
+<div class="table-wrapper"><table><thead><tr><th>Goal</th><th>Objective of a passing point</th></tr></thead><tbody>
+<tr><td>Margin (default)</td><td>−clamp(M, 0, 1)</td></tr>
+<tr><td>Min area</td><td>−1/(1 + A/A<sub>ref</sub>), with A = Σ W·L·m·nf over the MOS devices</td></tr>
+<tr><td>Least change (derive)</td><td>−(0.5 + 0.5·clamp(M/0.05, 0, 1))/(1 + 5·Δ), with Δ the mean distance from the start in unit coordinates</td></tr>
+</tbody></table>
+</div>
+<p>How the search runs:</p>
+<ul>
+<li>Variables map to u ∈ [0, 1]. A linear variable is x = min + u(max − min). A log variable
+is x = exp(ln min + u·(ln max − ln min)). Then x snaps to the step.</li>
+<li>The algorithm is a deterministic compass (pattern) search.
+<ul>
+<li>It starts from the schematic’s values with step δ = 0.25.</li>
+<li>It polls ±δ along each axis and moves on the first improvement.</li>
+<li>After a poll with no improvement it halves δ, and it stops when δ &lt; 1/1024.</li>
+<li>It also stops at the budget: 60 evaluations by default, 80 in derive.</li>
+</ul>
+</li>
+<li>The only constraints are the box bounds and the step. Spec limits enter as penalties.</li>
+</ul>
+<h2 id="sweeps-corners-monte-carlo-and-yield"><a class="header" href="#sweeps-corners-monte-carlo-and-yield">Sweeps, corners, Monte Carlo and yield</a></h2>
+<p><strong>Sweeps</strong> (<code>ics-core/src/sweep.rs</code>):</p>
+<ul>
+<li>The points are corners × temperatures × the Cartesian product of the variables. The last
+variable varies fastest, and the limit is 2000 points.</li>
+<li><code>a:step:b</code> gives floor((b − a)/step) + 1 values.</li>
+</ul>
+<p><strong>Built-in Monte Carlo</strong> (<code>ics-sim/src/montecarlo.rs</code>). The defaults are 100 runs, seed 1,
+vto_sigma 20 mV, kp_sigma 3 %, avt 5 mV·µm and abeta 1 %·µm. For each MOS device:</p>
+<pre><code>dV = dV_global(polarity) + N(0,1) · avt   / sqrt(W · Leff · m)
+dB = dB_global(polarity) + N(0,1) · abeta / sqrt(W · Leff · m)
+delvto = +dV (NMOS), −dV (PMOS)        mulu0 = max(1 + dB, 0.05)
+level 1: vto += delvto, kp *= mulu0     BSIM4: delvto, mulu0
+</code></pre>
+<p>The avt you type (or the default) is a per-device coefficient. One fitted from pair data
+(see <a href="#mismatch-from-matched-pairs">Mismatch</a>) is a pair coefficient, and it is divided by
+√2 for each device.</p>
+<p><strong>Sweep-manager Monte Carlo variables</strong> (<code>McVar</code>):</p>
+<ul>
+<li>A value is value = nominal + Σ coef·draw. A draw is N(0,1) for Gauss or U(−1,1) for
+Uniform; for Uniform, sigma is the half range.</li>
+<li>Sigma can be written three ways:
+<ul>
+<li><code>5%</code> means |nominal|·0.05.</li>
+<li>A plain number is used as it is.</li>
+<li><code>A/sqrt(wl)</code> means A/√(W<sub>µm</sub>·L<sub>µm</sub>).</li>
+</ul>
+</li>
+<li>Mismatch variables draw once per instance. Others share one draw.</li>
+<li>The random generator is splitmix64 with Box–Muller.</li>
+</ul>
+<p><strong>Corners from silicon</strong> (<code>ics-sim/src/corners.rs</code>). Corner tt is the measured mean. For
+another corner, each primary parameter P is moved to its mean + z·σ, with
+δ<sub>P</sub> = z·σ<sub>P</sub>. Every other parameter a follows its conditional mean:</p>
+<pre><code>t_a = μ_a + Σ_aP · Σ_PP⁻¹ · δ_P
+</code></pre>
+<p>The model knobs are then fitted with Levenberg–Marquardt.</p>
+<p><strong>Yield prediction</strong> (<code>ics-core/src/predict.rs</code>). Each spec gets a surrogate over the
+standardised draws.</p>
+<ul>
+<li>The surrogate is quadratic when there are at least 2·(1 + n + n(n+1)/2) runs. Otherwise
+it is linear, which needs n + 3 runs.</li>
+<li>It is a least-squares fit with a 1e-6·m ridge.</li>
+<li>Fit quality:
+<ul>
+<li>Q² = 1 − PRESS/SST (leave one out), where PRESS = Σ(e<sub>i</sub>/(1 − h<sub>i</sub>))².</li>
+<li>RMSE<sub>LOO</sub> = √(PRESS/m), in the spec’s units.</li>
+<li>The window warns when Q² &lt; 0.9.</li>
+</ul>
+</li>
+<li>Prediction draws 100 000 samples, each y = f(x) + RMSE<sub>LOO</sub>·N(0,1).
+<ul>
+<li>Yield = the pass share × (runs with a value / runs).</li>
+<li>Joint yield needs every limited spec to pass.</li>
+</ul>
+</li>
+<li>Cpk = min((μ − LSL)/3σ, (USL − μ)/3σ).</li>
+<li>The sensitivity of input i is its main-effect variance over Var(y). The main effect is
+b² + 2c² for Gauss inputs and b²/3 + 4c²/45 for Uniform inputs.</li>
+<li>The simulated yield’s 95 % interval is the Wilson interval, with z = 1.96:</li>
+</ul>
+<pre><code>centre = (p + z²/2n) / (1 + z²/n)
+half   = z · sqrt(p(1−p)/n + z²/4n²) / (1 + z²/n)
+</code></pre>
+<h2 id="mismatch-from-matched-pairs"><a class="header" href="#mismatch-from-matched-pairs">Mismatch from matched pairs</a></h2>
+<p><code>ics-core/src/mismatch.rs</code> (Simulation &gt; Silicon Correlation) fits the Pelgrom law to
+measured pairs (<code>device, w, l, dvt[, dbeta]</code>):</p>
+<pre><code>σ²(ΔX) = A² / (W·L) + σ0²          A in V·µm (Vt) or µm (β)
+</code></pre>
+<p>The fit works as follows.</p>
+<ol>
+<li>Rows are grouped by (W, L). The fit needs at least 3 pairs per size and at least 2 sizes.</li>
+<li>Each group gives a sample variance s², with x = 1/(WL).</li>
+<li>The fit is weighted least squares, with weights (n − 1)/(2·(A²x)²) (that is,
+1/Var(s²)).</li>
+<li>If σ0² &lt; 0, the fit falls back to a line through the origin.</li>
+</ol>
+<p>A is the coefficient of a <strong>pair difference</strong>. One device has σ = A/√(2WL). The model the
+simulator uses drops σ0.</p>
+<p>Learn-course rule of thumb: σ(V<sub>th</sub>) = A<sub>Vt</sub>/√(WL) per device, with
+A<sub>Vt</sub> ≈ 5 mV·µm. A pair is √2 larger. A 2 × 1 µm device gives 3.5 mV.</p>
+<h2 id="layout-geometry"><a class="header" href="#layout-geometry">Layout geometry</a></h2>
+<p>Values here are for generic180, in nm (<code>ics-core/src/pcell.rs</code>, <code>ics-core/src/tech.rs</code>).</p>
+<div class="table-wrapper"><table><thead><tr><th>Layer</th><th>min width</th><th>min spacing</th></tr></thead><tbody>
+<tr><td>active</td><td>220</td><td>280</td></tr>
+<tr><td>poly</td><td>180</td><td>240</td></tr>
+<tr><td>metal1</td><td>230</td><td>230</td></tr>
+<tr><td>metal2, metal3</td><td>280</td><td>280</td></tr>
+<tr><td>nwell</td><td>860</td><td>1400</td></tr>
+<tr><td>nplus, pplus</td><td>440</td><td>440</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li>Contacts are 220 nm cuts with 250 nm spacing and 100/60 nm enclosure. via1 and via2 are
+260 nm cuts with 260 nm spacing and 60 nm enclosure.</li>
+<li>The device rules are: gate to contact 160, poly endcap 220, implant enclosure 180, nwell
+enclosure 430.</li>
+</ul>
+<p><strong>MOS PCell</strong> (w per finger, nf fingers):</p>
+<pre><code>plate      = max(cut + 2·enc, m1 min width)                         = 420
+sd_end     = enc_bottom + cut + gate_contact                        = 480
+sd_in      = cut + 2·gate_contact                                   = 540
+pitch      = L + sd_in
+active_len = 2·sd_end + nf·L + (nf − 1)·sd_in
+w_min      = max(active min width, cut + 2·enc)                     = 420
+</code></pre>
+<ul>
+<li>The implant is the active grown by 180. For a PMOS the nwell is the active grown by 430.</li>
+<li>From the schematic, the finger count is ceil(W/5 µm)·m, so a finger is at most 5 µm wide.</li>
+<li>Stretching the PCell in y changes W. Stretching it in x changes L by d/nf per finger.</li>
+</ul>
+<p><strong>Junction parameters</strong> (AD, AS, PD, PS):</p>
+<ul>
+<li>Before there is a layout, the simulation deck estimates them for every MOS that does not
+give them, from the PCell it would be drawn as (as a PDK’s CDF callbacks do): ceil(W/5 µm)
+fingers per device of its m, the pieces alternating source, drain, source. The CDL / LVS
+netlist keeps the schematic as drawn.</li>
+<li>Post-layout netlists replace the estimate with the extracted values.</li>
+<li>Each diffusion piece gives its area, and its perimeter without the gate edges. A piece
+shared by several terminals is split equally.</li>
+<li>When drain and source are on one net, each gets half.</li>
+<li>For generic180, one finger has AS = AD = 480·w and PS = PD = 960 + w.</li>
+<li>An inner piece is A = 540·w, P = 1080.</li>
+<li>The generic cards give cj = 1 mF/m² and cjsw = 0.3 nF/m, so a 1 µm finger’s drain is about
+1 fF at zero bias.</li>
+</ul>
+<p>Extracted devices:</p>
+<ul>
+<li>MOS: on a rectangular gate, L is across the diffusion and W = area/L. On a bent gate,
+L = area/mean edge and W = mean edge − (1 − bend_corner)·|a − b|/2.</li>
+<li>Resistor: R = R<sub>s</sub>·L/W.</li>
+<li>Capacitor: C = (C<sub>area</sub>·A + C<sub>perim</sub>·P). The generic cpip is 2.65 fF/µm².</li>
+</ul>
+<p><strong>Generators:</strong></p>
+<ul>
+<li>Via array: n = floor((len − cut)/(cut + space)) + 1 cuts per axis, centred.</li>
+<li>Guard ring: width max(active, cut + 2·enc, m1) = 420, gap max(active space,
+2·implant enclosure) = 360.</li>
+<li>Tracks: pitch = min width + min spacing (metal1: 460 nm).</li>
+<li>Matched placement:
+<ul>
+<li>The unit is the gcd of the widths, halved while it is larger than 5 µm, with at most
+32 units.</li>
+<li>The order is interdigitated or common centroid. For example, [2,2] gives ABBA and
+[4,4] gives ABABBABA.</li>
+<li>Two rows are used from 8 units, point-symmetric about the centre, with a dummy at each
+row end.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Router</strong> (<code>ics-core/src/route.rs</code>). The router is A* on a grid.</p>
+<ul>
+<li>The pitch is max(pad + spacing, cut + cut space) (generic 660 nm).</li>
+<li>Nets are routed in order of their pin bounding-box half-perimeter, shortest first.</li>
+<li>Step cost:
+<ul>
+<li>metal1: 4× in either direction;</li>
+<li>metal2: 1× horizontal, 3× vertical;</li>
+<li>metal3: 1× vertical, 3× horizontal.</li>
+</ul>
+</li>
+<li>A via costs 2 pitches.</li>
+<li>Rip-up:
+<ul>
+<li>Crossing another net costs 20·(1 + rips)·pitch per node.</li>
+<li>A net can be ripped at most 3 times.</li>
+</ul>
+</li>
+</ul>
+<h2 id="parasitic-extraction"><a class="header" href="#parasitic-extraction">Parasitic extraction</a></h2>
+<p><code>ics-core/src/pex.rs</code>. Each conducting layer has these coefficients:</p>
+<ul>
+<li><code>area</code> in aF/µm²;</li>
+<li><code>fringe</code> in aF/µm;</li>
+<li><code>coupling</code> in aF;</li>
+<li><code>resistance</code> R<sub>s</sub> in Ω/□;</li>
+<li><code>em</code> in A/µm.</li>
+</ul>
+<p>Each via has a resistance per cut and an EM limit per cut.</p>
+<div class="table-wrapper"><table><thead><tr><th>generic180</th><th>area</th><th>fringe</th><th>coupling</th><th>R<sub>s</sub></th><th>em</th></tr></thead><tbody>
+<tr><td>poly</td><td>100</td><td>45</td><td>7</td><td>7.5</td><td>0.05 mA/µm</td></tr>
+<tr><td>metal1</td><td>38</td><td>40</td><td>17</td><td>0.08</td><td>1.0 mA/µm</td></tr>
+<tr><td>metal2</td><td>16</td><td>32</td><td>20</td><td>0.08</td><td>1.0 mA/µm</td></tr>
+<tr><td>metal3</td><td>10</td><td>28</td><td>20</td><td>0.06</td><td>1.5 mA/µm</td></tr>
+</tbody></table>
+</div>
+<p>A contact cut is 10 Ω and 0.1 mA, and a via1 or via2 cut is 5 Ω and 0.2 mA.</p>
+<p><strong>Ground capacitance:</strong></p>
+<pre><code>C_gnd = 1e-18 · Σ_layers ( area · A_µm² + fringe · P_µm )
+</code></pre>
+<p>A and P are measured on the net’s merged shapes. Nothing shields this term: a wire under
+another layer keeps its full ground capacitance.</p>
+<p><strong>Lateral coupling</strong> (same layer):</p>
+<ul>
+<li>C<sub>c</sub> = coupling·L/s aF, where L is the facing length and s the gap.</li>
+<li>It applies to facing parallel edges of different nets, with s ≤ 5 × min spacing, and only
+to the nearest unobstructed neighbour.</li>
+<li>Corner-to-corner coupling is ignored.</li>
+</ul>
+<p><strong>Vertical coupling:</strong></p>
+<ul>
+<li>The plate coefficient between an upper layer (c<sub>hi</sub>) and a lower one
+(c<sub>lo</sub>) is 1/(1/c<sub>hi</sub> − 1/c<sub>lo</sub>) aF/µm². In generic180 this is
+m1–m2 27.6 and m2–m3 26.7.</li>
+<li>The overlap area excludes shapes on the layers between the two.</li>
+<li>An overlap extracted as a capacitor device (the generic <code>cpip</code> on poly / poly2) is in the
+netlist with its own value and is not counted again as coupling.</li>
+</ul>
+<p><strong>Resistance.</strong> Wires are split into tiles of at most 10 squares. Two tiles touching in x
+are joined by</p>
+<pre><code>R = Rs · ( w_a/(2·h_a) + w_b/(2·h_b) )
+</code></pre>
+<p>and likewise in y with w and h swapped. Each via cut is one resistor. Values below
+1 mΩ are merged.</p>
+<p><strong>Post-layout netlist:</strong></p>
+<ul>
+<li>Caps below 1 aF are dropped.</li>
+<li>A net’s ground C is spread over its RC nodes in proportion to wire area.</li>
+<li>The port is the node with the most wire area.</li>
+<li>MOS terminals move to the node nearest the gate centre, so gate resistance is in series.</li>
+</ul>
+<p><strong>Net figures:</strong></p>
+<ul>
+<li>R<sub>ab</sub> is solved on the conductance network.</li>
+<li>The “RC” figure is the worst R × (C<sub>gnd</sub> + the five largest couplings). It is a
+rough bound, not an Elmore delay.</li>
+</ul>
+<p><strong>While drawing a wire:</strong></p>
+<ul>
+<li>R = R<sub>s</sub>·len/w;</li>
+<li>C = (area·(len + w)·w + fringe·2·(len + w))·1e-18;</li>
+<li>the EM limit is I<sub>max</sub> = em·w.</li>
+</ul>
+<h2 id="ir-drop-and-electromigration"><a class="header" href="#ir-drop-and-electromigration">IR drop and electromigration</a></h2>
+<p><code>ics-core/src/emir.rs</code> uses the same tiled network.</p>
+<ul>
+<li>Branch R is at least 1 mΩ.</li>
+<li>Pads are top-cell labels with the net name, held at drop 0.</li>
+<li>A MOS with one terminal on the net draws its current where its contacts land: the
+nearest metal1 tile within the gate’s size + 1 µm of the gate, else the nearest tile of
+any layer. A metal2 rail over the gate therefore still takes the current through its via.
+The current comes from the schematic’s operating point, split equally over the layout
+fingers.</li>
+<li>The solver finds G·drop = I by preconditioned conjugate gradients, to a relative
+residual of 1e-11.</li>
+<li>Branch current is I = Δdrop/R.
+<ul>
+<li>In a wire, J = |I|/(shared edge µm) is checked against the layer’s <code>em</code> (A/µm).</li>
+<li>In a via, |I| per cut is checked against the via’s <code>em</code>.</li>
+</ul>
+</li>
+<li>The analysis is DC only: no RMS or peak current and no temperature derating. On a ground
+net the drop reads as a rise.</li>
+</ul>
+<h2 id="process-emulation"><a class="header" href="#process-emulation">Process emulation</a></h2>
+<p><code>ics-core/src/process.rs</code> and <code>ics-core/src/dopants.rs</code> simulate a 2-D cross section on a
+uniform grid (default 10 nm). Constants: k = 8.617333e-5 eV/K, q = 1.602e-19 C.</p>
+<p><strong>Implant.</strong> The profile is a Gaussian:</p>
+<pre><code>C(d) = Q / (sqrt(2π) · ΔRp) · exp( −(d − Rp)² / (2·ΔRp²) )     cm⁻³
+</code></pre>
+<ul>
+<li>Q is the dose in cm⁻², and d is the depth below the surface.</li>
+<li>Rp and ΔRp come from LSS tables for silicon, interpolated log-log. BF₂ uses boron at
+E·11/49.</li>
+<li>The lateral spread is σ = 0.8·ΔRp.</li>
+<li>Every material stops ions like silicon.</li>
+</ul>
+<p><strong>Diffusion.</strong> D = D<sub>0</sub>·exp(−E<sub>a</sub>/kT). The solver is backward Euler,
+one dimension at a time, with no flux into non-semiconductors.</p>
+<div class="table-wrapper"><table><thead><tr><th>Dopant</th><th>D<sub>0</sub> (cm²/s)</th><th>E<sub>a</sub> (eV)</th></tr></thead><tbody>
+<tr><td>B</td><td>0.76</td><td>3.46</td></tr>
+<tr><td>P</td><td>3.85</td><td>3.66</td></tr>
+<tr><td>As</td><td>0.066</td><td>3.44</td></tr>
+<tr><td>Sb</td><td>0.214</td><td>3.65</td></tr>
+</tbody></table>
+</div>
+<p>The model is intrinsic only. It has no TED, OED, concentration dependence or segregation.</p>
+<p><strong>Oxidation.</strong> The model is Deal-Grove on (100) Si:</p>
+<pre><code>B   = C1 · exp(−E1/kT)  µm²/h        B/A = C2 · exp(−E2/kT)  µm/h
+dry: C1 772, E1 1.23, C2 3.71e6, E2 2.00      wet: C1 386, E1 0.78, C2 9.70e7, E2 2.05
+τ   = (x0² + A·x0)/B                  x(t) = ( −A + sqrt(A² + 4B·(t + τ)) ) / 2
+</code></pre>
+<ul>
+<li>44 % of the grown oxide consumes silicon.</li>
+<li>The model is vertical only. It has no bird’s beak and no thin-oxide correction.</li>
+</ul>
+<p><strong>Readouts:</strong></p>
+<ul>
+<li>Mobility follows Caughey–Thomas at 300 K:
+µ = µ<sub>min</sub> + (µ<sub>max</sub> − µ<sub>min</sub>)/(1 + (N/N<sub>ref</sub>)<sup>α</sup>).
+<ul>
+<li>Electrons: 68.5, 1414, 9.2e16, 0.711.</li>
+<li>Holes: 44.9, 470.5, 2.23e17, 0.719.</li>
+</ul>
+</li>
+<li>Sheet resistance is R<sub>s</sub> = 1/Σ(q·µ·|N<sub>net</sub>|·h) over a layer of one type.</li>
+<li>Junctions are where N<sub>net</sub> changes sign, linearly interpolated.</li>
+</ul>
+<p><strong>Deposit and etch:</strong></p>
+<ul>
+<li>A conformal deposit or isotropic etch uses an exact distance transform.</li>
+<li>An anisotropic etch works per column and stops at the first material not in its list.</li>
+</ul>
+<h2 id="pixels-and-photodiodes"><a class="header" href="#pixels-and-photodiodes">Pixels and photodiodes</a></h2>
+<p><strong>Pinned photodiode</strong> (<code>ics-core/src/pinned_pd.rs</code>). The model is a 1-D depletion
+approximation of the doping profile, with ε<sub>Si</sub> = 11.7·ε<sub>0</sub>:</p>
+<ul>
+<li>E(z) = (q/ε)∫N dz and φ = −∫E dz.</li>
+<li>The depletion edges are where the charge balances.</li>
+<li>The pinning voltage is V<sub>pin</sub> = φ at E = 0.</li>
+<li>C/A = ε/(z* − z<sub>t</sub>) + ε/(z<sub>b</sub> − z*).</li>
+<li>The n dose ΣN·h is an upper bound on the electrons it holds.</li>
+</ul>
+<p><strong>Photodiode technology parameters</strong> (<code>PhotodiodeDef</code>):</p>
+<pre><code>C_PD = (cap_area · A + cap_perimeter · P) · 1e-15                        F
+I_dark = (dark_area · A + dark_perimeter · P) · 1e-18 · exp( (Ea/k)·(1/T_ref − 1/T) )   A
+doubling temperature ΔT = k·T²·ln2 / Ea
+</code></pre>
+<p>E<sub>a</sub> is 0.6 eV for depletion generation and 1.12 eV for diffusion. T<sub>ref</sub>
+defaults to 60 °C. In generic180, cap_area is 0.5 fF/µm² and dark_area is 3 aA/µm².</p>
+<p><strong>Pixel test bench</strong> (Verify &gt; Pixel Circuit, <code>ics-sim/src/pixel.rs</code>). The bench injects
+500 e⁻ into the FD and then the PD. From the response:</p>
+<pre><code>C_FD = 500·q / |ΔV_FD|          CG = q / C_FD  (µV/e⁻)        A_SF = ΔV_col / ΔV_FD
+C_PD = 500·q / |ΔV_PD|          full well N_FW = C_PD·(V_reset − V_sat)/q
+lag  = C_PD·(V_dark − V_q)/q    (electrons left after transfer)
+kTC noise = sqrt(k·T·C_FD)/q    read noise = sqrt(∫ S² df), f ≥ 1 kHz
+CDS noise = sqrt(∫ S² · 4·sin²(π·f·Δt) df)       in e⁻: µV / CG_col
+</code></pre>
+<p>The pinned PD is modelled in the circuit as its storage cap plus a branch
+I = G·(min(V, V<sub>pin</sub>) − V<sub>q</sub>), so it never fills above V<sub>pin</sub>.</p>
+<h2 id="opc-and-dummy-fill"><a class="header" href="#opc-and-dummy-fill">OPC and dummy fill</a></h2>
+<p><strong>OPC</strong> (<code>ics-core/src/opc.rs</code>). The litho model is a Gaussian blur followed by a constant
+threshold, computed exactly per rectangle:</p>
+<pre><code>I(x,y) = Σ ¼ [erf((x1−x)/(√2σ)) − erf((x0−x)/(√2σ))] · [erf((y1−y)/(√2σ)) − erf((y0−y)/(√2σ))]
+</code></pre>
+<ul>
+<li>Resist prints where I ≥ threshold.</li>
+<li>EPE is the signed distance to the contour along the outward normal.</li>
+<li>Correction steps:
+<ul>
+<li>The first step is −gain·EPE.</li>
+<li>After that, each step is a secant step with the slope clamped to [0.3, 4].</li>
+</ul>
+</li>
+<li>Defaults, with w and s the layer’s min width and spacing:</li>
+</ul>
+<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Default</th></tr></thead><tbody>
+<tr><td>σ</td><td>0.45·w</td></tr>
+<tr><td>threshold</td><td>0.5</td></tr>
+<tr><td>fragment</td><td>2·w</td></tr>
+<tr><td>max outward move</td><td>s/3</td></tr>
+<tr><td>max inward move</td><td>w/4</td></tr>
+<tr><td>iterations</td><td>12</td></tr>
+<tr><td>gain</td><td>0.6</td></tr>
+</tbody></table>
+</div>
+<p><strong>Dummy fill</strong> (<code>ics-core/src/fill.rs</code>). Density = covered area / window area. The defaults
+are:</p>
+<ul>
+<li>square size max(4w, 1 µm, √min_area);</li>
+<li>spacing max(2s, 0.5 µm);</li>
+<li>keepout max(2s, 1 µm);</li>
+<li>window 100 µm, step 50 µm, unless the deck has a density rule;</li>
+<li>target min(rule min + 5 %, (min + max)/2).</li>
+</ul>
+<h2 id="process-data-watspc"><a class="header" href="#process-data-watspc">Process data (WAT/SPC)</a></h2>
+<p><code>ics-core/src/process_data.rs</code>:</p>
+<ul>
+<li>Cp = (USL − LSL)/6σ and Cpk = min((μ − LSL)/3σ, (USL − μ)/3σ), with σ using n − 1.</li>
+<li>The control chart is an individuals chart of the wafer means.
+<ul>
+<li>σ̂ = mean moving range/1.128, and the limits are centre ± 3σ̂.</li>
+</ul>
+</li>
+<li>Western Electric rules:
+<ul>
+<li>1 point beyond 3σ;</li>
+<li>2 of 3 beyond 2σ;</li>
+<li>4 of 5 beyond 1σ;</li>
+<li>8 in a row on one side.</li>
+</ul>
+</li>
+<li>Variance propagation:
+<ul>
+<li>backward: Σ<sub>k</sub> = A·Σ<sub>m</sub>·Aᵀ, with A = (SᵀWS)⁻¹SᵀW and
+W = diag(1/σ²);</li>
+<li>forward: Σ<sub>m</sub> = S·Σ<sub>k</sub>·Sᵀ.</li>
+</ul>
+</li>
+</ul>
+<h2 id="formulas-the-course-teaches"><a class="header" href="#formulas-the-course-teaches">Formulas the course teaches</a></h2>
+<p>These are the hand formulas of the <a href="learn/index.html">Learn course</a>, with the course’s numbers.</p>
+<div class="table-wrapper"><table><thead><tr><th>Topic</th><th>Formula</th><th>Course example</th></tr></thead><tbody>
+<tr><td>Ohm, power</td><td>V = IR, P = VI</td><td>1.8 V across 9 kΩ → 200 µA, 360 µW</td></tr>
+<tr><td>RC</td><td>τ = RC, f<sub>−3dB</sub> = 1/(2πRC)</td><td>1 kΩ, 1 nF → 1 µs, 159 kHz</td></tr>
+<tr><td>Overdrive</td><td>V<sub>ov</sub> = V<sub>GS</sub> − V<sub>th</sub></td><td>V<sub>th</sub> = 0.45 V</td></tr>
+<tr><td>Square law</td><td>I<sub>D</sub> = ½k’(W/L)V<sub>ov</sub>²(1 + λV<sub>DS</sub>)</td><td>k’<sub>n</sub> 280 µA/V², k’<sub>p</sub> 70 µA/V²; W/L 2/1, V<sub>GS</sub> 0.7 V → 17.5 µA</td></tr>
+<tr><td>Transconductance</td><td>g<sub>m</sub> = 2I<sub>D</sub>/V<sub>ov</sub> = √(2k’(W/L)I<sub>D</sub>)</td><td>20 µA at 0.2 V → 200 µS</td></tr>
+<tr><td>Output resistance</td><td>r<sub>o</sub> = 1/(λI<sub>D</sub>), λ = 0.08·0.5 µm/L</td><td>L = 2 µm → λ = 0.02</td></tr>
+<tr><td>Common source</td><td>A<sub>v</sub> = −g<sub>m</sub>(R<sub>D</sub> ‖ r<sub>o</sub>)</td><td>145 µS, 1.43 MΩ, 50 kΩ → −7.0</td></tr>
+<tr><td>Bandwidth</td><td>f<sub>−3dB</sub> = 1/(2π(R<sub>D</sub>‖r<sub>o</sub>)C<sub>L</sub>), f<sub>u</sub> ≈ g<sub>m</sub>/(2πC<sub>L</sub>)</td><td>100 fF → 33 MHz, 230 MHz</td></tr>
+<tr><td>Mirror</td><td>I<sub>out</sub> = I<sub>ref</sub>·(W/L)<sub>2</sub>/(W/L)<sub>1</sub></td><td>20 µA → 20.1 µA</td></tr>
+<tr><td>5T OTA</td><td>A<sub>v</sub> = g<sub>m1</sub>(r<sub>o2</sub> ‖ r<sub>o4</sub>)</td><td>≈ 121 (42 dB)</td></tr>
+<tr><td>Inverter threshold</td><td>V<sub>M</sub> = (V<sub>tn</sub> + r(V<sub>DD</sub> − |V<sub>tp</sub>|))/(1 + r), r = √(k’<sub>p</sub>W<sub>p</sub>/k’<sub>n</sub>W<sub>n</sub>)</td><td>W<sub>p</sub> = 2W<sub>n</sub> → 0.83 V</td></tr>
+<tr><td>Gate delay</td><td>t<sub>p</sub> ≈ 0.69·R<sub>on</sub>C<sub>L</sub> ≈ C·V<sub>DD</sub>/(2I)</td><td>5 kΩ, 20 fF → 69 ps</td></tr>
+<tr><td>Dynamic power</td><td>P = α·C<sub>L</sub>·V<sub>DD</sub>²·f</td><td>0.1·20 fF·3.24·1 GHz = 6.48 µW</td></tr>
+<tr><td>Ring oscillator</td><td>T = 2·N·t<sub>p</sub></td><td>5 × 14 ps → 140 ps</td></tr>
+<tr><td>Pelgrom</td><td>σ(V<sub>th</sub>) = A<sub>Vt</sub>/√(WL)</td><td>5 mV·µm, 2 × 1 µm → 3.5 mV</td></tr>
+<tr><td>Miller OTA</td><td>f<sub>u</sub> = g<sub>m1</sub>/(2πC<sub>c</sub>), output pole g<sub>m6</sub>/(2πC<sub>L</sub>) 2–3× above, R<sub>z</sub> ≈ 1/g<sub>m6</sub></td><td>demo <code>ota_miller</code></td></tr>
+<tr><td>LDO</td><td>V<sub>out</sub> = V<sub>ref</sub>(1 + R1/R2)</td><td>0.9 V, R1/R2 = 1/3 → 1.2 V</td></tr>
+<tr><td>DRAM read</td><td>ΔV = (V<sub>DD</sub>/2)·C<sub>s</sub>/(C<sub>s</sub> + C<sub>BL</sub>)</td><td>10 fF, 50 fF → ±150 mV</td></tr>
+</tbody></table>
+</div>
+<h2 id="known-simplifications"><a class="header" href="#known-simplifications">Known simplifications</a></h2>
+<ul>
+<li>Level-1 MOS has no subthreshold current: below V<sub>th</sub> only gmin conducts. Use a
+BSIM4 PDK for leakage and weak inversion.</li>
+<li>Level-1 Meyer capacitances (capmod 0) do not conserve charge. Use capmod 1 for
+charge-sensitive circuits.</li>
+<li>Ground capacitance is not shielded, and fringe-to-other-layer capacitance is not modelled.</li>
+<li>The wire “RC” is R<sub>max</sub> × C<sub>total</sub>, not an Elmore delay.</li>
+<li>EM is a DC current-density check only.</li>
+<li>Pre-layout junctions are estimated from the PCell; the drawn layout’s diffusion can be
+larger (shared or extended diffusion), which only the post-layout netlist sees.</li>
+<li>Process emulation uses intrinsic diffusion and vertical Deal-Grove oxidation.</li>
+<li>The optimizer is a local pattern search. It finds a nearby passing point, not a global
+optimum.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="shortcuts.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="shortcuts.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

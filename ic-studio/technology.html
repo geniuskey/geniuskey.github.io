@@ -1,0 +1,572 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Technology and PDK Setup (SKY130, IHP SG13G2) - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Configure the technology in IC Studio: layers, GDS numbers, DRC rule decks, vias and importing real open PDKs such as SKY130 and IHP SG13G2.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/technology.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Technology and PDK Setup (SKY130, IHP SG13G2) - IC Studio">
+        <meta property="og:description" content="Configure the technology in IC Studio: layers, GDS numbers, DRC rule decks, vias and importing real open PDKs such as SKY130 and IHP SG13G2.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/technology.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/technology.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/technology.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/technology.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="technology"><a class="header" href="#technology">Technology</a></h1>
+<p>The technology (PDK) of a project lives in <code>tech.json</code> in the project folder. It defines
+the layers, their GDS numbers and display style, simple width / spacing rules, vias,
+electrical coefficients for parasitic extraction, and the DRC rule deck. A project without
+<code>tech.json</code> uses the built-in <code>generic180</code> technology.</p>
+<h2 id="generic180"><a class="header" href="#generic180">generic180</a></h2>
+<p>A generic 180 nm-class technology, used by new projects and the demo. 1 dbu = 1 nm, grid
+10 nm.</p>
+<div class="table-wrapper"><table><thead><tr><th>Layer</th><th>GDS</th><th>Layer</th><th>GDS</th></tr></thead><tbody>
+<tr><td>nwell</td><td>1</td><td>via1</td><td>8</td></tr>
+<tr><td>active</td><td>2</td><td>metal2</td><td>9</td></tr>
+<tr><td>nplus</td><td>3</td><td>via2</td><td>10</td></tr>
+<tr><td>pplus</td><td>4</td><td>metal3</td><td>11</td></tr>
+<tr><td>poly</td><td>5</td><td>boundary</td><td>62</td></tr>
+<tr><td>contact</td><td>6</td><td>text</td><td>63</td></tr>
+<tr><td>metal1</td><td>7</td><td>poly2</td><td>12</td></tr>
+</tbody></table>
+</div>
+<p>Routing layers are poly and metal1 to metal3. Vias: <code>contact</code> (active to metal1),
+<code>polycon</code> (poly to metal1), <code>poly2con</code> (poly2 to metal1), <code>via1</code>, <code>via2</code>. <code>poly2</code> is a second
+poly over the first: where it overlaps <code>poly</code> the extractor finds the capacitor <code>cpip</code>
+(interpoly ONO, 2.65 fF/µm², 13 nm equivalent oxide), the control gate to floating gate
+capacitance of the flash example <code>nand_string</code>.</p>
+<h2 id="techjson"><a class="header" href="#techjson">tech.json</a></h2>
+<p>Top level:</p>
+<div class="table-wrapper"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Technology name</td></tr>
+<tr><td><code>dbu_per_um</code></td><td>Database units per µm (1000 means 1 dbu = 1 nm)</td></tr>
+<tr><td><code>grid</code></td><td>Snap grid in dbu</td></tr>
+<tr><td><code>layers</code></td><td>Array of layers</td></tr>
+<tr><td><code>vias</code></td><td>Array of via definitions</td></tr>
+<tr><td><code>drc_deck</code></td><td>DRC deck text (optional; derived from the layer rules when absent)</td></tr>
+<tr><td><code>caps</code></td><td>Per-layer parasitic coefficients (optional)</td></tr>
+<tr><td><code>roles</code></td><td>Which layers and vias are the diffusion, poly, well, implants and contacts (optional; generic180 names by default)</td></tr>
+<tr><td><code>rules</code></td><td>Device rules used by the <a href="pcells.html#what-the-technology-must-provide">PCells</a>, in dbu (optional)</td></tr>
+<tr><td><code>devices</code></td><td>PDK MOS devices (optional; generic <code>nmos</code> / <code>pmos</code> when absent)</td></tr>
+<tr><td><code>models</code></td><td>PDK SPICE model library (optional; built-in level-1 models when absent)</td></tr>
+<tr><td><code>signoff</code></td><td>External DRC / LVS runsets (optional; see <a href="verification.html#sign-off-with-external-tools">Verification</a>)</td></tr>
+<tr><td><code>pcell_layers</code>, <code>pin_labels</code>, <code>drc_extra</code></td><td>Extra PCell layers, net label layers and deck lines, as <code>[[pcell_layer]]</code>, <code>[[pin_label]]</code> and <code>drc_extra</code> of a <a href="#pdk-files">PDK file</a> (optional)</td></tr>
+<tr><td><code>stream_map</code></td><td>GDSII / OASIS layer map for import and export: rows of <code>layer</code>, <code>stream_layer</code>, <code>datatype</code> (optional; see <a href="tools.html#stream-layer-map">Stream Layer Map</a>)</td></tr>
+</tbody></table>
+</div>
+<p>Layer:</p>
+<pre><code class="language-json">{
+  "name": "metal1", "gds_layer": 7, "gds_datatype": 0,
+  "color": [80, 140, 255, 160], "fill": "hatch",
+  "min_width": 230, "min_spacing": 230, "routing": true
+}
+</code></pre>
+<ul>
+<li>Display, after Cadence Virtuoso display packets: shapes are drawn with a stipple bitmap in the
+layer colour, one bit per screen point and anchored to the window (so the patterns of
+neighbouring and overlapping shapes line up), with an outline in the outline colour and line
+style. Stipple pixels are opaque, as in Virtuoso.
+<ul>
+<li><code>fill</code>: <code>solid</code>, <code>outline</code>, <code>cross</code> (Virtuoso fill style X: outline with both diagonals, for
+cuts) or a stipple: <code>hatch</code> (<code>/</code>), <code>backhatch</code> (<code>\</code>), <code>crosshatch</code>, <code>hline</code>, <code>vline</code>, <code>grid</code>,
+<code>dots</code>, <code>sparsedots</code>, <code>checker</code>, <code>brick</code> or <code>zigzag</code>.</li>
+<li><code>stipple</code> (optional): a custom bitmap used by stipple fills, rows of <code>0</code> / <code>1</code>, e.g.
+<code>["1000", "0100", "0010", "0001"]</code>.</li>
+<li><code>outline</code> (optional): outline colour <code>[r, g, b]</code>, by default the fill colour.</li>
+<li><code>line</code> (optional): <code>solid</code>, <code>dashed</code>, <code>shortdash</code>, <code>dotted</code>, <code>dashdot</code>, <code>doubledash</code>,
+<code>thick</code> or <code>none</code>.</li>
+</ul>
+</li>
+<li><code>min_width</code>, <code>min_spacing</code>: in dbu; 0 means not checked. <code>min_area</code> (optional): in dbu²; PCell
+contact plates and router via pads grow to reach it.</li>
+<li><code>routing</code>: a routing layer carries net labels and is used by extraction and the router.</li>
+</ul>
+<p>Via: <code>name</code>, <code>bottom</code>, <code>cut</code>, <code>top</code> (layer names), <code>cut_size</code>, <code>cut_spacing</code>,
+<code>enc_bottom</code>, <code>enc_top</code> (dbu), <code>resistance</code> (Ω per cut) and <code>em</code> (optional
+electromigration limit in A per cut, see
+<a href="verification.html#ir-drop-and-electromigration">IR drop and electromigration</a>).</p>
+<p>Parasitic coefficients (<code>caps</code>), one entry per layer: <code>layer</code>, <code>area</code> (aF/µm²),
+<code>fringe</code> (aF/µm of edge), <code>coupling</code> (aF; adds <code>coupling * length / spacing</code> for a
+parallel neighbour), <code>resistance</code> (Ω per square) and <code>em</code> (optional electromigration
+limit in A per µm of wire width).</p>
+<h2 id="drc-rule-deck"><a class="header" href="#drc-rule-deck">DRC rule deck</a></h2>
+<p>The deck is plain text, one statement per line. <code>#</code> starts a comment. Lengths are in µm,
+areas in µm². Keywords and layer names are not case sensitive. Every rule can have an
+optional <code>NAME:</code> prefix; otherwise a name such as <code>metal1.W</code> or <code>contact.EN.metal1</code> is
+generated. A <code>#@ text</code> line gives the next rule its description, reported with its
+violations instead of the generated one.</p>
+<h3 id="rules"><a class="header" href="#rules">Rules</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Statement</th><th>Checks</th></tr></thead><tbody>
+<tr><td><code>width LAYER MIN</code></td><td>Minimum width</td></tr>
+<tr><td><code>space LAYER MIN</code></td><td>Minimum spacing between shapes of one layer</td></tr>
+<tr><td><code>separation A B MIN</code></td><td>Minimum spacing between A and B (B pieces that do not overlap A)</td></tr>
+<tr><td><code>enclosure INNER OUTER MIN</code></td><td>OUTER must enclose INNER by MIN (INNER pieces that overlap OUTER)</td></tr>
+<tr><td><code>enclosure2 INNER OUTER MIN</code></td><td>At each corner of INNER, at least one of the two sides meeting there is enclosed by MIN, measured at the corner (with whole sides: both left and right, or both bottom and top; SKY130 licon.7, licon.8a, li.5)</td></tr>
+<tr><td><code>separation_facing A B MIN</code></td><td>Like <code>separation</code>, measured only between facing edges whose spans overlap (projection): corners closer than MIN pass (SKY130 poly.4)</td></tr>
+<tr><td><code>enclosure_facing INNER OUTER MIN</code></td><td>Like <code>enclosure</code>, measured only between facing edges whose spans overlap (SKY130 poly.7, source / drain length)</td></tr>
+<tr><td><code>edge_length A B MIN</code></td><td>Where the boundaries of A and B run along one line, each stretch at least MIN long (SKY130 difftap.2: the gate’s edges against source / drain, its width)</td></tr>
+<tr><td><code>extension A B MIN</code></td><td>A must extend past B by MIN (e.g. poly endcap over active)</td></tr>
+<tr><td><code>area LAYER MIN</code></td><td>Minimum area</td></tr>
+<tr><td><code>antenna METAL RATIO</code></td><td>Maximum ratio of metal area to connected gate area (needs <code>poly</code> and <code>active</code> layers)</td></tr>
+<tr><td><code>vspace LAYER DV:MIN [DV:MIN ...]</code></td><td>Voltage-dependent spacing between different nets on LAYER: two nets whose voltage difference reaches DV volts must be at least MIN µm apart (the largest MIN of the steps reached applies). Net voltages come from the project (<a href="verification.html#high-voltage-neighbours">High-voltage neighbours</a>); checked by <strong>Run DRC</strong>, not by live DRC</td></tr>
+<tr><td><code>density LAYER MIN MAX WINDOW [STEP]</code></td><td>Density between MIN and MAX percent (plain numbers, 0 to 100) in a sliding WINDOW x WINDOW µm window (STEP defaults to WINDOW/2)</td></tr>
+<tr><td><code>flag LAYER</code></td><td>Every piece of LAYER is a violation (use it with a derived layer)</td></tr>
+</tbody></table>
+</div>
+<h3 id="derived-layers"><a class="header" href="#derived-layers">Derived layers</a></h3>
+<pre><code class="language-text">NAME = A and B
+NAME = A or B
+NAME = A not B        # A minus B
+NAME = A xor B
+NAME = A size DIST    # grow (negative DIST shrinks)
+NAME = A wide MIN     # the parts of A at least MIN wide
+NAME = A interact B   # pieces of A that overlap or touch B
+NAME = A inside B     # pieces of A entirely inside B
+NAME = A outside B    # pieces of A that do not overlap B
+NAME = A enclose B    # pieces of A that contain a whole piece of B
+NAME = A touch B      # pieces of A that touch B without overlapping it
+NAME = A not interact B   # (also not inside, not outside, not enclose, not touch)
+NAME = A area MIN MAX # pieces with MIN &lt;= area &lt; MAX (µm²; MAX may be inf)
+NAME = holes A        # the enclosed empty areas of each piece of A
+NAME = extents A      # the bounding box of each piece of A
+</code></pre>
+<p>A piece is an edge-connected part of a layer. Derived layers can use technology layers and
+derived layers defined earlier, and can be used in any rule. With <code>flag</code>, any derived layer
+becomes a check, for example floating poly:</p>
+<pre><code class="language-text">floating = poly not interact active
+PO.FLOAT: flag floating
+</code></pre>
+<h3 id="svrf-decks"><a class="header" href="#svrf-decks">SVRF decks</a></h3>
+<p>A deck written in SVRF (the Calibre rule language) is recognised and translated to these
+rules, so a foundry-style deck runs on the built-in engine. It works everywhere a deck is
+used: the <strong>Rule deck</strong> editor, <code>drc_deck</code> in <code>tech.json</code> or a PDK file,
+<code>ics drc --deck rules.svrf</code>, and runsets with <code>tool = "builtin"</code>. From a file, <code>INCLUDE</code>s are
+resolved relative to it.</p>
+<p>Translated:</p>
+<ul>
+<li>Comments, <code>#DEFINE</code> / <code>#UNDEFINE</code> / <code>#IFDEF</code> / <code>#IFNDEF</code> / <code>#ELSE</code> / <code>#ENDIF</code>, numeric
+<code>VARIABLE</code>s.</li>
+<li><code>LAYER MAP g DATATYPE d n</code> and <code>LAYER name n ...</code>. A layer number maps to the technology
+layers with that GDS layer and datatype (any datatype without a <code>LAYER MAP</code>).</li>
+<li>Layer operations <code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>XOR</code>, <code>[NOT] INTERACT / INSIDE / OUTSIDE / ENCLOSE /  TOUCH</code>, <code>SIZE a BY d [OVERUNDER | UNDEROVER]</code>, <code>HOLES</code>, <code>EXTENTS</code>, <code>COPY</code>, <code>AREA</code>, and
+parentheses.</li>
+<li>Rule checks <code>NAME { @ comment ... }</code> with <code>INT a &lt; d</code> (width), <code>EXT a &lt; d</code> (space),
+<code>EXT a b &lt; d</code> (separation), <code>ENC a b &lt; d</code> (enclosure), <code>AREA a &lt; x</code>,
+<code>DENSITY a &lt; x | &gt; x WINDOW w STEP s</code>, or any layer expression (all of its geometry is
+reported). The <code>@</code> comment becomes the violation’s description.</li>
+</ul>
+<p>Specification and LVS statements (<code>LAYOUT</code>, <code>DRC</code>, <code>PRECISION</code>, <code>CONNECT</code>, <code>DEVICE</code>, …)
+are skipped. Check modifiers that change the measurement (<code>OPPOSITE</code>, <code>PROJECTING</code>,
+<code>PARALLEL</code>, …) are ignored with a note; those that only shape the output (<code>REGION</code>,
+<code>SINGULAR</code>, <code>ABUT</code>) silently. Anything else, such as edge operations, <code>WITH WIDTH</code> or
+two-layer <code>INT</code>, leaves its rule check out. Every such case is listed with its line number:
+in the <strong>SVRF notes</strong> under the rule deck, as <code>note:</code> lines from <code>ics drc</code>, and as
+<code>deck_notes</code> from MCP. The built-in measurements are Manhattan and Euclidean at corners, so
+for sign-off run the same deck in Calibre (see
+<a href="verification.html#sign-off-with-external-tools">Verification</a>).</p>
+<h3 id="example"><a class="header" href="#example">Example</a></h3>
+<pre><code class="language-text"># poly and gates
+width poly 0.18
+space poly 0.24
+gate = poly and active
+GATE.EX: extension poly active 0.22
+width gate 0.18
+
+# metal1, with a larger spacing next to wide metal
+width metal1 0.23
+space metal1 0.23
+m1w = metal1 wide 10
+M1.WIDE.S: separation m1w metal1 0.6
+area metal1 0.2
+
+# contacts and vias
+enclosure contact active 0.1
+enclosure contact metal1 0.06
+enclosure via1 metal1 0.06
+
+antenna metal1 400
+density metal1 20 80 100
+</code></pre>
+<p>When a technology has no <code>drc_deck</code>, IC Studio derives one from the layers’ <code>min_width</code>,
+<code>min_spacing</code> and <code>min_area</code>, the via cut sizes, spacings and enclosures, a poly-over-active
+extension, antenna rules and the PDK’s <code>drc_extra</code> lines.
+Open <strong>Rule deck</strong> in the Layout workspace to see it, edit it, and <strong>Save to technology</strong>.
+The <a href="tools.html#drc-rule-designer">DRC Rule Designer</a> edits the same deck as forms.
+The command line can use a separate file: <code>ics drc &lt;project&gt; &lt;cell&gt; --deck rules.drc</code>.</p>
+<h2 id="pdk-files"><a class="header" href="#pdk-files">PDK files</a></h2>
+<p>A PDK file is one TOML file that describes a whole process: layers with their rules, vias,
+the layer roles, the MOS devices and the SPICE model library. The repository includes
+<code>pdks/sky130A.toml</code> (SkyWater SKY130) and <code>pdks/ihp-sg13g2.toml</code> (IHP SG13G2, 1.2 V and
+3.3 V MOS devices, Metal1 to TopMetal2). Both read the models and sign-off decks from an
+installed PDK through <code>$PDK_ROOT</code>.</p>
+<ul>
+<li>GUI: <strong>File &gt; Import &gt; PDK…</strong> (or <strong>Load PDK…</strong> in the command palette)</li>
+<li>CLI: <code>ics load-pdk myproj pdks/sky130A.toml</code></li>
+<li>MCP: the <code>load_pdk</code> tool</li>
+</ul>
+<p>Lengths in the file are in µm. Relative paths are relative to the PDK file, and <code>${VAR}</code>
+expands an environment variable, so the model library can point into an installed PDK:</p>
+<pre><code class="language-toml">[models]
+path = "${PDK_ROOT}/sky130A/libs.tech/ngspice/sky130.lib.spice"
+corners = ["tt", "ff", "ss", "sf", "fs"]
+default = "tt"
+length_unit = "um"   # the models take W / L in µm
+</code></pre>
+<p>The main sections:</p>
+<div class="table-wrapper"><table><thead><tr><th>Section</th><th>Content</th></tr></thead><tbody>
+<tr><td><code>name</code>, <code>dbu_per_um</code>, <code>grid</code></td><td>Technology name, database unit, snap grid (µm)</td></tr>
+<tr><td><code>lyp</code>, <code>lyt</code></td><td>Optional KLayout files supplying layers and colours</td></tr>
+<tr><td><code>[[layer]]</code></td><td><code>name</code>, <code>gds</code>, <code>datatype</code>, <code>width</code>, <code>space</code>, <code>area</code> (µm²), <code>routing</code>, <code>color</code> (<code>#rrggbb</code>), <code>fill</code>, <code>stipple</code>, <code>outline</code>, <code>line</code>. Adds a layer, or sets rules on a layer from the <code>.lyp</code></td></tr>
+<tr><td><code>[roles]</code></td><td><code>diffusion</code> (list), <code>tap</code>, <code>poly</code>, <code>nwell</code>, <code>dnwell</code> (optional deep n-well of a triple-well process: inside it and outside <code>nwell</code> are isolated p-wells, which take their own p+ taps and NMOS bodies), <code>nimplant</code> (empty when the process draws no n+ implant: n+ is diffusion outside <code>pimplant</code>), <code>pimplant</code>, <code>diff_contact</code>, <code>poly_contact</code> (via names), <code>label</code></td></tr>
+<tr><td><code>[rules]</code></td><td><code>gate_contact_space</code>, <code>poly_endcap</code>, <code>implant_enc</code>, <code>nwell_enc</code>, <code>marker_enc</code> (device marker layers around the diffusion), <code>bend_corner</code> (share of a bent gate’s corner squares counted in W, 0 to 1, default 1; see <a href="pcells.html#device-shapes-extraction-understands">PCells</a>)</td></tr>
+<tr><td><code>[[pin_label]]</code></td><td>Net label layer of a conducting layer: <code>layer</code>, <code>label</code> (e.g. <code>Metal1</code> and <code>Metal1.text</code>). Routing labels named nets there, extraction reads labels there as names of that layer’s nets. <code>layer = "substrate"</code> names the substrate net (SKY130 <code>pwell.label</code>). With label layers defined, text on a layer that is neither a label layer nor a conductor (SKY130 cell names on <code>text</code>) names no net</td></tr>
+<tr><td><code>[[pcell_layer]]</code></td><td>Extra layer the PCells draw: <code>layer</code>, <code>around</code> (<code>poly_contact</code>, <code>diff_contact</code>, <code>gate</code>, <code>diffusion</code>, <code>poly</code> or a layer name), <code>enc</code>, optional <code>kinds</code> (<code>nmos</code>, <code>pmos</code>, <code>poly_res</code>, <code>mom_cap</code>, <code>ntap</code>, <code>ptap</code>)</td></tr>
+<tr><td><code>drc_extra</code></td><td>Deck lines appended to the deck derived from the layer rules (top-level key, before the tables)</td></tr>
+<tr><td><code>[[via]]</code></td><td><code>name</code>, <code>bottom</code>, <code>cut</code>, <code>top</code>, <code>size</code>, <code>space</code>, <code>enc_bottom</code>, <code>enc_top</code>, <code>resistance</code>, optional <code>em</code> (A per cut). Optional <code>enc_bottom_all</code> / <code>enc_top_all</code>: the enclosure all round, with <code>enc_bottom</code> / <code>enc_top</code> then checked as <code>enclosure2</code> (two sides at each corner); generated layout still draws the larger one on every side</td></tr>
+<tr><td><code>[[device]]</code></td><td><code>name</code>, <code>type</code> (<code>nmos</code> / <code>pmos</code>), <code>layers</code>, <code>exclude</code>, <code>subckt</code>, optional <code>aliases</code> (other model names that mean this device, e.g. <code>nfet_01v8</code> in a CDL), optional <code>lvs_as</code> (a device drawn like another and modelled apart: never extracted, compared in LVS as that one, e.g. SKY130 <code>special_nfet_01v8</code>)</td></tr>
+<tr><td><code>[[resistor]]</code></td><td>Resistor: marked body of a conducting layer: <code>name</code>, <code>layer</code>, <code>layers</code> (markers), <code>exclude</code>, <code>sheet</code> (Ω per square). <code>poly_res</code> draws the markers of the resistor on the poly layer</td></tr>
+<tr><td><code>[[capacitor]]</code></td><td>Capacitor: marked overlap of two conducting layers: <code>name</code>, <code>bottom</code>, <code>top</code>, <code>layers</code>, <code>area</code> (fF/µm²), optional <code>perimeter</code> (fF/µm). <code>mom_cap</code> draws the markers of the metal1 / metal2 capacitor</td></tr>
+<tr><td><code>[[bjt]]</code></td><td>Bipolar transistor: a vertical PNP (p+ emitter in nwell, nwell base, substrate collector) or, with a <code>dnwell</code> role, a vertical NPN (n+ emitter in an isolated p-well, p-well base, deep n-well collector): <code>name</code>, <code>type</code> (<code>"pnp"</code> / <code>"npn"</code>), <code>layers</code> (markers over the emitter), <code>exclude</code>, optional <code>unit_area</code> (µm²) for the area factor</td></tr>
+<tr><td><code>[models]</code></td><td><code>path</code>, <code>extra</code> (more model files loaded at the same corner), <code>corners</code>, <code>default</code>, <code>length_unit</code> (<code>m</code> or <code>um</code>), <code>osdi</code> (compiled Verilog-A models, OpenVAF <code>.osdi</code>, that ngspice loads first), <code>lde</code> (<code>true</code> when the models take the layout-dependent parameters <code>nf sa sb sd</code>; post-layout decks then <a href="simulation.html#post-layout-simulation">back-annotate them</a>)</td></tr>
+<tr><td><code>drc_deck</code></td><td>Optional DRC deck file</td></tr>
+<tr><td><code>[[signoff]]</code></td><td>External DRC / LVS runsets: <code>name</code>, <code>tool</code> (<code>klayout</code>, <code>calibre</code>, <code>netgen</code>, <code>builtin</code>), <code>check</code> (<code>drc</code>, <code>lvs</code>), <code>deck</code>, <code>vars</code>, <code>klayout</code>, <code>skip</code>, <code>ground</code> (see <a href="verification.html#sign-off-with-external-tools">Verification</a>)</td></tr>
+<tr><td><code>[cross_section]</code></td><td>Back-end cross section for image sensor pixels (see <a href="#pixel-cross-section">below</a>)</td></tr>
+<tr><td><code>[[cap]]</code></td><td>Parasitic coefficients, as in <code>tech.json</code>, with optional <code>resistance</code> (Ω per square) and <code>em</code> (A per µm of width)</td></tr>
+</tbody></table>
+</div>
+<p>What changes with a PDK:</p>
+<ul>
+<li><strong>Extraction</strong> finds gates on the role layers and names each transistor after the first
+<code>[[device]]</code> of its polarity whose <code>layers</code> all cover the gate and whose <code>exclude</code> layers
+do not (for example <code>lvtn</code> for low-Vt devices).</li>
+<li><strong>Netlists</strong> map the schematic models <code>nmos</code> / <code>pmos</code> to the first device of each polarity,
+write <code>X</code> elements for <code>subckt</code> devices, and load the model library with <code>.lib</code> at the
+corner chosen in the Simulation workspace. PDK models need ngspice.</li>
+<li><strong>LVS</strong> also compares device models.</li>
+<li><strong>PCells, schematic-driven layout and routing</strong> use the role layers, vias and rules. PCell
+variants already in the project are regenerated.</li>
+<li><strong>MOS PCells</strong> can be any <code>[[device]]</code> of the PDK and then draw its marker <code>layers</code> (e.g.
+<code>lvtn</code> around a low-Vt device, <code>marker_enc</code> beyond the diffusion). Schematic-driven layout
+picks the device from the schematic model, so a low-Vt transistor in the schematic is
+placed, extracted and compared as that device. <code>[[pcell_layer]]</code> adds layers such as
+SKY130’s <code>npc</code> over poly contacts:</li>
+</ul>
+<pre><code class="language-toml">drc_extra = [
+  "pcon = licon1 and poly",
+  "pcon_out = pcon not npc",
+  "NPC.EN: enclosure pcon npc 0.1",
+  "NPC.OUT: flag pcon_out",
+]
+
+[[pcell_layer]]
+layer = "npc"
+around = "poly_contact"
+enc = 0.1
+</code></pre>
+<p>The contact to gate spacing grows when needed so that neighbouring source / drain contacts
+keep the first metal’s spacing at short gate lengths.</p>
+<h2 id="pixel-cross-section"><a class="header" href="#pixel-cross-section">Pixel cross section</a></h2>
+<p><code>[cross_section]</code> describes the back end over the silicon for the
+<a href="pixel-optics.html#from-the-pdk-cross-section">pixel optics model</a>. Lengths are in µm.</p>
+<pre><code class="language-toml">[cross_section]
+levels = [                                # from the silicon surface up
+  { name = "arc", material = "si3n4", thickness = 0.06, film = true },
+  { name = "pmd", material = "sio2", thickness = 0.8 },
+  { name = "metal 1", material = "sio2", thickness = 0.5, layer = "metal1", metal = "al" },
+  { name = "imd 1", material = "sio2", thickness = 0.8 },
+  { name = "metal 2", material = "sio2", thickness = 0.5, layer = "metal2", metal = "al" },
+  { name = "passivation", material = "si3n4", thickness = 0.5 },
+]
+photodiode = { layer = "active not interact poly", top = 0.1, bottom = 3.0, pinning = 0.5, cap_area = 0.5 }
+pixel = { color_filter = 0.9, planarisation = 0.4, microlens_height = 2.5, center_on_photodiode = true }
+silicon = { diffusion_length = 20.0, epi = 5.0 }
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>Key</th><th>Content</th></tr></thead><tbody>
+<tr><td><code>levels</code></td><td><code>name</code>, <code>material</code> (the dielectric), <code>thickness</code>, optional <code>layer</code> (layout layer or derived-layer expression) and <code>metal</code> (its material within the level), <code>film</code> (a thin film treated coherently)</td></tr>
+<tr><td><code>photodiode</code></td><td><code>layer</code> (layer or expression of the collecting area), <code>top</code> and <code>bottom</code> depth below the silicon surface; for circuit simulation of a pinned photodiode <code>pinning</code> (V) and its storage capacitance <code>cap_area</code> (fF/µm², default 1) and <code>cap_perimeter</code> (fF/µm), and its dark current: <code>dark_area</code> (aA/µm²) and <code>dark_perimeter</code> (aA/µm) at <code>dark_temp</code> (°C, default 60) with activation energy <code>dark_activation</code> (eV, default 0.6) (see <a href="verification.html#photodiodes-and-pixels-image-sensors">Photodiodes and pixels</a>)</td></tr>
+<tr><td><code>pixel</code></td><td>Colour filter and planarisation thickness, microlens height, <code>center_on_photodiode</code></td></tr>
+<tr><td><code>silicon</code></td><td>Minority carrier diffusion length and epitaxial layer thickness, for carrier collection</td></tr>
+</tbody></table>
+</div>
+<h2 id="importing-a-real-pdk-layer-set"><a class="header" href="#importing-a-real-pdk-layer-set">Importing a real PDK layer set</a></h2>
+<p>IC Studio reads KLayout layer properties (<code>.lyp</code>) and, optionally, the KLayout technology
+file (<code>.lyt</code>):</p>
+<ul>
+<li>GUI: <strong>File &gt; Import &gt; KLayout layer properties…</strong></li>
+<li>CLI: <code>ics import-tech myproj sky130A.lyp --lyt sky130A.lyt</code></li>
+</ul>
+<p>What is imported:</p>
+<ul>
+<li>Every layer entry with a concrete <code>layer/datatype</code> source becomes a layer. Its name
+comes from the entry’s name (spaces become <code>_</code>, duplicates get <code>_2</code>, <code>_3</code>, …).</li>
+<li>Colours come from the fill or frame colour (a different frame colour becomes the outline
+colour). Dither patterns, stock (<code>I0</code>–<code>I46</code>) or custom, are kept as exact stipple bitmaps;
+line styles (stock or custom) and the frame width give the outline line style (width 0 hides
+it), and <code>xfill</code> on a hollow pattern is the X fill.</li>
+<li>Layers named like <code>poly</code>, <code>li</code>, <code>met1</code>, <code>metal2</code>, <code>m3</code> are marked as routing layers.</li>
+<li>From the <code>.lyt</code>: the technology name, the database unit and the default grid.</li>
+</ul>
+<p>Not imported: width / spacing rules, vias, parasitic coefficients and a DRC deck. Add them
+to <code>tech.json</code> (and the deck in the <strong>Rule deck</strong> editor) to use DRC, extraction and
+routing with that technology.</p>
+<p>Existing layouts are kept: shapes move to the new layer with the same GDS layer /
+datatype (or the same name), layers in use that the file lacks are kept, and coordinates
+are rescaled if the database unit changes.</p>
+<h2 id="importing-a-virtuoso-technology-file"><a class="header" href="#importing-a-virtuoso-technology-file">Importing a Virtuoso technology file</a></h2>
+<p>A Cadence Virtuoso ASCII technology file (<code>.tf</code>, dumped with <strong>Tools &gt; Technology File
+Manager &gt; Dump</strong>) imports with its display resource file and stream layer map:</p>
+<pre><code class="language-sh">ics import-tech myproj mytech.tf --drf display.drf --layermap mytech.layermap
+</code></pre>
+<p>In the app, <strong>File &gt; Import &gt; Technology (KLayout .lyp, Virtuoso .tf)…</strong> does the same, taking
+the <code>.drf</code> and the layer map (<code>*.layermap</code>, <code>*.map</code>) from the folder of the <code>.tf</code>.</p>
+<ul>
+<li>Layers: each <code>techLayerPurposePriorities</code> entry whose layer is in <code>techLayers</code>; the
+<code>drawing</code> purpose keeps the layer name, other purposes become <code>layer.purpose</code>.</li>
+<li>Units: database units per micron from <code>viewTypeUnits</code> (<code>maskLayout</code>), the grid from
+<code>mfgGridResolution</code>.</li>
+<li>Rules: single-layer <code>minWidth</code>, <code>minSpacing</code> and <code>minArea</code> from the <code>foundry</code> constraint
+group (or <code>physicalRules</code>), for drawing purposes.</li>
+<li>Display: each layer-purpose’s <code>techDisplays</code> packet in the <code>.drf</code> gives the fill and outline
+colours, the stipple bitmap (kept exactly), the line style (<code>drDefineLineStyle</code>) and the fill
+style (<code>outline</code>, <code>solid</code>, <code>X</code>, <code>stipple</code>, <code>outlineStipple</code>), so layers look as they do in
+Virtuoso.</li>
+<li>Stream numbers: from the layer map, which also becomes the technology’s stream map;
+without one, the layer number with datatype 0 for <code>drawing</code> (reported as a guess).</li>
+</ul>
+<p>Vias, devices, two-layer rules and the rest of the rule set are not read; add them in a
+<a href="#pdk-files">PDK file</a>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="limits.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="platform.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="limits.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="platform.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>PCells and Custom Devices - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Use IC Studio&#x27;s parametric cells (PCells) to generate correct MOSFETs, resistors and capacitors for generic180, SKY130 or any technology, or define your own.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/pcells.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="PCells and Custom Devices - IC Studio">
+        <meta property="og:description" content="Use IC Studio&#x27;s parametric cells (PCells) to generate correct MOSFETs, resistors and capacitors for generic180, SKY130 or any technology, or define your own.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/pcells.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/pcells.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/pcells.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/pcells.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="pcells-and-custom-devices"><a class="header" href="#pcells-and-custom-devices">PCells and custom devices</a></h1>
+<p><img width="1440" height="900" src="screenshots/10_layout_pcells.webp" alt="PCells" /></p>
+<p>IC Studio has six built-in parametric cells (PCells). They are drawn by code from the
+technology, so the same parameters give a correct device in generic180, SKY130 or any
+other PDK. You can make your own PCells in two ways:</p>
+<ul>
+<li>Draw the device and turn it into a PCell with the <a href="#pcell-designer">PCell Designer</a>,
+by hand or with the Design Copilot.</li>
+<li>Write a generator in SKILL, for devices that need code: see
+<a href="#your-own-device-generators">Your own device generators</a>.</li>
+</ul>
+<h2 id="built-in-pcells"><a class="header" href="#built-in-pcells">Built-in PCells</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Kind</th><th>Parameters</th><th>Defaults</th><th>Terminal labels</th><th>Draws</th></tr></thead><tbody>
+<tr><td><code>nmos</code></td><td>W, L, fingers, device</td><td>W 1 µm, L 0.18 µm, 1 finger</td><td><code>S</code>, <code>D</code>, <code>G</code></td><td>Active, poly fingers with a poly contact head, diffusion contact columns, n+ implant, PDK marker layers</td></tr>
+<tr><td><code>pmos</code></td><td>W, L, fingers, device</td><td>W 2 µm, L 0.18 µm, 1 finger</td><td><code>S</code>, <code>D</code>, <code>G</code></td><td>As <code>nmos</code>, plus p+ implant and an nwell</td></tr>
+<tr><td><code>poly_res</code></td><td>W, L</td><td>W 0.4 µm, L 5 µm</td><td><code>A</code>, <code>B</code></td><td>Poly body with a poly contact at each end, resistor marker layers</td></tr>
+<tr><td><code>mom_cap</code></td><td>W, H</td><td>5 µm x 5 µm</td><td><code>BOT</code>, <code>TOP</code></td><td>metal1 bottom plate and metal2 top plate with a tab each, capacitor marker layers</td></tr>
+<tr><td><code>ntap</code></td><td>H</td><td>1 µm</td><td><code>B</code></td><td>n+ tap in an nwell (PMOS bulk), one contact column wide</td></tr>
+<tr><td><code>ptap</code></td><td>H</td><td>1 µm</td><td><code>B</code></td><td>p+ substrate tap, one contact column wide</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>W is per finger.</strong> An <code>nmos</code> with W 1 µm and 2 fingers is two 1 µm transistors in
+parallel (total width 2 µm); fingers alternate S / D / S. Extraction reports one device
+per finger, and LVS merges parallel devices.</li>
+<li><strong>Device</strong> appears when the technology is a PDK with several MOS devices of that polarity
+(for example low- and high-Vt variants). The PCell then draws that device’s marker layers
+and the variant name ends with the device name. The default is the PDK’s first device.</li>
+<li>Lengths snap to the technology grid. The origin is the lower-left corner of the active
+(MOS, taps), of the resistor body or of the bottom plate.</li>
+<li><code>ntap</code> and <code>ptap</code> are not in the placement palette: schematic-driven layout creates them,
+and the MCP tool <code>place_pcell</code> accepts them.</li>
+</ul>
+<h2 id="placing-and-changing-pcells"><a class="header" href="#placing-and-changing-pcells">Placing and changing PCells</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="380" src="images/pcell-params.svg" alt="A MOSFET PCell redrawn as its fingers and width change" /></p>
+<div class="table-wrapper"><table><thead><tr><th>Where</th><th>How</th></tr></thead><tbody>
+<tr><td>Layout editor</td><td>Press <code>I</code>, pick the PCell in the left panel, set its parameters, click to place</td></tr>
+<tr><td>Inspector</td><td>Select a placed PCell, edit the parameters in the <strong>PCell</strong> section, press <strong>Apply</strong></td></tr>
+<tr><td>Schematic-driven layout</td><td><strong>Verify &gt; Generate Layout from Schematic</strong> places every MOS as a PCell sized from the schematic (see <a href="schematic-driven-layout.html">Schematic-driven layout</a>)</td></tr>
+<tr><td>Generators</td><td><strong>Layout Generators &gt; Matched Placement</strong> and <strong>By Example</strong> place PCell units (see <a href="tools.html#layout-generators">Tools</a>)</td></tr>
+<tr><td>MCP</td><td><code>place_pcell</code> (see below)</td></tr>
+</tbody></table>
+</div>
+<p><code>place_pcell</code> takes sizes in µm:</p>
+<pre><code class="language-json">{
+  "cell": "work/amp",
+  "kind": "nmos",
+  "params": { "w": 2, "l": 0.5, "fingers": 4 },
+  "x": 0, "y": 0, "rot": 0,
+  "name": "M1"
+}
+</code></pre>
+<p>Name MOS instances after their schematic devices (<code>M1</code>) so that flylines and LVS can pair
+them.</p>
+<h2 id="how-variants-are-stored"><a class="header" href="#how-variants-are-stored">How variants are stored</a></h2>
+<p>Each parameter set is generated once and stored as an ordinary cell in the <code>pcells</code>
+library, named after its parameters in dbu:</p>
+<div class="table-wrapper"><table><thead><tr><th>PCell</th><th>Variant name</th></tr></thead><tbody>
+<tr><td><code>nmos</code> W 1 µm, L 0.18 µm, 2 fingers</td><td><code>nmos_w1000_l180_nf2</code></td></tr>
+<tr><td>the same with PDK device <code>sky130_fd_pr__nfet_01v8_lvt</code></td><td><code>nmos_w1000_l180_nf2_sky130_fd_pr__nfet_01v8_lvt</code></td></tr>
+<tr><td><code>poly_res</code> W 0.4 µm, L 5 µm</td><td><code>poly_res_w400_l5000</code></td></tr>
+<tr><td><code>mom_cap</code> 5 µm x 5 µm</td><td><code>mom_cap_w5000_h5000</code></td></tr>
+<tr><td><code>ntap</code> H 1 µm</td><td><code>ntap_w1000</code></td></tr>
+</tbody></table>
+</div>
+<p>Placing the same parameters again reuses the variant. <strong>Apply</strong> in the inspector points the
+instance at another variant; the old variant stays in <code>pcells</code> (delete it from the project
+tree when nothing uses it).</p>
+<p>A variant’s <code>cell.json</code> keeps its parameters (<code>"pcell": {"kind": "mos", ...}</code>) next to the
+layout, so hierarchy, GDS export, DRC and extraction treat it as a normal cell. When the
+technology is replaced (<strong>Tools &gt; Load PDK</strong>, <code>ics load-pdk</code>) every variant is regenerated
+from its parameters, as long as the database unit stays the same. Do not edit a variant’s
+layout by hand: the edit is lost on the next regeneration. Copy it to another library
+first, or write a generator.</p>
+<h2 id="what-the-technology-must-provide"><a class="header" href="#what-the-technology-must-provide">What the technology must provide</a></h2>
+<p>PCells draw only from the technology, so a new PDK needs these entries (see
+<a href="technology.html">Technology</a>):</p>
+<div class="table-wrapper"><table><thead><tr><th>Entry</th><th>Used for</th></tr></thead><tbody>
+<tr><td><code>roles</code>: <code>diffusion</code>, <code>tap</code>, <code>poly</code>, <code>nwell</code>, <code>nimplant</code>, <code>pimplant</code></td><td>The layers each PCell draws</td></tr>
+<tr><td><code>roles</code>: <code>diff_contact</code>, <code>poly_contact</code></td><td>The vias for S / D columns, tap contacts and poly heads</td></tr>
+<tr><td>Layer <code>min_width</code>, <code>min_spacing</code>, <code>min_area</code></td><td>Minimum W and L, contact plate size, gate-to-contact distance</td></tr>
+<tr><td><code>rules</code>: <code>gate_contact_space</code>, <code>poly_endcap</code>, <code>implant_enc</code>, <code>nwell_enc</code>, <code>marker_enc</code></td><td>Spacings and enclosures inside the device</td></tr>
+<tr><td><code>[[device]]</code> <code>layers</code></td><td>Marker layers of each MOS device</td></tr>
+<tr><td><code>[[resistor]]</code> / <code>[[capacitor]]</code> <code>layers</code></td><td>Marker layers of <code>poly_res</code> (resistor on the poly layer) and <code>mom_cap</code> (capacitor between metal1 and metal2)</td></tr>
+<tr><td><code>[[pcell_layer]]</code></td><td>Any further layer, drawn around <code>poly_contact</code>, <code>diff_contact</code>, <code>gate</code>, <code>diffusion</code>, <code>poly</code> or a named layer, optionally only for some <code>kinds</code></td></tr>
+</tbody></table>
+</div>
+<p>Parameters the technology cannot build are refused with a message such as
+<code>width 150 is below the minimum 220 (active width / one contact)</code> or
+<code>gate length 100 is below the poly minimum width 150</code>. The PDK tests check that every
+PCell of SKY130 and IHP SG13G2 is DRC clean; do the same for a new PDK by placing each
+PCell and running DRC.</p>
+<h2 id="device-shapes-extraction-understands"><a class="header" href="#device-shapes-extraction-understands">Device shapes extraction understands</a></h2>
+<p>Devices are recognised from geometry, not from the PCell parameters, so any layout that
+draws a transistor the way the rules below expect is extracted and compared by LVS,
+whether it came from a PCell, a SKILL script, GDS import or hand drawing.</p>
+<div class="table-wrapper"><table><thead><tr><th>Shape</th><th>W and L</th></tr></thead><tbody>
+<tr><td>Rectangular gate on rectangular active</td><td>L across the gate between source and drain, W = area / L</td></tr>
+<tr><td>Non-rectangular active (L-, U- or T-shaped) with straight gates</td><td>As above for each gate. One poly crossing both arms of a U makes two transistors with a shared gate</td></tr>
+<tr><td>Bent gate (poly turning a corner over the channel, also U-shaped gates)</td><td>L = area / mean edge (the mean of the source and drain edge lengths); W = the mean edge, less a share of the corner squares set by <code>bend_corner</code></td></tr>
+<tr><td>Ring gate (enclosed layout transistor)</td><td>As a bent gate: W is the mean of the inner and outer perimeter</td></tr>
+<tr><td>45° or any-angle active or poly</td><td>As a bent gate, measured on the exact any-angle geometry</td></tr>
+<tr><td>Instances rotated by 90° multiples or mirrored</td><td>As drawn</td></tr>
+</tbody></table>
+</div>
+<p>A gate that is not a rectangle must split the diffusion into exactly two pieces (source and
+drain); otherwise it is skipped with the warning
+<code>gate ... does not separate two diffusion pieces</code>. The exception is a gate that touches a
+single piece, such as a plate covering the end of a diffusion: it is a MOS capacitor (the
+storage capacitor of the planar DRAM example <code>dram1t1c</code>), with source and drain on that piece,
+W the edge against it and L = area / W. For connectivity, any-angle shapes on
+every layer are replaced by a staircase of narrow bands (a grid step, at least 10 dbu), so
+wires and contacts on them connect as drawn; device sizes always use the exact geometry.</p>
+<p>Resistors follow the same rules: an L-shaped or 45° resistor body must join exactly two
+terminal pieces, and its squares are L / W measured like a bent gate. Capacitor areas and
+perimeters near any-angle shapes are exact.</p>
+<p><strong>Bend correction.</strong> Counting each corner square of a bent gate fully (W = mean edge) is the
+first-order estimate. Foundry decks often count a corner as about half a square; set
+<code>bend_corner</code> in the PDK <code>[rules]</code> to match:</p>
+<pre><code class="language-toml">[rules]
+bend_corner = 0.5   # 1 (default): W = mean edge; 0: W = the shorter (inner) edge
+</code></pre>
+<p>With 0.5, the L-shaped gate above (edges 2.82 and 3.18 µm, L 0.18 µm) has W = 2.91 µm.</p>
+<p><strong>DRC</strong> checks any-angle geometry too: near any-angle shapes, <code>width</code>, <code>space</code>, <code>separation</code>,
+<code>enclosure</code> and <code>extension</code> are measured on the exact polygons, edge to edge in the
+Euclidean metric, so a 45° wire at the minimum width and spacing is clean. Distances within
+3/4 dbu of the limit pass (any-angle vertices are rounded to the grid), and acute corners
+are reported. The other rules see the staircase (see <a href="verification.html">Verification</a>).</p>
+<p>The built-in PCells always draw rectangular active. For an L- or U-shaped device, draw it
+and make it a PCell with the <a href="#pcell-designer">PCell Designer</a>, or write a generator.</p>
+<h2 id="pcell-designer"><a class="header" href="#pcell-designer">PCell Designer</a></h2>
+<p>The PCell Designer turns a drawn layout into a parametric cell without writing code, like
+the Virtuoso PCell Designer. Draw the device once at typical values. You then add
+parameters and the operations that redraw it when they change. You can also start from
+an empty drawing and design the cell from nothing.</p>
+<p>Open it from <strong>Tools &gt; PCell Designer…</strong>, or from the command palette with
+<strong>PCell designer: make a PCell from the active layout</strong>. The <strong>Start here</strong> tab walks
+through the steps below, and the <strong>Design</strong> tab shows the source drawing with every
+operation on it.</p>
+<h3 id="parameters-and-operations"><a class="header" href="#parameters-and-operations">Parameters and operations</a></h3>
+<p>A parameter is a <code>length</code> (µm, snapped to the grid), an <code>integer</code> or a <code>boolean</code> (0 / 1 in
+expressions). Each one has a default, an optional minimum and maximum, and a description.
+Expressions are in µm over the parameter names. They take <code>+ - * / %</code>, comparisons,
+<code>&amp;&amp; || !</code> and <code>min</code>, <code>max</code>, <code>abs</code>, <code>floor</code>, <code>ceil</code>, <code>round</code>, <code>sqrt</code> and <code>if(c, a, b)</code>,
+for example <code>(nf - 1) * 0.72</code> or <code>if(guard, 0.5, 0)</code>.</p>
+<div class="table-wrapper"><table><thead><tr><th>Operation</th><th>What it does</th></tr></thead><tbody>
+<tr><td><strong>Stretch X / Y</strong></td><td>A line across the cell. Everything on its moving side (right / top, left / bottom, or both halves) shifts by the change of its amount from the defaults, so shapes crossing it grow</td></tr>
+<tr><td><strong>Diagonal</strong></td><td>A 45° line (x + y or x - y constant) limited to a region. The vertices inside the region on its moving side shift across it by the change of the amount (measured across the line; each coordinate moves by that / √2, on the grid), so 45° shapes crossing it lengthen and 45° edges along it move: a gate on a cut corner changes its width or length</td></tr>
+<tr><td><strong>Repeat</strong></td><td>Items wholly inside a region are copied <code>count - 1</code> times, <code>pitch</code> apart. Shapes that span the region (diffusion, implants, a gate strap) stretch to follow</td></tr>
+<tr><td><strong>Condition</strong></td><td>Items inside a region are dropped while an expression is 0</td></tr>
+<tr><td><strong>Contact fill</strong></td><td>A rectangle refilled with the largest centred array of via cuts after stretching, so contacts re-array instead of stretching</td></tr>
+</tbody></table>
+</div>
+<p>Generation runs conditions first, then the diagonal stretches in list order, then the
+stretches (each also moves the later lines and regions), then the repeats, then the contact
+fills. Stretch, diagonal, repeat and condition can be limited to some layers. <strong>Earlier</strong> / <strong>Later</strong> reorder the list, and
+<strong>Undo</strong> steps back.</p>
+<p>A layer marked <strong>Fix</strong> in the layer panel is left alone by every stretch, repeat and
+condition on all layers: markers, device IDs or a boundary that is drawn once. An operation
+that lists the layer still acts on it. Fixed layers are saved with the design and exported to
+SKILL.</p>
+<p>Polygons and paths stretch vertex by vertex. An edge that crosses a stretch line at an
+angle (a 45° chamfer or wire) keeps its angle: a band along the axis is inserted at the line
+when the cell grows, and removed when it shrinks. A cut point on an edge at another angle
+than 45° is rounded to the grid (<strong>Issues</strong> notes it). A polygon part squeezed to zero width
+is an error, as for a rectangle. A path that a stretch line runs along inside its width is
+generated as its outline polygon, so it widens like a rectangle; other paths stay paths.</p>
+<p>A diagonal stretch moves only vertices: an axis-parallel edge with one end in the region
+would turn, so its region should take in both ends of such an edge or neither (a rectangle
+wholly inside moves as a rectangle). Each diagonal stretch sees the vertices where the earlier
+ones put them. <strong>Issues</strong> warns when, at any corner of the parameter ranges, the diagonal
+stretches turn an edge that was axis-parallel or at 45°.</p>
+<h3 id="suggestions-for-a-drawn-mos"><a class="header" href="#suggestions-for-a-drawn-mos">Suggestions for a drawn MOS</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Button</th><th>Result</th></tr></thead><tbody>
+<tr><td><strong>Flatten instances</strong></td><td>Placed cells in the drawing (via cells from an import, say) become shapes, so stretches can pick their layers and their cuts can become fills. Shown when the drawing has instances; run it first</td></tr>
+<tr><td><strong>Contacts to fills</strong></td><td>Every cluster of via cuts becomes a contact fill</td></tr>
+<tr><td><strong>Detect fingers (nf)</strong></td><td>Identical, equally spaced gates become one unit and a repeat driven by a new <code>nf</code> (default: the drawn count). Run it before adding stretch lines</td></tr>
+<tr><td><strong>Width stretch (w)</strong></td><td>A horizontal line through the diffusion, driven by a new <code>w</code></td></tr>
+<tr><td><strong>Length stretch (l)</strong></td><td>A vertical line through the first gate, driven by a new <code>l</code>. A finger repeat’s pitch follows</td></tr>
+</tbody></table>
+</div>
+<p>The MOS suggestions find gates as shapes on the technology’s gate (poly) role layer over its
+diffusion role layers. When a PDK names them differently (<code>PO</code>, <code>OD</code>, …), pick the layers
+under <strong>Device layers</strong> below the buttons. This sets the technology’s layer roles, which
+extraction also reads. When no device is found, the message names the layers that were
+searched.</p>
+<p>At the defaults, each suggestion reproduces the drawing. Draw two or three identical
+fingers so the pitch can be read. Gates, diffusion and metal plates may be rectilinear
+polygons (a dogbone gate, an L-shaped active); they are read as their rectangles, and
+four-corner polygon cuts count as cuts.</p>
+<h3 id="checking"><a class="header" href="#checking">Checking</a></h3>
+<ul>
+<li>
+<p><strong>Preview</strong> generates the cell at any values while you edit.</p>
+</li>
+<li>
+<p>The <strong>layer panel</strong> (right of the Design tab) checks a drawing with many layers one layer
+at a time:</p>
+<ul>
+<li><strong>Next</strong> / <strong>Prev</strong> (or <code>]</code> / <code>[</code>) show one layer alone. <strong>Only</strong> shows a given layer,
+and the checkboxes hide layers. The other layers stay as a faint outline unless
+<strong>Hide the others</strong> is on.</li>
+<li>Each row counts the layer’s shapes in the drawing and in the preview. A layer that
+appears or vanishes in the preview is red.</li>
+<li>The dot is green when generation at the defaults gives the drawing as loaded on that
+layer (the XOR is empty), and red when it does not. <strong>Mark the differences</strong> outlines
+on the drawing what generation adds (solid) and leaves out (dashed). Each differing
+layer is also listed in <strong>Issues</strong>.</li>
+<li>The tooltip gives the GDS layer / datatype and the operations that act on the layer.</li>
+</ul>
+</li>
+<li>
+<p><strong>Issues</strong> lists the lint findings:</p>
+<ul>
+<li>an expression naming a parameter that does not exist</li>
+<li>a parameter no operation uses, or one without a range</li>
+<li>a default outside its range or off the grid</li>
+<li>a stretch line with nothing on its moving side, or one that cuts through contacts</li>
+<li>a diagonal stretch with no vertex to move, or diagonal stretches that turn an edge</li>
+<li>a name SKILL reserves</li>
+<li>a cell that does not generate at its defaults</li>
+<li>what an imported drawing often gets wrong: shapes on layers the technology lacks, the
+same figure drawn twice on a layer (a pin or label datatype read onto the drawing
+layer), vertices off the grid, cuts that are not the via’s size (contact fills leave
+them), and placed cells</li>
+</ul>
+</li>
+<li>
+<p><strong>Corners</strong> runs the technology’s DRC deck on several parameter sets:</p>
+<ul>
+<li>the defaults</li>
+<li>each parameter alone at its minimum and at its maximum (booleans toggled)</li>
+<li>all parameters at their minimum, and all at their maximum</li>
+</ul>
+<p>A corner that cannot be generated is reported too, for example a stretch whose minimum
+would pull edges past the line.</p>
+<p>A clean corner only covers layers the deck checks. The Corners tab and <strong>Issues</strong> name the
+drawn layers (and contact-fill cut layers) that no rule reads, directly or through a
+derived layer. Label-only layers are left out. The layer panel shows those layers in
+italics.</p>
+</li>
+</ul>
+<h3 id="saving-and-placing"><a class="header" href="#saving-and-placing">Saving and placing</a></h3>
+<p><strong>Save PCell</strong> stores the master cell <code>lib/&lt;name&gt;</code>, whose layout is the PCell at its
+defaults. In the layout editor, the instance tool (<code>I</code>) lists saved masters next to the
+built-in PCells. The inspector edits a placed instance’s values, and stretch handles
+change its length parameters as they do for a built-in PCell. Saving the master again
+regenerates every placed variant with its own values.</p>
+<p><strong>Export SKILL…</strong> (or <code>ics pcell-skill &lt;project&gt; &lt;cell&gt; [--lib L] [-o FILE]</code>) writes a
+SKILL <code>pcDefinePCell</code> for Cadence Virtuoso that generates the same layout. The drawing is
+stored as data, and a small engine in the PCell body runs the operations.</p>
+<h3 id="example-the-bayer-fdti-pixel"><a class="header" href="#example-the-bayer-fdti-pixel">Example: the Bayer FDTI pixel</a></h3>
+<p>The demo project’s <code>work/bayer_fdti_pc</code> is the 2 × 2 Bayer FDTI pixel <code>bayer_fdti</code> as a
+designer master, with three length parameters:</p>
+<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Default</th><th>Range</th><th>Changes</th></tr></thead><tbody>
+<tr><td><code>pitch</code></td><td>2.4 µm</td><td>2.4 - 4.0 µm</td><td>the pixel pitch; raised to max(pitch, pd + 1.35, pd + tx_l + 0.9) when the photodiode and the transfer gate need more</td></tr>
+<tr><td><code>pd</code></td><td>1.05 µm</td><td>1.05 - 2.4 µm</td><td>the photodiode’s side; the transfer gate is as wide less 0.16 µm</td></tr>
+<tr><td><code>tx_l</code></td><td>0.45 µm</td><td>0.45 - 0.8 µm</td><td>the transfer gate’s length</td></tr>
+<tr><td><code>chamfer</code></td><td>on</td><td>on / off</td><td>45° corners (0.12 µm) on each photodiode’s three free corners and the floating diffusion’s two, against field crowding at the trench corners</td></tr>
+</tbody></table>
+</div>
+<p>Each parameter has a stretch line in every pixel, mirrored about the cell’s centre lines, so
+the four pixels stay mirror images; the lines cross no contact and no diagonal edge (a line
+through one would bend it), which is why the corners are cut 0.12 µm: the photodiode’s
+stretch line runs 0.13 µm inside its edge. Each chamfered diffusion is one polygon plus a
+corner triangle per cut, kept by a condition when <code>chamfer</code> is off, so the rectangles come back
+exactly (<code>chamfer</code> off is the drawn <code>bayer_fdti</code>). The drawing is at its minimum
+spacings, so the parameters only grow from the drawn values. Every corner is DRC clean.
+Open it in the PCell Designer to add parameters of your own. A pixel stack reads a variant
+without placing it: <code>[layout] cell = "bayer_fdti_pc"</code> with
+<code>params = { pitch = 3.0, pd = 1.6 }</code> (see <a href="pixel-optics.html">Pixel optics</a>).</p>
+<p><code>work/bayer_fdti_ctx_pc</code> is the corner transfer gate cell <code>bayer_fdti_ctx</code> the same way:</p>
+<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Default</th><th>Range</th><th>Changes</th></tr></thead><tbody>
+<tr><td><code>pitch</code></td><td>3.2 µm</td><td>3.2 - 4.8 µm</td><td>the pixel pitch; raised to max(pitch, pd + 2)</td></tr>
+<tr><td><code>pd</code></td><td>1.2 µm</td><td>1.2 - 2.4 µm</td><td>the photodiode’s side; the readout transistors keep their size</td></tr>
+<tr><td><code>tx_w</code></td><td>0.62 µm</td><td>0.62 - 0.8 µm</td><td>the transfer gate’s width, which is the photodiode’s corner cut; in steps of 0.028 µm (drawn 0.622)</td></tr>
+<tr><td><code>tx_l</code></td><td>0.45 µm</td><td>0.45 - 0.6 µm</td><td>the transfer gate’s length; in steps of 0.014 µm (drawn 0.453)</td></tr>
+</tbody></table>
+</div>
+<p>Its 45° shapes (the photodiode’s cut, the gate, the diagonal channel and floating diffusion) span
+0.58 - 2.62 µm of each pixel in x and y, so no axis line may cross there: <code>pd</code> stretches at
+0.5 µm, through the photodiode’s square part, and the pitch 0.15 µm either side of the inner
+trenches, past the readout strips and the supply’s via2. The diagonal part moves as a whole.</p>
+<p>The gate takes diagonal stretches, nine per pixel, each with a region around the vertices it
+moves. <code>tx_w</code> moves the cut in along the band by half its change and both band edges out by
+half: the cut’s ends slide along the photodiode’s edges, so the photodiode keeps its square
+part. The gate’s end cap towards the contact head stays, the other follows the band’s edge.
+<code>tx_l</code> moves the gate’s far edge by <code>tx_l - tx_w / 2</code>, since the width’s move of the near edge
+lengthens the gate too. The contact head reaches 0.12 µm past the end cap’s far corner and its
+top-left corner is cut along x - y = 0.88 µm, so the cap can lengthen inside it and what shows
+of it stays 0.22 µm from the widest band’s edge. Every corner is DRC clean, and extraction
+gives W 0.792 / L 0.594 µm at <code>tx_w = 0.8, tx_l = 0.6</code>.</p>
+<h3 id="with-the-design-copilot-or-an-mcp-agent"><a class="header" href="#with-the-design-copilot-or-an-mcp-agent">With the Design Copilot or an MCP agent</a></h3>
+<p>The <a href="tools.html">Design Copilot</a> and any <a href="mcp.html">MCP</a> client have the same workflow as
+tools:</p>
+<div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>pcell_design_create</code></td><td>Make a master from a drawn cell (<code>source</code>, plus <code>suggest</code>) or from nothing (<code>add_shapes</code>, <code>set_params</code>, <code>add_ops</code>)</td></tr>
+<tr><td><code>pcell_design_edit</code></td><td>Change the drawing, the suggestions, the parameters and the operations. The change is all or nothing, and placed variants follow</td></tr>
+<tr><td><code>pcell_design_check</code></td><td>Template, lint, corner DRC and a preview at given <code>values</code>. <code>list_source</code> lists the drawing’s shapes with ids. Read-only</td></tr>
+<tr><td><code>pcell_design_export_skill</code></td><td>The SKILL <code>pcDefinePCell</code> text, or a file at <code>path</code></td></tr>
+<tr><td><code>place_pcell</code> with <code>master</code></td><td>Place a variant with values by parameter name</td></tr>
+</tbody></table>
+</div>
+<p><code>project_info</code> lists the masters under <code>pcell_designs</code>. In the app, the master opens in the
+layout editor after each change, and an open PCell Designer window with no unsaved edits
+reloads it.</p>
+<p>From a drawn layout:</p>
+<pre><code class="language-json">{"tool": "pcell_design_create", "arguments": {
+  "cell": "work/nmos_pc", "source": "work/nmos_drawn",
+  "suggest": ["contacts", "fingers", "width", "length"]}}
+{"tool": "pcell_design_check", "arguments": {"cell": "nmos_pc", "values": {"nf": 4, "w": 2}}}
+{"tool": "place_pcell", "arguments": {"cell": "amp", "master": "nmos_pc",
+  "params": {"nf": 4, "w": 2}, "x": 0, "y": 0, "name": "M1"}}
+</code></pre>
+<p>From nothing, here a metal plate whose width <code>w</code> stretches and which repeats <code>n</code> times
+upwards:</p>
+<pre><code class="language-json">{"tool": "pcell_design_create", "arguments": {
+  "cell": "plate",
+  "add_shapes": [{"layer": "metal1", "rect": [0, 0, 1, 1]},
+                 {"layer": "metal1", "label": "A", "at": [0.2, 0.5]}],
+  "set_params": [{"name": "w", "default": 1, "min": 0.5, "max": 5},
+                 {"name": "n", "kind": "int", "default": 1, "min": 1, "max": 4}],
+  "add_ops": [{"op": "stretch", "axis": "x", "at": 0.4, "amount": "w"},
+              {"op": "repeat", "axis": "y", "region": [-1, -1, 7, 2], "count": "n", "pitch": 1.5}]}}
+</code></pre>
+<p>An operation is changed by removing it and inserting the new one at the same place, in one
+<code>pcell_design_edit</code>:
+<code>{"remove_ops": [0], "add_ops": [{"op": "stretch", ..., "index": 0}]}</code>.
+Then run <code>pcell_design_check</code> until the lint shows no errors and every corner is clean.</p>
+<h2 id="your-own-device-generators"><a class="header" href="#your-own-device-generators">Your own device generators</a></h2>
+<p>PCells written in SKILL with <code>pcDefinePCell</code> work as in Virtuoso: load the file with
+<strong>Tools &gt; Load SKILL (.il)</strong>, <code>ics skill</code> or the MCP tool <code>run_skill</code>. The definition is kept
+with its master cell (whose layout is the PCell at its defaults), and each
+<code>dbCreateParamInst</code> / <code>dbCreateParamInstByMasterName</code> parameter set becomes a variant cell
+in the same library, made by running the body with <code>pcCellView</code> and the parameters bound:</p>
+<pre><code class="language-lisp">pcDefinePCell(list(ddGetObj("mylib") "plate" "layout")
+  ((w 1.0) (l 2.0) (layer "metal1"))
+  let((half)
+    half = w / 2
+    dbCreateRect(pcCellView layer list(-half:0 half:l))))
+cv = dbOpenCellViewByType("work" "top" "layout" "maskLayout" "a")
+dbCreateParamInstByMasterName(cv "mylib" "plate" "layout" "P1" 0:0 "R0" 1
+  list(list("w" "float" 2.0)))
+</code></pre>
+<p>A plain SKILL procedure that writes one cell per parameter set does the same job; place
+the generated cells with <code>I</code> (<strong>Place cell</strong>) like any other cell.</p>
+<p>This generator draws an NMOS whose active is L-shaped, with the source contact in a
+narrow vertical arm (generic180 layer names):</p>
+<pre><code class="language-lisp">; NMOS with an L-shaped active: the source contact sits in a vertical arm.
+procedure(nmosL(lib w l)
+  let((name cv gx dx top)
+    name = sprintf(nil "nmosL_w%d_l%d" round(w*1000) round(l*1000))
+    cv = dbOpenCellViewByType(lib name "layout" "maskLayout" "w")
+    gx = 1.0                     ; gate left edge
+    dx = gx + l + 0.3            ; drain contact left edge
+    top = w + 1.2                ; top of the source arm
+    dbCreatePolygon(cv "active" list(0:0 dx+0.32:0 dx+0.32:w 0.42:w 0.42:top 0:top))
+    dbCreateRect(cv "poly" list(gx:-0.25 gx+l:w+0.4))
+    dbCreateRect(cv "nplus" list(-0.2:-0.4 dx+0.52:top+0.2))
+    foreach(c list(list(0.1 top-0.32 "S") list(dx w/2-0.11 "D"))
+      let((x y)
+        x = car(c)  y = cadr(c)
+        dbCreateRect(cv "contact" list(x:y x+0.22:y+0.22))
+        dbCreateRect(cv "metal1" list(x-0.06:y-0.06 x+0.28:y+0.28))
+        dbCreateLabel(cv "metal1" x+0.11:y+0.11 caddr(c) "centerCenter" "R0" "roman" 0.1)))
+    dbCreateLabel(cv "poly" gx+l/2:w+0.3 "G" "centerCenter" "R0" "roman" 0.1)
+    name))
+
+foreach(p list(list(1.0 0.18) list(2.0 0.5))
+  printf("%s\n" nmosL("mylib" car(p) cadr(p))))
+</code></pre>
+<pre><code class="language-sh">ics skill myproj nmos_l.il
+ics extract myproj mylib/nmosL_w1000_l180   # M1 D G S sub nmos w=1u l=0.18u
+ics drc myproj mylib/nmosL_w1000_l180       # 0 violation(s)
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Cell names allow letters, digits, <code>_</code> and <code>-</code>: encode sizes in nm (<code>w1000</code>), not <code>1.0</code>.</li>
+<li>Mode <code>"w"</code> clears the cell, so running the script again regenerates every variant.</li>
+<li>Label the terminals on a routing layer (<code>metal1</code>, <code>poly</code>): labels in a placed cell are
+local to it, but they name the nets inside the cell for LVS of the cell itself.</li>
+<li>In point lists, write a negative coordinate after another point in parentheses,
+<code>1.5:1.5 (-0.3):1.5</code>, or the minus is read as a subtraction.</li>
+<li>Read rules from your PDK rather than hard-coding them, and check each variant with
+<code>ics drc</code> and <code>ics extract</code>.</li>
+</ul>
+<h2 id="adding-a-built-in-pcell-kind"><a class="header" href="#adding-a-built-in-pcell-kind">Adding a built-in PCell kind</a></h2>
+<p>A new built-in kind is Rust code in <code>crates/ics-core/src/pcell.rs</code>:</p>
+<ol>
+<li>Add a variant to <code>enum PCell</code> with its parameters in dbu.</li>
+<li>Extend <code>kind_name</code>, <code>variant_name</code>, <code>summary</code> and <code>generate</code> (write a <code>gen_*</code> function
+that draws from the technology roles, vias and rules), and <code>defaults</code> if it belongs in
+the placement palette.</li>
+<li>Add the parameter editor in <code>pcell_params</code> (<code>crates/ics-studio/src/layout_view/edit.rs</code>)
+and the kind in <code>pcell_from</code> and the <code>place_pcell</code> schema (<code>crates/ics-mcp/src/tools.rs</code>).</li>
+<li>If extraction should recognise it as a new device type, extend <code>extract.rs</code> and <code>lvs.rs</code>.</li>
+<li>Add tests: DRC clean in generic180 and in the PDK tests of <code>pdk.rs</code>, and extraction of
+the generated layout.</li>
+</ol>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="layout.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="verification.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="layout.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="verification.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

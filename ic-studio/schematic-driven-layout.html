@@ -1,0 +1,386 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Schematic-Driven Layout and Auto Routing - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Generate a layout from a schematic in IC Studio: place transistors as PCells, follow flylines and route the connections automatically, LVS clean.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/schematic-driven-layout.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Schematic-Driven Layout and Auto Routing - IC Studio">
+        <meta property="og:description" content="Generate a layout from a schematic in IC Studio: place transistors as PCells, follow flylines and route the connections automatically, LVS clean.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/schematic-driven-layout.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/schematic-driven-layout.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/schematic-driven-layout.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/schematic-driven-layout.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="schematic-driven-layout"><a class="header" href="#schematic-driven-layout">Schematic-driven layout</a></h1>
+<p>IC Studio can build a layout from a schematic: it places the transistors as PCells,
+shows the connections still to be made as flylines, and routes them.</p>
+<p><img width="1440" height="900" src="screenshots/13_layout_sdl.webp" alt="Schematic-driven layout" /></p>
+<h2 id="step-by-step"><a class="header" href="#step-by-step">Step by step</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="420" src="images/sdl-flow.svg" alt="Schematic devices become PCells in the layout with flylines, which are then routed" /></p>
+<ol>
+<li>Draw and simulate the schematic. Give the external nets labels (<code>in</code>, <code>out</code>, …);
+use the Ground and Supply symbols for the rails.</li>
+<li>With the cell active, choose <strong>Verify &gt; Generate Layout from Schematic</strong>. The cell gets
+a layout view if it has none, and the Layout workspace opens with flylines on.</li>
+<li>Inspect the placement. Move devices if you want; their names keep the link to the
+schematic.</li>
+<li>Choose <strong>Verify &gt; Route Flylines</strong> to route the remaining connections.</li>
+<li>Add pin labels on metal for the external nets (Label tool, <code>L</code>) so that LVS can anchor
+them.</li>
+<li>Run DRC and LVS (see <a href="verification.html">Verification</a>), then simulate with
+<strong>Include layout parasitics</strong>.</li>
+</ol>
+<p>Each step can be undone with <code>Ctrl+Z</code>. The console lists what was placed, skipped,
+matched and routed.</p>
+<h2 id="demo-auto-pr"><a class="header" href="#demo-auto-pr">Demo: auto P&amp;R</a></h2>
+<p>The demo cells <code>full_adder</code> (28 transistors) and <code>ota2s</code> (two-stage OTA with a
+common-centroid input pair and mirror) have layouts made only by this flow. Clear one
+(<code>Ctrl+A</code>, <code>Delete</code>) and run the two commands above to watch it happen. The
+<a href="demos.html#2-auto-place-and-route-step-by-step">demo gallery</a> has a complete script.</p>
+<h2 id="placement"><a class="header" href="#placement">Placement</a></h2>
+<ul>
+<li>Each NMOS and PMOS becomes a PCell instance named after the schematic device (<code>M1</code>).
+W and L come from the device’s <code>w</code> and <code>l</code> parameters; <code>m</code> multiplies the device.
+Devices wider than 5 µm are split into fingers. With a PDK, the schematic model selects
+the PCell’s device (and its marker layers, such as <code>lvtn</code> for a low-Vt model).</li>
+<li>PMOS devices form a row above the NMOS row, gates facing the channel between the rows.</li>
+<li>Neighbouring devices of the same type and width that share a source / drain net are
+abutted with shared diffusion.</li>
+<li>Wells and implants are merged across each row, and each row ends with a bulk tap
+(<code>ntap</code> in the PMOS row, <code>ptap</code> in the NMOS row) on the row’s bulk net.</li>
+<li>Devices already in the layout (by name) are left alone, so you can generate again after
+adding devices to the schematic.</li>
+<li>Devices without a layout generator (R, C, L, diodes, sources) are skipped and listed
+in the console.</li>
+</ul>
+<h2 id="matched-devices"><a class="header" href="#matched-devices">Matched devices</a></h2>
+<p>Differential pairs and current mirrors are detected automatically:</p>
+<ul>
+<li><strong>Differential pair</strong>: two devices of the same type, W, L and m with a common source
+net that is not a rail, and different gates and drains.</li>
+<li><strong>Current mirror</strong>: devices of the same type and L with a common gate and source, where
+the gate is tied to one device’s drain.</li>
+</ul>
+<p>You can also group devices explicitly by giving them the same <code>match</code> parameter, or opt a
+device out with <code>match=none</code>. The inspector shows only the standard parameters, so add
+<code>match</code> (and <code>match_rows</code>) to the device’s <code>params</code> in the cell’s <code>schematic.json</code>:</p>
+<pre><code class="language-json">"params": { "model": "nmos", "w": "4u", "l": "500n", "m": "1", "match": "pair1" }
+</code></pre>
+<p>A matched group is split into equal unit fingers named <code>&lt;device&gt;.&lt;k&gt;</code> (for example
+<code>M1.1</code>, <code>M1.2</code>), placed in common-centroid order (ABBA). Groups of 8 units or more, or
+groups with <code>match_rows=2</code>, use two cross-coupled rows (ABBA / BAAB); <code>match_rows=1</code>
+forces a single row. Each unit row is closed by dummy fingers at both ends whose gates
+are tied to bulk; LVS ignores them because they are always off.</p>
+<p>The console reports each group, for example <code>A, B: matched as ABBA (A = M1, B = M2)</code>, or
+why it could not be matched.</p>
+<h2 id="flylines"><a class="header" href="#flylines">Flylines</a></h2>
+<p>The <strong>Flylines</strong> checkbox in the layout toolbar draws a dashed line, labelled with the net
+name, for every schematic connection that is not yet made in the layout. They update after
+every edit, so you can route by hand and watch them disappear.</p>
+<h2 id="router"><a class="header" href="#router">Router</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="380" src="images/place-and-route.svg" alt="The maze router’s wavefront expanding to a target, then a blocking net ripped up and rerouted" /></p>
+<p><strong>Route Flylines</strong> runs a maze router (A* search) over the routing metal layers above
+poly (metal1, metal2 and metal3 in the generic technology):</p>
+<ul>
+<li>The routing grid is aligned to the device terminals; wires have one width that fits a
+via, with DRC spacing between tracks.</li>
+<li>Existing geometry is avoided. Short nets are routed first; nets that block each other
+are ripped up and rerouted.</li>
+<li>Metal1 is expensive and each higher layer has a preferred direction, so long runs move
+to upper metals.</li>
+</ul>
+<p>Every named schematic net (labels and supplies; the ground symbol becomes <code>gnd</code>) that is
+fully connected after routing gets a text label at one of its terminals, unless the top
+cell already has a label of that name. The label goes on the first metal, or on the layer
+the PDK names for its net labels (<code>[[pin_label]]</code>, e.g. <code>Metal1.text</code> in SG13G2), so
+external LVS decks see the layout’s ports with their schematic names.</p>
+<p>The console summary gives the routed nets, connections, vias and rip-ups. Nets that could
+not be routed stay as flylines with a reason (terminals not on conducting geometry, or
+pieces not reached). Finish them by hand and route again.</p>
+<h2 id="pins"><a class="header" href="#pins">Pins</a></h2>
+<p>Schematic pins (see <a href="schematic.html">Schematic editor</a>) are placed with the devices: a pin
+shape on the first metal with its label, on the cell boundary (inputs left, outputs right,
+inouts on top). They are terminals of their nets, so flylines and the router connect them.
+<strong>Update Components and Nets</strong> places the pins that are missing.</p>
+<p>While drawing a path, the wire takes the net of the conductor it starts on; when it is
+finished, a short it makes with another schematic net is reported and marked.</p>
+<h2 id="check-against-source-and-update-eco"><a class="header" href="#check-against-source-and-update-eco">Check against source and update (ECO)</a></h2>
+<p>When the schematic changes after the layout is placed, <strong>Verify &gt; Check Against Source</strong>
+(or <strong>Check</strong> in the <strong>Check Against Source</strong> section of the Verify panel) compares the
+layout with the schematic, like Layout XL’s <em>Check Against Source</em>:</p>
+<div class="table-wrapper"><table><thead><tr><th>Kind</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>missing</td><td>A schematic MOS device has no layout instance</td></tr>
+<tr><td>extra</td><td>A named layout device is no longer in the schematic (row taps and dummies are left alone)</td></tr>
+<tr><td>parameters</td><td>A placed device’s W, L, m or model differs from the schematic (unit fingers of matched devices are compared by total width)</td></tr>
+<tr><td>short</td><td>One layout conductor reaches the terminals of several schematic nets</td></tr>
+<tr><td>open</td><td>A schematic net’s terminals are on several unconnected conductors (the flylines)</td></tr>
+<tr><td>pin</td><td>A named schematic net (label or supply) has no pin label in the layout</td></tr>
+</tbody></table>
+</div>
+<p>Click an entry to zoom to it; shorts, extra and changed devices are also outlined on the
+canvas. Tick <strong>Live</strong> to run the check again after every edit (cells of up to 5 000
+top-level items).</p>
+<p><strong>Verify &gt; Update Components and Nets</strong> (<strong>Update</strong> in the panel) then places the new
+devices, gives changed ones the schematic’s parameters in place (a new PCell master at the
+same placement; unit fingers keep their count and share the new width), and with
+<strong>Update and Delete Extra Devices</strong> removes devices that left the schematic. Named nets
+that are connected get their pin label (as the router adds them). It is one
+undoable edit. Wiring is not changed: a device that grew may now overlap a wire, which the
+check reports as a short; compact the row and route again.</p>
+<h2 id="abutment"><a class="header" href="#abutment">Abutment</a></h2>
+<p>Select two or more MOS PCell instances of one type and finger width and choose <strong>Assist &gt;
+Abut MOS Devices</strong> (also in the pop-up menu over instances). Left to right, each device
+slides onto its neighbour so their outer source / drain columns coincide and the diffusion
+is shared, with the active areas aligned. With a schematic the shared columns must be on the
+same net: a device is flipped left-right when that makes them match, and the abutment is
+refused when no flip would (it would short two nets). MCP: <code>abut</code>.</p>
+<p>Abutment also happens on its own: a single MOS device moved (dragged or with <code>M</code>) so that
+an outer column lands within the largest layer spacing of a compatible neighbour’s column
+snaps onto it, flipped if the nets need it. Turn this off with <strong>Auto-abut moved MOS
+devices</strong> in the Layout Editor Options (<code>Shift+E</code>).</p>
+<h2 id="cross-probing"><a class="header" href="#cross-probing">Cross-probing</a></h2>
+<p>Select a device in the schematic and switch to the layout: the instances with the same
+name (including its unit fingers) are selected, and the other way round.</p>
+<h2 id="from-the-command-line-or-an-agent"><a class="header" href="#from-the-command-line-or-an-agent">From the command line or an agent</a></h2>
+<pre><code class="language-sh">ics route myproj nand2 --place   # place missing devices, route, save; exit 1 if nets remain
+ics eco myproj nand2              # check against the schematic; exit 1 on differences
+ics eco myproj nand2 --update --remove-extra --allow-opens   # update, save, then check
+</code></pre>
+<p>The MCP server offers <code>generate_layout</code>, <code>flylines</code>, <code>route</code>, <code>check_against_source</code> and
+<code>update_from_source</code> (see <a href="mcp.html">MCP server</a>).</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="verification.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="virtuoso-users.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="verification.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="virtuoso-users.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

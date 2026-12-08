@@ -1,0 +1,516 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Demo Gallery: Example IC Designs - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Example analog and digital IC designs that ship with IC Studio: OTAs, full adders, SRAM arrays, routed layouts and demo scripts you can open in one click.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/demos.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Demo Gallery: Example IC Designs - IC Studio">
+        <meta property="og:description" content="Example analog and digital IC designs that ship with IC Studio: OTAs, full adders, SRAM arrays, routed layouts and demo scripts you can open in one click.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/demos.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/demos.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/demos.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/demos.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="demo-gallery"><a class="header" href="#demo-gallery">Demo gallery</a></h1>
+<p>Every example below ships with IC Studio. Open them all with:</p>
+<pre><code class="language-sh">cargo run --release -- --demo
+</code></pre>
+<p>or choose <strong>Open demo project</strong> on the welcome page. The demo uses the generic 180 nm
+technology and lives in memory until you save it with <code>Ctrl+S</code>. To jump straight to a cell,
+add <code>--cell &lt;name&gt; --workspace &lt;schematic|simulation|layout&gt;</code>.</p>
+<h2 id="example-projects"><a class="header" href="#example-projects">Example projects</a></h2>
+<p>The same designs also come as smaller projects, one per topic. Open one with the
+<strong>Examples</strong> cards on the welcome page or <strong>File &gt; Open Example</strong> (in memory, like the demo).
+As project folders, they are in <code>Documents/IC Studio/Examples</code>: the installer writes them, and
+so does the app on its first start after an install or update. Examples already there are
+kept, so your changes survive updates. <strong>File &gt; Save Examples to Folder…</strong> writes them
+anywhere else; from the command line, <code>ics examples &lt;DIR&gt;</code> writes them (keeping existing ones
+unless <code>--force</code>) and <code>ics examples</code> lists them.</p>
+<div class="table-wrapper"><table><thead><tr><th>Topic</th><th>Cells</th></tr></thead><tbody>
+<tr><td><code>getting_started</code></td><td><code>cmos_inverter</code>, <code>nmos_curves</code>, <code>rc_lowpass</code>, <code>diode_clipper</code>, <code>devices</code></td></tr>
+<tr><td><code>analog</code></td><td><code>current_mirror</code>, <code>ota5t</code>, <code>ota2s</code>, <code>ota_miller</code>, <code>ota_cascode</code>, <code>comparator</code>, <code>ldo</code>, <code>bandgap</code></td></tr>
+<tr><td><code>digital</code></td><td><code>nand2</code>, <code>nor2</code>, <code>ring_osc5</code>, <code>full_adder</code></td></tr>
+<tr><td><code>memory_and_pixels</code></td><td><code>sram6t</code>, <code>sram_array</code>, <code>dram1t1c</code>, <code>dram_array</code>, <code>nand_string</code>, <code>nand_array</code>, <code>aps4t</code>, <code>pixel_array</code>, <code>aps2s</code>, <code>bayer_fdti</code>, <code>bayer_fdti_pc</code>, <code>bayer_fdti_ctx</code>, <code>bayer_fdti_ctx_pc</code></td></tr>
+<tr><td><code>hierarchy</code></td><td><code>inv_chain</code>, <code>inv_array</code>, <code>inv_tiles</code></td></tr>
+</tbody></table>
+</div>
+<p>Each topic also contains the cells its layouts place, e.g. <code>cmos_inverter</code> in <code>hierarchy</code>
+and the PCells in <code>pcells</code>.</p>
+<p>The second half of this page has <a href="#demo-scripts">step-by-step demo scripts</a> for showing
+IC Studio to an audience.</p>
+<h2 id="highlights"><a class="header" href="#highlights">Highlights</a></h2>
+<div class="ics-gallery">
+<div class="ics-card">
+<p><img width="1440" height="900" src="screenshots/demo_pnr_routed.webp" alt="Full adder after automatic place and route" /></p>
+<h3 id="full_adder-auto-pr"><a class="header" href="#full_adder-auto-pr"><code>full_adder</code> <span class="ics-tag">auto P&amp;R</span></a></h3>
+<p>A 28-transistor mirror full adder whose layout was never drawn: devices placed from the
+schematic with shared diffusion, every net maze-routed on metal1 to metal3. DRC and LVS
+clean.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/demo_ota2s.webp" alt="Two-stage OTA with matched placement" /></p>
+<h3 id="ota2s-auto-pr-analog"><a class="header" href="#ota2s-auto-pr-analog"><code>ota2s</code> <span class="ics-tag">auto P&amp;R</span> <span class="ics-tag">analog</span></a></h3>
+<p>A two-stage OTA. The input pair and the current mirror are recognised, split into unit
+fingers, placed in common-centroid order with dummies, then routed. About 83 dB
+open-loop gain.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/demo_full_adder_sim.webp" alt="Full adder transient simulation" /></p>
+<h3 id="full_adder-simulation"><a class="header" href="#full_adder-simulation"><code>full_adder</code> simulation</a></h3>
+<p>The adder’s transient run cycles through all eight input combinations; the sum and carry
+waveforms are the truth table.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/demo_sram_array.webp" alt="8 x 8 SRAM array" /></p>
+<h3 id="sram_array"><a class="header" href="#sram_array"><code>sram_array</code></a></h3>
+<p>An 8 × 8 array of the 6T thin cell <code>sram6t</code> (4.62 × 1.84 µm), mirrored in x and y so
+neighbouring cells share their edge contacts, with word lines, bit lines and a ground mesh. The bit cell itself is DRC and LVS clean and simulates a write and hold.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/demo_dram_array.webp" alt="8 x 8 planar DRAM array" /></p>
+<h3 id="dram_array"><a class="header" href="#dram_array"><code>dram_array</code></a></h3>
+<p>An 8 × 8 array of the planar 1T1C DRAM cell <code>dram1t1c</code> (1.28 × 2.0 µm): an access transistor
+and a MOS storage capacitor of about 10 fF (a poly plate over the diffusion), the classic
+planar cell (Dennard’s 1968 patent) as made in a logic process (MoSys 1T-SRAM). Rows are
+mirrored so cell pairs share the bit-line contact and the plate. The cell simulates writing
+a 1 and a 0 and reading each by charge sharing onto a 50 fF bit line precharged to VDD / 2:
++178 mV and −137 mV.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/demo_nand_array.webp" alt="NAND flash array" /></p>
+<h3 id="nand_array"><a class="header" href="#nand_array"><code>nand_array</code></a></h3>
+<p>8 bit lines × 4 NAND flash strings (<code>nand_string</code>, after Masuoka et al., IEDM 1987): eight
+floating-gate cells (floating gate in poly, word line in poly2) between the string and ground
+select gates. Each cell extracts as a transistor and its interpoly capacitor, the floating-gate
+equivalent circuit. The stored charge is the initial floating-gate voltage (<code>.ic</code>), and the
+string simulates a NAND read: V_read = 4.5 V on the other word lines, 0 V on the selected one.
+The programmed cell keeps the bit line at 1 V and the erased one discharges it to about
+0.23 V. The cell (0.9 × 0.42 µm) uses a BSIM4 model, whose charge-conserving capacitances
+keep each floating gate’s charge through the reads.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/demo_pixel_array.webp" alt="8 x 8 image sensor pixel array" /></p>
+<h3 id="pixel_array"><a class="header" href="#pixel_array"><code>pixel_array</code></a></h3>
+<p>An 8 × 8 array of 5.6 µm 4T image sensor pixels (<code>aps4t</code>: transfer gate, floating
+diffusion, reset, source follower and row select over an n+ / p-substrate photodiode) with
+labelled rows and columns.</p>
+</div>
+<div class="ics-card">
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/09_layout_tiles.webp" alt="8192 inverters in two levels of hierarchy" /></p>
+<h3 id="inv_tiles"><a class="header" href="#inv_tiles"><code>inv_tiles</code></a></h3>
+<p>8,192 inverters in two levels of arrays, about 250k flattened shapes. Level-of-detail
+rendering keeps pan and zoom smooth.</p>
+</div>
+</div>
+<h2 id="all-demo-cells"><a class="header" href="#all-demo-cells">All demo cells</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Cell</th><th>What it shows</th></tr></thead><tbody>
+<tr><td><code>full_adder</code></td><td>28T mirror full adder, placed and routed automatically; transient over all input combinations</td></tr>
+<tr><td><code>ota2s</code></td><td>Two-stage OTA, auto P&amp;R with common-centroid matching; about 83 dB open-loop gain in AC</td></tr>
+<tr><td><code>cmos_inverter</code></td><td>Inverter with a hand-drawn layout; LVS reports deliberate findings (PMOS W, load cap)</td></tr>
+<tr><td><code>rc_lowpass</code></td><td>RC low-pass filter (fc about 159 kHz): OP, AC and transient</td></tr>
+<tr><td><code>nmos_curves</code></td><td>One NMOS on a test bench: its output curves, one per gate voltage (DC sweep and sweep manager)</td></tr>
+<tr><td><code>diode_clipper</code></td><td>Resistor and shunt diode clipper: transient and DC sweep</td></tr>
+<tr><td><code>nand2</code></td><td>2-input NAND: schematic plus routed PCell layout, DRC and LVS clean</td></tr>
+<tr><td><code>nor2</code></td><td>2-input NOR: schematic plus routed PCell layout, DRC and LVS clean</td></tr>
+<tr><td><code>ring_osc5</code></td><td>5-stage ring oscillator, fully routed; slows down visibly with layout parasitics</td></tr>
+<tr><td><code>current_mirror</code></td><td>NMOS current mirror with a 20 µA reference: DC sweep of the output</td></tr>
+<tr><td><code>ota5t</code></td><td>5-transistor OTA: about 42 dB open-loop gain in AC</td></tr>
+<tr><td><code>ota_miller</code></td><td>Two-stage Miller-compensated OTA (Cc with nulling resistor Rz, 1 pF load): 82 dB, 36 MHz, 83° phase margin; schematic only</td></tr>
+<tr><td><code>ota_cascode</code></td><td>Telescopic cascode OTA, auto P&amp;R: 87 dB in one stage, every device in saturation</td></tr>
+<tr><td><code>comparator</code></td><td>Open-loop comparator (OTA, gain stage, inverter), auto P&amp;R: 4.7 ns / 2.5 ns delay at 50 mV overdrive</td></tr>
+<tr><td><code>ldo</code></td><td>Low-dropout regulator, 1.8 V to 1.2 V at 1 mA: error amplifier, 400 µm PMOS pass device, R1 / R2 divider; 44 dB supply rejection at 1 MHz; schematic only</td></tr>
+<tr><td><code>sram6t</code></td><td>6T SRAM bit cell, DRC and LVS clean: transient write and hold</td></tr>
+<tr><td><code>sram_array</code></td><td>8 × 8 array of <code>sram6t</code></td></tr>
+<tr><td><code>dram1t1c</code></td><td>Planar 1T1C DRAM cell with a MOS storage capacitor, DRC and LVS clean: write, precharge and charge-sharing read of a 1 and a 0</td></tr>
+<tr><td><code>dram_array</code></td><td>8 × 8 array of <code>dram1t1c</code>, cell pairs sharing contacts and plates</td></tr>
+<tr><td><code>nand_string</code></td><td>NAND flash string of 8 floating-gate cells with select gates, DRC and LVS clean: page read of a programmed and an erased cell</td></tr>
+<tr><td><code>nand_array</code></td><td>8 bit lines × 4 strings of <code>nand_string</code></td></tr>
+<tr><td><code>aps4t</code></td><td>4T image sensor pixel, DRC and LVS clean: transient reset, integration and transfer</td></tr>
+<tr><td><code>pixel_array</code></td><td>8 × 8 array of <code>aps4t</code></td></tr>
+<tr><td><code>aps2s</code></td><td>2-shared 4T pixel (5.6 × 11.2 µm), DRC and LVS clean: two photodiodes with TX1 / TX2 onto one floating diffusion and a shared RST / SF / SEL; the transient reads pixel 1, resets, then reads pixel 2</td></tr>
+<tr><td><code>bayer_fdti</code></td><td>2 × 2 Bayer 4-shared back-side illuminated pixel (2.4 µm pixels, 4.8 × 4.8 µm cell) with full-depth deep trench isolation (<code>dti</code>, <code>pdn</code> layers), DRC and LVS clean: four photodiodes with wide transfer gates (W 0.89, L 0.45 µm) onto their own floating diffusions joined in metal, a shared RST / SF / SEL; the transient reads R, Gr, Gb, B in turn. <code>pixels/bayer_fdti.toml</code> simulates its optics and silicon (<a href="pixel-optics.html#device-model">Pixel optics</a>)</td></tr>
+<tr><td><code>bayer_fdti_pc</code></td><td><code>bayer_fdti</code> as a PCell Designer master: pitch, photodiode, transfer gate length and 45° diffusion corners (<a href="pcells.html">PCells</a>)</td></tr>
+<tr><td><code>bayer_fdti_ctx</code></td><td>The 2 × 2 Bayer FDTI pixel with corner transfer gates (3.2 µm pixels, 6.4 µm cell), DRC and LVS clean: 45° gates (W 0.62, L 0.45 µm) across each photodiode’s cut inner corner, diagonal floating diffusions joined by a metal1 ring at the centre. <code>pixels/bayer_fdti_ctx.toml</code> simulates it (<a href="pixel-optics.html#corner-transfer-gate">Pixel optics</a>)</td></tr>
+<tr><td><code>bayer_fdti_ctx_pc</code></td><td><code>bayer_fdti_ctx</code> as a PCell Designer master: pitch, photodiode, and the 45° transfer gate’s width and length by diagonal stretches (<a href="pcells.html">PCells</a>)</td></tr>
+<tr><td><code>inv_chain</code></td><td>Four placed <code>cmos_inverter</code> instances</td></tr>
+<tr><td><code>inv_array</code></td><td>16 × 8 array of inverters</td></tr>
+<tr><td><code>inv_tiles</code></td><td>8 × 8 array of <code>inv_array</code>: 8,192 inverters, two levels of hierarchy</td></tr>
+<tr><td><code>devices</code></td><td>One instance of every PCell</td></tr>
+</tbody></table>
+</div>
+<p>Every cell with both a schematic and a layout (<code>full_adder</code>, <code>ota2s</code>, <code>nand2</code>, <code>nor2</code>,
+<code>ring_osc5</code>, <code>current_mirror</code>, <code>ota5t</code>, <code>sram6t</code>, <code>dram1t1c</code>, <code>nand_string</code>, <code>aps4t</code>, <code>aps2s</code>) runs the whole flow:
+simulate, open the layout, run DRC and LVS, and simulate again with parasitics.</p>
+<h2 id="demo-scripts"><a class="header" href="#demo-scripts">Demo scripts</a></h2>
+<p>Each script is a sequence you can run in front of an audience, with the result to expect
+at every step. The blue boxes suggest what to say.</p>
+<h3 id="1-five-minute-tour"><a class="header" href="#1-five-minute-tour">1. Five-minute tour</a></h3>
+<p>The whole loop on one circuit: schematic, simulation, automatic layout, verification and
+post-layout simulation.</p>
+<ol>
+<li>
+<p>Start the app on the adder’s schematic:</p>
+<pre><code class="language-sh">cargo run --release -- --demo --cell full_adder --workspace schematic
+</code></pre>
+</li>
+<li>
+<p>Press <code>F5</code>. The Simulation workspace opens with the transient run: <code>a</code>, <code>b</code> and <code>ci</code>
+step through all eight combinations, and <code>s</code> and <code>co</code> follow the truth table.</p>
+</li>
+<li>
+<p>Press <code>Ctrl+4</code> for the layout. Select everything with <code>Ctrl+A</code> and press <code>Delete</code>.
+The layout is empty.</p>
+</li>
+<li>
+<p>Choose <strong>Verify &gt; Generate Layout from Schematic</strong>. The 28 transistors appear as PCells
+in a PMOS row over an NMOS row, with well taps, and dashed flylines show every
+connection still to make.</p>
+</li>
+<li>
+<p>Choose <strong>Verify &gt; Route Flylines</strong>. The flylines are replaced by metal1 to metal3 wires
+and vias; the console reports the nets routed.</p>
+</li>
+<li>
+<p>In the right panel press <strong>Run DRC</strong> (no violations), then <strong>Run LVS</strong> (the layout
+matches the schematic).</p>
+</li>
+<li>
+<p>Press <code>Ctrl+3</code>, tick <strong>Include layout parasitics</strong> and press <code>F5</code>. The console
+summarises the extracted capacitance and resistance, and the waveforms now include the
+wiring delay.</p>
+</li>
+</ol>
+<div class="callout say">
+<p><strong>Say:</strong> “Nothing here was drawn by hand. The layout comes from the schematic, the router
+makes it DRC clean, LVS proves it is the same circuit, and the parasitics go straight back
+into the simulation, all on one database.”</p>
+</div>
+<h3 id="2-auto-place-and-route-step-by-step"><a class="header" href="#2-auto-place-and-route-step-by-step">2. Auto place and route, step by step</a></h3>
+<p>Slower, for an audience that cares about layout. Use the adder or the OTA.</p>
+<div class="table-wrapper"><table><thead><tr><th>Step</th><th>Do</th><th>Expect</th></tr></thead><tbody>
+<tr><td>1</td><td>Open <code>full_adder</code> in the Layout workspace</td><td>The finished, routed layout</td></tr>
+<tr><td>2</td><td><code>Ctrl+A</code>, <code>Delete</code></td><td>An empty layout</td></tr>
+<tr><td>3</td><td><strong>Verify &gt; Generate Layout from Schematic</strong></td><td>Devices placed; source / drain columns shared where nets allow; flylines on</td></tr>
+<tr><td>4</td><td>Move a device with the mouse</td><td>Its flylines follow it: the link to the schematic is the instance name</td></tr>
+<tr><td>5</td><td><code>Ctrl+Z</code></td><td>The device goes back</td></tr>
+<tr><td>6</td><td><strong>Verify &gt; Route Flylines</strong></td><td>All nets routed; the console lists nets, connections, vias and rip-ups</td></tr>
+<tr><td>7</td><td>Click a device in the layout, then <code>Ctrl+2</code></td><td>The same device is selected in the schematic (cross-probing)</td></tr>
+<tr><td>8</td><td><strong>Run DRC</strong>, <strong>Run LVS</strong></td><td>No violations; layout matches schematic</td></tr>
+</tbody></table>
+</div>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/demo_pnr_placed.webp" alt="Placement with flylines, before routing" /></p>
+<div class="callout say">
+<p><strong>Say:</strong> “The router is a maze router with rip-up and reroute. Its grid is aligned to the
+device terminals, so what it draws is DRC clean by construction, and it labels the named
+nets so LVS can anchor them.”</p>
+</div>
+<h3 id="3-analog-matching"><a class="header" href="#3-analog-matching">3. Analog matching</a></h3>
+<p>Shows that the generator understands analog structure, not only connectivity.</p>
+<ol>
+<li>Open <code>ota2s</code> in the Layout workspace, <code>Ctrl+A</code>, <code>Delete</code>.</li>
+<li><strong>Verify &gt; Generate Layout from Schematic</strong>. The console reports the matched groups,
+for example the differential pair and the mirror placed as <code>ABBA</code> with dummy fingers
+at both ends.</li>
+<li><strong>Verify &gt; Route Flylines</strong>, then <strong>Run LVS</strong>. LVS merges the unit fingers back into
+the seven schematic devices and ignores the dummies.</li>
+<li>Press <code>Ctrl+3</code> and <code>F5</code>. The AC plot shows about 83 dB of open-loop gain.</li>
+</ol>
+<div class="callout say">
+<p><strong>Say:</strong> “Differential pairs and current mirrors are detected from the schematic. They are
+split into unit fingers and placed in common-centroid order, the way an analog layout
+engineer would, and LVS still sees seven transistors.”</p>
+</div>
+<h3 id="4-post-layout-effects"><a class="header" href="#4-post-layout-effects">4. Post-layout effects</a></h3>
+<ol>
+<li>Open <code>ring_osc5</code> in the Simulation workspace and press <code>F5</code>. Note the oscillation
+period.</li>
+<li>Tick <strong>Include layout parasitics</strong> and press <code>F5</code> again. The period gets longer: the
+wire capacitance and resistance extracted from the layout slow the ring down.</li>
+</ol>
+<h3 id="5-scale"><a class="header" href="#5-scale">5. Scale</a></h3>
+<ol>
+<li>Open <code>inv_tiles</code> in the Layout workspace: 8,192 inverters.</li>
+<li>Zoom with <code>Ctrl</code>+wheel, pan with the wheel or the middle mouse button, <code>F</code> to fit.</li>
+<li>Press <code>1</code>, <code>2</code> and <code>9</code> to change how many hierarchy levels are drawn, and double-click
+an instance to descend into it.</li>
+</ol>
+<h3 id="6-command-line-and-ci"><a class="header" href="#6-command-line-and-ci">6. Command line and CI</a></h3>
+<p>The same flow without a window, from a SPICE netlist to a verified GDS. Save this as
+<code>ota.cir</code>:</p>
+<pre><code class="language-spice">* two-stage OTA
+M1 x inp tail 0 nmos w=4u l=500n
+M2 o1 inn tail 0 nmos w=4u l=500n
+M3 x x vdd vdd pmos w=8u l=500n
+M4 o1 x vdd vdd pmos w=8u l=500n
+M5 tail vb 0 0 nmos w=4u l=1u
+M6 out o1 vdd vdd pmos w=16u l=500n
+M7 out vb 0 0 nmos w=4u l=1u
+VDD vdd 0 dc 1.8
+VINP inp 0 dc 0.9 ac 1
+VINN inn 0 dc 0.9
+VB vb 0 dc 0.65
+.ac dec 20 1k 10g
+</code></pre>
+<p>Then:</p>
+<pre><code class="language-sh">ics new demo                         # project with the demo cells
+ics schematic demo my_ota ota.cir    # netlist -&gt; schematic and simulation setup
+ics route demo my_ota --place        # place, route, save
+ics drc demo my_ota                  # 0 violations
+ics lvs demo my_ota                  # layout matches schematic
+ics sim demo my_ota --parasitics     # post-layout AC
+ics gds demo my_ota -o my_ota.gds    # stream out
+</code></pre>
+<p>Every command exits non-zero on failure, so the sequence drops into a CI job as is. See
+<a href="cli.html">Command line</a>.</p>
+<h3 id="7-an-ai-agent-designs-while-you-watch"><a class="header" href="#7-an-ai-agent-designs-while-you-watch">7. An AI agent designs while you watch</a></h3>
+<p>With the <a href="mcp.html">MCP server</a> registered in an agent such as Claude Code, start the app
+(<code>cargo run --release -- --demo</code>) and ask the agent:</p>
+<blockquote>
+<p>In the open IC Studio project, create a cell <code>my_ota</code> from this netlist (paste
+<code>ota.cir</code>), generate its layout, route it, run DRC and LVS, then simulate AC and tell me
+the open-loop gain.</p>
+</blockquote>
+<p>The status bar shows <strong>MCP live</strong>. The schematic appears in the window, then the placed
+devices, the routed wires, the DRC and LVS results and the AC plot, each logged in the
+console as <code>MCP · &lt;tool&gt; ...</code>. Every layout step can be undone with <code>Ctrl+Z</code>.</p>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/demo_mcp_live.webp" alt="An agent writing a schematic in live mode" /></p>
+<div class="callout say">
+<p><strong>Say:</strong> “The agent uses the same commands as the menus. It is not generating a file for
+you to import; it is working in your session, and you can take over at any point.”</p>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="quick-tour.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="projects.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="quick-tour.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="projects.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

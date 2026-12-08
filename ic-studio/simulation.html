@@ -1,0 +1,588 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>SPICE Simulation: DC, AC, Transient, Monte Carlo - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Run SPICE simulations in IC Studio with the built-in engine or ngspice: DC, AC and transient analyses, measurements, corners, Monte Carlo and post-layout runs.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/simulation.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="SPICE Simulation: DC, AC, Transient, Monte Carlo - IC Studio">
+        <meta property="og:description" content="Run SPICE simulations in IC Studio with the built-in engine or ngspice: DC, AC and transient analyses, measurements, corners, Monte Carlo and post-layout runs.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/simulation.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/simulation.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/simulation.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/simulation.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="simulation"><a class="header" href="#simulation">Simulation</a></h1>
+<p>The Simulation workspace (<code>Ctrl+3</code>) sets up and runs analyses of the active cell’s
+schematic and shows the results.</p>
+<p><img width="1440" height="900" src="screenshots/04_simulation.webp" alt="Simulation" /></p>
+<h2 id="running-a-simulation"><a class="header" href="#running-a-simulation">Running a simulation</a></h2>
+<ol>
+<li>Open a cell with a schematic and switch to the Simulation workspace.</li>
+<li>In <strong>Analyses</strong>, tick the analyses to run and fill in their fields.</li>
+<li>Press <strong>Run Simulation</strong>, <code>F5</code> or <code>Ctrl+Enter</code> (also <strong>Simulation &gt; Run</strong> or
+<strong>Simulate</strong> in the schematic toolbar).</li>
+</ol>
+<p>Simulation runs in the background. Starting it from another workspace switches to the
+Simulation workspace. Errors appear in a red <strong>Simulation error</strong> box and in the console.</p>
+<h2 id="setup-panel"><a class="header" href="#setup-panel">Setup panel</a></h2>
+<h3 id="simulator"><a class="header" href="#simulator">Simulator</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>Backend</strong></td><td><strong>Built-in (ics-sim)</strong> (default), <strong>ngspice</strong>, or <strong>Auto (built-in, ngspice when needed)</strong> (see <a href="#backends">Backends</a>)</td></tr>
+<tr><td><strong>Corner</strong></td><td>Model corner of the PDK model library; shown only when the technology’s models have corners (default: the library’s default corner)</td></tr>
+<tr><td><strong>Temperature</strong></td><td>-55 to 200 °C, default 27 (written as <code>.temp</code>); the built-in engine scales its models with it</td></tr>
+<tr><td><strong>Include layout parasitics</strong></td><td>Add parasitics extracted from the cell’s layout (see below); disabled when the cell has no layout</td></tr>
+</tbody></table>
+</div>
+<p>The line under the backend shows whether ngspice was found, or that PDK models need
+ngspice when the technology has a model library. With <strong>Auto</strong> it shows which ngspice
+the engine would switch to. Set the ngspice path in
+<strong>Settings</strong> (see <a href="install.html#ngspice-optional">Installation</a>).</p>
+<h3 id="analyses"><a class="header" href="#analyses">Analyses</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Analysis</th><th>Fields (defaults)</th><th>Notes</th></tr></thead><tbody>
+<tr><td><strong>Operating Point</strong></td><td>none (on by default)</td><td>Annotates the schematic</td></tr>
+<tr><td><strong>DC Sweep</strong></td><td><strong>Source</strong>, <strong>Start</strong> <code>0</code>, <strong>Stop</strong> <code>1.8</code>, <strong>Step</strong> <code>10m</code></td><td>Source is any V or I source in the schematic</td></tr>
+<tr><td><strong>AC Small-Signal</strong></td><td><strong>Start freq</strong> <code>1</code>, <strong>Stop freq</strong> <code>10g</code>, <strong>Points/dec</strong> <code>20</code></td><td>Decade sweep; give a source an <strong>AC magnitude</strong></td></tr>
+<tr><td><strong>Transient</strong></td><td><strong>Step</strong> <code>10p</code>, <strong>Stop time</strong> <code>20n</code></td><td>Give a source a <strong>Transient</strong> waveform</td></tr>
+<tr><td><strong>Noise</strong></td><td><strong>Output node</strong> <code>out</code>, <strong>Input source</strong>, <strong>Start freq</strong> <code>1</code>, <strong>Stop freq</strong> <code>1g</code>, <strong>Points/dec</strong> <code>10</code></td><td>Written as <code>.noise v(out) &lt;source&gt; dec ...</code>; the input source is picked from the schematic’s sources</td></tr>
+</tbody></table>
+</div>
+<p>Fields with an invalid value turn red; validation messages appear under the card.</p>
+<h3 id="extra-spice-lines"><a class="header" href="#extra-spice-lines">Extra SPICE lines</a></h3>
+<p>Lines in this collapsible section are appended verbatim to the deck before the analyses,
+for example <code>.options reltol=1e-4</code>. <strong>Show netlist</strong> displays the generated deck next to the
+results.</p>
+<p>The setup (backend, corner, analyses, temperature, parasitics flag, extra lines and the
+<a href="tools.html#corner--sweep-manager">sweep setup</a>) is saved per cell in <code>sim.json</code>.</p>
+<h2 id="results"><a class="header" href="#results">Results</a></h2>
+<p>Each analysis has its own tab: <strong>Operating Point</strong>, <strong>DC Sweep</strong>, <strong>AC</strong>, <strong>Transient</strong>,
+<strong>Noise</strong>.
+The tab bar shows the backend and run time, and <strong>CSV</strong> exports the current dataset (AC
+values as <code>name_re</code> / <code>name_im</code> columns).</p>
+<h3 id="waveforms"><a class="header" href="#waveforms">Waveforms</a></h3>
+<ul>
+<li><strong>Signals</strong> (right): tick signals to plot. <strong>Filter</strong> narrows the list, <strong>all V</strong> selects
+every node voltage, <strong>clear</strong> clears the selection. By default <code>v(out)</code>, <code>v(in)</code>,
+<code>v(vout)</code> and <code>v(vin)</code> are shown when present, otherwise the first three voltages. The
+selection is kept per analysis between runs. Waveforms plotted from the
+<a href="tools.html#waveform-calculator">Waveform Calculator</a> appear here as signals named after
+their expression.</li>
+<li><strong>Compare runs</strong> (above the signal list): the earlier runs of the cell. Tick one to draw
+its signals dashed on the same plot and list them in the measurements (see
+<a href="tools.html#results-browser">Results Browser</a>).</li>
+<li><strong>Plot</strong>: DC and transient results share one plot. AC results are a Bode pair:
+<strong>Magnitude (dB)</strong> over <strong>Phase (°)</strong> on a logarithmic frequency axis, with linked zoom
+and cursor. Hover a trace to read values. Scroll to zoom, drag to pan, double-click to
+reset.</li>
+<li><strong>Noise</strong>: the output noise density <code>onoise_spectrum</code> and the input-referred density
+<code>inoise_spectrum</code> (V/√Hz, or A/√Hz when the input source is a current source) on
+logarithmic axes. The built-in engine computes them from
+resistor and MOS channel thermal noise, diode shot noise and <code>kf</code> / <code>af</code> flicker noise,
+and writes the integrated output noise (V rms over the sweep) to the log. MOS level 1
+flicker noise follows ngspice’s <code>nlev</code> (default 2: <code>kf gm² / (f^af W Leff Cox)</code>; <code>nlev=0</code>
+is the SPICE 2/3 <code>kf Id^af / (f Cox Leff²)</code>, <code>nlev=1</code> <code>kf Id^af / (f W Leff Cox)</code>). The
+sweep can be <code>dec</code>, <code>oct</code> or <code>lin</code>, as for AC.</li>
+<li><strong>Measurements</strong> (bottom), one row per plotted signal:
+<ul>
+<li>DC and transient: MIN, MAX, PEAK-PEAK, FINAL.</li>
+<li>AC: GAIN @ fstart, PEAK, f -3 dB, UNITY GAIN f.</li>
+</ul>
+</li>
+</ul>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/05_simulation_rc.webp" alt="AC analysis of the RC low-pass" /></p>
+<h3 id="operating-point"><a class="header" href="#operating-point">Operating point</a></h3>
+<p>The <strong>Operating Point</strong> tab lists node voltages and branch currents, and per device:</p>
+<ul>
+<li>MOS: region (cutoff, saturation, triode), <code>id</code>, <code>vgs</code>, <code>vds</code>, <code>vth</code>, <code>gm</code>, <code>gds</code></li>
+<li>diode: <code>vd</code>, <code>id</code>, <code>gd</code></li>
+<li>resistor: <code>v</code>, <code>i</code>, <code>p</code></li>
+</ul>
+<p>Device details come from the built-in engine only. The node voltages are also drawn on
+the schematic (see <a href="schematic.html#operating-point-annotation">Schematic</a>).</p>
+<h2 id="example-transient-of-the-rc-low-pass"><a class="header" href="#example-transient-of-the-rc-low-pass">Example: transient of the RC low-pass</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="360" src="images/transient-waveform.svg" alt="An inverter transient: the input step, the output edge and the measured delay" /></p>
+<ol>
+<li>Run <code>ic-studio --demo --cell rc_lowpass --workspace simulation</code>.</li>
+<li>The cell has Operating Point, AC and Transient set up. Press <code>F5</code>.</li>
+<li>Open the <strong>AC</strong> tab: the <strong>f -3 dB</strong> column shows about 159 kHz for <code>v(out)</code>.</li>
+<li>Open the <strong>Transient</strong> tab to see the input pulse and the filtered output.</li>
+<li>To change the input, go to the schematic (<code>Ctrl+2</code>), select the source, edit
+<strong>Transient</strong>, and press <code>F5</code> again.</li>
+</ol>
+<h2 id="measurements-corners-and-monte-carlo"><a class="header" href="#measurements-corners-and-monte-carlo">Measurements, corners and Monte Carlo</a></h2>
+<ul>
+<li><strong>Tools &gt; Waveform Calculator</strong> evaluates expressions on the results, such as
+<code>bandwidth(v(out)/v(in))</code>, <code>risetime(v(out))</code> or <code>phasemargin(v(out))</code>, and plots derived
+waveforms. See <a href="tools.html#waveform-calculator">Waveform Calculator</a>.</li>
+<li><strong>Tools &gt; Corner / Sweep Manager</strong> runs the setup over model corners, temperatures and
+parameter values, and Monte Carlo variations, in parallel; specs with limits are checked
+on every point, with statistics, yield, overlaid waveforms and an HTML datasheet. See
+<a href="tools.html#corner--sweep-manager">Corner / Sweep Manager</a>.</li>
+<li><strong>Tools &gt; Results Browser</strong> keeps earlier runs for comparison, for example the schematic
+against the post-layout simulation.</li>
+</ul>
+<p>The <strong>Sweep…</strong>, <strong>Monte Carlo…</strong>, <strong>Optimizer…</strong> and <strong>Verify…</strong> buttons at the top
+of the setup panel open these tools.</p>
+<h3 id="verification-all-tests"><a class="header" href="#verification-all-tests">Verification (all tests)</a></h3>
+<p>The Corner / Sweep Manager works on one cell. <strong>Tools &gt; Verification…</strong> runs all of them
+together, as ADE Assembler does. Each <em>test</em> is a testbench cell whose sweep setup has specs.
+The project’s plan lists the tests. Without a plan, every cell with specs is a test. <strong>Add
+work/ota5t</strong> starts a plan from the active cell, and the check box next to each test turns
+it on or off.</p>
+<p><strong>Run all tests</strong> runs every point of every test: corners, temperatures, swept values and
+Monte Carlo runs. Each spec then gets one row:</p>
+<div class="table-wrapper"><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Limits</td><td><code>&gt;= min</code>, <code>&lt;= max</code> or <code>min .. max</code></td></tr>
+<tr><td>Worst</td><td>the value nearest a limit (hover: the corner it occurs at); a spec without limits shows its range</td></tr>
+<tr><td>Margin</td><td>distance of the worst value to its nearest limit, negative when outside</td></tr>
+<tr><td>Pass</td><td>points within the limits / all points</td></tr>
+<tr><td>Status</td><td><code>pass</code>, <code>FAIL</code>, <code>error</code> (some points not measured) or <code>info</code> (no limits)</td></tr>
+<tr><td>Before</td><td>the comparison with an earlier run: <code>same</code>, <code>was pass</code> (a regression, in red), <code>new</code></td></tr>
+</tbody></table>
+</div>
+<p>Every run is saved in <code>results/verify/</code> in the project. <strong>Compare with</strong> picks the run to
+compare against; by default it is the latest saved run. <strong>Failures only</strong> hides passing
+specs. The command line runs the same plan (<code>ics verify</code>), so it fits continuous
+integration. See <a href="cli.html#verification">Command line</a>.</p>
+<h3 id="monte-carlo-window"><a class="header" href="#monte-carlo-window">Monte Carlo window</a></h3>
+<p><img loading="lazy" decoding="async" width="800" height="400" src="images/monte-carlo.svg" alt="Monte Carlo runs fanning out around the nominal waveform while a histogram of the measurement builds up" /></p>
+<p><strong>Simulation &gt; Monte Carlo…</strong> (also in the <strong>Tools</strong> menu and the command palette) runs
+the cell’s setup many times on the built-in engine with random device variation, and shows
+statistics of calculator measurements. Every run draws:</p>
+<ul>
+<li>a <strong>process</strong> shift shared by all MOS devices of one polarity: threshold (<strong>Vto sigma</strong>,
+V, default <code>20m</code>) and relative transconductance (<strong>kp sigma</strong>, default <code>0.03</code>). When the
+technology has a process variation measured on silicon
+(<a href="process.html#statistical-models-the-process-variation">from WAT data</a>), the window says
+“Global variation: measured”, and every run draws the correlated model parameters from it
+instead;</li>
+<li>a per-device <strong>mismatch</strong> scaled by gate area (Pelgrom): σ(ΔVth) = <strong>Avt</strong> / √(W L) and
+σ(Δβ/β) = <strong>Abeta</strong> / √(W L), with <strong>Avt</strong> default <code>5n</code> (5 mV·µm) and <strong>Abeta</strong> default
+<code>10n</code> (1 %·µm). These are per device, so a pair differs by √2 times as much. With
+mismatch measured on matched pairs in the technology
+(<a href="process.html#mismatch-from-matched-pairs">Mismatch</a>), the window says “Mismatch:
+measured”, and each polarity uses its measured coefficients instead.</li>
+</ul>
+<ol>
+<li>Set <strong>Runs</strong> (default 100) and <strong>Seed</strong> (runs are reproducible for a seed).</li>
+<li>Add a measurement with <strong>+ Measurement</strong>: an analysis (<code>op</code>, <code>dc</code>, <code>ac</code>, <code>tran</code>,
+<code>noise</code>) and a <a href="tools.html#waveform-calculator">calculator</a> expression with a scalar
+result, such as <code>op: v(out)</code> or <code>ac: bandwidth(v(out))</code>.</li>
+<li>Press <strong>Run</strong>. A progress bar counts the samples; <strong>Stop</strong> ends the run after the
+current sample and keeps the results so far.</li>
+<li>The table lists n, mean, sigma, min, max and the failed runs of every measurement;
+select one to see its histogram.</li>
+</ol>
+<p>The setup is saved with the cell (<code>sim.json</code>). Monte Carlo varies the built-in engine’s
+models, so a deck that loads a PDK model library is rejected: use the PDK’s own statistical
+corners with ngspice instead. The <a href="tools.html#monte-carlo">Corner / Sweep Manager</a> has a
+separate Monte Carlo of instance parameters and design variables on any backend. From the
+command line: <code>ics mc &lt;project&gt; &lt;cell&gt; --measure op:v(out)</code> (see
+<a href="cli.html#simulation">Command line</a>).</p>
+<h2 id="post-layout-simulation"><a class="header" href="#post-layout-simulation">Post-layout simulation</a></h2>
+<p>When <strong>Include layout parasitics</strong> is ticked and the cell has a layout, IC Studio
+extracts the layout, matches its nets to the schematic through LVS and adds to the deck:</p>
+<ul>
+<li>wire capacitance to substrate (<code>Cpar_*</code>),</li>
+<li>lateral and overlap coupling capacitance between nets (<code>Cc_*</code>),</li>
+<li>MOS drain / source junction sizes (<code>ad as pd ps</code>) from the drawn diffusion, in place of
+the estimate every simulation deck makes from the PCell sizes when the schematic gives
+none (see <a href="formulas.html#layout-geometry">Formulas and models</a>),</li>
+<li>an RC network of wire, via and gate resistance (<code>Rpar_*</code>), with each MOS terminal moved
+to the nearest node of its net,</li>
+<li>layout-dependent effect parameters for PDK models whose model library sets <code>lde = true</code>
+(SKY130 does; see <a href="technology.html#pdk-files">Technology</a>): the finger count <code>nf</code> of each
+MOS and, for straight gates on rectangular diffusion, the gate-to-diffusion-edge
+distances <code>sa</code> / <code>sb</code> and the gate spacing <code>sd</code>, for BSIM4 stress models. Without
+<code>lde</code> these are left out.</li>
+</ul>
+<p>Coupling to a layout net with no schematic counterpart is lumped to ground. The console
+shows a one-line summary. For a useful result, the layout should be LVS clean (see
+<a href="verification.html">Verification</a>). From the command line: <code>ics sim &lt;project&gt; &lt;cell&gt; --parasitics</code>.</p>
+<h3 id="netlists-from-a-parasitic-extractor"><a class="header" href="#netlists-from-a-parasitic-extractor">Netlists from a parasitic extractor</a></h3>
+<p>DSPF netlists from Calibre xRC, StarRC or Quantus simulate as they are: <code>.include</code> the file
+in a testbench and instantiate its <code>.SUBCKT</code> (<code>X1 vdd 0 in out inv</code>). The <code>*|</code> lines are
+comments, node names like <code>MN:d</code> or <code>Y:1</code> are kept, and the parasitic nodes can be plotted
+as <code>v(x1.mn:d)</code>. Relative <code>.include</code> paths work with ngspice too.</p>
+<h2 id="backends"><a class="header" href="#backends">Backends</a></h2>
+<h3 id="built-in-engine"><a class="header" href="#built-in-engine">Built-in engine</a></h3>
+<p>A modified nodal analysis engine written in Rust. It supports:</p>
+<ul>
+<li>elements <code>R C L V I D M</code>, bipolar transistors <code>Q</code> (Gummel-Poon: Early voltages, knee
+currents, non-ideal base currents, junction and diffusion charges, series resistances,
+temperature through <code>eg xti xtb</code>), level-1 JFETs <code>J</code> (<code>NJF</code> / <code>PJF</code>, gate junctions,
+capacitances, series resistances, <code>area</code> and <code>m</code>),
+controlled sources <code>E F G H</code> with linear, <code>POLY(n)</code> and <code>VALUE={expression}</code> forms, behavioural sources
+<code>B</code> (<code>V=</code> or <code>I=</code> expressions of <code>v(a)</code>, <code>v(a, b)</code>, <code>i(vname)</code> and <code>time</code>), mutual inductance
+<code>K</code>, voltage and current switches <code>S</code> / <code>W</code> (<code>.model sw</code> / <code>csw</code> with <code>vt vh ron roff</code> /
+<code>it ih ron roff</code>, and an <code>on</code> / <code>off</code> initial state; with hysteresis a switch closes
+above <code>vt + vh</code> and opens below <code>vt − vh</code>, changing over 1 % of <code>vt</code> rather than in one
+step), and subcircuit instances <code>X</code>,</li>
+<li>lossless transmission lines <code>T</code> with <code>Z0</code>, either <code>TD</code> or <code>F</code> with optional <code>NL</code>, and
+optional port conditions <code>IC=v1,i1,v2,i2</code> for transient <code>UIC</code>. Transient analysis
+interpolates the delayed port waves from accepted time points. Use a smaller maximum
+step to resolve fast edges,</li>
+<li>sources: <code>DC</code>, <code>AC mag [phase]</code>, <code>PULSE(v1 v2 td tr tf pw per)</code>,
+<code>SIN(vo va freq td theta phase)</code>, <code>PWL(t v ...)</code> with <code>r=</code> and <code>td=</code>,</li>
+<li><code>R</code> / <code>C</code> / <code>L</code> with <code>m</code> (and <code>tc1</code> / <code>tc2</code> for resistors), diodes and <code>Q</code> with <code>area</code> and
+<code>m</code>, <code>.option scale</code>, <code>.ac dec | oct | lin</code>, <code>.tran tstep tstop [tstart [tmax]] [uic]</code>;
+a MOS level other than 1, 14 or 54 is an error,</li>
+<li>a sparse solver (faer LU with fill-reducing ordering, reused across Newton iterations)
+for circuits above 120 unknowns, so post-layout RC networks of tens of thousands of nodes
+simulate in about the time ngspice takes, and SPICE’s junction limiting (<code>pnjlim</code>) with
+junctions started at their critical voltage, which lands circuits with several operating
+points (a bandgap) where SPICE does; when Newton fails from the start, SPICE’s dynamic
+gmin stepping follows (a node conductance lowered from 10 mS in steps that adapt to how the
+last one went), then source stepping, so chains of thousands of gain stages converge,</li>
+<li>directives <code>.model</code>, <code>.op</code>, <code>.dc</code>, <code>.ac</code>, <code>.tran</code>, <code>.noise</code>, <code>.temp</code>, <code>.title</code>, <code>.end</code>;
+<code>.ic v(node)=value</code> (held for the transient’s initial operating point, as in ngspice;
+with <code>.tran ... uic</code> the transient starts from it without one), <code>.nodeset</code> (a starting
+guess for the operating point) and <code>.option</code> with <code>reltol abstol vntol gmin trtol  chgtol itl1 itl4 temp voltrunc</code> (other options are reported); other dot lines are ignored, and decks that load compiled
+Verilog-A models (<code>pre_osdi</code>) need ngspice,</li>
+<li>hierarchical decks as PDKs write them, flattened before simulation:
+<ul>
+<li><code>.include</code> / <code>.inc</code> files and <code>.lib &lt;file&gt; &lt;section&gt;</code> library sections, with paths
+relative to the including file (for <code>ics spice</code>, to the deck’s folder),</li>
+<li><code>.param</code> with expressions (<code>+ - * / ^ **</code>, comparisons, <code>?:</code>, <code>sqrt exp log min max  pow abs if ...</code>; <code>agauss</code> / <code>gauss</code> / <code>unif</code> give their nominal value), <code>{expr}</code> and
+<code>'expr'</code> values and bare parameter names as values,</li>
+<li><code>.subckt name ports [params:] k=v ...</code> / <code>.ends</code> with nested definitions, and instances
+<code>X... nodes name k=v</code>; flattened devices and nodes are named like ngspice (<code>m.x1.m1</code>,
+<code>x1.net</code>), and <code>.global</code> nodes stay global,</li>
+<li><code>.model</code> cards inside subcircuits, evaluated with each instance’s parameters, and model
+binning: cards <code>name.N</code> with <code>lmin lmax wmin wmax</code> are selected by an instance’s <code>l</code> and
+<code>w</code> (per finger with <code>nf</code>),</li>
+<li>the Spectre language, in decks and in model libraries (<code>.scs</code> files, or after
+<code>simulator lang=spectre</code>, switching back with <code>simulator lang=spice</code>): <code>include</code> with
+<code>section=</code>, <code>library</code> / <code>section</code>, <code>parameters</code>, <code>subckt</code> / <code>inline subckt</code> / <code>ends</code>,
+<code>model</code> (<code>bsim4</code>, <code>bsim3v3</code>, <code>mos1</code>..<code>mos3</code>, <code>diode</code>, <code>bjt</code>), instances
+<code>name (nodes) master params</code>, <code>resistor</code> / <code>capacitor</code> / <code>inductor</code>, <code>vsource</code> /
+<code>isource</code> (<code>dc</code>, <code>mag</code>, <code>pulse</code>, <code>sine</code>, <code>pwl</code>), <code>global</code>, <code>ic</code> / <code>nodeset</code>, <code>options</code> and
+the <code>dc</code>, <code>ac</code>, <code>tran</code> and <code>noise</code> analyses; Spectre scale factors (<code>M</code> = mega) are read
+as such. With ngspice, Spectre decks run as the flattened SPICE deck,</li>
+<li>HSPICE <code>.protect</code> / <code>.unprotect</code> markers are skipped,</li>
+<li>errors and warnings name the file and line they come from,</li>
+</ul>
+</li>
+<li>diode model: <code>is n cjo vj m fc tt rs bv ibv kf af eg xti tnom</code>,</li>
+<li>MOS level 1: <code>vto kp u0 lambda gamma phi tox ld cgso cgdo cgbo cj cjsw mj mjsw pb fc is  js rd rs rsh kf af nlev tnom capmod</code>, with instance parameters <code>w l m ad as pd ps nrd nrs</code>,</li>
+<li>MOS BSIM4 (<code>level=14</code> or <code>level=54</code>), the model of most foundry PDKs: the drain current
+follows BSIM4 4.8 as in ngspice and matches it to the solver tolerance (threshold voltage
+with short-channel, DIBL, narrow-width, body, pocket-implant and DITS terms, poly
+depletion, mobility models 0 to 2, velocity saturation and overshoot, source-end velocity
+limit, internal source / drain resistance, CLM / DIBL / DITS / SCBE output conductance,
+temperature models 0 to 3, <code>l</code> / <code>w</code> / <code>p</code> size dependence and <code>nf</code> fingers). Charges
+follow the charge-thickness model (<code>capmod=2</code>, <code>xpart</code> partitions), bias-dependent overlap
+capacitances and the bottom / sidewall / gate-edge junction capacitances, with junction
+areas and perimeters from <code>ad as pd ps</code> or the finger layout; transient and AC results
+match ngspice as well. Junction currents follow <code>diomod=1</code> (area, sidewall and gate-edge
+saturation currents with their temperature dependence, linear above <code>ijthsfwd</code>); noise
+follows <code>tnoimod=0</code> and <code>fnoimod</code> 0 / 1, with shot noise of the gate currents. Leakage:
+substrate current (<code>alpha0 alpha1 beta0</code>), GIDL / GISL (<code>gidlmod</code> 0 and 1) and gate
+tunnelling (<code>igcmod</code> 1 / 2 with the source / drain partition and edge currents, <code>igbmod=1</code>).
+<code>rdsmod=1</code>, gate / body resistance networks, non-quasi-static models
+and stress effects are not evaluated and are reported as warnings.</li>
+</ul>
+<p>The BSIM4 model is developed by the BSIM Research Group of the University of California,
+Berkeley (Copyright (c) University of California; Educational Community License 2.0).</p>
+<p>The level-1 models follow SPICE level 1 and the SPICE diode:</p>
+<ul>
+<li><strong>Capacitances depend on bias.</strong> MOS gate capacitance follows the Meyer model per region
+(accumulation, depletion, triode, saturation) when <code>tox</code> is given; junction and diode
+depletion capacitances follow <code>cj</code>, <code>mj</code>, <code>pb</code>, <code>fc</code> and the sidewall terms. Transient
+analysis integrates charge, so it is conserved. Meyer capacitances themselves do not
+conserve the channel charge when a gate switches (charge injection of a switch, a
+transfer gate): <code>capmod=1</code> (built-in engine only) replaces them with terminal charges,
+the long-channel inversion charge split between drain and source by Ward-Dutton (40 / 60
+in saturation) and the gate charge their negative sum.</li>
+<li><strong>Parasitic resistances</strong>: MOS <code>rd</code> / <code>rs</code> (or <code>rsh</code> with <code>nrd</code> / <code>nrs</code>) and diode <code>rs</code>
+add internal nodes; MOS bulk junctions are modelled as diodes.</li>
+<li><strong>Temperature</strong>: MOS <code>kp</code>, <code>phi</code>, <code>vto</code> and the bulk junctions, and diode <code>is</code> (with <code>eg</code>,
+<code>xti</code>), <code>vj</code> and <code>cjo</code> scale from <code>tnom</code> to the analysis temperature.</li>
+<li><strong>Transient step control</strong>: steps are accepted and sized by a local truncation error
+estimate, so fast edges are resolved even with a coarse <strong>Step</strong>. As in ngspice, the
+estimate works on the charge of every capacitor and charge-based device terminal and on
+inductor flux (tolerances <code>reltol</code>, <code>abstol</code>, <code>chgtol</code>, <code>trtol</code>). On circuits of up to 500
+nodes node voltages are checked to 1 mV as well, which keeps gate currents accurate for
+few extra points; larger circuits follow charges only, as ngspice does, since some node of
+a large circuit is always switching (<code>.option voltrunc=1</code> or <code>=0</code> sets it either way).
+Switches limit the step as their control nears the threshold. Step counts stay close to
+ngspice’s.</li>
+</ul>
+<p>The generic <code>nmos</code> / <code>pmos</code> models the netlister writes use <code>vto = ±0.45</code> and
+<code>kp = 280u</code> / <code>70u</code> with <code>tox = 4n</code>. A MOS parameter left out takes its SPICE default
+(<code>vto = 0</code>, <code>kp = 2e-5</code>, or <code>u0 · cox</code> when <code>tox</code> is given; no intrinsic gate capacitance
+without <code>tox</code>).</p>
+<h4 id="what-the-built-in-engine-approximates"><a class="header" href="#what-the-built-in-engine-approximates">What the built-in engine approximates</a></h4>
+<p>The engine reports what it does not evaluate as written: model and instance parameters it
+ignores and dot lines it skips. A MOS <code>level</code> other than 1, 14 or 54 (BSIM4) is an error
+rather than an approximation, so <strong>Auto</strong> runs such decks on ngspice.
+The warnings appear in the console log, in the status line of the run (the first one,
+with a count of the rest), in <code>ics sim</code> / <code>ics spice</code> output and in the MCP <code>simulate</code>
+result. Check them before trusting a built-in result of a foreign deck.</p>
+<h3 id="auto"><a class="header" href="#auto">Auto</a></h3>
+<p><strong>Auto</strong> runs the built-in engine when it evaluates the deck as written, and switches to
+ngspice when it would not: the deck loads model libraries (<code>.lib</code>, <code>.include</code>) or compiled
+Verilog-A models, or the engine would warn about the deck (see above). The reason is
+reported as a warning, for example <code>auto: ngspice, because the deck loads external models  (...)</code>. Without ngspice installed it stays on the built-in engine and says so.</p>
+<h3 id="ngspice"><a class="header" href="#ngspice">ngspice</a></h3>
+<p>With the ngspice backend, IC Studio runs ngspice in batch mode and reads its raw output.
+ngspice reads the deck itself, so subcircuit devices (<code>X</code>), <code>.include</code> and <code>.lib</code> model
+libraries of a PDK work; IC Studio only takes the analyses (<code>.op</code>, <code>.dc</code>, <code>.ac</code>, <code>.tran</code>)
+from the deck when the setup lists none.</p>
+<p>A PDK model library can list compiled Verilog-A models (<code>osdi = [...]</code> in the PDK file’s
+<code>[models]</code>), which ngspice loads with <code>pre_osdi</code> before the deck; the IHP SG13G2 PDK file
+uses this for its PSP 103 models.</p>
+<p>The deck’s own <code>.control</code> blocks are replaced by IC Studio’s (only their <code>pre_osdi</code> lines
+are kept, never <code>pre_shell</code> and other commands). A <code>.control</code> block inside a file the deck
+<code>.include</code>s or <code>.lib</code>s would still run in ngspice, so such a deck is refused with the file
+named: include a copy of the library without the block.</p>
+<h3 id="built-in-engine-versus-ngspice"><a class="header" href="#built-in-engine-versus-ngspice">Built-in engine versus ngspice</a></h3>
+<p><img loading="lazy" decoding="async" width="800" height="400" src="images/engine-correlation.svg" alt="The same inverter transient from the built-in engine and from ngspice, overlaid" /></p>
+<p><code>--compare</code> on <code>ics sim</code> and <code>ics spice</code> runs the deck on both engines and prints, per
+vector, the worst disagreement: the largest absolute error (complex magnitude for AC), the
+error relative to the largest magnitude of the ngspice vector, and where on the sweep or
+time axis it occurs. The test results are interpolated onto the ngspice scale; transients
+are read up to half a step either side, so an edge that lands a step earlier is not
+counted as a model error. The command exits with 1 when the worst relative error exceeds
+<code>--tol</code> (default <code>0.05</code>).</p>
+<pre><code class="language-sh">ics sim demo cmos_inverter --compare --tol 0.02
+ics spice deck.cir --compare
+</code></pre>
+<p>The repository’s golden correlation suite (<code>cargo test -p ics-sim --test correlation</code>)
+compares a set of decks the same way when ngspice is available; <code>ICS_NGSPICE</code> sets the
+ngspice executable (it also becomes the default ngspice path of the app and the CLI).</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="schematic.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="layout.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="schematic.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="layout.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

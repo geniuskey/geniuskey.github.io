@@ -1,0 +1,379 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Keyboard Shortcuts - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="All IC Studio keyboard shortcuts for the schematic editor, layout editor, simulation and navigation on Windows, Linux and macOS.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/shortcuts.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="Keyboard Shortcuts - IC Studio">
+        <meta property="og:description" content="All IC Studio keyboard shortcuts for the schematic editor, layout editor, simulation and navigation on Windows, Linux and macOS.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/shortcuts.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/shortcuts.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/shortcuts.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/shortcuts.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="keyboard-shortcuts"><a class="header" href="#keyboard-shortcuts">Keyboard shortcuts</a></h1>
+<p><code>Ctrl</code> on Windows and Linux is <code>Cmd</code> on macOS. The app labels shortcuts for the platform
+it runs on (<code>Ctrl+K</code> on Windows and Linux, <code>⌘K</code> on macOS) in menus, tooltips and this
+list. Press <code>F1</code> in the app to show it.
+Canvas keys work while the mouse is over the canvas and no text field has focus.</p>
+<h2 id="general"><a class="header" href="#general">General</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+<tr><td><code>Ctrl+K</code>, <code>Ctrl+Shift+P</code></td><td>Command palette</td></tr>
+<tr><td><code>Ctrl+S</code>, <code>F2</code> / <code>Ctrl+Shift+S</code></td><td>Save / save as</td></tr>
+<tr><td><code>Ctrl+O</code></td><td>Open project</td></tr>
+<tr><td><code>Ctrl+N</code></td><td>New cell</td></tr>
+<tr><td><code>Ctrl+W</code></td><td>Close tab</td></tr>
+<tr><td><code>Ctrl+Z</code></td><td>Undo</td></tr>
+<tr><td><code>Ctrl+Shift+Z</code>, <code>Ctrl+Y</code></td><td>Redo</td></tr>
+<tr><td><code>Ctrl+1</code> … <code>Ctrl+4</code></td><td>Home, Schematic, Simulation, Layout workspace</td></tr>
+<tr><td><code>F5</code>, <code>Ctrl+Enter</code></td><td>Run simulation</td></tr>
+<tr><td><code>Ctrl+J</code></td><td>Toggle console (in the layout editor, <code>Ctrl+J</code> flips)</td></tr>
+<tr><td><code>Ctrl+,</code></td><td>Settings</td></tr>
+<tr><td><code>F1</code></td><td>Keyboard shortcuts</td></tr>
+</tbody></table>
+</div>
+<h2 id="canvas-schematic-and-layout"><a class="header" href="#canvas-schematic-and-layout">Canvas (schematic and layout)</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+<tr><td>Wheel</td><td>Pan up / down (Conventional profile: zoom at the cursor)</td></tr>
+<tr><td><code>Ctrl</code>+wheel, pinch</td><td>Zoom at the cursor</td></tr>
+<tr><td><code>Shift</code>+wheel</td><td>Pan horizontally</td></tr>
+<tr><td>Middle drag</td><td>Pan</td></tr>
+<tr><td>Right drag</td><td>Layout: zoom into the box (Conventional profile: pan); schematic: pan</td></tr>
+<tr><td><code>F</code></td><td>Fit to window</td></tr>
+<tr><td><code>Esc</code></td><td>Cancel the current operation, then back to Select, then clear the selection</td></tr>
+<tr><td><code>Del</code>, <code>Backspace</code></td><td>Delete the selection</td></tr>
+<tr><td><code>Ctrl+A</code></td><td>Select all</td></tr>
+<tr><td><code>Ctrl+D</code></td><td>Deselect all</td></tr>
+<tr><td><code>Ctrl+Shift+D</code></td><td>Duplicate the selection (schematic)</td></tr>
+<tr><td><code>Shift</code>/<code>Ctrl</code>+click</td><td>Add to or remove from the selection</td></tr>
+</tbody></table>
+</div>
+<p>The mouse follows the profile in <strong>Settings &gt; Mouse and keyboard</strong> (<code>Ctrl+,</code>). <strong>Virtuoso</strong>
+(the default) matches the Virtuoso defaults: the wheel pans, <code>Ctrl</code>+wheel zooms at the
+mouse and a right drag zooms into a box. <strong>Conventional</strong> zooms with the wheel and pans with
+a right drag. Bindkeys are the same in both.</p>
+<h2 id="schematic"><a class="header" href="#schematic">Schematic</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+<tr><td><code>W</code></td><td>Wire</td></tr>
+<tr><td><code>T</code></td><td>Net label</td></tr>
+<tr><td><code>R</code> <code>C</code> <code>L</code></td><td>Resistor, capacitor, inductor</td></tr>
+<tr><td><code>V</code> <code>I</code></td><td>Voltage source, current source</td></tr>
+<tr><td><code>D</code></td><td>Diode</td></tr>
+<tr><td><code>N</code> <code>P</code></td><td>NMOS, PMOS</td></tr>
+<tr><td><code>G</code> <code>S</code></td><td>Ground, supply</td></tr>
+<tr><td><code>Space</code> / <code>X</code></td><td>Rotate / mirror (while placing, or the selection)</td></tr>
+<tr><td><code>/</code></td><td>Swap the wire bend direction</td></tr>
+<tr><td><code>Shift+I</code></td><td>Place a cell instance (hierarchical schematic)</td></tr>
+<tr><td><code>Shift+X</code> / <code>Shift+B</code></td><td>Descend into the selected cell instance / return</td></tr>
+</tbody></table>
+</div>
+<h3 id="schematic-virtuoso-bindkeys"><a class="header" href="#schematic-virtuoso-bindkeys">Schematic: Virtuoso bindkeys</a></h3>
+<p>With <strong>Settings &gt; Mouse and keyboard &gt; Schematic bindkeys &gt; Virtuoso</strong> (or after loading your
+<code>.cdsinit</code>, see below) the schematic uses the Virtuoso Schematic Editor defaults instead:</p>
+<div class="table-wrapper"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+<tr><td><code>i</code></td><td>Create instance: an analogLib device (<code>nmos4</code>, <code>res</code>, <code>vdc</code>, <code>gnd</code>, …) or a cell</td></tr>
+<tr><td><code>w</code> / <code>l</code> / <code>p</code></td><td>Wire / wire name (net label) / pin (direction in the side panel)</td></tr>
+<tr><td><code>q</code></td><td>Edit properties of the object under the cursor (or the selection)</td></tr>
+<tr><td><code>m</code></td><td>Stretch: click the object (reference point), then the destination; the wires follow</td></tr>
+<tr><td><code>Shift+M</code></td><td>Move the object only</td></tr>
+<tr><td><code>c</code></td><td>Copy, again and again from the same reference point until <code>Esc</code></td></tr>
+<tr><td><code>r</code> / <code>Shift+R</code> / <code>Ctrl+R</code></td><td>Rotate / mirror / flip upside down (also while moving)</td></tr>
+<tr><td><code>u</code> / <code>Shift+U</code></td><td>Undo / redo</td></tr>
+<tr><td><code>x</code> / <code>Shift+X</code></td><td>Check / check and save</td></tr>
+<tr><td><code>e</code>, <code>Shift+E</code> / <code>Ctrl+E</code></td><td>Descend into the selected cell instance / return</td></tr>
+<tr><td><code>f</code> / <code>z</code> / <code>[</code> / <code>]</code></td><td>Fit / zoom box / zoom in / zoom out</td></tr>
+<tr><td><code>o</code></td><td>Schematic options</td></tr>
+<tr><td><code>Delete</code>, <code>Esc</code></td><td>Delete / cancel</td></tr>
+</tbody></table>
+</div>
+<h2 id="your-own-virtuoso-bindkeys"><a class="header" href="#your-own-virtuoso-bindkeys">Your own Virtuoso bindkeys</a></h2>
+<p><strong>File &gt; Import &gt; Virtuoso bindkeys (.cdsinit)…</strong> (or <strong>Settings &gt; Mouse and keyboard &gt;
+Virtuoso bindkeys &gt; Load…</strong>) reads the <code>hiSetBindKey</code> and <code>hiSetBindKeys</code> calls of a start-up
+or bindkey file and puts them over the built-in keys of the layout and schematic editors. See
+<a href="virtuoso-users.html#your-bindkeys">For Virtuoso users</a> for what is read and how.</p>
+<h2 id="layout"><a class="header" href="#layout">Layout</a></h2>
+<p>Layout keys follow the Cadence Virtuoso (IC6) default bindkeys.</p>
+<div class="table-wrapper"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+<tr><td><code>Esc</code></td><td>Cancel the pending point, clear a partial selection, then return to Select</td></tr>
+<tr><td><code>S</code></td><td>Stretch: click an edge or vertex, then the destination; or drag a box over edges (or use a partial selection), then click the reference point and the destination</td></tr>
+<tr><td><code>F4</code></td><td>Toggle partial selection (select edges and vertices)</td></tr>
+<tr><td><code>M</code> / <code>C</code></td><td>Move / copy: click the reference point, then the destination (copy repeats)</td></tr>
+<tr><td>Right-click / <code>Shift</code>+right-click</td><td>While moving or copying: rotate 90° / flip sideways</td></tr>
+<tr><td>Middle-click, right-click</td><td>Pop-up menu (right-click only when no command point is pending)</td></tr>
+<tr><td>Right drag</td><td>Zoom into the box</td></tr>
+<tr><td><code>q</code></td><td>Edit Object Properties form</td></tr>
+<tr><td><code>F3</code></td><td>Options form of the current command</td></tr>
+<tr><td><code>e</code> / <code>Shift+E</code></td><td>Display Options / Layout Editor Options form</td></tr>
+<tr><td><code>R</code></td><td>Rectangle (drag or two clicks)</td></tr>
+<tr><td><code>Shift+P</code> / <code>P</code></td><td>Polygon / path</td></tr>
+<tr><td><code>L</code> / <code>O</code> / <code>I</code> / <code>K</code></td><td>Label / via / instance / ruler</td></tr>
+<tr><td><code>Shift+C</code> / <code>Shift+M</code> / <code>Shift+S</code></td><td>Chop / merge / split</td></tr>
+<tr><td><code>Shift+O</code></td><td>Rotate the selection 90° (or what is being moved)</td></tr>
+<tr><td><code>+</code> / <code>-</code> while drawing a path</td><td>Drop a via and continue on the metal above / below</td></tr>
+<tr><td><code>u</code> / <code>Shift+U</code></td><td>Undo / redo (<code>Ctrl+Z</code> / <code>Ctrl+Y</code> also work)</td></tr>
+<tr><td><code>y</code> / <code>Shift+Y</code></td><td>Yank / paste (<code>Ctrl+C</code> / <code>Ctrl+X</code> / <code>Ctrl+V</code> also work)</td></tr>
+<tr><td><code>T</code></td><td>Layer tap: make the layer under the cursor active</td></tr>
+<tr><td><code>G</code></td><td>Toggle gravity snapping</td></tr>
+<tr><td><code>Ctrl+A</code> / <code>Ctrl+D</code></td><td>Select all / deselect all</td></tr>
+<tr><td><code>Shift+X</code> / <code>x</code> / <code>Shift+B</code></td><td>Descend into the instance under the cursor / edit it in place / return</td></tr>
+<tr><td><code>Shift+T</code></td><td>Hierarchy tree</td></tr>
+<tr><td><code>Ctrl+J</code></td><td>Flip sideways (also while moving or copying)</td></tr>
+<tr><td><code>Shift+N</code></td><td>Mark net mode (click a shape to highlight its net after <strong>Extract</strong>)</td></tr>
+<tr><td><code>Ctrl+.</code></td><td>Quick fix: candidate repairs of a DRC violation (see <a href="verification.html">Verification</a>)</td></tr>
+<tr><td><code>Enter</code></td><td>Finish a path or polygon</td></tr>
+<tr><td><code>Backspace</code></td><td>Remove the last point while drawing</td></tr>
+<tr><td><code>Shift</code>+click</td><td>Any-angle polygon point</td></tr>
+<tr><td>Arrow keys</td><td>Pan</td></tr>
+<tr><td><code>Shift</code>+arrow keys</td><td>Nudge the selection 10 snap steps</td></tr>
+<tr><td><code>Z</code> / <code>Shift+Z</code></td><td>Zoom box / zoom out</td></tr>
+<tr><td><code>[</code> / <code>]</code></td><td>Zoom in / out at the cursor</td></tr>
+<tr><td><code>W</code> / <code>Shift+W</code></td><td>Previous / next view</td></tr>
+<tr><td><code>F</code></td><td>Fit</td></tr>
+<tr><td><code>Shift+K</code></td><td>Clear all rulers</td></tr>
+<tr><td><code>Shift+F</code> / <code>Ctrl+F</code></td><td>All levels / top level only</td></tr>
+<tr><td><code>0</code> … <code>8</code>, <code>9</code></td><td>Hierarchy levels drawn (<code>9</code> = all)</td></tr>
+<tr><td>Click the same spot again</td><td>Cycle through overlapping items</td></tr>
+<tr><td>Right-to-left box</td><td>Select everything the box touches (left-to-right: only what it encloses)</td></tr>
+<tr><td>Double-click instance</td><td>Open its cell</td></tr>
+</tbody></table>
+</div>
+<p><code>Ctrl+Z</code> stays undo, as in the rest of the application (Virtuoso binds it to zoom in).</p>
+<h2 id="simulation-plots"><a class="header" href="#simulation-plots">Simulation plots</a></h2>
+<p>Scroll to zoom, drag to pan, double-click to reset the view. Hover a trace to read its
+value.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="extensions.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="formulas.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="extensions.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="formulas.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

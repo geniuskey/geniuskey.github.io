@@ -1,0 +1,539 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>이미지센서 픽셀 광학: QE, 크로스토크, 광전류 - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="IC Studio에서 이미지센서 픽셀 스택을 시뮬레이션: 마이크로렌즈, 컬러 필터, 금속 그리드, 반사 방지막으로부터 양자 효율, 주광선 각도에서의 광학 크로스토크, 픽셀 회로의 광전류를 계산합니다.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/pixel-optics.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="이미지센서 픽셀 광학: QE, 크로스토크, 광전류 - IC Studio">
+        <meta property="og:description" content="IC Studio에서 이미지센서 픽셀 스택을 시뮬레이션: 마이크로렌즈, 컬러 필터, 금속 그리드, 반사 방지막으로부터 양자 효율, 주광선 각도에서의 광학 크로스토크, 픽셀 회로의 광전류를 계산합니다.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/pixel-optics.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/pixel-optics.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/pixel-optics.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/pixel-optics.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="픽셀-광학"><a class="header" href="#픽셀-광학">픽셀 광학</a></h1>
+<p>IC Studio는 이미지센서 픽셀의 스택(마이크로렌즈, 컬러 필터, 유전체와 금속 그리드, 반사 방지막,
+실리콘 포토다이오드)으로부터 광학 특성을 계산합니다. Bayer 색별 양자 효율(QE), 주광선 각도(CRA)에서의
+광학 크로스토크, 빛이 어디서 손실되는지, 그리고 조도에 따른 광전류를 구하며, 광전류는 픽셀 회로
+시뮬레이션에 바로 들어갑니다.</p>
+<p><img src="../screenshots/tool_pixel_optics.png" alt="Pixel Optics 창" /></p>
+<ul>
+<li>GUI: <strong>Simulation &gt; Pixel Optics…</strong>(또는 명령 팔레트). 스택을 편집하고 CRA와 조명을 정한 뒤
+<strong>Run</strong>, 그다음 <strong>Apply to schematic</strong>으로 열린 셀의 전류원에 해당 색의 광전류를 씁니다(실행 취소 가능).</li>
+<li>CLI: <code>ics pixel pixels/bsi_1p4um.toml --cra 20 --lux 100 --cct 5000</code>. 전체 결과는 <code>--json</code>,
+전류원에 쓰려면 <code>--set PROJECT CELL I1 --color Gr</code>. 엄밀한 솔버는 <code>--method rcwa [--harmonics 11]</code>.</li>
+</ul>
+<p><code>pixels/</code>에 예제 스택이 있습니다: 후면 조사(BSI) 1.4 µm 픽셀, 금속 3층의 전면 조사(FSI) 2.8 µm 픽셀, 레이아웃에서
+읽는 데모 4T 픽셀, 전체 깊이 트렌치와 <a href="#%EC%86%8C%EC%9E%90-%EB%AA%A8%EB%8D%B8">소자 모델</a>을 쓴 2 µm BSI 픽셀(<code>bsi_fdti_2um.toml</code>), 레이아웃에서
+읽는 데모 2 × 2 Bayer 셀 <code>bayer_fdti</code>.</p>
+<h2 id="레이아웃에서-가져오기"><a class="header" href="#레이아웃에서-가져오기">레이아웃에서 가져오기</a></h2>
+<p>스택은 픽셀 셀의 레이아웃에서 피치, 금속 패턴, 포토다이오드를 가져올 수 있습니다. <code>[layout]</code>에 <code>cell</code>과 <code>boundary</code>
+(픽셀 틀, 피치가 여기서 정해짐), 층의 <code>pattern = { material = "al", layout = "metal1" }</code>, 포토다이오드의
+<code>layout = "active wide 1"</code>(폭 1 µm 이상인 확산)처럼 씁니다. <code>layout</code>에는 테크놀로지 레이어나 DRC 덱 문법의
+파생 레이어 식(<code>and</code>, <code>not</code>, <code>interact</code>, <code>inside</code>, <code>size</code> 등)을 씁니다. 도형은 픽셀 틀로 잘라 모든 픽셀에
+반복하며, <code>rects = [[x0, y0, x1, y1], ...]</code>(픽셀 모서리 기준 µm)로 직접 줄 수도 있습니다. 포토다이오드 면적은 가로
+수집 범위를 제한하고, 그 옆에서 흡수된 빛은 손실로 보고합니다. <code>[microlens]</code>의 <code>center = "photodiode"</code>는 렌즈를
+포토다이오드 중심 위로 옮깁니다(또는 <code>offset = [dx, dy]</code>).</p>
+<ul>
+<li>CLI: <code>ics pixel pixels/aps4t_fsi.toml --project &lt;project&gt; --lux 100</code></li>
+<li>GUI: Pixel Optics 창의 **Demo pixel (layout)**이 열린 프로젝트를 읽습니다. 평면도에 패턴, 포토다이오드, 렌즈가
+표시됩니다.</li>
+</ul>
+<p>포토다이오드가 10.2 µm 픽셀 가장자리에 있는 데모 픽셀에서 렌즈를 가운데 맞추면 530 nm 녹색 QE가 0.106에서
+0.176으로 오릅니다.</p>
+<p><img loading="lazy" decoding="async" src="../screenshots/tool_pixel_optics_layout.png" alt="레이아웃을 읽은 Pixel Optics" /></p>
+<h2 id="pdk-단면에서-가져오기"><a class="header" href="#pdk-단면에서-가져오기">PDK 단면에서 가져오기</a></h2>
+<p>테크놀로지는 백엔드 단면을 기술할 수 있습니다(<a href="technology.html#%ED%94%BD%EC%85%80-%EB%8B%A8%EB%A9%B4">PDK 파일</a>의 <code>cross_section</code>,
+generic180에는 기본으로 있음). 그러면 픽셀 셀의 스택이 PDK와 레이아웃만으로 정해집니다: 유전체 층, 레이아웃
+레이어에서 온 각 층의 금속, 포토다이오드 면적, 컬러 필터, 평탄화층, 마이크로렌즈, 실리콘의 캐리어 확산.</p>
+<ul>
+<li>CLI: <code>ics pixel --project &lt;project&gt; --cell aps4t --lux 100</code>. <code>--emit-stack</code>은 만든 스택을 출력하므로 고쳐서 쓸 수
+있습니다.</li>
+<li>GUI: Pixel Optics 창의 <strong>From PDK</strong>(또는 명령 팔레트의 <strong>Pixel stack of the open cell from the PDK cross
+section</strong>)가 열린 셀의 스택을 편집기에 씁니다.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="../screenshots/tool_pixel_optics_pdk.png" alt="PDK에서 만든 스택의 Pixel Optics" /></p>
+<h2 id="두-가지-솔버"><a class="header" href="#두-가지-솔버">두 가지 솔버</a></h2>
+<ul>
+<li><strong>Ray</strong>(기본): 실리콘 위 박막 광학을 결합한 기하 광선 추적. 1초 이내로 빠르며, 렌즈별 광학
+크로스토크와 상세한 손실 내역을 줍니다. 피치가 파장보다 충분히 클 때 정확합니다.</li>
+<li><strong>RCWA</strong>(엄밀 결합파 해석): 2 × 2 Bayer 셀 전체에서 맥스웰 방정식을 풀어 회절, 모든 층의 간섭,
+그리드 근접장을 포함합니다. 1.5 µm 이하 픽셀에 쓰십시오. 마이크로렌즈는 8단 계단으로 근사합니다.
+방향당 고조파 수(<code>--harmonics</code>, <strong>Harmonics</strong> 칸)를 늘릴수록 정확해집니다. 1.4 µm 예제에서 550 nm 녹색 QE는
+9, 11, 15, 19 고조파에서 0.589, 0.596, 0.592, 0.594입니다. 11 고조파, 63개 파장이 10코어에서 약 8초
+걸립니다. 면내 유전율은 Li의 인수분해 규칙을 따르므로 금속 패턴도 수렴합니다. 다만 2 × 2 셀에 비해 가장
+작은 개구부를 분해할 만큼 고조파가 필요합니다. RCWA는 렌즈별 크로스토크를 주지 않고, 실리콘 위 흡수를 하나의
+값으로 보고합니다.</li>
+</ul>
+<p>패턴이 없는 층만 있으면 두 솔버는 정확히 일치합니다(둘 다 박막 광학으로 귀결). 1.4 µm 예제에서 녹색
+피크는 Ray 0.71, RCWA 0.61이며, 차이는 이 피치에서의 회절과 간섭 때문입니다.</p>
+<p><img loading="lazy" decoding="async" src="../screenshots/tool_pixel_optics_rcwa.png" alt="RCWA를 쓴 Pixel Optics" /></p>
+<h3 id="수렴과-ray-대-rcwa"><a class="header" href="#수렴과-ray-대-rcwa">수렴과 Ray 대 RCWA</a></h3>
+<p>RCWA는 고조파를 늘리면 수렴하고, 필요한 고조파 수는 Bayer 셀이 클수록 늘어납니다. 각 색 픽셀의 QE입니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>픽셀</th><th>고조파</th><th>450 nm B</th><th>550 nm Gr</th><th>650 nm R</th><th>750 nm R</th><th>850 nm R</th><th>시간 (5개 파장)</th></tr></thead><tbody>
+<tr><td><code>bsi_fdti_2um</code> (셀 4.0 µm)</td><td>7</td><td>0.51</td><td>0.54</td><td>0.37</td><td>0.19</td><td>0.11</td><td>3 s</td></tr>
+<tr><td></td><td>11</td><td>0.73</td><td>0.71</td><td>0.51</td><td>0.29</td><td>0.13</td><td>5 s</td></tr>
+<tr><td></td><td>15</td><td>0.76</td><td>0.71</td><td>0.51</td><td>0.29</td><td>0.14</td><td>15 s</td></tr>
+<tr><td></td><td>19</td><td>0.75</td><td>0.72</td><td>0.51</td><td>0.30</td><td>0.15</td><td>51 s</td></tr>
+<tr><td><code>bayer_fdti</code> (셀 4.8 µm)</td><td>11</td><td>0.69</td><td>0.64</td><td>0.45</td><td>0.26</td><td>0.13</td><td>8 s</td></tr>
+<tr><td></td><td>15</td><td>0.74</td><td>0.67</td><td>0.46</td><td>0.24</td><td>0.14</td><td>18 s</td></tr>
+<tr><td></td><td>19</td><td>0.75</td><td>0.68</td><td>0.47</td><td>0.24</td><td>0.15</td><td>58 s</td></tr>
+<tr><td></td><td>23</td><td>0.75</td><td>0.68</td><td>0.48</td><td>0.25</td><td>0.16</td><td>180 s</td></tr>
+</tbody></table>
+</div>
+<p><code>--harmonics</code> 없이 <code>ics pixel --method rcwa</code>를 쓰면 셀 1 µm당 약 3.8개를 씁니다(홀수, 최소 11: 1.4 µm 픽셀
+11, 2.0 µm 17, 2.4 µm 19). 이렇게 하면 QE가 수렴값의 약 0.01 안에 들어옵니다. 창의 Harmonics 값이 그보다 작으면
+권장 값을 보여 줍니다.</p>
+<p>Ray 모델은 몇 초면 끝나지만, 이 정도 피치에서는 과대평가합니다. <code>bsi_fdti_2um</code>(CRA 0)에서 청 0.80, 녹 0.79,
+적 0.66(650 nm), 0.43(750 nm)으로, RCWA의 0.76, 0.71, 0.51, 0.29보다 높습니다. <code>bayer_fdti</code>에서는 450–750 nm에서
+0.05–0.10 높습니다. 기하 광선은 모든 렌즈가 그리드 개구부로 완벽하게 집광한다고 보지만, 실제로는 회절 때문에 빛이
+텅스텐 그리드와 트렌치 윗면으로 퍼지고, Ray 모델은 스택 안의 간섭도 놓칩니다. 설계 탐색에는 Ray를, 최종
+수치에는 RCWA를 쓰십시오. 두 솔버는 박막 광학과 비교해 검증했고(패턴 없는 스택, 유한 두께의 흡수 실리콘: 반사율,
+투과율, 흡수 오차 2e-4 이내), 트렌치로 잘린 실리콘에서 에너지 보존도 확인했습니다(0.5 % 이내). 아직 실측 픽셀로
+보정하지는 않았습니다. 컬러 필터는 일반적인 흡수 곡선입니다.</p>
+<h2 id="캐리어-수집과-전기적-크로스토크"><a class="header" href="#캐리어-수집과-전기적-크로스토크">캐리어 수집과 전기적 크로스토크</a></h2>
+<p><code>[silicon]</code> 섹션이 없으면 포토다이오드 상자(면적과 깊이 범위) 안에서 생성된 캐리어만 셉니다. 있으면 캐리어가
+확산합니다. 설정 항목은 <code>diffusion_length</code>(중성 실리콘의 소수 캐리어 확산 길이, µm), <code>epi</code>(에피층 두께,
+바닥에 닿은 캐리어는 손실), <code>surface</code>(<code>reflecting</code> 또는 <code>recombining</code>), <code>dti = { depth, width }</code>(픽셀 경계의
+deep trench isolation), <code>grid</code>(복셀 크기, 기본 피치/16 정도)입니다.</p>
+<p>각 포토다이오드의 수집 확률 P(r)는 2 × 2 셀에서 확산 방정식 ∇²P − P/L² = 0을 풀어 구합니다(자기 공핍
+영역 P = 1, 다른 포토다이오드 0, 에피 바닥 0, 트렌치는 무유속). 상반성에 따라 신호는 광학 생성률 G(r)에 P를
+가중한 적분이며, 두 솔버 모두 G를 복셀 격자로 넘깁니다. 그러면 QE에 포토다이오드 옆과 아래에서 확산해 오는
+캐리어가 포함되고, 색별 <strong>전기적 크로스토크</strong>(픽셀 아래에서 생성되어 수집된 캐리어 중 이웃이 수집한 비율)가
+보고됩니다. 빨강과 근적외선은 깊이 흡수되어 캐리어가 퍼지므로 파장이 길수록 커지며, 트렌치가 이를 줄입니다.</p>
+<p>확산 길이를 아주 짧게 하면 상자 모델 결과로 돌아갑니다(두 솔버 모두 테스트로 확인).</p>
+<h2 id="후면-조사와-deep-trench"><a class="header" href="#후면-조사와-deep-trench">후면 조사와 deep trench</a></h2>
+<p>후면 조사(BSI) 픽셀은 실리콘이 얇습니다. <code>[silicon] thickness</code>를 지정합니다. 실리콘을 통과한 빛은 반대면을
+지나 <code>[[front]]</code> 층(전면의 절연막과 트랜지스터 배선 금속 패턴, 위에서 아래 순서, 그 아래 <code>carrier</code> 매질, 기본
+<code>sio2</code>)으로 나가고, 거기서 반사된 빛은 실리콘으로 돌아옵니다. Deep trench isolation(<code>dti</code>)은 전기적일 뿐 아니라
+광학적이기도 합니다. 충전재(<code>fill</code>, 기본 <code>sio2</code>)가 실리콘을 자르고, 빛은 벽에서 반사되어(전반사, 얇은 트렌치는
+일부 투과) 자기 픽셀에 남습니다. <code>depth</code>가 두께 이상이면 전체 깊이 트렌치(FDTI)이고, <code>side = "front"</code>는
+반대면에서 식각합니다.</p>
+<ul>
+<li><strong>Ray 모델</strong>: 실리콘 안의 광선이 트렌치 벽(각도별 실리콘 | 충전재 | 실리콘 반사율), 반대면(전면 층으로의
+반사율, 레이아웃에 금속이 있으면 금속 위 반사율), 입사면(반사 방지막을 통한 반사)에서 반사되며 경로를 따라
+흡수됩니다. 손실 내역의 <code>transmitted</code>는 전면으로 나간 빛입니다.</li>
+<li><strong>RCWA</strong>: 실리콘이 구조의 층이 되고 트렌치는 그 안의 패턴이 됩니다. 각 복셀의 흡수는 층 내부 필드(층 모드로
+재구성하고, 슬라이스마다 전력 흐름 감소량에 정확히 맞춤)에서 구합니다. 그 아래에 전면 층과 금속 패턴,
+carrier가 이어집니다.</li>
+</ul>
+<p>주광선 각도 30°에서 2 µm 예제(<code>pixels/bsi_fdti_2um.toml</code>)는 트렌치가 없으면 620 nm 빛의 6 %, 850 nm의 15 %를
+다른 픽셀이 수집하지만, 전체 깊이 트렌치에서는 0이고 전기적 크로스토크도 0이 됩니다.</p>
+<p>스택은 2 × 2 Bayer 셀 전체를 읽을 수도 있습니다. 각 픽셀은 자기 레이아웃을 가집니다(4-shared 픽셀):
+<code>[layout] bayer = true</code>. 이때 프레임은 셀이고 피치는 그 절반이며, 도형은 셀 안의 위치를 그대로 유지합니다
+(<code>pixels/bayer_fdti.toml</code>은 데모 셀 <code>bayer_fdti</code>를 읽습니다).</p>
+<p>셀이 PCell Designer 마스터이면 <code>params</code>로 변형을 고르며, 실행할 때 생성됩니다:</p>
+<pre><code class="language-toml">[layout]
+cell = "bayer_fdti_pc"            # 데모 bayer_fdti의 PCell (PCell 문서 참고)
+boundary = "boundary"
+bayer = true
+params = { pitch = 3.0, pd = 1.6 } # µm; tx_l은 기본값
+</code></pre>
+<p>대각선 도형(PCell의 45° 모서리)은 10 nm 띠의 계단으로 읽습니다. <code>--apply</code>는 그 변형으로 회로의 포토다이오드 크기를 정합니다. 소자 모델은 스택의 도핑을 그대로 쓰므로 더 큰
+포토다이오드에는 따로 도핑이 필요합니다: 피치 3.0, pd 1.6에서 같은 도핑이면 Vpin 2.43 V, full well 27.6k e-이고,
+표면 n을 2.5e16 cm⁻³로 낮추면 Vpin 1.63 V, 19.6k e-이지만 20 ns 전송 뒤 전하의 2 %가 남습니다(전자가 더 넓은
+포토다이오드를 건너야 함). 이는 전송 게이트 쪽으로 도핑 경사를 주어 풀어야 합니다.</p>
+<h2 id="코너-전송-게이트"><a class="header" href="#코너-전송-게이트">코너 전송 게이트</a></h2>
+<p><code>bayer_fdti_ctx</code>(피치 3.2 µm)는 각 전송 게이트를 포토다이오드 안쪽 모서리의 45° 면에 놓고, 대각선 플로팅
+디퓨전을 셀 중심 쪽으로 냅니다(DRC / LVS 통과, 추출은 45° 게이트를 그린 대로 W 0.62, L 0.45 µm로 측정).
+<code>pixels/bayer_fdti_ctx.toml</code>은 <code>bayer_fdti</code>와 같은 도핑으로 읽으며, 대각선 도형은 10 nm 계단이 됩니다. Gr:</p>
+<div class="table-wrapper"><table><thead><tr><th>포토다이오드 표면 n</th><th>Vpin</th><th>Full well</th><th>20 ns 뒤 남은 전하</th></tr></thead><tbody>
+<tr><td>4e16 cm⁻³ (<code>bayer_fdti</code>와 같음)</td><td>1.95 V</td><td>7.8k e-</td><td>154 e- (2 %)</td></tr>
+<tr><td>4.5e16</td><td>2.23 V</td><td>8.9k e-</td><td>51 e-</td></tr>
+<tr><td>5e16</td><td>2.51 V</td><td>10.0k e-</td><td>6.5 e-</td></tr>
+<tr><td>3e16</td><td>1.53 V</td><td>6.2k e-</td><td>11 %</td></tr>
+</tbody></table>
+</div>
+<p>빈 우물 barrier는 0.48 V입니다(<code>bayer_fdti</code>는 0.03 V). 좁은 게이트로 비우려면 우물이 더 깊어야 하며, 5e16은
+Vpin과 2.8 V 리셋 사이에 0.3 V만 남깁니다.</p>
+<p>PCell <code>bayer_fdti_ctx_pc</code>(<a href="pcells.html">PCell</a> 참고)는 포토다이오드와 게이트를 바꿉니다. 같은 도핑에서(Gr):</p>
+<div class="table-wrapper"><table><thead><tr><th><code>params</code></th><th>Vpin</th><th>Full well</th><th>빈 우물 barrier</th><th>20 ns 뒤 남은 전하</th></tr></thead><tbody>
+<tr><td>(그린 값: pd 1.2, tx_w 0.62, tx_l 0.45)</td><td>1.95 V</td><td>7.8k e-</td><td>0.48 V</td><td>154 e-</td></tr>
+<tr><td><code>tx_w = 0.8</code></td><td>1.94 V</td><td>8.2k e-</td><td>0.44 V</td><td>151 e-</td></tr>
+<tr><td><code>pitch = 3.6, pd = 1.6</code></td><td>2.45 V</td><td>16.8k e-</td><td>0.51 V</td><td>14 e-</td></tr>
+<tr><td><code>pitch = 3.6, pd = 1.6, tx_w = 0.8</code></td><td>2.44 V</td><td>17.3k e-</td><td>0.47 V</td><td>0 e- (0.85 ns에 99 %)</td></tr>
+<tr><td><code>tx_l = 0.5</code></td><td>1.93 V</td><td>18.1k e-</td><td>0.03 V</td><td>71 e-</td></tr>
+<tr><td><code>tx_l = 0.6</code></td><td>1.92 V</td><td>27.0k e-</td><td>-0.33 V</td><td>407 e-</td></tr>
+</tbody></table>
+</div>
+<p>넓은 게이트는 우물이 그 게이트로 비울 만큼 깊을 때 효과가 있습니다. -1 V로 꺼진 긴 게이트는 그 아래 경로를 잘 막아서,
+전자가 빠져나갈 길을 찾기 전에 우물의 채움 레벨이 0 V를 넘습니다. 소자 모델에는 접지된 p 영역으로의 순방향 바이어스
+한계가 없으므로 이 full well은 상한값이며, 실제 우물은 0 V 근처에서 blooming합니다. 전송도 나빠집니다(0.6 µm에서
+게이트 아래 barrier 0.14 V).</p>
+<h2 id="소자-모델"><a class="header" href="#소자-모델">소자 모델</a></h2>
+<p><code>[device]</code> 섹션이 있으면 2 × 2 셀의 복셀 격자에서 실리콘을 반도체 소자로 풉니다(<code>ics_optics::device</code>).
+임플란트로 도핑을 만들고, Poisson 방정식으로 정전 포텐셜을 구하고, 전자의 drift와 diffusion을 계산합니다.</p>
+<ul>
+<li><strong>도핑</strong>: <code>[[device.doping]]</code> 임플란트입니다. 깊이 방향은 가우시안(<code>peak</code> cm⁻³, <code>depth</code>, <code>straggle</code>)이고,
+마스크 가장자리는 가우시안으로 퍼집니다(<code>lateral</code>). 들어오는 면은 <code>front</code>(트랜지스터 쪽, BSI에서는 반대면),
+<code>back</code>(입사면), 트렌치 벽(<code>side = "dti"</code>, <code>depth</code>는 벽으로부터의 거리) 중 하나입니다. 마스크는 <code>rects</code> 또는
+<code>layout</code>(레이어나 파생 레이어 식)입니다. <code>photodiode = true</code>는 저장 우물(픽셀마다 하나)을 표시하고,
+<code>contact = V</code>는 n+ 영역을 그 전압의 옴 접촉으로 만듭니다(리셋 후 플로팅 디퓨전, 소스와 드레인).
+<code>background</code>는 에피 도핑입니다.</li>
+<li><strong>게이트</strong>: 전면의 <code>[[device.gate]]</code>입니다. <code>oxide</code>, <code>off</code>, <code>on</code> 전압을 가집니다(전송 게이트).</li>
+<li><strong>포텐셜</strong>: 정공은 접지된 p 영역 레벨에 있고, 전자는 접촉 전압이나 우물의 채움 레벨에 있습니다. 유한체적법과
+감쇠 Newton으로 풉니다.</li>
+<li><strong>수집</strong>: 상반성에 따라, 한 점에서 생성된 전자가 각 포토다이오드로 가는 확률은 Scharfetter-Gummel 유속을 쓴
+전자 연속 방정식의 수반 방정식으로 구합니다. 캐리어는 포텐셜을 따라 우물로 drift하고 확산하며, 재결합(SRH,
+도핑 의존 <code>lifetime</code>, 표면과 벽의 <code>surface_recombination</code>)하거나 n+ 영역에 빼앗깁니다. 여기서 QE, 전기적
+크로스토크, 그리고 색과 파장별 평균 수집 시간(first-passage time)이 나옵니다.</li>
+<li><strong>우물</strong>: 핀닝 전압(빈 우물의 포텐셜), full well(채움 레벨이 다른 싱크로 가는 가장 낮은 장벽에 닿을 때의
+전자 수, 포텐셜을 지나는 최적 경로로 찾음), 저장 용량, 장벽 위치를 구합니다. 각 픽셀의 게이트를 켰을 때
+빠져나가는 경로의 최저점을 보면, 전송을 돌리기 전에 전송 장벽(lag)을 알 수 있습니다.</li>
+<li><strong>전하 전송</strong> (<code>transfer = { pixel = "Gr", on_time = 20, settle = 5 }</code> 또는 <code>ics pixel --transfer Gr</code>):
+우물을 가득 채운 뒤 게이트를 켰다 끄면서 Poisson과 연속 방정식을 시간에 따라 풉니다. 우물에 남은 전자가
+lag입니다.</li>
+</ul>
+<p><strong>회로 시뮬레이션으로.</strong> <code>ics pixel &lt;stack&gt; --project &lt;project&gt; --apply</code>(또는 창의 <strong>Apply to technology</strong>)는
+포토다이오드들의 평균 핀닝 전압과 저장 용량을 기술 파일의 포토다이오드에 씁니다(<code>pinning</code>, 포토다이오드 레이어
+면적당 <code>cap_area</code>). <code>ics extract --pixel --characterize</code>와 Pixel Circuit 창의 pinned 포토다이오드가 이 값을
+씁니다. <code>bayer_fdti</code>에 자기 전원 2.8 V(<code>--vdd 2.8</code>)를 주면 회로 모델의 full well은 8238 e-로, 소자 모델의
+8057 e-와 맞습니다.</p>
+<p>GUI에서는 QE 아래에 우물, 전송, 맵(포텐셜, 도핑, 수집 확률과 시간, 450 / 530 / 620 / 850 nm 생성률)을
+보여 줍니다. <strong>FDTI device</strong> 버튼이 예제를 불러옵니다.</p>
+<p><img loading="lazy" decoding="async" src="../screenshots/tool_pixel_device.png" alt="소자 모델을 쓴 Pixel Optics" /></p>
+<p>1차 모델입니다. 속도 포화와 전계 의존 이동도가 없고, 정공은 평형이며, Boltzmann 통계를 쓰고, 계면 전하와
+STI가 없습니다. 게이트는 전면 복셀에만 작용하고, 접촉은 이상적인 n+ 도체입니다(플로팅 디퓨전 전압이 채워지면서
+내려가지 않음). 격자(<code>grid</code>, 기본은 <code>[silicon]</code> 격자)는 전송 게이트를 분해할 만큼 촘촘해야 합니다. 복셀 몇 개짜리
+게이트는 더 촘촘한 격자에서 낮아지는 장벽을 보여 줍니다.</p>
+<h2 id="마이크로렌즈-형상"><a class="header" href="#마이크로렌즈-형상">마이크로렌즈 형상</a></h2>
+<p>기본 렌즈는 높이 h, 밑면 반지름 a(기본 p/√2, 픽셀 꼭짓점을 지남)의 구면 캡이며 구 반지름은
+R = (a² + h²) / 2h입니다. 리플로나 식각 렌즈는 보통 평면에서 원보다 네모나고 단면이 구면이 아니므로,
+<code>shape = "superellipse"</code>로 superellipse 밑면과 거듭제곱 sag를 씁니다:</p>
+<pre><code>ρ(x, y) = (|x/Rx|^n + |y/Ry|^n)^(1/n)
+z(x, y) = h · max(0, 1 − ρ^α)
+</code></pre>
+<p>x, y는 렌즈 중심 기준입니다. <code>n</code>(≥ 1, 기본 2)은 평면 모양으로 2는 타원, 4는 둥근 사각형, 크면 직사각형입니다.
+<code>alpha</code>(&gt; 0, 기본 2)는 단면으로 2는 포물면(얕은 구면에 가까움), 1은 원뿔, 2보다 크면 윗면이 평평하고 옆이
+가파릅니다. 옆면은 수직이 아니라 기울기 h·α/R로 바닥에 닿습니다. <code>radius</code>는 Rx, <code>radius_y</code>는 Ry(기본 Rx)이며,
+기본값 Rx = 2^(1/n)·p/2는 밑면이 픽셀 꼭짓점을 지나 틈이 없습니다. 각 렌즈는 자기 픽셀 경계에서 잘리며, 픽셀
+격자 위의 같은 렌즈들에서는 겹친 렌즈 중 높은 쪽을 택하는 것과 같으므로 픽셀보다 넓은 렌즈는 이웃과 골을 이루며
+만납니다. CLI는 렌즈와 fill factor(렌즈 아래 픽셀 면적 비율)를 출력합니다.</p>
+<p>Ray 모델은 렌즈 꼭대기에서 아래로 256단계 진행한 뒤 이분법으로 표면 교점을 찾고, 해석적 기울기의 법선으로
+굴절시킵니다. RCWA는 같은 높이를 8단 계단으로 근사합니다. <code>pixels/bsi_1p4um.toml</code>(540 nm 녹색 QE):</p>
+<div class="table-wrapper"><table><thead><tr><th>렌즈</th><th>ray, 0°</th><th>RCWA, 0°</th><th>ray, 25°</th><th>RCWA, 25°</th></tr></thead><tbody>
+<tr><td>구면</td><td>0.750</td><td>0.665</td><td>0.634</td><td>0.543</td></tr>
+<tr><td>n = 2, α = 2</td><td>0.750</td><td>0.671</td><td>0.679</td><td>0.554</td></tr>
+<tr><td>n = 4, α = 2</td><td>0.748</td><td>0.694</td><td>0.646</td><td>0.558</td></tr>
+<tr><td>n = 4, α = 1.5</td><td>0.749</td><td>0.674</td><td>0.645</td><td>0.562</td></tr>
+<tr><td>n = 4, α = 3</td><td>0.745</td><td>0.710</td><td>0.630</td><td>0.544</td></tr>
+</tbody></table>
+</div>
+<p>수직 입사에서 Ray 모델은 형상을 거의 구분하지 못하지만(모든 렌즈가 그리드를 피해 집광), RCWA는 산란할 평평한
+모서리가 없는 네모나고 평평한 렌즈에서 최대 0.045 높게 봅니다. 실측 QE에 <code>lens_shape</code>를 맞출 때는
+<code>--method rcwa</code>를 쓰십시오.</p>
+<h2 id="ray-모델"><a class="header" href="#ray-모델">Ray 모델</a></h2>
+<p>광선은 무한 배열의 2 × 2 Bayer 셀 하나 위에 고르게 분포한 평면파로, 주광선 각도로 출발합니다. 각 광선은</p>
+<ol>
+<li>자기 픽셀의 마이크로렌즈(구면 캡 또는 superellipsoid)에서 굴절하고(렌즈 사이면 렌즈 바닥면으로),</li>
+<li>두꺼운 층을 위에서 아래로 지나며 경계마다 굴절하고 Fresnel 반사만큼 잃습니다. 컬러 필터에서는
+깊이마다 광선이 놓인 필터로 흡수되므로, 이웃 필터로 넘어간 빛은 그 필터로 걸러집니다. 금속 그리드
+선은 광선을 막습니다.</li>
+<li>입사각에서의 반사 방지막 투과율로 실리콘에 들어가고(coherent 박막 광학, s/p 평균),</li>
+<li>실리콘에서 경로를 따라 흡수됩니다. 포토다이오드 위아래 깊이 사이에서 생성된 캐리어는 생성 지점
+위 픽셀이 수집합니다.</li>
+</ol>
+<p>QE는 픽셀 면적에 입사한 광자당 수집된 캐리어입니다. 크로스토크는 한 픽셀의 마이크로렌즈로 들어간
+빛 중 다른 픽셀이 수집한 비율입니다. 손실 내역은 반사, 컬러 필터 흡수, 금속, 기타 층, 포토다이오드
+위 실리콘, 수집, 포토다이오드 아래 실리콘(또는 투과)으로 나뉩니다.</p>
+<p>Ray 모델의 한계: 기하 광학이므로 회절이 없고(작은 피치는 RCWA 사용), 그리드나 실리콘 표면에서 위로
+되돌아가는 반사와 두꺼운 층 내부의 간섭을 다루지 않습니다. <code>[silicon]</code> 섹션이 있으면 실리콘 안의 광선은 위에서
+설명한 대로 벽과 표면을 따라갑니다.</p>
+<h2 id="스택-파일"><a class="header" href="#스택-파일">스택 파일</a></h2>
+<p>영문 페이지의 예제와 같습니다: <code>pitch</code>, <code>[microlens]</code>(<code>height</code>, 선택: <code>radius</code>, <code>material</code>, <code>shape</code>, <code>n</code>, <code>alpha</code>, <code>radius_y</code>),
+위에서 아래 순서의 <code>[[layers]]</code>(<code>kind = "color_filter"</code>는 픽셀마다 필터를 따름, <code>grid = { material,  width }</code>는 픽셀 경계 중심의 금속 선), 실리콘 위 박막 <code>[[arc]]</code>, <code>[photodiode]</code>(<code>top</code>, <code>bottom</code> 수집
+깊이), 선택: <code>[color_filters]</code>, <code>[materials.이름]</code>(<code>n</code>, <code>k</code> 상수 또는 <code>[파장 µm, n, k]</code> 표), <code>ambient</code>.</p>
+<h2 id="재료"><a class="header" href="#재료">재료</a></h2>
+<p><code>si</code>(Green 2008, 300 K 결정질 실리콘), <code>sio2</code>(Malitson), <code>si3n4</code>(Luke), <code>hfo2</code>(Al-Kuhaili),
+<code>ta2o5</code>(Gao), <code>w</code>·<code>al</code>(Rakić), <code>resin</code>(일반 렌즈 수지), <code>cf_red</code>·<code>cf_green</code>·<code>cf_blue</code>(일반 안료
+필터, 근적외선 투과), <code>air</code>. 표 데이터는 refractiveindex.info 데이터베이스(퍼블릭 도메인), 0.30 - 1.20 µm
+범위입니다. 컬러 필터는 일반적인 형태일 뿐이므로 실제 설계에는 측정한 <code>n, k</code>를 쓰십시오.</p>
+<h2 id="측정-qe로-보정"><a class="header" href="#측정-qe로-보정">측정 QE로 보정</a></h2>
+<p>측정 QE 표를 모델과 비교하고, 모델을 보정할 수 있습니다. 표는 CSV입니다. 파장 열(<code>wavelength</code>, <code>nm</code>, <code>lambda</code>.
+nm 단위이며, 모든 값이 10보다 작으면 µm로 읽음)과 <code>R</code>, <code>Gr</code>, <code>Gb</code>, <code>B</code>(두 녹색 모두는 <code>G</code>) 중 있는 열을 씁니다.
+값은 비율이나 퍼센트이고, <code>#</code> 뒤는 주석입니다.</p>
+<ul>
+<li>CLI: <code>ics pixel &lt;stack&gt; --measured qe.csv</code>는 색별 RMS 차이를 출력합니다. <code>--fit cf,cf_thickness</code>는 스택의
+파라미터를 측정값에 맞추고(<code>--fit-evals</code>, 기본 200회 모델 실행), 나머지 결과(QE 표, 광전류, 소자 모델,
+<code>--json</code>의 <code>calibration</code>)를 맞춘 스택으로 보고합니다. <code>--write-stack fitted.toml</code>은 맞춘 값을 넣은 스택 파일을
+씁니다(주석과 형식 유지). <code>--compare-csv cmp.csv</code>는 그래프용으로 파장별 측정 QE와 보정 전후 모델 값을 씁니다.</li>
+<li>GUI: 그래프 아래 **Measured QE…**가 표를 점으로 겹쳐 보이고 RMS 차이를 표시합니다. <strong>Fit</strong>은 나열한
+파라미터를 백그라운드에서 맞추고 맞춘 스택을 그립니다. <strong>Write into the stack</strong>은 맞춘 값을 스택 텍스트에
+넣습니다.</li>
+</ul>
+<div class="table-wrapper"><table><thead><tr><th>파라미터</th><th>바꾸는 것</th><th>범위</th></tr></thead><tbody>
+<tr><td><code>cf_red</code>, <code>cf_green</code>, <code>cf_blue</code> (<code>cf</code> = 셋 다)</td><td>필터의 안료 농도: 흡수 k(<code>[color_filters] density</code>)</td><td>× 0.2 - 5</td></tr>
+<tr><td><code>cf_density</code></td><td>세 농도를 한 배율로</td><td>× 0.2 - 5</td></tr>
+<tr><td><code>cf_thickness</code></td><td>컬러 필터 층 두께</td><td>× 0.5 - 1.5</td></tr>
+<tr><td><code>arc</code></td><td>반사 방지막 두께</td><td>× 0.5 - 1.5</td></tr>
+<tr><td><code>si_thickness</code></td><td>얇은 실리콘 두께(전체 깊이 트렌치도 함께)</td><td>× 0.7 - 1.3</td></tr>
+<tr><td><code>lens</code></td><td>마이크로렌즈 높이</td><td>× 0.5 - 1.5</td></tr>
+<tr><td><code>lens_n</code>, <code>lens_alpha</code> (<code>lens_shape</code> = 둘 다)</td><td>superellipse 렌즈의 지수 n과 α, 맞춘 크기를 유지(쓴 스택에 <code>radius</code>도 기록)</td><td>× 0.5 - 4(n 최소 1), × 0.33 - 3</td></tr>
+<tr><td><code>qe_scale</code></td><td>스택이 아님: 측정의 절대 보정 오차를 흡수하는, 측정 대비 모델 QE 배율</td><td>× 0.7 - 1.3</td></tr>
+</tbody></table>
+</div>
+<p><code>--method rcwa</code>이면 두 단계로 맞춥니다. 먼저 Ray 모델로 빠르게 맞추고, 거기서부터 RCWA가 실행 횟수의 3분의 1로
+측정 파장 중 최대 15개를 써서 다듬으며, 결과는 모든 측정 파장으로 평가합니다. 파장과 비슷한 크기의 픽셀에 쓰십시오.
+그런 픽셀에서는 Ray 모델이 0.05–0.15 높게 나오므로(위 참고), Ray만으로 맞추면 스택 파라미터(와 <code>qe_scale</code>)가 그
+편향을 가리는 쪽으로 휩니다. 범위 끝에 걸린 파라미터는 경고로 알려 줍니다. 측정에 보이는 무언가가 스택에 빠졌을
+가능성이 큽니다.</p>
+<p>피팅은 배율의 로그에 대한 Nelder-Mead입니다. 목적 함수는 측정된 모든 색과 파장에 대한 RMS 차이이고, 선택한
+솔버로 계산합니다(기본 Ray. RCWA 피팅은 느림). <code>si_thickness</code>를 맞추지 않으면 캐리어 모델과 소자 모델은 한 번만
+풉니다. 필터 흡수는 농도 × 두께에 비례하므로, 둘을 함께 맞추면 주로 그 곱이 정해집니다.
+<code>pixels/bsi_1p4um_synthetic_qe.csv</code>는 합성 표입니다(측정값이 아님: 1.4 µm 스택의 필터 농도를 바꾸고 필터층을 얇게
+한 뒤 작은 리플을 더함). <code>cf,cf_thickness</code>를 맞추면 RMS 차이가 78회 실행 만에 0.031에서 리플 크기인 0.0035로
+줄고, 농도 × 두께 곱을 0.01 안에서 되찾습니다.</p>
+<h3 id="실측-데이터로-보정하기"><a class="header" href="#실측-데이터로-보정하기">실측 데이터로 보정하기</a></h3>
+<p>표 양식은 <code>pixels/measured_qe_template.csv</code>입니다. 보정 순서는 다음과 같습니다.</p>
+<ol>
+<li>조건 맞추기: 스택은 실제 공정대로(공정의 두께, 있다면 CF 재료의 n, k를 <code>[materials.이름]</code>으로), <code>--cra</code>는 측정
+조건대로, IR 차단 필터도 측정과 같게 둡니다(스택에는 IR 필터가 없고, <code>--ir-cut</code>은 광전류에만 영향을 줌).</li>
+<li>먼저 보기: <code>ics pixel stack.toml --measured qe.csv --compare-csv cmp.csv</code>. 모든 파장에서 같은 비율로 벌어지면
+측정 배율(또는 빛이 채우는 면적) 문제이고, 통과 대역이 밀리거나 넓으면 필터 문제, 물결무늬는 박막, 적색과
+근적외선이 너무 낮거나 높으면 실리콘 문제입니다.</li>
+<li>본 대로 몇 개씩 맞추기: Ray로 <code>--fit qe_scale,cf</code>를 맞추고, 곡선에 필요한 만큼 <code>cf_thickness</code>, <code>arc</code>,
+<code>si_thickness</code>를 더한 뒤, 마지막에 <code>--method rcwa</code>로 다듬습니다. 경고(범위 끝에 걸린 파라미터)와 색별 RMS를
+확인하십시오.</li>
+<li>남기기: <code>--write-stack calibrated.toml</code>로 저장하고, 보정된 스택으로 광전류(<code>--lux</code>, <code>--set</code>)를 구하며, 소자
+모델이 있으면 <code>--apply</code>로 기술 파일에 넣습니다.</li>
+</ol>
+<h2 id="광전류"><a class="header" href="#광전류">광전류</a></h2>
+<p>광원은 색온도의 흑체 스펙트럼을 CIE 1924 명소시 곡선으로 픽셀 위 조도에 맞춘 것이며, IR 컷 파장(기본
+650 nm, 0이면 없음) 위의 빛은 제거합니다. 광전류는 q ∫ QE(λ) E(λ) λ / (hc) dλ에 픽셀 면적을 곱한 값입니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="tools.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="process.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="tools.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="process.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

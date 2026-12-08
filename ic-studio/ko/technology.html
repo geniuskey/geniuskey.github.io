@@ -1,0 +1,551 @@
+<!DOCTYPE HTML>
+<html lang="ko" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>공정 기술과 PDK 설정 (SKY130, IHP SG13G2) - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="IC Studio의 공정 기술 설정: 레이어, GDS 번호, DRC 룰 덱, 비아, SKY130과 IHP SG13G2 같은 오픈 PDK 가져오기.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/ko/technology.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="공정 기술과 PDK 설정 (SKY130, IHP SG13G2) - IC Studio">
+        <meta property="og:description" content="IC Studio의 공정 기술 설정: 레이어, GDS 번호, DRC 룰 덱, 비아, SKY130과 IHP SG13G2 같은 오픈 PDK 가져오기.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/ko/technology.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="ko_KR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/technology.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/technology.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/technology.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="테크놀로지"><a class="header" href="#테크놀로지">테크놀로지</a></h1>
+<p>프로젝트의 테크놀로지(PDK)는 프로젝트 폴더의 <code>tech.json</code>에 들어 있습니다. 레이어와 GDS 번호,
+표시 스타일, 간단한 폭 / 간격 룰, 비아, 기생 성분 추출용 전기 계수, DRC 룰 덱을 정의합니다.
+<code>tech.json</code>이 없는 프로젝트는 내장 <code>generic180</code> 테크놀로지를 사용합니다.</p>
+<h2 id="generic180"><a class="header" href="#generic180">generic180</a></h2>
+<p>새 프로젝트와 데모에서 쓰는 일반적인 180 nm급 테크놀로지입니다. 1 dbu = 1 nm, 그리드 10 nm입니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>레이어</th><th>GDS</th><th>레이어</th><th>GDS</th></tr></thead><tbody>
+<tr><td>nwell</td><td>1</td><td>via1</td><td>8</td></tr>
+<tr><td>active</td><td>2</td><td>metal2</td><td>9</td></tr>
+<tr><td>nplus</td><td>3</td><td>via2</td><td>10</td></tr>
+<tr><td>pplus</td><td>4</td><td>metal3</td><td>11</td></tr>
+<tr><td>poly</td><td>5</td><td>boundary</td><td>62</td></tr>
+<tr><td>contact</td><td>6</td><td>text</td><td>63</td></tr>
+<tr><td>metal1</td><td>7</td><td>poly2</td><td>12</td></tr>
+</tbody></table>
+</div>
+<p>배선 레이어는 poly와 metal1~metal3입니다. 비아: <code>contact</code>(active에서 metal1), <code>polycon</code>(poly에서
+metal1), <code>poly2con</code>(poly2에서 metal1), <code>via1</code>, <code>via2</code>. <code>poly2</code>는 첫 번째 poly 위의 두 번째 poly이며,
+<code>poly</code>와 겹치는 곳을 추출기가 커패시터 <code>cpip</code>(층간 ONO, 2.65 fF/µm², 등가 산화막 13 nm)로
+인식합니다. 플래시 예제 <code>nand_string</code>의 컨트롤 게이트와 플로팅 게이트 사이 커패시턴스입니다.</p>
+<h2 id="techjson"><a class="header" href="#techjson">tech.json</a></h2>
+<p>최상위:</p>
+<div class="table-wrapper"><table><thead><tr><th>필드</th><th>의미</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>테크놀로지 이름</td></tr>
+<tr><td><code>dbu_per_um</code></td><td>µm당 데이터베이스 단위(1000이면 1 dbu = 1 nm)</td></tr>
+<tr><td><code>grid</code></td><td>스냅 그리드(dbu)</td></tr>
+<tr><td><code>layers</code></td><td>레이어 배열</td></tr>
+<tr><td><code>vias</code></td><td>비아 정의 배열</td></tr>
+<tr><td><code>drc_deck</code></td><td>DRC 덱 텍스트(선택. 없으면 레이어 룰에서 유도)</td></tr>
+<tr><td><code>caps</code></td><td>레이어별 기생 계수(선택)</td></tr>
+<tr><td><code>roles</code></td><td>어떤 레이어와 비아가 확산, 폴리, 웰, 임플란트, 콘택인지(선택. 기본값은 generic180 이름)</td></tr>
+<tr><td><code>rules</code></td><td><a href="pcells.html#%ED%85%8C%ED%81%AC%EB%86%80%EB%A1%9C%EC%A7%80%EA%B0%80-%EC%A0%9C%EA%B3%B5%ED%95%B4%EC%95%BC-%ED%95%98%EB%8A%94-%ED%95%AD%EB%AA%A9">PCell</a>이 쓰는 소자 룰, dbu 단위(선택)</td></tr>
+<tr><td><code>devices</code></td><td>PDK MOS 소자(선택. 없으면 일반 <code>nmos</code> / <code>pmos</code>)</td></tr>
+<tr><td><code>models</code></td><td>PDK SPICE 모델 라이브러리(선택. 없으면 내장 level-1 모델)</td></tr>
+<tr><td><code>signoff</code></td><td>외부 DRC / LVS 런셋(선택. <a href="verification.html#%EC%99%B8%EB%B6%80-%EB%8F%84%EA%B5%AC%EB%A1%9C-%EC%82%AC%EC%9D%B8%EC%98%A4%ED%94%84">검증</a> 참고)</td></tr>
+<tr><td><code>pcell_layers</code>, <code>pin_labels</code>, <code>drc_extra</code></td><td>추가 PCell 레이어, 넷 라벨 레이어, 덱 줄. <a href="#pdk-%ED%8C%8C%EC%9D%BC">PDK 파일</a>의 <code>[[pcell_layer]]</code>, <code>[[pin_label]]</code>, <code>drc_extra</code>와 같음(선택)</td></tr>
+<tr><td><code>stream_map</code></td><td>가져오기와 내보내기용 GDSII / OASIS 레이어 맵: <code>layer</code>, <code>stream_layer</code>, <code>datatype</code> 행(선택. <a href="tools.html#stream-layer-map">Stream Layer Map</a> 참고)</td></tr>
+</tbody></table>
+</div>
+<p>레이어:</p>
+<pre><code class="language-json">{
+  "name": "metal1", "gds_layer": 7, "gds_datatype": 0,
+  "color": [80, 140, 255, 160], "fill": "hatch",
+  "min_width": 230, "min_spacing": 230, "routing": true
+}
+</code></pre>
+<ul>
+<li>표시는 Cadence Virtuoso 디스플레이 패킷 방식을 따릅니다. 도형은 레이어 색의 스티플 비트맵으로
+그려지며, 비트 하나가 화면 포인트 하나이고 창 기준으로 고정되어 이웃하거나 겹친 도형의 패턴이
+맞물립니다. 외곽선은 외곽선 색과 선 스타일로 그립니다. Virtuoso처럼 스티플 픽셀은 불투명합니다.
+<ul>
+<li><code>fill</code>: <code>solid</code>, <code>outline</code>, <code>cross</code>(Virtuoso 채움 스타일 X: 외곽선과 두 대각선, 컷 레이어용) 또는
+스티플 <code>hatch</code>(<code>/</code>), <code>backhatch</code>(<code>\</code>), <code>crosshatch</code>, <code>hline</code>, <code>vline</code>, <code>grid</code>, <code>dots</code>,
+<code>sparsedots</code>, <code>checker</code>, <code>brick</code>, <code>zigzag</code>.</li>
+<li><code>stipple</code>(선택): 스티플 채움에 쓰는 사용자 비트맵. <code>0</code> / <code>1</code> 행, 예: <code>["1000", "0100", "0010", "0001"]</code>.</li>
+<li><code>outline</code>(선택): 외곽선 색 <code>[r, g, b]</code>. 기본값은 채움 색.</li>
+<li><code>line</code>(선택): <code>solid</code>, <code>dashed</code>, <code>shortdash</code>, <code>dotted</code>, <code>dashdot</code>, <code>doubledash</code>, <code>thick</code>, <code>none</code>.</li>
+</ul>
+</li>
+<li><code>min_width</code>, <code>min_spacing</code>: dbu 단위. 0이면 검사하지 않습니다. <code>min_area</code>(선택): dbu² 단위.
+PCell 콘택 판과 라우터 비아 패드가 이 값에 도달하도록 커집니다.</li>
+<li><code>routing</code>: 배선 레이어는 넷 라벨을 담고 추출과 라우터에서 사용됩니다.</li>
+</ul>
+<p>비아: <code>name</code>, <code>bottom</code>, <code>cut</code>, <code>top</code>(레이어 이름), <code>cut_size</code>, <code>cut_spacing</code>, <code>enc_bottom</code>,
+<code>enc_top</code>(dbu), <code>resistance</code>(컷당 Ω), <code>em</code>(선택. 컷당 A 단위의 일렉트로마이그레이션 한계,
+<a href="verification.html#ir-%EA%B0%95%ED%95%98%EC%99%80-%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A1%9C%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98">IR 강하와 일렉트로마이그레이션</a> 참고).</p>
+<p>기생 계수(<code>caps</code>)는 레이어마다 한 항목입니다: <code>layer</code>, <code>area</code>(aF/µm²), <code>fringe</code>(변 µm당 aF),
+<code>coupling</code>(aF. 평행한 이웃에 대해 <code>coupling * length / spacing</code>을 더함), <code>resistance</code>(스퀘어당
+Ω), <code>em</code>(선택. 배선 폭 µm당 A 단위의 일렉트로마이그레이션 한계).</p>
+<h2 id="drc-룰-덱"><a class="header" href="#drc-룰-덱">DRC 룰 덱</a></h2>
+<p>덱은 한 줄에 구문 하나씩 쓰는 일반 텍스트입니다. <code>#</code>은 주석을 시작합니다. 길이는 µm, 면적은 µm²
+단위입니다. 키워드와 레이어 이름은 대소문자를 구분하지 않습니다. 모든 룰에 선택적으로 <code>NAME:</code>
+접두사를 붙일 수 있으며, 없으면 <code>metal1.W</code>나 <code>contact.EN.metal1</code> 같은 이름이 생성됩니다. <code>#@ text</code>
+줄은 다음 룰의 설명이 되어, 생성된 설명 대신 위반과 함께 보고됩니다.</p>
+<h3 id="룰"><a class="header" href="#룰">룰</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>구문</th><th>검사 내용</th></tr></thead><tbody>
+<tr><td><code>width LAYER MIN</code></td><td>최소 폭</td></tr>
+<tr><td><code>space LAYER MIN</code></td><td>한 레이어 도형 사이의 최소 간격</td></tr>
+<tr><td><code>separation A B MIN</code></td><td>A와 B 사이의 최소 간격(A와 겹치지 않는 B 조각)</td></tr>
+<tr><td><code>enclosure INNER OUTER MIN</code></td><td>OUTER가 INNER를 MIN만큼 감싸야 함(OUTER와 겹치는 INNER 조각)</td></tr>
+<tr><td><code>enclosure2 INNER OUTER MIN</code></td><td>INNER의 각 모서리에서 만나는 두 변 중 적어도 하나가 MIN만큼 감싸져야 함, 모서리에서 측정(변 전체로 보면 좌우 둘 다 또는 상하 둘 다; SKY130 licon.7, licon.8a, li.5)</td></tr>
+<tr><td><code>separation_facing A B MIN</code></td><td><code>separation</code>과 같되 길이 방향으로 겹치는 마주 보는 변 사이만 잼(projection): MIN보다 가까운 모서리는 통과(SKY130 poly.4)</td></tr>
+<tr><td><code>enclosure_facing INNER OUTER MIN</code></td><td><code>enclosure</code>와 같되 길이 방향으로 겹치는 마주 보는 변 사이만 잼(SKY130 poly.7, 소스/드레인 길이)</td></tr>
+<tr><td><code>edge_length A B MIN</code></td><td>A와 B의 경계가 한 직선 위에 겹치는 구간마다 길이가 MIN 이상(SKY130 difftap.2: 소스/드레인과 맞닿은 게이트 변, 즉 게이트 폭)</td></tr>
+<tr><td><code>extension A B MIN</code></td><td>A가 B 밖으로 MIN만큼 연장되어야 함(예: active 위 poly 엔드캡)</td></tr>
+<tr><td><code>area LAYER MIN</code></td><td>최소 면적</td></tr>
+<tr><td><code>antenna METAL RATIO</code></td><td>연결된 게이트 면적 대비 메탈 면적의 최대 비율(<code>poly</code>와 <code>active</code> 레이어 필요)</td></tr>
+<tr><td><code>vspace LAYER DV:MIN [DV:MIN ...]</code></td><td>LAYER에서 서로 다른 넷 사이의 전압 의존 간격: 전압 차가 DV 볼트에 이르는 두 넷은 MIN µm 이상 떨어져야 함(도달한 단계 중 가장 큰 MIN 적용). 넷 전압은 프로젝트에서 가져옴(<a href="verification.html#%EA%B3%A0%EC%A0%84%EC%95%95-%EC%9D%B8%EC%A0%91-%EB%84%B7">고전압 인접 넷</a>). <strong>Run DRC</strong>에서 검사하며 Live DRC는 검사하지 않음</td></tr>
+<tr><td><code>density LAYER MIN MAX WINDOW [STEP]</code></td><td>WINDOW x WINDOW µm 슬라이딩 윈도 안에서 밀도가 MIN~MAX 퍼센트(단위 없는 숫자, 0~100) 사이여야 함(STEP 기본값은 WINDOW/2)</td></tr>
+<tr><td><code>flag LAYER</code></td><td>LAYER의 모든 조각이 위반(유도 레이어와 함께 사용)</td></tr>
+</tbody></table>
+</div>
+<h3 id="유도-레이어"><a class="header" href="#유도-레이어">유도 레이어</a></h3>
+<pre><code class="language-text">NAME = A and B
+NAME = A or B
+NAME = A not B        # A에서 B를 뺌
+NAME = A xor B
+NAME = A size DIST    # 키움(DIST가 음수면 줄임)
+NAME = A wide MIN     # A에서 폭이 MIN 이상인 부분
+NAME = A interact B   # B와 겹치거나 닿는 A 조각
+NAME = A inside B     # B 안에 완전히 들어 있는 A 조각
+NAME = A outside B    # B와 겹치지 않는 A 조각
+NAME = A enclose B    # B 조각 하나를 통째로 포함하는 A 조각
+NAME = A touch B      # B와 겹치지 않고 닿기만 하는 A 조각
+NAME = A not interact B   # (not inside, not outside, not enclose, not touch도 가능)
+NAME = A area MIN MAX # MIN &lt;= 면적 &lt; MAX인 조각(µm². MAX는 inf 가능)
+NAME = holes A        # A의 각 조각이 둘러싼 빈 영역
+NAME = extents A      # A의 각 조각의 바운딩 박스
+</code></pre>
+<p>조각(piece)은 레이어에서 변으로 연결된 부분입니다. 유도 레이어는 테크놀로지 레이어와 앞서 정의한
+유도 레이어를 사용할 수 있고, 어떤 룰에서든 쓸 수 있습니다. <code>flag</code>를 쓰면 어떤 유도 레이어든
+검사가 됩니다. 예를 들어 떠 있는 폴리는 다음과 같습니다.</p>
+<pre><code class="language-text">floating = poly not interact active
+PO.FLOAT: flag floating
+</code></pre>
+<h3 id="svrf-덱"><a class="header" href="#svrf-덱">SVRF 덱</a></h3>
+<p>SVRF(Calibre 룰 언어)로 작성한 덱은 자동으로 인식되어 위 룰로 변환되므로, 파운드리 스타일 덱을
+내장 엔진에서 실행할 수 있습니다. 덱을 쓰는 모든 곳에서 동작합니다: <strong>Rule deck</strong> 편집기,
+<code>tech.json</code>이나 PDK 파일의 <code>drc_deck</code>, <code>ics drc --deck rules.svrf</code>, <code>tool = "builtin"</code>인 런셋.
+파일에서 읽을 때 <code>INCLUDE</code>는 그 파일 기준 상대 경로로 해석됩니다.</p>
+<p>변환되는 것:</p>
+<ul>
+<li>주석, <code>#DEFINE</code> / <code>#UNDEFINE</code> / <code>#IFDEF</code> / <code>#IFNDEF</code> / <code>#ELSE</code> / <code>#ENDIF</code>, 숫자 <code>VARIABLE</code>.</li>
+<li><code>LAYER MAP g DATATYPE d n</code>과 <code>LAYER name n ...</code>. 레이어 번호는 그 GDS layer와 datatype을 가진
+테크놀로지 레이어에 매핑됩니다(<code>LAYER MAP</code>이 없으면 모든 datatype).</li>
+<li>레이어 연산 <code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>XOR</code>, <code>[NOT] INTERACT / INSIDE / OUTSIDE / ENCLOSE /  TOUCH</code>, <code>SIZE a BY d [OVERUNDER | UNDEROVER]</code>, <code>HOLES</code>, <code>EXTENTS</code>, <code>COPY</code>, <code>AREA</code>, 괄호.</li>
+<li>룰 검사 <code>NAME { @ comment ... }</code>와 <code>INT a &lt; d</code>(width), <code>EXT a &lt; d</code>(space),
+<code>EXT a b &lt; d</code>(separation), <code>ENC a b &lt; d</code>(enclosure), <code>AREA a &lt; x</code>,
+<code>DENSITY a &lt; x | &gt; x WINDOW w STEP s</code>, 또는 임의의 레이어 식(식의 모든 도형이 보고됨). <code>@</code>
+주석은 위반의 설명이 됩니다.</li>
+</ul>
+<p>사양 및 LVS 구문(<code>LAYOUT</code>, <code>DRC</code>, <code>PRECISION</code>, <code>CONNECT</code>, <code>DEVICE</code> 등)은 건너뜁니다. 측정 방식을
+바꾸는 검사 수식어(<code>OPPOSITE</code>, <code>PROJECTING</code>, <code>PARALLEL</code> 등)는 안내 메시지와 함께 무시하고, 출력
+형태만 바꾸는 수식어(<code>REGION</code>, <code>SINGULAR</code>, <code>ABUT</code>)는 조용히 무시합니다. 엣지 연산, <code>WITH WIDTH</code>,
+두 레이어 <code>INT</code> 같은 나머지는 해당 룰 검사를 제외합니다. 이런 경우는 모두 줄 번호와 함께
+나열됩니다: 룰 덱 아래의 <strong>SVRF notes</strong>, <code>ics drc</code>의 <code>note:</code> 줄, MCP의 <code>deck_notes</code>. 내장 측정은
+맨해튼이며 모서리에서는 유클리드 거리를 쓰므로, 사인오프는 같은 덱을 Calibre에서 실행하세요
+(<a href="verification.html#%EC%99%B8%EB%B6%80-%EB%8F%84%EA%B5%AC%EB%A1%9C-%EC%82%AC%EC%9D%B8%EC%98%A4%ED%94%84">검증</a> 참고).</p>
+<h3 id="예제"><a class="header" href="#예제">예제</a></h3>
+<pre><code class="language-text"># 폴리와 게이트
+width poly 0.18
+space poly 0.24
+gate = poly and active
+GATE.EX: extension poly active 0.22
+width gate 0.18
+
+# metal1, 넓은 메탈 옆에서는 더 큰 간격
+width metal1 0.23
+space metal1 0.23
+m1w = metal1 wide 10
+M1.WIDE.S: separation m1w metal1 0.6
+area metal1 0.2
+
+# 콘택과 비아
+enclosure contact active 0.1
+enclosure contact metal1 0.06
+enclosure via1 metal1 0.06
+
+antenna metal1 400
+density metal1 20 80 100
+</code></pre>
+<p>테크놀로지에 <code>drc_deck</code>이 없으면 IC Studio는 레이어의 <code>min_width</code>, <code>min_spacing</code>, <code>min_area</code>,
+비아 컷 크기, 간격, 인클로저, active 위 poly 연장, 안테나 룰, PDK의 <code>drc_extra</code> 줄로부터 덱을
+유도합니다. Layout 워크스페이스에서 <strong>Rule deck</strong>을 열면 덱을 보고 편집하고 <strong>Save to technology</strong>로
+저장할 수 있습니다. <a href="tools.html#drc-rule-designer">DRC Rule Designer</a>는 같은 덱을 폼으로 편집합니다.
+명령줄에서는 별도 파일을 쓸 수 있습니다: <code>ics drc &lt;project&gt; &lt;cell&gt; --deck rules.drc</code>.</p>
+<h2 id="pdk-파일"><a class="header" href="#pdk-파일">PDK 파일</a></h2>
+<p>PDK 파일은 공정 전체를 기술하는 TOML 파일 하나입니다. 룰을 포함한 레이어, 비아, 레이어 역할, MOS
+소자, SPICE 모델 라이브러리가 들어갑니다. 저장소에는 <code>pdks/sky130A.toml</code>(SkyWater SKY130)과
+<code>pdks/ihp-sg13g2.toml</code>(IHP SG13G2, 1.2 V 및 3.3 V MOS 소자, Metal1~TopMetal2)이 포함되어 있습니다.
+둘 다 <code>$PDK_ROOT</code>를 통해 설치된 PDK에서 모델과 사인오프 덱을 읽습니다.</p>
+<ul>
+<li>GUI: <strong>File &gt; Import &gt; PDK…</strong>(또는 명령 팔레트의 <strong>Load PDK…</strong>)</li>
+<li>CLI: <code>ics load-pdk myproj pdks/sky130A.toml</code></li>
+<li>MCP: <code>load_pdk</code> 도구</li>
+</ul>
+<p>파일 안의 길이는 µm 단위입니다. 상대 경로는 PDK 파일 기준이고, <code>${VAR}</code>는 환경 변수로 확장되므로
+모델 라이브러리가 설치된 PDK 안을 가리킬 수 있습니다.</p>
+<pre><code class="language-toml">[models]
+path = "${PDK_ROOT}/sky130A/libs.tech/ngspice/sky130.lib.spice"
+corners = ["tt", "ff", "ss", "sf", "fs"]
+default = "tt"
+length_unit = "um"   # 모델이 W / L을 µm로 받음
+</code></pre>
+<p>주요 섹션:</p>
+<div class="table-wrapper"><table><thead><tr><th>섹션</th><th>내용</th></tr></thead><tbody>
+<tr><td><code>name</code>, <code>dbu_per_um</code>, <code>grid</code></td><td>테크놀로지 이름, 데이터베이스 단위, 스냅 그리드(µm)</td></tr>
+<tr><td><code>lyp</code>, <code>lyt</code></td><td>레이어와 색상을 제공하는 KLayout 파일(선택)</td></tr>
+<tr><td><code>[[layer]]</code></td><td><code>name</code>, <code>gds</code>, <code>datatype</code>, <code>width</code>, <code>space</code>, <code>area</code>(µm²), <code>routing</code>, <code>color</code>(<code>#rrggbb</code>), <code>fill</code>, <code>stipple</code>, <code>outline</code>, <code>line</code>. 레이어를 추가하거나 <code>.lyp</code>에서 온 레이어에 룰을 설정</td></tr>
+<tr><td><code>[roles]</code></td><td><code>diffusion</code>(리스트), <code>tap</code>, <code>poly</code>, <code>nwell</code>, <code>dnwell</code>(선택: triple-well 공정의 deep n-well. 그 안이면서 <code>nwell</code> 밖은 isolated p-well이 되어 자체 p+ 탭과 NMOS 바디를 가짐), <code>nimplant</code>(공정이 n+ 임플란트를 그리지 않으면 비움: n+는 <code>pimplant</code> 밖의 확산), <code>pimplant</code>, <code>diff_contact</code>, <code>poly_contact</code>(비아 이름), <code>label</code></td></tr>
+<tr><td><code>[rules]</code></td><td><code>gate_contact_space</code>, <code>poly_endcap</code>, <code>implant_enc</code>, <code>nwell_enc</code>, <code>marker_enc</code>(확산 둘레의 소자 마커 레이어), <code>bend_corner</code>(꺾인 게이트의 모서리 스퀘어 중 W에 포함하는 비율, 0~1, 기본값 1. <a href="pcells.html#%EC%B6%94%EC%B6%9C%EC%9D%B4-%EC%9D%B8%EC%8B%9D%ED%95%98%EB%8A%94-%EC%86%8C%EC%9E%90-%ED%98%95%EC%83%81">PCell</a> 참고)</td></tr>
+<tr><td><code>[[pin_label]]</code></td><td>도전 레이어의 넷 라벨 레이어: <code>layer</code>, <code>label</code>(예: <code>Metal1</code>과 <code>Metal1.text</code>). 라우팅은 이름 붙은 넷의 라벨을 여기에 두고, 추출은 여기의 라벨을 그 레이어 넷의 이름으로 읽음. <code>layer = "substrate"</code>는 기판 넷의 이름(SKY130 <code>pwell.label</code>). 라벨 레이어가 정의되어 있으면 라벨 레이어도 도체도 아닌 레이어의 텍스트(SKY130 <code>text</code>의 셀 이름)는 넷 이름이 되지 않음</td></tr>
+<tr><td><code>[[pcell_layer]]</code></td><td>PCell이 그리는 추가 레이어: <code>layer</code>, <code>around</code>(<code>poly_contact</code>, <code>diff_contact</code>, <code>gate</code>, <code>diffusion</code>, <code>poly</code> 또는 레이어 이름), <code>enc</code>, 선택적 <code>kinds</code>(<code>nmos</code>, <code>pmos</code>, <code>poly_res</code>, <code>mom_cap</code>, <code>ntap</code>, <code>ptap</code>)</td></tr>
+<tr><td><code>drc_extra</code></td><td>레이어 룰에서 유도한 덱 뒤에 덧붙일 덱 줄(최상위 키, 테이블보다 앞에 둠)</td></tr>
+<tr><td><code>[[via]]</code></td><td><code>name</code>, <code>bottom</code>, <code>cut</code>, <code>top</code>, <code>size</code>, <code>space</code>, <code>enc_bottom</code>, <code>enc_top</code>, <code>resistance</code>, 선택적 <code>em</code>(컷당 A). 선택적 <code>enc_bottom_all</code> / <code>enc_top_all</code>: 사방 공통 둘러싸기. 이때 <code>enc_bottom</code> / <code>enc_top</code>은 <code>enclosure2</code>(모서리마다 두 변)로 검사하고, 생성되는 레이아웃은 여전히 큰 값을 사방에 그림</td></tr>
+<tr><td><code>[[device]]</code></td><td><code>name</code>, <code>type</code>(<code>nmos</code> / <code>pmos</code>), <code>layers</code>, <code>exclude</code>, <code>subckt</code>, 선택적 <code>aliases</code>(이 소자를 뜻하는 다른 모델 이름, 예: CDL의 <code>nfet_01v8</code>), 선택적 <code>lvs_as</code>(다른 소자와 똑같이 그리고 모델만 다른 소자: 추출되지 않고 LVS에서 그 소자로 비교, 예: SKY130 <code>special_nfet_01v8</code>)</td></tr>
+<tr><td><code>[[resistor]]</code></td><td>저항: 도전 레이어의 마커로 표시된 본체: <code>name</code>, <code>layer</code>, <code>layers</code>(마커), <code>exclude</code>, <code>sheet</code>(스퀘어당 Ω). <code>poly_res</code>는 poly 레이어 저항의 마커를 그림</td></tr>
+<tr><td><code>[[capacitor]]</code></td><td>커패시터: 두 도전 레이어의 마커로 표시된 겹침: <code>name</code>, <code>bottom</code>, <code>top</code>, <code>layers</code>, <code>area</code>(fF/µm²), 선택적 <code>perimeter</code>(fF/µm). <code>mom_cap</code>은 metal1 / metal2 커패시터의 마커를 그림</td></tr>
+<tr><td><code>[[bjt]]</code></td><td>바이폴라 트랜지스터: vertical PNP(nwell 안 p+ 이미터, nwell 베이스, 기판 컬렉터) 또는 <code>dnwell</code> 역할이 있으면 vertical NPN(isolated p-well 안 n+ 이미터, p-well 베이스, deep n-well 컬렉터): <code>name</code>, <code>type</code>(<code>"pnp"</code> / <code>"npn"</code>), <code>layers</code>(이미터를 덮는 마커), <code>exclude</code>, 면적 계수용 선택적 <code>unit_area</code>(µm²)</td></tr>
+<tr><td><code>[models]</code></td><td><code>path</code>, <code>extra</code>(같은 코너로 함께 불러올 모델 파일), <code>corners</code>, <code>default</code>, <code>length_unit</code>(<code>m</code> 또는 <code>um</code>), <code>osdi</code>(ngspice가 먼저 불러오는 컴파일된 Verilog-A 모델, OpenVAF <code>.osdi</code>), <code>lde</code>(모델이 레이아웃 의존 파라미터 <code>nf sa sb sd</code>를 받으면 <code>true</code>. 이 경우 레이아웃 후 덱이 <a href="simulation.html#%ED%8F%AC%EC%8A%A4%ED%8A%B8-%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98">이를 백어노테이션</a>)</td></tr>
+<tr><td><code>drc_deck</code></td><td>DRC 덱 파일(선택)</td></tr>
+<tr><td><code>[[signoff]]</code></td><td>외부 DRC / LVS 런셋: <code>name</code>, <code>tool</code>(<code>klayout</code>, <code>calibre</code>, <code>netgen</code>, <code>builtin</code>), <code>check</code>(<code>drc</code>, <code>lvs</code>), <code>deck</code>, <code>vars</code>, <code>klayout</code>, <code>skip</code>, <code>ground</code>(<a href="verification.html#%EC%99%B8%EB%B6%80-%EB%8F%84%EA%B5%AC%EB%A1%9C-%EC%82%AC%EC%9D%B8%EC%98%A4%ED%94%84">검증</a> 참고)</td></tr>
+<tr><td><code>[cross_section]</code></td><td>이미지센서 픽셀용 백엔드 단면(<a href="#%ED%94%BD%EC%85%80-%EB%8B%A8%EB%A9%B4">아래</a> 참고)</td></tr>
+<tr><td><code>[[cap]]</code></td><td>기생 계수. <code>tech.json</code>과 같으며 선택적으로 <code>resistance</code>(스퀘어당 Ω)와 <code>em</code>(폭 µm당 A)</td></tr>
+</tbody></table>
+</div>
+<p>PDK를 쓰면 달라지는 점:</p>
+<ul>
+<li><strong>추출</strong>은 역할 레이어에서 게이트를 찾고, 각 트랜지스터에 같은 극성의 <code>[[device]]</code> 중 <code>layers</code>가
+모두 게이트를 덮고 <code>exclude</code> 레이어는 덮지 않는 첫 번째 소자의 이름을 붙입니다(예: 저 Vt 소자의
+<code>lvtn</code>).</li>
+<li><strong>넷리스트</strong>는 회로도 모델 <code>nmos</code> / <code>pmos</code>를 극성별 첫 번째 소자에 매핑하고, <code>subckt</code> 소자는 <code>X</code>
+소자로 쓰며, Simulation 워크스페이스에서 고른 코너로 모델 라이브러리를 <code>.lib</code>로 불러옵니다. PDK
+모델에는 ngspice가 필요합니다.</li>
+<li><strong>LVS</strong>는 소자 모델도 비교합니다.</li>
+<li><strong>PCell, 회로도 기반 레이아웃, 라우팅</strong>은 역할 레이어, 비아, 룰을 사용합니다. 프로젝트에 이미
+있는 PCell 변형은 다시 생성됩니다.</li>
+<li><strong>MOS PCell</strong>은 PDK의 어떤 <code>[[device]]</code>든 될 수 있으며, 그 경우 해당 마커 <code>layers</code>를 그립니다
+(예: 저 Vt 소자 둘레의 <code>lvtn</code>, 확산 너머 <code>marker_enc</code>). 회로도 기반 레이아웃은 회로도 모델로
+소자를 고르므로, 회로도의 저 Vt 트랜지스터는 그 소자로 배치되고 추출되고 비교됩니다.
+<code>[[pcell_layer]]</code>는 SKY130의 폴리 콘택 위 <code>npc</code> 같은 레이어를 추가합니다.</li>
+</ul>
+<pre><code class="language-toml">drc_extra = [
+  "pcon = licon1 and poly",
+  "pcon_out = pcon not npc",
+  "NPC.EN: enclosure pcon npc 0.1",
+  "NPC.OUT: flag pcon_out",
+]
+
+[[pcell_layer]]
+layer = "npc"
+around = "poly_contact"
+enc = 0.1
+</code></pre>
+<p>짧은 게이트 길이에서도 이웃한 소스 / 드레인 콘택이 첫 번째 메탈의 간격을 유지하도록, 필요하면
+콘택과 게이트 사이 간격이 커집니다.</p>
+<h2 id="픽셀-단면"><a class="header" href="#픽셀-단면">픽셀 단면</a></h2>
+<p><code>[cross_section]</code>은 <a href="pixel-optics.html#pdk-%EB%8B%A8%EB%A9%B4%EC%97%90%EC%84%9C-%EA%B0%80%EC%A0%B8%EC%98%A4%EA%B8%B0">픽셀 광학 모델</a>을 위해 실리콘 위 백엔드를 기술합니다.
+길이는 µm입니다.</p>
+<pre><code class="language-toml">[cross_section]
+levels = [                                # 실리콘 표면부터 위로
+  { name = "arc", material = "si3n4", thickness = 0.06, film = true },
+  { name = "pmd", material = "sio2", thickness = 0.8 },
+  { name = "metal 1", material = "sio2", thickness = 0.5, layer = "metal1", metal = "al" },
+  { name = "imd 1", material = "sio2", thickness = 0.8 },
+  { name = "metal 2", material = "sio2", thickness = 0.5, layer = "metal2", metal = "al" },
+  { name = "passivation", material = "si3n4", thickness = 0.5 },
+]
+photodiode = { layer = "active not interact poly", top = 0.1, bottom = 3.0, pinning = 0.5, cap_area = 0.5 }
+pixel = { color_filter = 0.9, planarisation = 0.4, microlens_height = 2.5, center_on_photodiode = true }
+silicon = { diffusion_length = 20.0, epi = 5.0 }
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>키</th><th>내용</th></tr></thead><tbody>
+<tr><td><code>levels</code></td><td><code>name</code>, <code>material</code>(유전체), <code>thickness</code>, 선택적으로 <code>layer</code>(레이아웃 레이어 또는 파생 레이어 식)와 <code>metal</code>(그 층 안의 금속 재료), <code>film</code>(코히어런트로 다루는 박막)</td></tr>
+<tr><td><code>photodiode</code></td><td><code>layer</code>(수집 영역의 레이어나 식), 실리콘 표면 아래 <code>top</code>, <code>bottom</code> 깊이. pinned 포토다이오드 회로 시뮬레이션용으로 <code>pinning</code>(V)과 저장 용량 <code>cap_area</code>(fF/µm², 기본 1), <code>cap_perimeter</code>(fF/µm), 그리고 암전류: <code>dark_temp</code>(°C, 기본 60)에서의 <code>dark_area</code>(aA/µm²)와 <code>dark_perimeter</code>(aA/µm), 활성화 에너지 <code>dark_activation</code>(eV, 기본 0.6)(<a href="verification.html#%ED%8F%AC%ED%86%A0%EB%8B%A4%EC%9D%B4%EC%98%A4%EB%93%9C%EC%99%80-%ED%94%BD%EC%85%80%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%84%BC%EC%84%9C">포토다이오드와 픽셀</a> 참고)</td></tr>
+<tr><td><code>pixel</code></td><td>컬러 필터와 평탄화층 두께, 마이크로렌즈 높이, <code>center_on_photodiode</code></td></tr>
+<tr><td><code>silicon</code></td><td>캐리어 수집용 소수 캐리어 확산 길이와 에피층 두께</td></tr>
+</tbody></table>
+</div>
+<h2 id="실제-pdk-레이어-세트-가져오기"><a class="header" href="#실제-pdk-레이어-세트-가져오기">실제 PDK 레이어 세트 가져오기</a></h2>
+<p>IC Studio는 KLayout 레이어 속성(<code>.lyp</code>)과, 선택적으로 KLayout 테크놀로지 파일(<code>.lyt</code>)을 읽습니다.</p>
+<ul>
+<li>GUI: <strong>File &gt; Import &gt; KLayout layer properties…</strong></li>
+<li>CLI: <code>ics import-tech myproj sky130A.lyp --lyt sky130A.lyt</code></li>
+</ul>
+<p>가져오는 것:</p>
+<ul>
+<li>구체적인 <code>layer/datatype</code> 소스가 있는 모든 레이어 항목이 레이어가 됩니다. 이름은 항목 이름에서
+가져옵니다(공백은 <code>_</code>, 중복은 <code>_2</code>, <code>_3</code> 등).</li>
+<li>색상은 채우기 또는 테두리 색에서 가져옵니다(테두리 색이 다르면 외곽선 색이 됩니다). 디더
+패턴은 기본(<code>I0</code>–<code>I46</code>)이든 사용자 정의든 정확한 스티플 비트맵으로 보존됩니다. 선 스타일(기본
+또는 사용자 정의)과 테두리 폭이 외곽선 선 스타일을 정하며(폭 0이면 외곽선 없음), 빈 패턴의
+<code>xfill</code>은 X 채움이 됩니다.</li>
+<li><code>poly</code>, <code>li</code>, <code>met1</code>, <code>metal2</code>, <code>m3</code> 같은 이름의 레이어는 배선 레이어로 표시됩니다.</li>
+<li><code>.lyt</code>에서: 테크놀로지 이름, 데이터베이스 단위, 기본 그리드.</li>
+</ul>
+<p>가져오지 않는 것: 폭 / 간격 룰, 비아, 기생 계수, DRC 덱. 그 테크놀로지로 DRC, 추출, 라우팅을
+쓰려면 이것들을 <code>tech.json</code>에 추가하세요(덱은 <strong>Rule deck</strong> 편집기에서).</p>
+<p>기존 레이아웃은 유지됩니다. 도형은 같은 GDS layer / datatype(또는 같은 이름)을 가진 새 레이어로
+옮겨지고, 파일에 없지만 사용 중인 레이어는 유지되며, 데이터베이스 단위가 바뀌면 좌표가 다시
+스케일됩니다.</p>
+<h2 id="virtuoso-테크놀로지-파일-가져오기"><a class="header" href="#virtuoso-테크놀로지-파일-가져오기">Virtuoso 테크놀로지 파일 가져오기</a></h2>
+<p>Cadence Virtuoso ASCII 테크놀로지 파일(<code>.tf</code>, <strong>Tools &gt; Technology File Manager &gt; Dump</strong>로 생성)을
+디스플레이 리소스 파일과 스트림 레이어 맵과 함께 가져올 수 있습니다.</p>
+<pre><code class="language-sh">ics import-tech myproj mytech.tf --drf display.drf --layermap mytech.layermap
+</code></pre>
+<p>앱에서는 **파일 &gt; 가져오기 &gt; 공정 기술 (KLayout .lyp, Virtuoso .tf)…**가 같은 일을 하며, <code>.tf</code>와 같은
+폴더의 <code>.drf</code>와 레이어 맵(<code>*.layermap</code>, <code>*.map</code>)을 함께 읽습니다.</p>
+<ul>
+<li>레이어: <code>techLayers</code>에 있는 레이어의 <code>techLayerPurposePriorities</code> 항목마다 하나. <code>drawing</code>
+퍼포스는 레이어 이름 그대로, 다른 퍼포스는 <code>layer.purpose</code>가 됩니다.</li>
+<li>단위: µm당 데이터베이스 단위는 <code>viewTypeUnits</code>(<code>maskLayout</code>), 그리드는 <code>mfgGridResolution</code>.</li>
+<li>룰: drawing 퍼포스의 단일 레이어 <code>minWidth</code>, <code>minSpacing</code>, <code>minArea</code>(<code>foundry</code> 제약 그룹 또는
+<code>physicalRules</code>).</li>
+<li>표시: <code>.drf</code>에서 레이어-퍼포스의 <code>techDisplays</code> 패킷이 채움 색과 외곽선 색, 스티플 비트맵(그대로
+보존), 선 스타일(<code>drDefineLineStyle</code>), 채움 스타일(<code>outline</code>, <code>solid</code>, <code>X</code>, <code>stipple</code>,
+<code>outlineStipple</code>)을 정하므로 레이어가 Virtuoso에서와 같은 모습으로 보입니다.</li>
+<li>스트림 번호: 레이어 맵에서 가져오며 맵은 테크놀로지의 스트림 맵이 됩니다. 맵이 없으면 레이어
+번호와 <code>drawing</code>의 datatype 0을 쓰고 추정임을 알립니다.</li>
+</ul>
+<p>비아, 소자, 두 레이어 간 룰과 나머지 룰 세트는 읽지 않습니다. <a href="#pdk-%ED%8C%8C%EC%9D%BC">PDK 파일</a>에 추가하세요.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="limits.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="platform.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="limits.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="platform.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,651 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>IC Layout Editor: Layers, Hierarchy, GDSII - IC Studio</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Edit IC layout in IC Studio: draw on layers, edit and align shapes, build hierarchy, run SKILL scripts and exchange GDSII, LEF and DEF files.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#161923">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+        <link rel="canonical" href="https://pages.euiyun.com/ic-studio/layout.html">
+        <meta name="author" content="Euiyun Lab">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="IC Studio">
+        <meta property="og:title" content="IC Layout Editor: Layers, Hierarchy, GDSII - IC Studio">
+        <meta property="og:description" content="Edit IC layout in IC Studio: draw on layers, edit and align shapes, build hierarchy, run SKILL scripts and exchange GDSII, LEF and DEF files.">
+        <meta property="og:url" content="https://pages.euiyun.com/ic-studio/layout.html">
+        <meta property="og:image" content="https://pages.euiyun.com/ic-studio/images/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="en_US">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="alternate" hreflang="en" href="https://pages.euiyun.com/ic-studio/layout.html">
+        <link rel="alternate" hreflang="ko" href="https://pages.euiyun.com/ic-studio/ko/layout.html">
+        <link rel="alternate" hreflang="x-default" href="https://pages.euiyun.com/ic-studio/layout.html">
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">IC Studio</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/geniuskey/ic-studio-releases" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="layout-editor"><a class="header" href="#layout-editor">Layout editor</a></h1>
+<p>Open a cell’s layout view (or press <code>Ctrl+4</code> with a cell open). Layout coordinates are
+database units (1 dbu = 1 nm in the generic technology, y pointing up); the inspector shows
+µm. Every point snaps to the snap grid (the <strong>Snap</strong> field in the toolbar, a multiple of the
+technology grid). The editor follows Virtuoso conventions: two-click commands with a prompt
+in the top-left corner of the canvas, bindkeys (<code>S</code> stretch, <code>M</code> move, <code>C</code> copy, <code>Shift+C</code> chop, <code>O</code> via, <code>T</code> layer tap, <code>u</code> undo,
+<code>Z</code> zoom box, <code>W</code> previous view, <code>q</code> properties, <code>F3</code> command options, <code>F4</code> partial
+select, …; see <a href="shortcuts.html">Keyboard shortcuts</a>), floating option forms, a middle-click
+pop-up menu, gravity snapping and design-rule-driven feedback. In the Layout workspace the
+menu bar adds <strong>Create</strong> and <strong>Options</strong> menus, and <strong>Edit</strong>, <strong>View</strong> and <strong>Verify</strong> gain
+the layout commands; every item shows its bindkey, and the command palette lists them as
+“Layout <menu>: <item>”.</p>
+<p><img width="1440" height="900" src="screenshots/06_layout.webp" alt="Layout editor" /></p>
+<ul>
+<li><strong>Left panel</strong>: <strong>Hierarchy</strong> (drawn levels and the tree of placed cells), <strong>Layers</strong>,
+and the options of the current tool.</li>
+<li><strong>Toolbar</strong>: undo / redo, the tools (<strong>Select</strong>, <strong>Stretch</strong>, <strong>Move</strong>, <strong>Copy</strong>, <strong>Rectangle</strong>,
+<strong>Polygon</strong>, <strong>Path</strong>, <strong>Label</strong>, <strong>Via</strong>, <strong>Instance</strong>, <strong>Chop</strong>, <strong>Split</strong>, <strong>Ruler</strong>), fit,
+<strong>Zoom box</strong>, <strong>Prev view</strong>, <strong>Grid</strong>, <strong>Snap</strong>, <strong>Gravity</strong>, <strong>DRD</strong>, <strong>Constraints</strong>,
+<strong>Magnet</strong>, <strong>Live DRC</strong>, <strong>Flylines</strong>, and <strong>GDS</strong> to export the cell.</li>
+<li><strong>Status bar</strong>: <code>X</code> / <code>Y</code> of the cursor; while a command is in progress <code>dX</code>, <code>dY</code> and
+<code>Dist</code> from its reference point; <code>Sel: n</code> (<code>Sel(P): n</code> for a partial selection); <code>Cmd:</code>
+the current tool; and a <code>mouse L: … M: … R: …</code> line telling what each button does now.</li>
+<li><strong>Right panel</strong>: with nothing selected, cell statistics, the verification sections (see
+<a href="verification.html">Verification</a>) and the folded <strong>Layer operations</strong>; with a selection,
+the inspector, <strong>Edit</strong> operations, then the verification sections.</li>
+</ul>
+<h2 id="layers"><a class="header" href="#layers">Layers</a></h2>
+<ul>
+<li>Click a layer row to make it the <strong>active layer</strong>; new shapes are drawn on it.</li>
+<li>Click the eye to show or hide a layer. Click the small box left of the eye to make a
+layer <strong>selectable</strong> or not: shapes on non-selectable (or hidden) layers are drawn but
+cannot be picked, like Virtuoso’s LSW. <strong>AV</strong> / <strong>NV</strong> show / hide every layer, <strong>AS</strong> /
+<strong>NS</strong> make every layer selectable / not.</li>
+<li><strong>Filter</strong> narrows the list by name; <strong>Instances selectable</strong> controls whether placed
+cells can be picked.</li>
+<li>Each row shows the fill pattern, the name and the GDS <code>layer/datatype</code>. Hover a row to
+see its minimum width and spacing.</li>
+<li>Layers are drawn like Virtuoso display packets: a stipple in the fill colour, window
+anchored, with an outline in the outline colour and line style (see
+<a href="technology.html">Technology</a>). Double-click a row, or right-click it and choose <strong>Edit
+display…</strong>, to open the <strong>Layer Display</strong> editor (also <strong>Tools &gt; Layer Display…</strong>). It is
+the counterpart of Virtuoso’s Display Resource Editor: per layer, the fill and outline
+colours, the fill style, a stipple bitmap you can paint bit by bit (up to 32 × 32) and the
+line style, with a live preview. <strong>Apply</strong> stores the edits in the technology.</li>
+</ul>
+<h2 id="drawing"><a class="header" href="#drawing">Drawing</a></h2>
+<p><img loading="lazy" decoding="async" width="800" height="440" src="images/layout-drawing.svg" alt="Rectangles drawn layer by layer, active, poly, contacts and metal, until they form an inverter" /></p>
+<p>Keys act on the canvas only while the mouse is over it.</p>
+<div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Key</th><th>How to use</th></tr></thead><tbody>
+<tr><td>Select</td><td><code>Esc</code></td><td>Click, <code>Shift</code>/<code>Ctrl</code>+click, or drag a box</td></tr>
+<tr><td>Stretch</td><td><code>S</code></td><td>Click an edge or vertex of a shape, then the destination (or drag it). Or drag a box away from any edge: the vertices inside become the partial selection; then click a reference point and the destination</td></tr>
+<tr><td>Rectangle</td><td><code>R</code></td><td>Drag from corner to corner, or click two corners; the size is shown</td></tr>
+<tr><td>Polygon</td><td><code>Shift+P</code></td><td>Click each vertex; <code>Enter</code>, double-click or right-click closes it</td></tr>
+<tr><td>Path</td><td><code>P</code></td><td>Click points; <code>Enter</code>, double-click or right-click finishes it</td></tr>
+<tr><td>Label</td><td><code>L</code></td><td>Type the <strong>Text</strong> in the left panel, click to place</td></tr>
+<tr><td>Via</td><td><code>O</code></td><td>Pick a via in the left panel; click for one cut, drag to fill an area</td></tr>
+<tr><td>Instance</td><td><code>I</code></td><td>Pick a cell or PCell in the left panel, click to place</td></tr>
+<tr><td>Chop</td><td><code>Shift+C</code></td><td>Drag or click a box; it is cut out of the selected shapes (or of every selectable shape it touches)</td></tr>
+<tr><td>Split</td><td><code>Shift+S</code></td><td>Click two points of a line; it cuts the selected shapes (or every selectable shape it crosses) in two along the line</td></tr>
+<tr><td>Ruler</td><td><code>K</code></td><td>Drag or click two points. Rulers are saved with the cell (as in a Virtuoso cellview), can be undone, and stay until <code>Shift+K</code></td></tr>
+</tbody></table>
+</div>
+<p>While drawing a polygon or path, <code>Backspace</code> removes the last point and <code>Esc</code> cancels.</p>
+<ul>
+<li>
+<p><strong>Gravity</strong> (on by default, <code>G</code> toggles) snaps the cursor to vertices (diamond marker) and edges
+(circle marker) of nearby shapes and instance boxes, so new geometry abuts exactly.</p>
+</li>
+<li>
+<p><strong>DRD</strong> (design-rule-driven editing, on by default) shows the minimum-spacing halo of a
+rectangle being drawn and marks in red every gap to a same-layer shape that is closer
+than the minimum spacing, and shapes narrower than the minimum width. It works while
+drawing rectangles and paths, moving, copying and pasting. Neighbours inside placed cells
+count too (at any depth), as do the shapes around a cell edited in place; a moved or
+pasted instance is checked by the shapes along its outline.</p>
+</li>
+<li>
+<p><strong>Magnet</strong> (on by default) pulls a shape being drawn or moved to exactly the minimum
+spacing from its neighbours when it comes close.</p>
+</li>
+<li>
+<p><strong>Live DRC</strong> (on by default) checks the rule deck around every edit; see
+<a href="verification.html#live-drc">Live DRC</a>.</p>
+</li>
+<li>
+<p><strong>Layer tap</strong>: <code>T</code> makes the layer of the shape under the cursor the active layer.</p>
+</li>
+<li>
+<p><strong>Changing metal while routing</strong>: with the Path tool, press <code>+</code> (or <code>=</code> / <code>PageUp</code>) to
+end the path at the cursor, drop the via to the routing layer above and continue on it;
+<code>-</code> (or <code>PageDown</code>) goes down.</p>
+</li>
+<li>
+<p><strong>Polygons</strong> are Manhattan by default: each point is aligned horizontally or vertically
+to the previous one. Hold <code>Shift</code> (or <code>Ctrl</code>) while clicking for any angle. The closing
+edge gets an extra corner so a Manhattan outline stays Manhattan.</p>
+</li>
+<li>
+<p><strong>Paths</strong> are always Manhattan. <strong>Width (nm)</strong> in the left panel sets the width; <code>0</code>
+uses the layer’s minimum width. Path ends are extended by half the width.</p>
+</li>
+<li>
+<p><strong>Electrical feedback</strong>: while a path is drawn, its length, resistance (sheet
+resistance), capacitance to substrate (area and fringe) and EM current limit show next to
+the cursor, from the technology’s layer data. Enter the DC <strong>Current (mA)</strong> the wire must
+carry in the Path options: the readout turns red above the EM limit, and <strong>Size for EM</strong>
+sets the narrowest width that carries it. A selected path shows the same values in the
+inspector.</p>
+</li>
+<li>
+<p><strong>Tracks</strong> (width spacing patterns): in <strong>Layout Editor Options</strong> (<code>Shift+E</code>) &gt;
+<strong>Tracks</strong>, add patterns to the cell for the active layer: uniform tracks (start, pitch,
+width), the layer’s minimum pitch (<strong>From layer rules</strong>), or a <strong>WSP</strong> of alternating
+widths and spaces (<code>0.2 0.2 0.6 0.3</code>). Path points then snap onto the tracks (y onto
+horizontal ones, x onto vertical ones) and the wire takes the width of the track it starts
+on; the tracks are drawn dashed. <strong>Check wires against tracks</strong> selects the wires that are
+off their tracks or of the wrong width. Tracks are saved with the cell, not in GDSII.</p>
+</li>
+<li>
+<p><strong>Buses</strong>: set <strong>Wires</strong> above 1 in the Path options (<code>F3</code>) to draw that many parallel
+wires centred on the clicked line, at <strong>Pitch</strong> (0 = width plus the layer’s spacing),
+with square corners. Changing metal with <code>+</code> / <code>-</code> puts a via on every wire and the bus
+carries on at the same pitch; leave a via straight on and turn afterwards (turning on the
+vias would cross the wires).</p>
+</li>
+<li>
+<p><strong>Labels</strong> on a routing layer name the net under them (used by extraction and LVS).</p>
+</li>
+<li>
+<p><strong>Vias</strong> come from the technology (bottom layer, cut, top layer); dragging an area
+fills it with as many cuts as fit.</p>
+</li>
+</ul>
+<h3 id="rectangle-step-by-step"><a class="header" href="#rectangle-step-by-step">Rectangle step by step</a></h3>
+<ol>
+<li>Click the <code>metal1</code> row in <strong>Layers</strong>.</li>
+<li>Press <code>R</code> and drag on the canvas.</li>
+<li>Press <code>Esc</code> to return to Select, click the rectangle and type exact
+coordinates in the inspector (<strong>x0</strong>, <strong>y0</strong>, <strong>x1</strong>, <strong>y1</strong> in µm).</li>
+</ol>
+<h2 id="selecting-and-editing"><a class="header" href="#selecting-and-editing">Selecting and editing</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Action</th><th>How</th></tr></thead><tbody>
+<tr><td>Select</td><td>Click; the smallest shape under the cursor wins. Click the same spot again to cycle through the items under it</td></tr>
+<tr><td>Add / remove</td><td><code>Shift</code>+click or <code>Ctrl</code>+click</td></tr>
+<tr><td>Box select</td><td>Drag on empty space: left to right selects items fully inside, right to left (dashed box) every item it touches; <code>Shift</code> adds</td></tr>
+<tr><td>Select all</td><td><code>Ctrl+A</code></td></tr>
+<tr><td>Move</td><td>Drag a selected item; or <code>M</code>, click a reference point, click the destination; or nudge with <code>Shift</code>+arrow keys (10 snap steps). Right-click while moving rotates 90°, <code>Shift</code>+right-click flips sideways</td></tr>
+<tr><td>Copy</td><td><code>C</code>, click a reference point, then click destinations (each click places another copy, <code>Esc</code> ends); rotate / flip as for Move. With <strong>Rows</strong> / <strong>Columns</strong> in the Copy options (<code>F3</code>) each click places an array of copies, at the given pitch or abutting (pitch 0)</td></tr>
+<tr><td>Move / copy by offset</td><td>In the Move or Copy options (<code>F3</code>), type <strong>Delta X</strong> / <strong>Delta Y</strong> and click <strong>Move selection by offset</strong> (or <strong>Edit &gt; Move / Copy by Offset</strong>); Copy repeats it over the array</td></tr>
+<tr><td>Search</td><td><strong>Edit &gt; Search</strong> (also in the pop-up menu): find shapes and instances by kind, layer, name or label text, width and height, optionally only in the view; <strong>Select all</strong>, <strong>Zoom to next</strong>, change the layer of the shapes found (<strong>Replace</strong>) or delete them</td></tr>
+<tr><td>Stretch</td><td><code>S</code>, click an edge or vertex, click the destination; with a partial selection, click a reference point, then the destination; or drag a box over several edges (see below)</td></tr>
+<tr><td>Yank / paste</td><td><code>y</code> or <code>Ctrl+C</code> copies the selection (<code>Ctrl+X</code> cuts it); <code>Shift+Y</code> or <code>Ctrl+V</code> attaches it to the cursor, click to place. The clipboard also works between cells</td></tr>
+<tr><td>Merge / chop / split</td><td><code>Shift+M</code> / <code>Shift+C</code> / <code>Shift+S</code></td></tr>
+<tr><td>Reshape</td><td>With one shape selected, drag a vertex handle (square) or an edge handle (round); Manhattan shapes stay Manhattan</td></tr>
+<tr><td>Rotate 90° / flip</td><td><code>Shift+O</code>, or <strong>Rotate 90°</strong>, <strong>Flip X</strong>, <strong>Flip Y</strong></td></tr>
+<tr><td>Deselect all</td><td><code>Ctrl+D</code></td></tr>
+<tr><td>Delete</td><td><code>Del</code> or <code>Backspace</code></td></tr>
+<tr><td>Undo / redo</td><td><code>u</code> / <code>Shift+U</code>, or <code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code> or <code>Ctrl+Y</code></td></tr>
+<tr><td>Descend</td><td><code>Shift+X</code> over an instance (or with one selected) opens its cell on its own; <code>Shift+B</code> returns. <code>Shift+T</code> shows the hierarchy tree</td></tr>
+<tr><td>Flip</td><td><code>Ctrl+J</code> flips the selection sideways, or what is being moved or copied</td></tr>
+<tr><td>Edit in place</td><td><code>x</code> over an instance (or with one selected) edits its cell, or the array element under the cursor, inside the parent: the surroundings stay visible, dimmed, in the parent’s orientation, and DRD checks against them. <code>Shift+B</code> or <strong>Return</strong> in the toolbar goes back</td></tr>
+<tr><td>Open a placed cell</td><td>Double-click the instance, or <strong>Open</strong> in the inspector</td></tr>
+<tr><td>Pop-up menu</td><td>Middle-click, or right-click when no command point is pending: Move, Copy, Stretch, Delete, Properties, Rotate 90°, Merge, Yank, Paste, Descend Edit, Return, Fit All, Previous View, plus Edit In Place. With nothing selected, the item under the cursor is selected first</td></tr>
+</tbody></table>
+</div>
+<h3 id="partial-selection"><a class="header" href="#partial-selection">Partial selection</a></h3>
+<p><code>F4</code> (or <strong>Edit &gt; Toggle Partial Select</strong>) toggles partial selection. In Select, a click
+near an edge selects that edge (both its vertices) or a vertex; <code>Shift</code>+click adds or
+removes; a drag box selects the vertices inside it (items entirely inside are taken whole).
+Selected edges and vertices are highlighted and the status bar shows <code>Sel(P): n</code>.</p>
+<p>Press <code>S</code>, click a reference point, then the destination: every selected vertex moves, and
+Manhattan shapes stay Manhattan (adjacent edges slide along). Dragging a partially selected
+shape in Select stretches it too. <code>Esc</code> clears the partial selection.</p>
+<h3 id="forms"><a class="header" href="#forms">Forms</a></h3>
+<p>Each key opens a floating form and closes it again:</p>
+<div class="table-wrapper"><table><thead><tr><th>Key</th><th>Form</th></tr></thead><tbody>
+<tr><td><code>q</code></td><td><strong>Edit Object Properties</strong>: the inspector for the selection</td></tr>
+<tr><td><code>F3</code></td><td>Options of the current command (path width, label text, via, instance placement, move / copy offset and copy array; snap and gravity for commands without options)</td></tr>
+<tr><td><code>e</code></td><td><strong>Display Options</strong>: grid, display levels <strong>From</strong> 0 <strong>To</strong> N, flylines, clear rulers</td></tr>
+<tr><td><code>Shift+E</code></td><td><strong>Layout Editor Options</strong>: snap spacing, gravity, DRD, instances selectable, partial selection, default path width</td></tr>
+</tbody></table>
+</div>
+<p>The <strong>Edit</strong> section of the right panel (shown when something is selected) also has:</p>
+<ul>
+<li><strong>Flatten</strong>: replace the selected instances with their contents (one level).</li>
+<li><strong>Make cell</strong>: move the selection into a new cell and place an instance of it.</li>
+<li><strong>Merge</strong>: union the selected shapes per layer.</li>
+<li><strong>Size</strong> with <strong>Apply</strong>: grow (positive µm) or shrink (negative) the selected shapes.</li>
+<li><strong>Chamfer</strong> with <strong>Apply</strong> (<strong>Edit &gt; Chamfer Corners</strong>): cut every convex corner of the
+selected rectangles and polygons at 45°, by the given length along both edges (at most
+half an edge). Inner corners stay.</li>
+<li><strong>To polygon</strong> (<strong>Edit &gt; Convert to Polygon</strong>): the selected paths and rectangles become
+polygons, for example to reshape a path’s outline vertex by vertex.</li>
+<li><strong>Align</strong> (two or more items): align left, centre or right edges, bottom, centre or top
+edges; <strong>Space X</strong> / <strong>Space Y</strong> spread three or more items with equal gaps.</li>
+</ul>
+<h2 id="navigation"><a class="header" href="#navigation">Navigation</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Action</th><th>How</th></tr></thead><tbody>
+<tr><td>Zoom</td><td><code>Ctrl</code>+wheel or pinch, <code>[</code> in / <code>]</code> out at the cursor, <code>Shift+Z</code> out (Conventional profile: the wheel)</td></tr>
+<tr><td>Zoom box</td><td>Right drag, or <code>Z</code> (or <strong>Zoom box</strong>), then drag or click two corners</td></tr>
+<tr><td>Previous / next view</td><td><code>W</code> / <code>Shift+W</code> (or <strong>Prev view</strong>)</td></tr>
+<tr><td>Fit</td><td><code>F</code></td></tr>
+<tr><td>Pan</td><td>Wheel (up / down), <code>Shift</code>+wheel (sideways), middle drag, or the arrow keys</td></tr>
+<tr><td>Pop-up menu</td><td>Middle-click (or right-click when no command point is pending)</td></tr>
+</tbody></table>
+</div>
+<p>These are the <strong>Virtuoso</strong> interaction profile, the default. With <strong>Conventional</strong>
+(<strong>Settings</strong> &gt; <strong>Mouse and keyboard</strong>) the wheel zooms and a right drag pans.</p>
+<p>Bindkeys go to the canvas while the mouse is over it, and stay with it while one of its
+forms (<code>q</code>, <code>F3</code>, <code>e</code>, <code>Shift+E</code>) is open on top, until you click elsewhere in the window.
+A text field being typed in, or a focused control in a form under the mouse, gets the keys
+first.</p>
+<h2 id="layer-operations"><a class="header" href="#layer-operations">Layer operations</a></h2>
+<p>With nothing selected, <strong>Layer operations</strong> (folded under the verification sections; click to
+open it) computes Boolean results:</p>
+<ol>
+<li>Choose layer <strong>A</strong>, an <strong>Operation</strong> (AND, OR, NOT, XOR, SIZE) and layer <strong>B</strong> (or a
+distance <strong>By</strong> in µm for SIZE).</li>
+<li>Choose the <strong>Output</strong> layer.</li>
+<li>Keep <strong>Include hierarchy (flattened)</strong> checked to include placed cells.</li>
+<li>Press <strong>Run</strong>. The result shapes are added to the output layer and selected.</li>
+</ol>
+<p>Boolean operations, <strong>Merge</strong>, <strong>Size</strong> and <strong>Chop</strong> handle any-angle geometry (45° and
+arbitrary edges, from GDS / OASIS or the polygon tool) exactly. Crossings that fall between
+grid points snap to the nearest database unit. When sizing, horizontal, vertical and 45° edges
+move by the given distance and corners of 90° or more stay sharp. Results with holes are cut
+into hole-free polygons.</p>
+<h2 id="constraints-compaction-and-compare"><a class="header" href="#constraints-compaction-and-compare">Constraints, compaction and compare</a></h2>
+<p>These commands have no menu or bindkey; run them from the command palette, where they are
+listed as “Layout Assist: <item>”.</p>
+<ul>
+<li><strong>Symmetric About Vertical / Horizontal Axis</strong>, <strong>Keep Left / Bottom Edges Aligned</strong>,
+<strong>Keep Centres Aligned Vertically / Horizontally</strong> and <strong>Fix In Place</strong> add a constraint
+to the selected items. Moving one member moves the others so the constraint keeps holding.
+<strong>Infer Constraints From Schematic</strong> adds symmetry constraints for the schematic’s
+matched devices; <strong>Remove Constraints</strong> clears them. The <strong>Constraints</strong> checkbox in the
+toolbar draws them, and the <strong>Constraints</strong> section of the right panel lists them, with
+<strong>Snap</strong> for one that no longer holds.</li>
+<li><strong>Compact (Left, Then Down)</strong> and <strong>Compact Left / Right / Down / Up</strong> slide the cell’s
+top-level items toward one side as far as the spacing rules allow. Connected geometry and
+the members of a constraint move together.</li>
+<li><strong>Compare With Saved</strong> and <strong>Compare With Git HEAD</strong> draw the geometry added and removed
+since the last save or the last commit; <strong>Next Difference</strong> steps through them.</li>
+</ul>
+<h2 id="hierarchy"><a class="header" href="#hierarchy">Hierarchy</a></h2>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/08_layout_hierarchy.webp" alt="Hierarchy" /></p>
+<h3 id="placing-a-cell-or-an-array"><a class="header" href="#placing-a-cell-or-an-array">Placing a cell or an array</a></h3>
+<ol>
+<li>Press <code>I</code>. The left panel lists <strong>PCell</strong> variants and <strong>Place cell</strong> (every other
+cell with a layout that would not create a cycle).</li>
+<li>Pick a cell, set <strong>Rotation</strong>, <strong>Mirror about x</strong>, <strong>Columns</strong> and <strong>Rows</strong>. Array
+elements abut at the cell’s extent.</li>
+<li>Click to place.</li>
+</ol>
+<p>Select an instance to edit its position, rotation and mirroring in the inspector. Check
+<strong>Array</strong> to turn it into an array (GDS AREF) with <strong>Columns</strong>, <strong>Rows</strong>, <strong>Column pitch</strong>
+and <strong>Row pitch</strong>.</p>
+<h3 id="drawn-depth"><a class="header" href="#drawn-depth">Drawn depth</a></h3>
+<p>The <strong>levels</strong> field in <strong>Hierarchy</strong> (keys <code>0</code> to <code>8</code>, and <code>9</code> for all levels) sets how
+many levels of placed cells are drawn with their contents (<code>Shift+F</code> all levels, <code>Ctrl+F</code>
+top level only). Deeper instances are drawn as
+labelled boxes. Missing cells are drawn in red.</p>
+<p>Large designs stay fast: cells that are small on screen collapse to boxes and tiny shapes
+to dots.</p>
+<p><img loading="lazy" decoding="async" width="1440" height="900" src="screenshots/09_layout_tiles.webp" alt="8192 inverters" /></p>
+<p>The hierarchy tree (<strong>Edit &gt; Hierarchy Tree</strong>, <code>Shift+T</code>) lists the cells placed in the
+current cell with their counts; click one to open it. <strong>Tools &gt; Hierarchy Browser</strong> shows
+the whole project’s layout hierarchy with where-used lists (see
+<a href="tools.html#hierarchy-browser">Tools</a>).</p>
+<h2 id="generators-and-fill"><a class="header" href="#generators-and-fill">Generators and fill</a></h2>
+<p>The <strong>Tools</strong> menu also adds geometry to the active layout, each as one undoable step:</p>
+<ul>
+<li><strong>Layout Generators &gt; Guard Ring</strong>: a p+ substrate or n+ nwell ring with contacts and a
+metal1 strap around an area or the selection;</li>
+<li><strong>Layout Generators &gt; Via Array</strong>: via arrays on every overlap of two layers, or filling
+an area;</li>
+<li><strong>Layout Generators &gt; Matched Placement</strong>: common-centroid, interdigitated or 2-D
+common-centroid placement of matched transistors with dummies;</li>
+<li><strong>Layout Generators &gt; By Example</strong>: place the devices like a finished cell with the same
+circuit (matched by topology), copying its wells, implants and taps, and optionally route;</li>
+<li><strong>Dummy Fill</strong>: fill squares to meet a density rule.</li>
+</ul>
+<p>See <a href="tools.html#layout-generators">Tools</a> for the options.</p>
+<h2 id="pcells"><a class="header" href="#pcells">PCells</a></h2>
+<p>Parametric cells (<code>nmos</code>, <code>pmos</code>, <code>poly_res</code>, <code>mom_cap</code>, and the <code>ntap</code> / <code>ptap</code> taps) are
+generated from the technology and stored as ordinary cells in the <code>pcells</code> library (for
+example <code>nmos_w1000_l180_nf2</code>). To place one, press <code>I</code>, choose the PCell in the left panel,
+set its parameters and click. To change a placed PCell, select it, edit the parameters in
+the <strong>PCell</strong> section of the inspector and press <strong>Apply</strong>.</p>
+<p><a href="pcells.html">PCells and custom devices</a> covers the parameters, how variants are stored, what
+a PDK must provide, which device shapes extraction understands (including L- and U-shaped
+active) and how to write your own device generator in SKILL.</p>
+<h2 id="skill-scripts"><a class="header" href="#skill-scripts">SKILL scripts</a></h2>
+<p><strong>Tools &gt; Load SKILL (.il)</strong> runs a Cadence SKILL file on the project; <code>ics skill</code> and
+the MCP tool <code>run_skill</code> do the same from the command line and from agents. Printed output
+goes to the log, every changed layout can be undone, and <code>geGetEditCellView()</code> returns the
+cell open in the editor.</p>
+<p>The <strong>CIW</strong> tab of the bottom panel (<strong>Tools &gt; SKILL CIW</strong>, or “CIW” in the command palette) is
+an interactive SKILL prompt like Virtuoso’s Command Interpreter Window. Variables,
+procedures and open cellviews persist between commands and include everything defined by
+files loaded with Tools &gt; Load SKILL; opening another project starts a fresh
+session. Enter runs the line, a line with unclosed parentheses or strings continues on the
+next one (the prompt shows <code>...</code>), and Up / Down recall earlier commands.</p>
+<pre><code class="language-lisp">cv = dbOpenCellViewByType("work" "pad" "layout" "maskLayout" "w")
+for(i 0 3
+  dbCreateRect(cv list("metal1" "drawing") list(i*2:0 i*2+1:1)))
+dbCreateInstByMasterName(cv "work" "via_cell" "layout" "I0" 0:5 "R90")
+printf("%d shapes\n" length(cv~&gt;shapes))
+</code></pre>
+<p>Supported:</p>
+<ul>
+<li>syntax: C style <code>f(a b)</code> and Lisp <code>(f a b)</code> calls, infix operators, <code>x:y</code> points,
+<code>obj~&gt;prop</code>, <code>tbl[key]</code>, <code>'quote</code>, <code>?key</code> arguments, <code>;</code> and <code>/* */</code> comments, scale
+factors such as <code>1.5u</code>;</li>
+<li>control: <code>if</code> / <code>then</code> / <code>else</code>, <code>when</code>, <code>unless</code>, <code>cond</code>, <code>case</code>, <code>while</code>, <code>for</code>,
+<code>foreach</code> (also <code>mapcar</code> and tables), <code>let</code>, <code>prog</code> / <code>return</code>, <code>setof</code>, <code>exists</code>,
+<code>errset</code>, <code>error</code>;</li>
+<li><code>procedure</code> / <code>defun</code> with <code>@optional</code>, <code>@key</code>, <code>@rest</code>, <code>lambda</code>, <code>funcall</code>, <code>apply</code>,
+<code>mapcar</code>, <code>load</code>; list, string, math and <code>printf</code> / <code>sprintf</code> built-ins, <code>makeTable</code> tables
+and disembodied property lists;</li>
+<li>layout: <code>dbOpenCellViewByType</code> (<code>"r"</code>, <code>"w"</code> clears the layout, <code>"a"</code> appends; libraries and
+cells are created on demand), <code>dbCreateRect</code>, <code>dbCreatePolygon</code>, <code>dbCreatePath</code>,
+<code>dbCreateLabel</code>, <code>dbCreateInst</code>, <code>dbCreateInstByMasterName</code>, <code>dbCreateSimpleMosaic</code>,
+<code>dbDeleteObject</code>, <code>dbMoveFig</code>, <code>dbCopyFig</code>, <code>dbFindAnyInstByName</code>, <code>dbGetOverlaps</code>,
+<code>dbTransformPoint</code> / <code>dbTransformBBox</code>; layer Boolean operations <code>dbLayerAnd</code>, <code>dbLayerOr</code>,
+<code>dbLayerXor</code>, <code>dbLayerAndNot</code> (<code>cv layer shapes1 shapes2</code>) and <code>dbLayerSize</code>
+(<code>cv layer shapes size</code>), which add the result to <code>layer</code> and return the new shapes (any-angle
+geometry included); <code>dbSave</code> and <code>dbClose</code> do nothing (save the project).
+Shape, instance and cellview properties (<code>bBox</code>, <code>points</code>, <code>layerName</code>, <code>xy</code>, <code>orient</code>,
+<code>shapes</code>, <code>instances</code>, …) can be read, and the geometric ones set.</li>
+<li>parametric instances: <code>dbCreateParamInst</code> / <code>dbCreateParamInstByMasterName</code> on the built-in
+PCells (<code>nmos</code>, <code>pmos</code>, <code>poly_res</code>, <code>mom_cap</code>, <code>ntap</code>, <code>ptap</code>, <code>nring</code>, <code>pring</code>) with CDF
+parameters <code>list(name type value)</code> (<code>w</code>, <code>l</code>, <code>nf</code> / <code>fingers</code>, <code>h</code>; lengths as numbers in
+metres or µm, or strings such as <code>"2u"</code>); <code>w</code> is the device width, split over the fingers;</li>
+<li>vias, nets and pins: <code>techGetTechFile</code>, <code>techFindViaDefByName</code>, <code>dbCreateVia</code>, <code>dbCreateNet</code>,
+<code>dbMakeNet</code>, <code>dbFindNetByName</code>, <code>dbCreateTerm</code>, <code>dbCreatePin</code> and <code>dbAddFigToNet</code> (a pin
+labels its figure with the net name, which extraction and LVS read); properties with
+<code>dbReplaceProp</code>, <code>dbCreateProp</code>, <code>dbGetPropByName</code> and <code>obj~&gt;name</code>;</li>
+<li>ROD: <code>rodCreateRect</code> (<code>?bBox</code>, or <code>?width ?length ?origin</code>), <code>rodCreatePath</code> (<code>?pts ?width</code>,
+with multipart sub-paths <code>?encSubPath</code> (<code>?layer ?enclosure</code>), <code>?offsetSubPath</code> (<code>?layer  ?width ?sep ?justification</code>) and <code>?subRect</code> (<code>?layer ?width ?length ?space</code>), e.g. a guard
+ring’s implant and contact row) and <code>rodCreatePolygon</code>, with <code>?cvId</code> and <code>?layer</code>;</li>
+<li>files and arrays: <code>outfile</code>, <code>infile</code>, <code>fprintf</code> to a port, <code>gets</code>, <code>close</code>,
+<code>declare(a[n])</code>;</li>
+<li>SKILL PCells: <code>pcDefinePCell(list(ddGetObj("lib") "cell" "layout") ((w 1.0) (l 2.0)) body)</code>
+keeps the definition with the master cell (its layout is the PCell at the defaults);
+<code>dbCreateParamInst</code> / <code>dbCreateParamInstByMasterName</code> on it makes one variant cell per
+parameter set in the same library, by running the body with <code>pcCellView</code> and the
+parameters bound, and reuses it for equal parameters. Definitions are saved with the
+project;</li>
+<li>SKILL++: in <code>.ils</code> files <code>lambda</code> and <code>procedure</code> make closures over the variables in
+scope where they are created (kept between calls) that do not see their callers’ variables;</li>
+<li>forms (<code>hi*</code>): <code>hiCreateAppForm</code> with string, float, integer, boolean, cyclic / radio and
+label fields; <code>hiDisplayForm</code> shows the form as a dialog in the app (from the CIW or
+<strong>Load SKILL</strong>), and <strong>OK</strong> sets the fields and runs its callback. In <code>ics skill</code> and the MCP
+tool <code>run_skill</code> there is no window: the callback runs at once with the current values.
+Scripts read and set values with <code>form-&gt;field-&gt;value</code>.</li>
+</ul>
+<p>Coordinates are in µm. A layer is a name, <code>list(name purpose)</code> or a layer index; a purpose
+other than <code>drawing</code> first looks for a layer named <code>name.purpose</code> or <code>name_purpose</code>.
+Variables are dynamically scoped in <code>.il</code> files. Not supported: schematic views.</p>
+<h2 id="gdsii"><a class="header" href="#gdsii">GDSII</a></h2>
+<ul>
+<li><strong>File &gt; Import &gt; GDSII / OASIS…</strong> reads a GDS or OASIS file into a new library with full hierarchy.</li>
+<li><strong>GDS</strong> in the toolbar or <strong>File &gt; Export &gt; Cell GDSII…</strong> writes the cell and every
+cell it places; <strong>Export &gt; Library GDSII…</strong> writes every layout in the project.
+<strong>Cell OASIS…</strong> and <strong>Library OASIS…</strong> write OASIS instead.</li>
+</ul>
+<p>Layers are mapped by GDS layer / datatype. Layers the technology does not have are added
+to it on import, so nothing is lost. A <a href="tools.html#stream-layer-map">stream layer map</a>
+(<strong>Tools &gt; Stream Layer Map</strong>, or a Virtuoso layer map file) renumbers layers on export,
+maps other numbers onto technology layers on import, or drops them.</p>
+<h2 id="lef-and-def"><a class="header" href="#lef-and-def">LEF and DEF</a></h2>
+<p>LEF abstracts and DEF placements exchange blocks with place-and-route tools such as
+OpenROAD.</p>
+<div class="table-wrapper"><table><thead><tr><th>Action</th><th>Menu</th><th>Command line</th></tr></thead><tbody>
+<tr><td>Write the active cell’s abstract</td><td><strong>File &gt; Export &gt; Cell LEF abstract…</strong></td><td><code>ics lef export &lt;project&gt; &lt;cells&gt;... [-o FILE] [--obs detailed|block|none] [--class BLOCK]</code></td></tr>
+<tr><td>Read LEF macros as layout cells of a new library</td><td><strong>File &gt; Import &gt; LEF abstracts…</strong></td><td><code>ics lef import &lt;project&gt; &lt;FILE&gt; [--lib NAME]</code></td></tr>
+<tr><td>Write the active cell as DEF</td><td><strong>File &gt; Export &gt; Cell DEF…</strong></td><td><code>ics def export &lt;project&gt; &lt;cell&gt; [-o FILE] [--lef FILE]</code></td></tr>
+<tr><td>Read a DEF as a new top cell</td><td><strong>File &gt; Import &gt; DEF placement…</strong></td><td><code>ics def import &lt;project&gt; &lt;FILE&gt; [--lib NAME]</code></td></tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>Abstract</strong>: the LEF starts with a technology header (units, grid, routing and cut
+layers, default vias). Each macro has its <code>CLASS</code>, <code>ORIGIN</code> and <code>SIZE</code> (the boundary
+layer’s extent, else the cell’s full extent), a <code>PIN</code> per labelled net with its shapes on
+the routing layers as <code>PORT</code>s (<code>DIRECTION</code> from the devices it drives or is driven by,
+<code>USE POWER</code> / <code>GROUND</code> for supply names), and <code>OBS</code> for the other metal and the cuts
+between routing layers. Obstructions are the merged shapes (<code>detailed</code>, default), one
+block per layer around the pins (<code>block</code>) or none. Poly and diffusion are left out.</li>
+<li><strong>LEF import</strong> creates one layout cell per macro: its box on the boundary layer, the pin
+ports with a label of the pin name, and the obstructions. LEF layer names are matched to
+technology layers by name, or by their canonical form (<code>M1</code>, <code>met1</code> and <code>metal1</code> are the
+same layer).</li>
+<li><strong>DEF export</strong> writes the die area, the components (the placed cells; array elements
+become <code>name_i_j</code>), the pins (top-level labels) and the nets between the pins of the
+placed cells. <code>--lef</code> also writes the abstracts of the placed cells.</li>
+<li><strong>DEF import</strong> creates a top cell that places the project cells named by the components’
+macros (those in <code>--lib</code> first, default <code>work</code>), with the pin shapes and their labels and
+the die area on the boundary layer. Macros without a cell are reported.</li>
+</ul>
+<p>Over MCP the same is <code>export_lef</code>, <code>import_lef</code>, <code>export_def</code> and <code>import_def</code>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="simulation.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="pcells.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="simulation.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="pcells.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="theme/lang.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
