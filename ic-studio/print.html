@@ -2170,7 +2170,7 @@ supported by IC Studio (see <a href="learn/../technology.html">Technology</a>).<
 <p>Install a release build with one command, or build IC Studio from source with the Rust
 toolchain.</p>
 <h2 id="install-a-release"><a class="header" href="#install-a-release">Install a release</a></h2>
-<p>The current public release, <strong>v0.2.23</strong>, is available for Windows x64. Run this in PowerShell:</p>
+<p>The current public release, <strong>v1.0.0</strong>, is available for Windows x64. Run this in PowerShell:</p>
 <pre><code class="language-powershell">irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p>The installer downloads the latest release and installs two programs into one folder:
@@ -2203,7 +2203,7 @@ release when it starts and shows an <strong>Update available</strong> toast with
 previous version back.</p>
 <p>Options are environment variables:</p>
 <div class="table-wrapper"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody>
-<tr><td><code>ICS_VERSION</code></td><td>Install this release tag, e.g. <code>v0.2.23</code> (default: latest)</td></tr>
+<tr><td><code>ICS_VERSION</code></td><td>Install this release tag, e.g. <code>v1.0.0</code> (default: latest)</td></tr>
 <tr><td><code>ICS_INSTALL_DIR</code></td><td>Install into this folder</td></tr>
 <tr><td><code>ICS_EXAMPLES_DIR</code></td><td>Write the example projects into this folder</td></tr>
 <tr><td><code>ICS_EXAMPLES=0</code></td><td>Do not write the example projects</td></tr>
@@ -2215,12 +2215,12 @@ previous version back.</p>
 <code>ICS_SETTINGS_PATH</code> names the file it keeps its settings and window layout in (by default a
 file in the per-user data folder). Both are useful for a scratch copy that must leave your
 own setup alone.</p>
-<pre><code class="language-powershell">$env:ICS_VERSION="v0.2.23"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
+<pre><code class="language-powershell">$env:ICS_VERSION="v1.0.0"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <pre><code class="language-powershell">$env:ICS_UNINSTALL="1"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p><strong>Checksums.</strong> The installer and the in-app updater verify downloads against the release’s
-<code>SHA256SUMS</code> file. The v0.2.23 executables are unsigned.</p>
+<code>SHA256SUMS</code> file. The v1.0.0 executables are unsigned.</p>
 <p><strong>Manual download.</strong> Download <code>ic-studio-windows-x86_64.zip</code> from
 <a href="https://github.com/geniuskey/ic-studio-releases/releases">GitHub Releases</a>.
 Unpack it into a folder of your choice and keep the two

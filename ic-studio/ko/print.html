@@ -2084,7 +2084,7 @@ CMOS, 레이아웃, 디자인 룰.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="설치"><a class="header" href="#설치">설치</a></h1>
 <p>릴리스 빌드를 명령 하나로 설치하거나, Rust 툴체인으로 IC Studio를 소스에서 빌드할 수 있습니다.</p>
 <h2 id="릴리스-설치"><a class="header" href="#릴리스-설치">릴리스 설치</a></h2>
-<p>현재 공개 릴리스 <strong>v0.2.23</strong>은 Windows x64용입니다. PowerShell에서 다음 명령을 실행하세요.</p>
+<p>현재 공개 릴리스 <strong>v1.0.0</strong>은 Windows x64용입니다. PowerShell에서 다음 명령을 실행하세요.</p>
 <pre><code class="language-powershell">irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p>설치 프로그램은 최신 릴리스를 내려받아 두 프로그램을 한 폴더에 설치합니다. 데스크톱 앱
@@ -2113,7 +2113,7 @@ JSON 설정을 출력합니다(<a href="mcp.html">MCP 서버</a> 참고).</li>
 설치가 도중에 실패하면 이전 버전을 복원합니다.</p>
 <p>옵션은 환경 변수로 지정합니다.</p>
 <div class="table-wrapper"><table><thead><tr><th>변수</th><th>효과</th></tr></thead><tbody>
-<tr><td><code>ICS_VERSION</code></td><td>이 릴리스 태그를 설치, 예: <code>v0.2.23</code> (기본값: 최신)</td></tr>
+<tr><td><code>ICS_VERSION</code></td><td>이 릴리스 태그를 설치, 예: <code>v1.0.0</code> (기본값: 최신)</td></tr>
 <tr><td><code>ICS_INSTALL_DIR</code></td><td>이 폴더에 설치</td></tr>
 <tr><td><code>ICS_EXAMPLES_DIR</code></td><td>예제 프로젝트를 이 폴더에 씀</td></tr>
 <tr><td><code>ICS_EXAMPLES=0</code></td><td>예제 프로젝트를 쓰지 않음</td></tr>
@@ -2124,12 +2124,12 @@ JSON 설정을 출력합니다(<a href="mcp.html">MCP 서버</a> 참고).</li>
 <p>앱도 업데이트 뒤 예제를 추가할 때 <code>ICS_EXAMPLES_DIR</code>를 따르고, <code>ICS_SETTINGS_PATH</code>는 앱이 설정과
 창 배치를 저장하는 파일을 지정합니다(기본값: 사용자 데이터 폴더의 파일). 내 설정을 건드리지 않는
 시험용 실행에 씁니다.</p>
-<pre><code class="language-powershell">$env:ICS_VERSION="v0.2.23"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
+<pre><code class="language-powershell">$env:ICS_VERSION="v1.0.0"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <pre><code class="language-powershell">$env:ICS_UNINSTALL="1"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p><strong>체크섬.</strong> 설치 프로그램과 앱 내 업데이트 기능은 릴리스의 <code>SHA256SUMS</code>로 다운로드를 검증합니다.
-v0.2.23 실행 파일에는 코드 서명이 없습니다.</p>
+v1.0.0 실행 파일에는 코드 서명이 없습니다.</p>
 <p><strong>수동 다운로드.</strong> <a href="https://github.com/geniuskey/ic-studio-releases/releases">GitHub 릴리스</a>에서
 <code>ic-studio-windows-x86_64.zip</code>을 내려받습니다.
 원하는 폴더에 풀고 두 프로그램을 같은 폴더에 두세요. 업데이트 기능과 <strong>Add to Claude Code</strong>는
