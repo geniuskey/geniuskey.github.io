@@ -232,8 +232,27 @@ ngspice 경로는 <strong>Settings</strong>에서 지정합니다(<a href="insta
 <h3 id="추가-spice-라인"><a class="header" href="#추가-spice-라인">추가 SPICE 라인</a></h3>
 <p>이 접이식 섹션에 입력한 라인은 해석 구문 앞에 그대로 덱에 추가됩니다. 예: <code>.options reltol=1e-4</code>.
 <strong>Show netlist</strong>를 누르면 생성된 덱이 결과 옆에 표시됩니다.</p>
-<p>설정(백엔드, 코너, 해석, 온도, 기생 성분 옵션, 추가 라인,
+<p>설정(백엔드, 코너, 해석, 온도, 기생 성분 옵션, 추가 라인, spice 뷰, config,
 <a href="tools.html#corner--sweep-manager">스윕 설정</a>)은 셀마다 <code>sim.json</code>에 저장됩니다.</p>
+<h3 id="테스트벤치와-config"><a class="header" href="#테스트벤치와-config">테스트벤치와 config</a></h3>
+<p>Virtuoso의 ADE 흐름처럼, 설계 회로도에는 회로만 두고(LVS와 레이아웃이 비교하는 대상입니다) 자극,
+부하, 해석은 그 회로를 배치한 테스트벤치 셀에 둡니다.</p>
+<ul>
+<li><strong>도구 &gt; 테스트벤치 만들기</strong>는 활성 셀 옆에 <code>&lt;cell&gt;_tb</code>를 만들고 엽니다. 셀은 <code>XDUT</code>로 배치됩니다.
+전원 핀(<code>vdd</code>, <code>avdd</code>, <code>vcc</code>, <code>vpwr</code>, …)과 supply 심볼로 쓰는 전역 전원 넷에는 DC 전원(1.8 V),
+<code>vss</code> / <code>gnd</code>에는 그라운드, 입력마다 소스(중간 전압 DC, AC 1, 레일 간 펄스), 출력마다 10 fF 부하를
+답니다. inout 핀에는 레이블만 붙습니다. 해석은 셀의 해석을 이어받고(없으면 동작점과 과도 해석),
+나머지는 모두 테스트벤치에서 편집합니다.</li>
+<li>시뮬레이션 작업 공간 설정 패널의 <strong>이 셀의 spice 뷰</strong>에는 셀의 동작 모델을 적습니다.
+<code>.subckt &lt;cell&gt; &lt;핀&gt; ... .ends</code>와 필요한 <code>.model</code>이나 <code>pre_osdi</code> 줄입니다(컴파일된 Verilog-A는
+ngspice에서만 돕니다). spice 뷰가 있고 회로도가 없는 셀은 항상 spice 뷰로 시뮬레이션합니다.</li>
+<li>다른 셀을 배치한 셀의 설정에 있는 **Config (셀별 뷰)**는 그 아래의 각 셀(깊이와 무관)에 대해
+<code>schematic</code>과 <code>spice</code> 중 하나를 고릅니다. config 뷰의 Hierarchy Editor와 같은 역할입니다. spice 뷰를
+고른 셀은 덱에서 서브서킷 인스턴스로 남고 그 텍스트가 덱에 추가되며, 설계의 전원 넷은 <code>.global</code>
+줄로 선언됩니다(그렇지 않으면 <code>.subckt</code> 안에서는 그라운드만 전역입니다). 결과는 <strong>Show netlist</strong>로
+확인합니다.</li>
+</ul>
+<p>config는 시뮬레이션에만 적용됩니다. LVS, 레이아웃 도구, 넷리스트 내보내기는 계속 회로도를 읽습니다.</p>
 <h2 id="결과"><a class="header" href="#결과">결과</a></h2>
 <p>해석마다 탭이 따로 있습니다. <strong>Operating Point</strong>, <strong>DC Sweep</strong>, <strong>AC</strong>, <strong>Transient</strong>,
 <strong>Noise</strong>.
@@ -345,8 +364,19 @@ V, 기본값 <code>20m</code>)과 상대 트랜스컨덕턴스(<strong>kp sigma<
 <li>표에는 측정마다 n, 평균, 시그마, 최솟값, 최댓값, 실패한 실행이 표시됩니다. 하나를 선택하면
 히스토그램을 볼 수 있습니다.</li>
 </ol>
-<p>설정은 셀과 함께(<code>sim.json</code>) 저장됩니다. Monte Carlo는 내장 엔진의 모델을 변동시키므로 PDK 모델
-라이브러리를 로드하는 덱은 거부됩니다. 이 경우 ngspice와 PDK 자체의 통계 코너를 사용하십시오.
+<p>설정은 셀과 함께(<code>sim.json</code>) 저장됩니다. 덱의 모델 라이브러리에 통계가 있으면 Monte Carlo는 일반
+시그마 대신 그 통계에서 값을 뽑고, 창에 그렇다고 표시합니다.</p>
+<ul>
+<li>HSPICE 방식 통계 파라미터: <code>agauss(공칭, 절대 시그마, 시그마 배수)</code>,
+<code>gauss(공칭, 상대 시그마, 시그마 배수)</code>, <code>aunif</code>, <code>unif</code>. 최상위 <code>.param</code>은 공정 파라미터로
+런마다 한 번 뽑고, 서브회로 파라미터는 인스턴스마다 뽑습니다(미스매치). ngspice는 최상위
+<code>agauss</code>를 참조할 때마다 새로 뽑으므로, ngspice에서는 같은 파라미터를 읽는 두 소자가 함께
+움직이지 않습니다.</li>
+<li>Spectre <code>statistics { process { vary ... } mismatch { vary ... } }</code> 블록(<code>gauss</code>, <code>unif</code> 분포와
+<code>percent=yes</code>). <code>correlate</code>와 <code>truncate</code>는 읽지 않으며 경고로 알립니다.</li>
+</ul>
+<p>통계가 없는 모델 라이브러리를 로드하는 덱은 거부됩니다. 일반 시그마가 그 소자에 닿지 않기
+때문입니다.
 <a href="tools.html#monte-carlo">Corner / Sweep Manager</a>에는 어떤 백엔드에서도 동작하는, 인스턴스
 파라미터와 설계 변수에 대한 별도의 몬테카를로가 있습니다. 명령줄에서는
 <code>ics mc &lt;project&gt; &lt;cell&gt; --measure op:v(out)</code>을 사용합니다(<a href="cli.html#%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98">명령줄</a> 참고).</p>
@@ -363,7 +393,8 @@ V, 기본값 <code>20m</code>)과 상대 트랜스컨덕턴스(<strong>kp sigma<
 <li>모델 라이브러리에 <code>lde = true</code>가 설정된 PDK 모델의 레이아웃 의존 효과(LDE) 파라미터
 (SKY130이 해당, <a href="technology.html#pdk-%ED%8C%8C%EC%9D%BC">테크놀로지</a> 참고): 각 MOS의 핑거 수 <code>nf</code>, 그리고
 직사각형 확산 위의 직선 게이트에 대해 BSIM4 스트레스 모델용 게이트-확산 에지 거리
-<code>sa</code> / <code>sb</code>와 게이트 간격 <code>sd</code>. <code>lde</code>가 없으면 이 값들은 생략됩니다.</li>
+<code>sa</code> / <code>sb</code>와 게이트 간격 <code>sd</code>(내장 엔진도 ngspice처럼 이 값을 계산에 씁니다). <code>lde</code>가 없으면
+이 값들은 생략됩니다.</li>
 </ul>
 <p>회로도에 대응하는 넷이 없는 레이아웃 넷과의 결합은 접지로 합쳐집니다. 콘솔에는 한 줄 요약이
 표시됩니다. 의미 있는 결과를 얻으려면 레이아웃이 LVS 클린이어야 합니다
@@ -410,7 +441,7 @@ SPICE의 접합 전압 제한(<code>pnjlim</code>)과 임계 전압에서 시작
 <li><code>.include</code> / <code>.inc</code> 파일과 <code>.lib &lt;file&gt; &lt;section&gt;</code> 라이브러리 섹션(경로는 포함하는 파일
 기준, <code>ics spice</code>에서는 덱 파일의 폴더 기준),</li>
 <li>수식을 쓰는 <code>.param</code>(<code>+ - * / ^ **</code>, 비교, <code>?:</code>, <code>sqrt exp log min max pow abs if ...</code>;
-<code>agauss</code> / <code>gauss</code> / <code>unif</code>는 공칭값), <code>{expr}</code>와 <code>'expr'</code> 값, 값으로 쓴 파라미터 이름,</li>
+<code>agauss</code> / <code>gauss</code> / <code>aunif</code> / <code>unif</code>는 Monte Carlo 밖에서는 공칭값), <code>{expr}</code>와 <code>'expr'</code> 값, 값으로 쓴 파라미터 이름,</li>
 <li><code>.subckt name ports [params:] k=v ...</code> / <code>.ends</code>(중첩 정의 포함)와 인스턴스
 <code>X... nodes name k=v</code>. 평탄화된 소자와 노드 이름은 ngspice와 같습니다(<code>m.x1.m1</code>,
 <code>x1.net</code>). <code>.global</code> 노드는 전역으로 유지됩니다.</li>
@@ -437,8 +468,11 @@ BSIM4 4.8을 따르며 솔버 허용오차 이내로 일치합니다(단채널, 
 <code>diomod=1</code>(면적/측벽/게이트측 측벽 포화전류와 온도 의존성, <code>ijthsfwd</code> 이상은 선형), 잡음은
 <code>tnoimod=0</code>과 <code>fnoimod</code> 0 / 1(게이트 전류의 shot 잡음 포함)을 따릅니다. 누설 전류는 기판 전류
 (<code>alpha0 alpha1 beta0</code>), GIDL / GISL(<code>gidlmod</code> 0, 1), 게이트 터널링(<code>igcmod</code> 1 / 2와 소스/드레인 분배·
-edge 전류, <code>igbmod=1</code>)을 계산합니다. <code>rdsmod=1</code>, 게이트/바디 저항망, 비준정적(NQS) 모델,
-응력 효과는 계산하지 않고 경고로 알립니다.</li>
+edge 전류, <code>igbmod=1</code>)을 계산합니다. 레이아웃 의존 효과로 인스턴스 <code>sa</code>, <code>sb</code>, <code>sd</code>에서 구하는
+스트레스(LOD: 크기 의존성을 포함한 <code>ku0 kvsat kvth0 stk2 steta0</code>)와 웰 근접 효과(<code>wpemod=1</code>,
+<code>sc</code> 또는 추출한 <code>sca scb scc</code>)를 계산합니다. 두 효과의 이동도 항(<code>ku0</code>, <code>ku0we</code>)은 BSIM4 정의대로
+적용합니다. ngspice 47은 이 항을 빠뜨립니다. <code>rdsmod=1</code>, 게이트/바디 저항망, 비준정적(NQS) 모델은
+계산하지 않고 경고로 알립니다.</li>
 </ul>
 <p>BSIM4 모델은 UC Berkeley BSIM Research Group이 개발했습니다(Copyright (c) University of
 California; Educational Community License 2.0).</p>

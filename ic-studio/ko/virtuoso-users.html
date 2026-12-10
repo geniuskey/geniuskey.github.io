@@ -247,8 +247,10 @@ Schematics XL)는 회로도 편집기입니다. 다른 것은 보관만 하고 �
 <tr><td><code>.cdsinit</code> 바인드키</td><td><strong>파일 &gt; 가져오기 &gt; Virtuoso 바인드키</strong></td></tr>
 <tr><td>회로도: <code>i</code> Create Instance</td><td><code>i</code> (Virtuoso 바인드키): analogLib 이름(<code>nmos4</code>, <code>res</code>, <code>vdc</code>, <code>gnd</code> 등)과 내 셀</td></tr>
 <tr><td>회로도: <code>w</code>, <code>l</code>, <code>p</code>, <code>q</code>, <code>m</code>, <code>c</code>, <code>Shift+X</code></td><td>같은 키 (<a href="shortcuts.html">단축키</a>)</td></tr>
+<tr><td>심볼 편집기, Create &gt; Cellview &gt; From Cellview</td><td><strong>Tools &gt; Edit Symbol…</strong>: 핀 박스, 또는 템플릿에서 시작하는 그림. Virtuoso 심볼 뷰는 라이브러리와 함께 들어오고 SKILL 내보내기로 돌아갑니다(<a href="schematic.html#%EA%B3%84%EC%B8%B5-%ED%9A%8C%EB%A1%9C%EB%8F%84">계층 회로도</a>)</td></tr>
 <tr><td>Layout L 바인드키 (<code>r</code>, <code>p</code>, <code>s</code>, <code>m</code>, <code>c</code>, <code>q</code>, <code>F3</code>, <code>Shift+X</code> 등)</td><td>같은 키, 항상 (<a href="shortcuts.html">단축키</a>)</td></tr>
 <tr><td>ADE L / ADE Explorer: Netlist and Run</td><td><strong>시뮬레이션</strong> 작업 공간, <code>F5</code> (내장 엔진 또는 ngspice, Spectre 덱도 읽음)</td></tr>
+<tr><td>테스트벤치 셀뷰, config 뷰와 Hierarchy Editor, <code>veriloga</code> / <code>spice</code> 뷰</td><td><strong>도구 &gt; 테스트벤치 만들기</strong>, 시뮬레이션 설정의 **Config (셀별 뷰)**와 <strong>이 셀의 spice 뷰</strong> (<a href="simulation.html#%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%B2%A4%EC%B9%98%EC%99%80-config">테스트벤치</a>)</td></tr>
 <tr><td>ADE Explorer / Assembler: 코너, 스윕, Monte Carlo</td><td><strong>코너 / 스윕 관리자</strong>, <strong>Monte Carlo</strong>, <strong>검증</strong></td></tr>
 <tr><td>Calculator, Results Browser</td><td><strong>파형 계산기</strong>, <strong>결과 브라우저</strong></td></tr>
 <tr><td>Layout XL: Generate All From Source, Check Against Source, Update Components and Nets</td><td><strong>검증 &gt; 회로도에서 레이아웃 생성</strong>, <strong>소스와 비교</strong>, <strong>회로도에서 갱신</strong> (<a href="layout-xl-comparison.html">비교</a>)</td></tr>
@@ -257,6 +259,24 @@ Schematics XL)는 회로도 편집기입니다. 다른 것은 보관만 하고 �
 <tr><td>XStream In / Out, 레이어 맵</td><td><strong>파일 &gt; 가져오기 / 내보내기</strong> GDSII / OASIS, <strong>스트림 레이어 맵</strong></td></tr>
 </tbody></table>
 </div>
+<h2 id="pdk-소자-skill-pcell과-cdf"><a class="header" href="#pdk-소자-skill-pcell과-cdf">PDK 소자 (SKILL PCell과 CDF)</a></h2>
+<p>파운드리 PDK는 소자마다 두 가지를 제공합니다. 소자를 그리는 PCell(<code>pcDefinePCell</code>)과, 파라미터의
+의미를 알려 주는 CDF(<code>cdfCreateBaseCellCDF</code>, <code>cdfCreateParam</code>)입니다. 둘 다 CIW(<strong>Tools &gt; CIW</strong>,
+<code>load("...")</code>)에서 불러오면 소자가 Virtuoso에서처럼 동작합니다.</p>
+<ul>
+<li>PCell을 배치하고(Instance 도구 또는 <code>dbCreateParamInst</code>) 선택하면 인스펙터에 <strong>CDF 폼</strong>이
+나옵니다. 프롬프트가 표시되고, cyclic 선택지는 드롭다운, boolean은 체크박스로 나옵니다. CDF가 읽기
+전용으로 지정한 필드(<code>?editable</code>)는 흐리게, 숨긴 필드(<code>?display</code>)는 빼고 보여 줍니다.</li>
+<li>값을 바꾸면 <code>cdfgData</code>가 설정된 상태로 그 파라미터의 <strong>콜백</strong>이 실행되어, 파생 값(finger 폭,
+<code>ad</code> / <code>as</code> 등)이 폼에서 갱신됩니다. <strong>적용</strong>을 누르면 새 값의 변형이 배치되고(실행 취소 한 번으로
+되돌릴 수 있음), <strong>되돌리기</strong>는 원래 값으로 돌아갑니다.</li>
+<li>콜백은 보통 라이브러리의 <code>libInit.il</code>에 있습니다. <code>&lt;project&gt;/&lt;lib&gt;/libInit.il</code>에 두면 첫 콜백
+실행 전에 한 번 불러오며, 이 파일은 자기 폴더 안의 파일만 불러올 수 있습니다. CIW에서 불러온
+프로시저도 함께 쓸 수 있습니다.</li>
+<li>CDF는 셀과 함께 저장되므로(<code>cell.json</code>) 프로젝트를 다시 열어도 폼이 동작합니다.</li>
+</ul>
+<p><code>pdks/skill/pdk_nch.il</code>은 PDK가 소자를 쓰는 방식대로 작성한 작은 예제입니다. 아직 지원하지 않는
+것: <code>le*</code>와 <code>sch*</code> 함수, <code>defmacro</code>, <code>defstruct</code>, 클래스(<a href="limits.html">상태와 한계</a> 참고).</p>
 <h2 id="일부러-다르게-한-것"><a class="header" href="#일부러-다르게-한-것">일부러 다르게 한 것</a></h2>
 <ul>
 <li><code>Ctrl+Z</code>는 어디서나 실행 취소입니다(Virtuoso는 확대에 씀). <code>u</code>도 실행 취소입니다. 레이아웃에서

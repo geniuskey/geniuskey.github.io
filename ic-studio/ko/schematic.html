@@ -316,24 +316,62 @@
 되며, 입력은 왼쪽, 출력은 오른쪽, 양방향은 위와 아래에 놓입니다. 데모 셀 <code>buffer_tb</code>는 <code>inv</code>
 셀 두 개를 배치합니다.</p>
 <ul>
-<li><strong>Place Cell Instance…</strong>(<code>Shift+I</code>, <strong>Tools</strong> 메뉴, 또는 Explorer에서 셀의 <strong>Place in Active
+<li>
+<p><strong>Place Cell Instance…</strong>(<code>Shift+I</code>, <strong>Tools</strong> 메뉴, 또는 Explorer에서 셀의 <strong>Place in Active
 Schematic</strong>)는 회로도에 핀이 있는 셀을 보여 줍니다. 클릭해 배치하고 <code>Space</code> / <code>X</code>로 회전과
-미러, <code>Esc</code>로 끝냅니다. 인스턴스 이름은 <code>X1</code>, <code>X2</code>, …입니다.</li>
-<li><strong>Descend into Cell</strong>(선택한 인스턴스에서 <code>Shift+X</code>, 또는 우클릭 메뉴)은 배치한 셀의 회로도를
-엽니다. <strong>Return to Parent</strong>(<code>Shift+B</code>)로 돌아옵니다.</li>
-<li><strong>Update Cell Instance Pins</strong>는 셀의 핀을 추가하거나 이름을 바꾼 뒤 인스턴스에 현재 핀을
-반영합니다. 그 전까지는 넷리스트가 핀이 바뀌었다고 경고합니다.</li>
-<li><strong>Edit Symbol Pins…</strong>(<strong>Tools</strong> 메뉴, 배치되는 셀 자신의 회로도에서)는 핀마다 놓일 면과 그 면에서의
-순서를 박스 미리보기와 함께 정합니다. <strong>Apply</strong>는 프로젝트 안의 그 셀 인스턴스를 모두 갱신하고,
-<strong>Default</strong>는 자동 배치로 되돌립니다.</li>
-<li>SKILL 내보내기는 셀 인스턴스를 대상 라이브러리에 있는 그 셀의 <code>symbol</code> 뷰 인스턴스로 쓰고, 없으면
-회로도 핀으로 만듭니다(배치되는 셀을 먼저 내보내십시오). 크로스 프로빙은 레이아웃의 <code>X1/M1</code>에 대해
-인스턴스 <code>X1</code>을 선택합니다.</li>
+미러, <code>Esc</code>로 끝냅니다. 인스턴스 이름은 <code>X1</code>, <code>X2</code>, …입니다.</p>
+</li>
+<li>
+<p><strong>Descend into Cell</strong>(선택한 인스턴스에서 <code>Shift+X</code>, 또는 우클릭 메뉴)은 배치한 셀의 회로도를
+엽니다. <strong>Return to Parent</strong>(<code>Shift+B</code>)로 돌아옵니다.</p>
+</li>
+<li>
+<p><strong>Update Cell Instance Pins</strong>는 셀의 핀을 추가하거나 이름을 바꾼 뒤 인스턴스에 현재 핀을
+반영합니다. 그 전까지는 넷리스트가 핀이 바뀌었다고 경고합니다.</p>
+</li>
+<li>
+<p><strong>Edit Symbol…</strong>(<strong>Tools</strong> 메뉴, 배치되는 셀 자신의 회로도에서)은 다른 회로도에 배치되는 심볼을
+편집합니다.</p>
+<ul>
+<li><strong>Pin box</strong>: 핀마다 놓일 면과 그 면에서의 순서를 박스 미리보기와 함께 정합니다.</li>
+<li><strong>Drawn symbol</strong>: 템플릿(<strong>Box</strong>, 입력은 왼쪽·출력은 꼭짓점·양방향은 빗변에 놓이는 삼각형
+<strong>Amplifier</strong>, 여기에 버블을 더한 <strong>Inverter</strong>)에서 시작해 격자 위에 선, 사각형, 원, 글자를 그리고,
+핀(빨간 사각형)마다 와이어가 연결될 격자점으로 끌어 놓습니다. 나중에 회로도에 추가한 핀은 그림
+옆에 나타나며, 모든 핀을 배치하기 전까지 인스턴스는 박스로 그려집니다.</li>
+</ul>
+<p><strong>Apply</strong>는 프로젝트 안의 그 셀 인스턴스를 모두 갱신하고, <strong>Default</strong>는 자동 박스로 되돌립니다.
+심볼이 핀을 옮겨도 각 핀은 원래 넷에 남습니다. 새 위치까지 와이어가 곧게 이어지면 와이어를 늘이거나
+줄이고, 그렇지 않으면 넷 레이블이 그 위치에 넷을 이어 줍니다(이름 없는 넷은 <code>&lt;인스턴스&gt;_&lt;핀&gt;</code>으로
+이름을 붙입니다).</p>
+</li>
+<li>
+<p>SKILL 내보내기는 셀 인스턴스를 대상 라이브러리에 있는 그 셀의 <code>symbol</code> 뷰 인스턴스로 씁니다. 뷰가
+없으면 만듭니다. 그린 심볼은 그린 대로(<code>device</code> 레이어의 도형, 핀마다 핀과 터미널, 선택 박스,
+<code>cdsName()</code> 레이블), 그 밖에는 회로도 핀으로 만듭니다(배치되는 셀을 먼저 내보내십시오). 크로스
+프로빙은 레이아웃의 <code>X1/M1</code>에 대해 인스턴스 <code>X1</code>을 선택합니다.</p>
+</li>
 </ul>
 <p>시뮬레이션, 스윕, 몬테카를로, LVS, 회로도 기반 레이아웃과 ECO는 평탄화한 회로를 씁니다.
 인스턴스 <code>X1</code> 안의 소자 <code>M1</code>은 <code>X1/M1</code>, 내부 넷은 <code>X1/n3</code>이 됩니다. 배치한 셀의 핀은
 인스턴스에 연결된 넷을 따르고, 그라운드와 supply 심볼의 넷은 전역입니다. 직접 또는 다른 셀을
 거쳐 자기 자신을 배치하는 셀은 오류입니다.</p>
+<h3 id="버스와-반복-인스턴스"><a class="header" href="#버스와-반복-인스턴스">버스와 반복 인스턴스</a></h3>
+<p>이름 규칙은 Virtuoso와 같습니다.</p>
+<ul>
+<li>레이블 <code>d&lt;0:7&gt;</code>은 그 와이어를 넷 <code>d&lt;0&gt;</code> … <code>d&lt;7&gt;</code>의 버스로 만들며, 굵게 그려집니다. <code>d&lt;7:0&gt;</code>은
+거꾸로, <code>d&lt;0:6:2&gt;</code>는 2씩, <code>d&lt;0:2,5&gt;</code>는 비트를 나열하고, <code>a,b,c</code>는 넷을 묶고, <code>&lt;*4&gt;clk</code>은 하나를
+반복합니다. 비트는 일반 넷입니다. <code>d&lt;3&gt;</code> 레이블이 붙은 와이어는 모든 <code>d&lt;...&gt;</code> 버스의 3번 비트입니다
+(넷은 이름으로 연결되며 리퍼는 없습니다).</li>
+<li>이름이 <code>I0&lt;0:3&gt;</code>인 인스턴스(인스펙터에서 이름을 바꿉니다)는 인스턴스 네 개 <code>I0&lt;0&gt;</code> … <code>I0&lt;3&gt;</code>입니다.
+핀마다, 모든 복사본을 합친 폭의 버스는 복사본마다 자기 비트를 주고(복사본 0이 처음 비트), 핀과 같은
+폭의 넷은 모든 복사본에 통째로, 단일 넷은 모든 비트에 연결됩니다(enable이나 clock). 다른 폭은 경고와
+함께 비트를 반복합니다. 연결하지 않은 핀은 복사본마다 따로 넷이 됩니다.</li>
+<li>셀에 버스 핀을 둘 수 있습니다. 셀 회로도의 핀 레이블 <code>d&lt;0:3&gt;</code>은 심볼의 4비트 핀 하나이고, 셀 안에서는
+넷 <code>d&lt;0&gt;</code> … <code>d&lt;3&gt;</code>이 그 비트입니다.</li>
+</ul>
+<p>시뮬레이션, LVS 등 다른 도구는 펼친 회로를 봅니다. 소자는 <code>I0&lt;0&gt;/M1</code> …, 넷은 <code>d&lt;0&gt;</code> …입니다
+(ngspice와 내장 엔진은 이 이름을 그대로 씁니다). Virtuoso 가져오기는 소자와 단일 비트 터미널을 가진
+셀의 반복 인스턴스를 펼칩니다.</p>
 <h2 id="선택과-편집"><a class="header" href="#선택과-편집">선택과 편집</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>동작</th><th>방법</th></tr></thead><tbody>
 <tr><td>객체 하나 선택</td><td>클릭(레이블이 와이어보다, 와이어가 소자보다 우선)</td></tr>
@@ -437,7 +475,7 @@ params = { w = "w", l = "l", m = "m" }   # IC Studio 파라미터 = CDF 파라�
 <pre><code class="language-skill">load("icsDump.il")
 icsDumpLib("myLib" "/tmp/myLib.icsdump")                          ; 모든 셀
 icsDumpLib("myLib" "/tmp/amp.icsdump" ?cells list("amp" "bias"))  ; 일부 셀
-icsDumpLib("myLib" "/tmp/sch.icsdump" ?views list("schematic"))   ; 회로도만
+icsDumpLib("myLib" "/tmp/sch.icsdump" ?views list("schematic"))   ; 회로도만 (뷰: "schematic" "symbol" "layout")
 </code></pre>
 </li>
 <li>
@@ -461,7 +499,12 @@ MCP <code>import_virtuoso</code>)를 실행합니다.</p>
 쓰고, 부모가 주지 않으면 셀의 CDF 기본값을 씁니다. 서브서킷이 없는 회로도는 Virtuoso의 배치와 방향을 그대로
 씁니다(그리드 한 칸이 <code>--scale</code> 사용자 단위). 다만 그렇게 해서 연결이 달라지면 소자를 줄 단위로 배치하고 경고를
 냅니다. 핀, 전원, <code>basic</code> 심볼은 넷이 이미 터미널에 있으므로 소자로 가져오지 않습니다. 반복 인스턴스
-(<code>I0&lt;0:3&gt;</code>)는 경고와 함께 건너뜁니다.</li>
+(<code>I0&lt;0:3&gt;</code>)는 복사본마다 인스턴스 하나가 되어 자기 비트에 연결됩니다(<a href="#%EB%B2%84%EC%8A%A4%EC%99%80-%EB%B0%98%EB%B3%B5-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4">버스</a>
+참고). 마스터에 버스 터미널이 있으면 경고와 함께 건너뜁니다.</li>
+<li><strong>심볼</strong>: 덤프한 <code>symbol</code> 뷰는 셀의 그린 심볼이 됩니다. 선, 패스, 사각형, 폴리곤, 타원과 호(꺾은선으로),
+일반 레이블과 <code>cdsTerm("x")</code> 핀 레이블은 글자로, 터미널마다 핀은 와이어가 연결되는 점으로 가져옵니다.
+선택 박스와 인스턴스 이름·파라미터 레이블은 뺍니다. 그 셀의 인스턴스는 변형 셀까지 이 심볼로
+그려집니다. 모든 터미널의 핀이 있지 않은 심볼은 박스로 남습니다.</li>
 <li><strong>레이아웃</strong>: 사각형, 폴리곤, 패스(<code>path</code>, <code>pathSeg</code>), 레이블, 인스턴스, mosaic(배열로)을 가져옵니다.
 레이어-퍼포스 쌍은 테크놀로지 레이어에 대응시킵니다. <code>drawing</code>이 아닌 퍼포스는 먼저 <code>metal1.pin</code> /
 <code>metal1_pin</code>을 찾고, 없으면 <code>pin</code>, <code>net</code>, <code>label</code>, <code>boundary</code> 퍼포스에 한해 레이어 자체를 씁니다. 알 수 없는

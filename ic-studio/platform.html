@@ -269,6 +269,41 @@ parameters.</li>
 <p>Record the plan (<strong>Make a PCell</strong>, <strong>Shared library cell</strong>, <strong>Ignore</strong>). To build the PCell, import
 a member’s file (<strong>File &gt; Import &gt; GDSII / OASIS…</strong>) and open it in the
 <a href="pcells.html#pcell-designer">PCell Designer</a>, or ask the copilot.</p>
+<h2 id="projects"><a class="header" href="#projects">Projects</a></h2>
+<p>A next project learns most from how the past ones drew their layers, and why. The files of one
+corpus label are one project (과제); <code>platform_projects</code> (and the guide’s <em>Design criteria by
+project</em> and <em>Projects compared</em> sections) read the corpus project by project:</p>
+<ul>
+<li>per project: its period, process and drawing grid, and for each layer the shapes, the density,
+the width and spacing (the floor, the smallest value drawn often enough to be meant, and the most
+drawn value, the one the project worked at) and the most drawn rectangle or path width;</li>
+<li>every criterion (width, space, enclosure, extension, separation) side by side, oldest project
+first, with its trend: <strong>same</strong> in every project (a settled standard), <strong>tighter</strong> or <strong>looser</strong>
+over time, or <strong>varies</strong>; the tightest value and the projects that drew it, the loosest and the
+newest project’s;</li>
+<li>mask layers only some projects draw.</li>
+</ul>
+<p>What the drawings cannot say is why. Each project’s notes in the spec (<code>platform_edit</code> op
+<code>project</code>: <code>summary</code>, <code>criteria</code>, <code>lessons</code>, and a <code>period</code> such as <code>2024-05</code> that orders the
+projects) hold what it was, the criteria its layers were designed by and the reasons, and what
+the next project should keep or change. The copilot’s <strong>Document each project’s criteria</strong> request
+goes through the projects one at a time, asks for the reasons and writes the notes. Projects
+nobody has explained yet are listed in the guide’s <em>Open questions</em>. When the projects name
+different processes, the comparison says so: a criterion that moved between processes may follow
+the process rather than a choice of the team.</p>
+<p>The <strong>Projects</strong> tab shows both. <strong>By project</strong> lists the projects (oldest first, by period) with
+whether their criteria are written; the selected one has its notes to edit (period, process,
+what it was, design criteria and why, for the next project), how it drew each layer, and, after
+<strong>Check on Corpus</strong>, the spec rules its files break. <strong>Compared</strong> puts every criterion side by
+side with its trend and the spec’s rule of the same name. <strong>Next project takes</strong> picks whose value
+a rule for the next project gets: the <strong>newest project</strong>’s (where the team ended up), the
+<strong>tightest drawn</strong> (check it passed the foundry DRC and silicon), the <strong>loosest</strong> (what every
+project keeps) or one project’s. <strong>Use</strong> on a row makes that value the spec rule (proposed, with
+every project’s value as the evidence and the projects drawn below it named); <strong>Add N as rules</strong>
+does it for every criterion shown that the spec has no rule for. The same from the copilot or a
+script: <code>platform_edit</code> op <code>adopt_criteria</code> (<code>pick</code>, <code>trend</code>, <code>kinds</code>, <code>criteria</code>, <code>replace</code>), or
+<code>ics platform adopt</code>. The guide’s <em>Projects compared</em> table has a <em>Spec rule</em> column, and
+<code>platform_check</code> counts the violations per project.</p>
 <h2 id="conventions"><a class="header" href="#conventions">Conventions</a></h2>
 <p>What the drawings follow that a rule deck cannot say: the drawing grid, preferred widths, which
 layer carries pin labels and how pins are named, cell outlines, power rails, hierarchy and naming
@@ -277,7 +312,8 @@ patterns. <strong>Add Question</strong> records what the team still has to decid
 <h2 id="output"><a class="header" href="#output">Output</a></h2>
 <ul>
 <li><strong>Apply to Technology</strong> puts the spec’s layers into the project’s technology (renamed by stream
-pair, or added), sets the layer roles extraction and the PCells use, adds a via for each metal N
+pair, or added, drawn in the pattern of their role: metals turn direction from level to level,
+cuts get an X, wells sparse dots, implants dashed outlines), sets the layer roles extraction and the PCells use, adds a via for each metal N
 to N+1 and makes the confirmed rules the DRC deck. Layers the spec does not name are kept.</li>
 <li>The <strong>Guide</strong> tab shows the GDS development guide in English or Korean: source data, layer
 specification, layer details with the drawn widths, design rules with status and evidence,
@@ -286,8 +322,8 @@ conventions, standard cells and PCell candidates, open questions.</li>
 stream layer map), <code>tech.json</code> and <code>platform.json</code> to a folder.</li>
 </ul>
 <h2 id="with-the-copilot"><a class="header" href="#with-the-copilot">With the copilot</a></h2>
-<p><strong>Ask Copilot</strong> hands the copilot one of four requests: draft the layer specification, propose the
-design rules, find PCell candidates, write the development guide. It works through the
+<p><strong>Ask Copilot</strong> hands the copilot one of five requests: draft the layer specification, propose the
+design rules, find PCell candidates, document each project’s criteria, write the development guide. It works through the
 <a href="mcp.html#tools">MCP tools</a> below, shows each change in the window and asks you one question at a time
 where the drawings cannot tell (company layer names, whether a marker layer is a mask).</p>
 <div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody>
@@ -296,8 +332,9 @@ where the drawings cannot tell (company layer names, whether a marker layer is a
 <tr><td><code>platform_layers</code>, <code>platform_layer</code></td><td>Layers with guessed roles and evidence; one layer in detail</td></tr>
 <tr><td><code>platform_rules</code></td><td>Rule candidates with floor, outliers and their places, per-file minima, confidence</td></tr>
 <tr><td><code>platform_cells</code></td><td>Identical cells, versions and families with their parameters</td></tr>
-<tr><td><code>platform_check</code></td><td>Run the spec’s rules (or given deck text) over the corpus</td></tr>
-<tr><td><code>platform_spec</code>, <code>platform_edit</code></td><td>Read the spec; change layers, rules, conventions, families, files</td></tr>
+<tr><td><code>platform_projects</code></td><td>The corpus project by project: each project’s layer criteria, the criteria compared with their trend, layers only some projects draw, the projects’ notes</td></tr>
+<tr><td><code>platform_check</code></td><td>Run the spec’s rules (or given deck text) over the corpus; violations per file and per project</td></tr>
+<tr><td><code>platform_spec</code>, <code>platform_edit</code></td><td>Read the spec; change layers, rules, conventions, families, project notes, files; <code>adopt_criteria</code> takes the next project’s rules from the projects compared</td></tr>
 <tr><td><code>platform_apply</code></td><td>Put the spec into the technology</td></tr>
 <tr><td><code>platform_guide</code>, <code>platform_export</code></td><td>The guide as Markdown; write guide, deck, layer map and technology</td></tr>
 </tbody></table>
@@ -308,6 +345,8 @@ ics platform analyze &lt;project&gt; [--force]
 ics platform layers  &lt;project&gt;
 ics platform rules   &lt;project&gt; [--kind width] [--confidence high]
 ics platform cells   &lt;project&gt;
+ics platform projects &lt;project&gt; [--only &lt;label&gt;] [--trend changed]
+ics platform adopt   &lt;project&gt; [--pick newest|tightest|loosest|&lt;label&gt;] [--trend changed] [--replace]
 ics platform check   &lt;project&gt;          # non-zero exit when a confirmed rule finds violations
 ics platform guide   &lt;project&gt; [--lang ko] &gt; guide.md
 ics platform export  &lt;project&gt; &lt;folder&gt; [--lang ko]

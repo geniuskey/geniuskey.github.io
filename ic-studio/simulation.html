@@ -233,8 +233,32 @@ the engine would switch to. Set the ngspice path in
 <p>Lines in this collapsible section are appended verbatim to the deck before the analyses,
 for example <code>.options reltol=1e-4</code>. <strong>Show netlist</strong> displays the generated deck next to the
 results.</p>
-<p>The setup (backend, corner, analyses, temperature, parasitics flag, extra lines and the
-<a href="tools.html#corner--sweep-manager">sweep setup</a>) is saved per cell in <code>sim.json</code>.</p>
+<p>The setup (backend, corner, analyses, temperature, parasitics flag, extra lines, spice view,
+config and the <a href="tools.html#corner--sweep-manager">sweep setup</a>) is saved per cell in <code>sim.json</code>.</p>
+<h3 id="test-benches-and-the-config"><a class="header" href="#test-benches-and-the-config">Test benches and the config</a></h3>
+<p>As in Virtuoso’s ADE flow, the design’s schematic should hold only the circuit (that is
+what LVS and the layout compare against), and the stimulus, loads and analyses live in a
+test bench cell that places it.</p>
+<ul>
+<li><strong>Tools &gt; Create Test Bench</strong> makes <code>&lt;cell&gt;_tb</code> next to the active cell and opens it: the
+cell placed as <code>XDUT</code>, a DC supply (1.8 V) on its supply pins (<code>vdd</code>, <code>avdd</code>, <code>vcc</code>,
+<code>vpwr</code>, …) and on the global supply nets it uses through supply symbols, ground on
+<code>vss</code> / <code>gnd</code>, a source on each input (mid-rail DC, AC 1 and a rail-to-rail pulse) and
+a 10 fF load on each output. Inout pins get only a label. The bench starts with the
+cell’s analyses (else an operating point and a transient); edit everything there.</li>
+<li><strong>Spice view of this cell</strong> (Simulation workspace, setup panel) holds a behavioural
+model of the cell: a <code>.subckt &lt;cell&gt; &lt;pins&gt; ... .ends</code>, with the <code>.model</code> or <code>pre_osdi</code>
+lines it needs (compiled Verilog-A runs on ngspice only). A cell with a spice view and
+no schematic is always simulated from it.</li>
+<li><strong>Config (view per cell)</strong>, in the setup of a cell that places others, picks
+<code>schematic</code> or <code>spice</code> for each cell below it, at any depth, like a config view’s
+Hierarchy Editor. The cells on their spice view stay subcircuit instances in the deck
+and their text is added to it, with a <code>.global</code> line for the design’s supply nets
+(inside a <code>.subckt</code> only ground is global otherwise). <strong>Show netlist</strong> shows the
+result.</li>
+</ul>
+<p>The config only changes simulation: LVS, the layout tools and the netlist exports keep
+reading the schematics.</p>
 <h2 id="results"><a class="header" href="#results">Results</a></h2>
 <p>Each analysis has its own tab: <strong>Operating Point</strong>, <strong>DC Sweep</strong>, <strong>AC</strong>, <strong>Transient</strong>,
 <strong>Noise</strong>.
@@ -354,9 +378,21 @@ current sample and keeps the results so far.</li>
 <li>The table lists n, mean, sigma, min, max and the failed runs of every measurement;
 select one to see its histogram.</li>
 </ol>
-<p>The setup is saved with the cell (<code>sim.json</code>). Monte Carlo varies the built-in engine’s
-models, so a deck that loads a PDK model library is rejected: use the PDK’s own statistical
-corners with ngspice instead. The <a href="tools.html#monte-carlo">Corner / Sweep Manager</a> has a
+<p>The setup is saved with the cell (<code>sim.json</code>). When the deck’s model library carries
+statistics, Monte Carlo draws from them instead of the generic sigmas, and the window says
+so:</p>
+<ul>
+<li>HSPICE-style statistical parameters: <code>agauss(nominal, abs_sigma, n_sigma)</code>,
+<code>gauss(nominal, rel_sigma, n_sigma)</code>, <code>aunif</code> and <code>unif</code>. A top-level <code>.param</code> is a process
+parameter, drawn once per run; a subcircuit parameter is drawn for each instance
+(mismatch). ngspice redraws a top-level <code>agauss</code> at every reference, so with ngspice two
+devices that read the same parameter do not move together.</li>
+<li>A Spectre <code>statistics { process { vary ... } mismatch { vary ... } }</code> block, with <code>gauss</code>
+and <code>unif</code> distributions and <code>percent=yes</code>. <code>correlate</code> and <code>truncate</code> are not read; a
+warning says so.</li>
+</ul>
+<p>A deck that loads a model library without statistics is rejected: the generic sigmas
+cannot reach its devices. The <a href="tools.html#monte-carlo">Corner / Sweep Manager</a> has a
 separate Monte Carlo of instance parameters and design variables on any backend. From the
 command line: <code>ics mc &lt;project&gt; &lt;cell&gt; --measure op:v(out)</code> (see
 <a href="cli.html#simulation">Command line</a>).</p>
@@ -374,8 +410,8 @@ to the nearest node of its net,</li>
 <li>layout-dependent effect parameters for PDK models whose model library sets <code>lde = true</code>
 (SKY130 does; see <a href="technology.html#pdk-files">Technology</a>): the finger count <code>nf</code> of each
 MOS and, for straight gates on rectangular diffusion, the gate-to-diffusion-edge
-distances <code>sa</code> / <code>sb</code> and the gate spacing <code>sd</code>, for BSIM4 stress models. Without
-<code>lde</code> these are left out.</li>
+distances <code>sa</code> / <code>sb</code> and the gate spacing <code>sd</code>, for BSIM4 stress models (the built-in
+engine evaluates them, as ngspice does). Without <code>lde</code> these are left out.</li>
 </ul>
 <p>Coupling to a layout net with no schematic counterpart is lumped to ground. The console
 shows a one-line summary. For a useful result, the layout should be LVS clean (see
@@ -424,7 +460,7 @@ Verilog-A models (<code>pre_osdi</code>) need ngspice,</li>
 <ul>
 <li><code>.include</code> / <code>.inc</code> files and <code>.lib &lt;file&gt; &lt;section&gt;</code> library sections, with paths
 relative to the including file (for <code>ics spice</code>, to the deck’s folder),</li>
-<li><code>.param</code> with expressions (<code>+ - * / ^ **</code>, comparisons, <code>?:</code>, <code>sqrt exp log min max  pow abs if ...</code>; <code>agauss</code> / <code>gauss</code> / <code>unif</code> give their nominal value), <code>{expr}</code> and
+<li><code>.param</code> with expressions (<code>+ - * / ^ **</code>, comparisons, <code>?:</code>, <code>sqrt exp log min max  pow abs if ...</code>; <code>agauss</code> / <code>gauss</code> / <code>aunif</code> / <code>unif</code> give their nominal value outside Monte Carlo), <code>{expr}</code> and
 <code>'expr'</code> values and bare parameter names as values,</li>
 <li><code>.subckt name ports [params:] k=v ...</code> / <code>.ends</code> with nested definitions, and instances
 <code>X... nodes name k=v</code>; flattened devices and nodes are named like ngspice (<code>m.x1.m1</code>,
@@ -460,8 +496,12 @@ saturation currents with their temperature dependence, linear above <code>ijthsf
 follows <code>tnoimod=0</code> and <code>fnoimod</code> 0 / 1, with shot noise of the gate currents. Leakage:
 substrate current (<code>alpha0 alpha1 beta0</code>), GIDL / GISL (<code>gidlmod</code> 0 and 1) and gate
 tunnelling (<code>igcmod</code> 1 / 2 with the source / drain partition and edge currents, <code>igbmod=1</code>).
-<code>rdsmod=1</code>, gate / body resistance networks, non-quasi-static models
-and stress effects are not evaluated and are reported as warnings.</li>
+Layout-dependent effects: stress (LOD) from the instance’s <code>sa</code>, <code>sb</code> and <code>sd</code>
+(<code>ku0 kvsat kvth0 stk2 steta0</code> with their size dependence) and well proximity (<code>wpemod=1</code>,
+from <code>sc</code> or the extracted <code>sca scb scc</code>). The mobility terms of both (<code>ku0</code>, <code>ku0we</code>) are
+applied as BSIM4 defines them; ngspice 47 drops them.
+<code>rdsmod=1</code>, gate / body resistance networks and non-quasi-static models are not evaluated
+and are reported as warnings.</li>
 </ul>
 <p>The BSIM4 model is developed by the BSIM Research Group of the University of California,
 Berkeley (Copyright (c) University of California; Educational Community License 2.0).</p>

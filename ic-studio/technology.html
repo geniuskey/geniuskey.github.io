@@ -253,6 +253,13 @@ cuts) or a stipple: <code>hatch</code> (<code>/</code>), <code>backhatch</code> 
 <code>dots</code>, <code>sparsedots</code>, <code>checker</code>, <code>brick</code> or <code>zigzag</code>.</li>
 <li><code>stipple</code> (optional): a custom bitmap used by stipple fills, rows of <code>0</code> / <code>1</code>, e.g.
 <code>["1000", "0100", "0010", "0001"]</code>.</li>
+<li>Layers made without display data (GDS layers with no definition, layer maps and technology
+files without packets) get patterns that differ from layer to layer: by the role the name
+suggests (<code>M3</code>, <code>VIA12</code>, <code>CO</code>, <code>PO</code>, <code>OD</code>, <code>NW</code>, <code>NP</code>, …: metals turn direction from level to
+level and get sparser going up, cuts an X, wells sparse dots, implants dashed outlines), else
+from a sequence that varies direction, density and shape. A project whose technology still
+draws most layers with one pattern gets them varied when opened; <strong>Vary patterns</strong> in the
+Layer Display editor does it on demand.</li>
 <li><code>outline</code> (optional): outline colour <code>[r, g, b]</code>, by default the fill colour.</li>
 <li><code>line</code> (optional): <code>solid</code>, <code>dashed</code>, <code>shortdash</code>, <code>dotted</code>, <code>dashdot</code>, <code>doubledash</code>,
 <code>thick</code> or <code>none</code>.</li>

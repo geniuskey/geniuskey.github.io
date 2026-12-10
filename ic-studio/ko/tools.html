@@ -280,6 +280,13 @@ Auto 모드를 쓰세요). <strong>중지</strong>로 언제든 끝낼 수 있�
 돌려주므로 본 대화가 짧게 유지됩니다. 탐색용 서브에이전트는 읽기만 하고, 어떤 서브에이전트도
 사용자에게 묻거나 확인이 필요한 도구를 실행할 수 없습니다. 서브에이전트의 도구 호출은 채팅에
 표시됩니다.</li>
+<li><strong>연쇄 호출과 스크립트.</strong> 순서가 정해진 호출(배치, 배선, DRC)은 <code>batch</code> 하나로 묶어 모델 한
+턴에 차례로 실행합니다. 뒤 단계는 앞 단계 결과를 쓸 수 있고(<code>"$1.cell"</code>), 필요 없는 결과는 대화에
+남기지 않습니다. 반복이나 결과에 따른 판단이 필요한 일(라이브러리의 모든 셀, 깨끗해질 때까지 재시도,
+스윕)은 <code>script</code>로 합니다. Cadence SKILL 안에서 <code>icsCall("run_drc" ?cell "inv")</code>이 도구를 부르고
+결과를 테이블(<code>r-&gt;count</code>)로 돌려줍니다. 모델 턴이 줄어 실행이 훨씬 빨라지고, 로컬 모델에서 특히
+효과가 큽니다. 안의 호출 하나하나는 단독 호출과 똑같이 검사합니다. 확인이 필요한 도구는 따로
+불러야 하고, Plan·Tutor 모드에서는 읽기 도구만 실행됩니다. 각 호출은 채팅에 표시됩니다.</li>
 <li><strong>작업 중 끼어들기.</strong> 실행 중에도 입력란은 열려 있습니다. 보낸 메시지는 대기열에 들어가(<strong>대기
 중</strong>으로 표시) 다음 단계에서 요청의 수정이나 추가로 Copilot에 전달됩니다. <strong>중지</strong>를 누르면 대기
 중인 메시지가 입력란으로 돌아옵니다.</li>
@@ -302,6 +309,13 @@ Auto 모드를 쓰세요). <strong>중지</strong>로 언제든 끝낼 수 있�
 <tr><td><code>/&lt;이름&gt; [인수]</code></td><td>사용자 명령: 프로젝트 폴더의 <code>.copilot/commands/&lt;이름&gt;.md</code> 내용을 요청으로 보내며, <code>$ARGUMENTS</code>는 이름 뒤에 쓴 내용으로 바뀜</td></tr>
 </tbody></table>
 </div>
+<p><strong>스킬.</strong> Copilot의 지시문에는 스킬의 이름과 용도만 들어 있고, 작업에 필요할 때 그 내용을 불러옵니다.
+<code>window</code>(패널, 모든 메뉴 경로와 단축키), <code>formulas</code>(수치 뒤의 수식), <code>derive</code>, <code>pcell</code>, <code>platform</code>이
+있습니다. 잘 쓰지 않는 설계 도구도 같은 방식으로 묶음째 불러옵니다. 그래서 요청이 늘 짧게 유지되며,
+프롬프트를 캐시하지 않는 로컬 모델 서버에서 특히 빨라집니다. 프로젝트에서 스킬을 더할 수도 있습니다:
+<code>.copilot/skills/&lt;이름&gt;.md</code> 또는 <code>.copilot/skills/&lt;이름&gt;/SKILL.md</code>이며, front matter의 <code>description:</code> 줄이나
+없으면 첫 줄이 설명이 됩니다. Copilot은 설명을 보고 맞는 스킬을 불러옵니다(예: 팀의 테이프아웃 체크리스트,
+바이어스 셀 사이징 방법). 토큰 수 옆의 **모델 … · 툴 …**은 마지막 요청의 시간이 어디에 쓰였는지 보여 줍니다.</p>
 <p>긴 대화는 압축합니다. <strong>압축</strong>을 누르면 모델이 지금까지의 대화(요청, 결정, 바꾼 내용, 결과, 남은
 일)를 요약하고, 그 요약이 대화를 대신합니다. 창의 채팅은 그대로 남고 요약은 <strong>대화를 압축했습니다</strong>
 아래에서 볼 수 있습니다. <code>/compact</code> 뒤에 요약이 꼭 남길 내용을 적으면(<code>/compact DRC 수치는 남겨 줘</code>)

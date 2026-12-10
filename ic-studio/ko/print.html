@@ -2084,7 +2084,7 @@ CMOS, 레이아웃, 디자인 룰.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="설치"><a class="header" href="#설치">설치</a></h1>
 <p>릴리스 빌드를 명령 하나로 설치하거나, Rust 툴체인으로 IC Studio를 소스에서 빌드할 수 있습니다.</p>
 <h2 id="릴리스-설치"><a class="header" href="#릴리스-설치">릴리스 설치</a></h2>
-<p>현재 공개 릴리스 <strong>v1.0.0</strong>은 Windows x64용입니다. PowerShell에서 다음 명령을 실행하세요.</p>
+<p>현재 공개 릴리스 <strong>v0.2.26</strong>는 Windows x64용입니다. PowerShell에서 다음 명령을 실행하세요.</p>
 <pre><code class="language-powershell">irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p>설치 프로그램은 최신 릴리스를 내려받아 두 프로그램을 한 폴더에 설치합니다. 데스크톱 앱
@@ -2111,9 +2111,17 @@ JSON 설정을 출력합니다(<a href="mcp.html">MCP 서버</a> 참고).</li>
 <strong>Update now</strong>, <strong>Release notes</strong>, <strong>Later</strong> 버튼이 있는 <strong>Update available</strong> 알림을 표시합니다.
 업데이트 기능은 이전 버전의 <code>ics mcp</code> 서버가 아직 실행 중이어도 프로그램을 교체할 수 있으며,
 설치가 도중에 실패하면 이전 버전을 복원합니다.</p>
+<p><strong>회사 프록시 환경.</strong> Windows에서 업데이트 기능은 브라우저와 같은 방식(WinINet)으로 연결합니다.
+Windows 인터넷 설정에 지정되었거나 자동으로 찾은 프록시(PAC, WPAD), Windows 계정으로 하는 프록시
+로그인, 그리고 https를 검사하는 회사 프록시 인증서를 포함해 Windows가 신뢰하는 인증서를 씁니다.
+Linux에서는 <code>HTTPS_PROXY</code> / <code>NO_PROXY</code>와 시스템 인증서 저장소를 씁니다. 연결하는 곳은 GitHub
+(<code>api.github.com</code>, <code>github.com</code>, <code>objects.githubusercontent.com</code>, <code>release-assets.githubusercontent.com</code>)뿐입니다.
+여러 사람이 같은 프록시 주소를 써서 GitHub API의 시간당 한도를 다 쓰면 릴리스 페이지에서 대신 읽습니다.
+그래도 실패하면 대화 상자의 <strong>Copy connection report</strong>로 프록시 설정과 각 호스트의 응답을 복사해 IT
+부서에 전달할 수 있습니다. 브라우저로 릴리스 페이지에서 직접 내려받아도 됩니다.</p>
 <p>옵션은 환경 변수로 지정합니다.</p>
 <div class="table-wrapper"><table><thead><tr><th>변수</th><th>효과</th></tr></thead><tbody>
-<tr><td><code>ICS_VERSION</code></td><td>이 릴리스 태그를 설치, 예: <code>v1.0.0</code> (기본값: 최신)</td></tr>
+<tr><td><code>ICS_VERSION</code></td><td>이 릴리스 태그를 설치, 예: <code>v0.2.26</code> (기본값: 최신)</td></tr>
 <tr><td><code>ICS_INSTALL_DIR</code></td><td>이 폴더에 설치</td></tr>
 <tr><td><code>ICS_EXAMPLES_DIR</code></td><td>예제 프로젝트를 이 폴더에 씀</td></tr>
 <tr><td><code>ICS_EXAMPLES=0</code></td><td>예제 프로젝트를 쓰지 않음</td></tr>
@@ -2124,12 +2132,12 @@ JSON 설정을 출력합니다(<a href="mcp.html">MCP 서버</a> 참고).</li>
 <p>앱도 업데이트 뒤 예제를 추가할 때 <code>ICS_EXAMPLES_DIR</code>를 따르고, <code>ICS_SETTINGS_PATH</code>는 앱이 설정과
 창 배치를 저장하는 파일을 지정합니다(기본값: 사용자 데이터 폴더의 파일). 내 설정을 건드리지 않는
 시험용 실행에 씁니다.</p>
-<pre><code class="language-powershell">$env:ICS_VERSION="v1.0.0"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
+<pre><code class="language-powershell">$env:ICS_VERSION="v0.2.26"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <pre><code class="language-powershell">$env:ICS_UNINSTALL="1"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p><strong>체크섬.</strong> 설치 프로그램과 앱 내 업데이트 기능은 릴리스의 <code>SHA256SUMS</code>로 다운로드를 검증합니다.
-v1.0.0 실행 파일에는 코드 서명이 없습니다.</p>
+v0.2.26 실행 파일에는 코드 서명이 없습니다.</p>
 <p><strong>수동 다운로드.</strong> <a href="https://github.com/geniuskey/ic-studio-releases/releases">GitHub 릴리스</a>에서
 <code>ic-studio-windows-x86_64.zip</code>을 내려받습니다.
 원하는 폴더에 풀고 두 프로그램을 같은 폴더에 두세요. 업데이트 기능과 <strong>Add to Claude Code</strong>는
@@ -2884,24 +2892,62 @@ ics derive my_project ota5t --target bw&gt;=10meg --dry-run   # 무엇을 바꿀
 되며, 입력은 왼쪽, 출력은 오른쪽, 양방향은 위와 아래에 놓입니다. 데모 셀 <code>buffer_tb</code>는 <code>inv</code>
 셀 두 개를 배치합니다.</p>
 <ul>
-<li><strong>Place Cell Instance…</strong>(<code>Shift+I</code>, <strong>Tools</strong> 메뉴, 또는 Explorer에서 셀의 <strong>Place in Active
+<li>
+<p><strong>Place Cell Instance…</strong>(<code>Shift+I</code>, <strong>Tools</strong> 메뉴, 또는 Explorer에서 셀의 <strong>Place in Active
 Schematic</strong>)는 회로도에 핀이 있는 셀을 보여 줍니다. 클릭해 배치하고 <code>Space</code> / <code>X</code>로 회전과
-미러, <code>Esc</code>로 끝냅니다. 인스턴스 이름은 <code>X1</code>, <code>X2</code>, …입니다.</li>
-<li><strong>Descend into Cell</strong>(선택한 인스턴스에서 <code>Shift+X</code>, 또는 우클릭 메뉴)은 배치한 셀의 회로도를
-엽니다. <strong>Return to Parent</strong>(<code>Shift+B</code>)로 돌아옵니다.</li>
-<li><strong>Update Cell Instance Pins</strong>는 셀의 핀을 추가하거나 이름을 바꾼 뒤 인스턴스에 현재 핀을
-반영합니다. 그 전까지는 넷리스트가 핀이 바뀌었다고 경고합니다.</li>
-<li><strong>Edit Symbol Pins…</strong>(<strong>Tools</strong> 메뉴, 배치되는 셀 자신의 회로도에서)는 핀마다 놓일 면과 그 면에서의
-순서를 박스 미리보기와 함께 정합니다. <strong>Apply</strong>는 프로젝트 안의 그 셀 인스턴스를 모두 갱신하고,
-<strong>Default</strong>는 자동 배치로 되돌립니다.</li>
-<li>SKILL 내보내기는 셀 인스턴스를 대상 라이브러리에 있는 그 셀의 <code>symbol</code> 뷰 인스턴스로 쓰고, 없으면
-회로도 핀으로 만듭니다(배치되는 셀을 먼저 내보내십시오). 크로스 프로빙은 레이아웃의 <code>X1/M1</code>에 대해
-인스턴스 <code>X1</code>을 선택합니다.</li>
+미러, <code>Esc</code>로 끝냅니다. 인스턴스 이름은 <code>X1</code>, <code>X2</code>, …입니다.</p>
+</li>
+<li>
+<p><strong>Descend into Cell</strong>(선택한 인스턴스에서 <code>Shift+X</code>, 또는 우클릭 메뉴)은 배치한 셀의 회로도를
+엽니다. <strong>Return to Parent</strong>(<code>Shift+B</code>)로 돌아옵니다.</p>
+</li>
+<li>
+<p><strong>Update Cell Instance Pins</strong>는 셀의 핀을 추가하거나 이름을 바꾼 뒤 인스턴스에 현재 핀을
+반영합니다. 그 전까지는 넷리스트가 핀이 바뀌었다고 경고합니다.</p>
+</li>
+<li>
+<p><strong>Edit Symbol…</strong>(<strong>Tools</strong> 메뉴, 배치되는 셀 자신의 회로도에서)은 다른 회로도에 배치되는 심볼을
+편집합니다.</p>
+<ul>
+<li><strong>Pin box</strong>: 핀마다 놓일 면과 그 면에서의 순서를 박스 미리보기와 함께 정합니다.</li>
+<li><strong>Drawn symbol</strong>: 템플릿(<strong>Box</strong>, 입력은 왼쪽·출력은 꼭짓점·양방향은 빗변에 놓이는 삼각형
+<strong>Amplifier</strong>, 여기에 버블을 더한 <strong>Inverter</strong>)에서 시작해 격자 위에 선, 사각형, 원, 글자를 그리고,
+핀(빨간 사각형)마다 와이어가 연결될 격자점으로 끌어 놓습니다. 나중에 회로도에 추가한 핀은 그림
+옆에 나타나며, 모든 핀을 배치하기 전까지 인스턴스는 박스로 그려집니다.</li>
+</ul>
+<p><strong>Apply</strong>는 프로젝트 안의 그 셀 인스턴스를 모두 갱신하고, <strong>Default</strong>는 자동 박스로 되돌립니다.
+심볼이 핀을 옮겨도 각 핀은 원래 넷에 남습니다. 새 위치까지 와이어가 곧게 이어지면 와이어를 늘이거나
+줄이고, 그렇지 않으면 넷 레이블이 그 위치에 넷을 이어 줍니다(이름 없는 넷은 <code>&lt;인스턴스&gt;_&lt;핀&gt;</code>으로
+이름을 붙입니다).</p>
+</li>
+<li>
+<p>SKILL 내보내기는 셀 인스턴스를 대상 라이브러리에 있는 그 셀의 <code>symbol</code> 뷰 인스턴스로 씁니다. 뷰가
+없으면 만듭니다. 그린 심볼은 그린 대로(<code>device</code> 레이어의 도형, 핀마다 핀과 터미널, 선택 박스,
+<code>cdsName()</code> 레이블), 그 밖에는 회로도 핀으로 만듭니다(배치되는 셀을 먼저 내보내십시오). 크로스
+프로빙은 레이아웃의 <code>X1/M1</code>에 대해 인스턴스 <code>X1</code>을 선택합니다.</p>
+</li>
 </ul>
 <p>시뮬레이션, 스윕, 몬테카를로, LVS, 회로도 기반 레이아웃과 ECO는 평탄화한 회로를 씁니다.
 인스턴스 <code>X1</code> 안의 소자 <code>M1</code>은 <code>X1/M1</code>, 내부 넷은 <code>X1/n3</code>이 됩니다. 배치한 셀의 핀은
 인스턴스에 연결된 넷을 따르고, 그라운드와 supply 심볼의 넷은 전역입니다. 직접 또는 다른 셀을
 거쳐 자기 자신을 배치하는 셀은 오류입니다.</p>
+<h3 id="버스와-반복-인스턴스"><a class="header" href="#버스와-반복-인스턴스">버스와 반복 인스턴스</a></h3>
+<p>이름 규칙은 Virtuoso와 같습니다.</p>
+<ul>
+<li>레이블 <code>d&lt;0:7&gt;</code>은 그 와이어를 넷 <code>d&lt;0&gt;</code> … <code>d&lt;7&gt;</code>의 버스로 만들며, 굵게 그려집니다. <code>d&lt;7:0&gt;</code>은
+거꾸로, <code>d&lt;0:6:2&gt;</code>는 2씩, <code>d&lt;0:2,5&gt;</code>는 비트를 나열하고, <code>a,b,c</code>는 넷을 묶고, <code>&lt;*4&gt;clk</code>은 하나를
+반복합니다. 비트는 일반 넷입니다. <code>d&lt;3&gt;</code> 레이블이 붙은 와이어는 모든 <code>d&lt;...&gt;</code> 버스의 3번 비트입니다
+(넷은 이름으로 연결되며 리퍼는 없습니다).</li>
+<li>이름이 <code>I0&lt;0:3&gt;</code>인 인스턴스(인스펙터에서 이름을 바꿉니다)는 인스턴스 네 개 <code>I0&lt;0&gt;</code> … <code>I0&lt;3&gt;</code>입니다.
+핀마다, 모든 복사본을 합친 폭의 버스는 복사본마다 자기 비트를 주고(복사본 0이 처음 비트), 핀과 같은
+폭의 넷은 모든 복사본에 통째로, 단일 넷은 모든 비트에 연결됩니다(enable이나 clock). 다른 폭은 경고와
+함께 비트를 반복합니다. 연결하지 않은 핀은 복사본마다 따로 넷이 됩니다.</li>
+<li>셀에 버스 핀을 둘 수 있습니다. 셀 회로도의 핀 레이블 <code>d&lt;0:3&gt;</code>은 심볼의 4비트 핀 하나이고, 셀 안에서는
+넷 <code>d&lt;0&gt;</code> … <code>d&lt;3&gt;</code>이 그 비트입니다.</li>
+</ul>
+<p>시뮬레이션, LVS 등 다른 도구는 펼친 회로를 봅니다. 소자는 <code>I0&lt;0&gt;/M1</code> …, 넷은 <code>d&lt;0&gt;</code> …입니다
+(ngspice와 내장 엔진은 이 이름을 그대로 씁니다). Virtuoso 가져오기는 소자와 단일 비트 터미널을 가진
+셀의 반복 인스턴스를 펼칩니다.</p>
 <h2 id="선택과-편집"><a class="header" href="#선택과-편집">선택과 편집</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>동작</th><th>방법</th></tr></thead><tbody>
 <tr><td>객체 하나 선택</td><td>클릭(레이블이 와이어보다, 와이어가 소자보다 우선)</td></tr>
@@ -3005,7 +3051,7 @@ params = { w = "w", l = "l", m = "m" }   # IC Studio 파라미터 = CDF 파라�
 <pre><code class="language-skill">load("icsDump.il")
 icsDumpLib("myLib" "/tmp/myLib.icsdump")                          ; 모든 셀
 icsDumpLib("myLib" "/tmp/amp.icsdump" ?cells list("amp" "bias"))  ; 일부 셀
-icsDumpLib("myLib" "/tmp/sch.icsdump" ?views list("schematic"))   ; 회로도만
+icsDumpLib("myLib" "/tmp/sch.icsdump" ?views list("schematic"))   ; 회로도만 (뷰: "schematic" "symbol" "layout")
 </code></pre>
 </li>
 <li>
@@ -3029,7 +3075,12 @@ MCP <code>import_virtuoso</code>)를 실행합니다.</p>
 쓰고, 부모가 주지 않으면 셀의 CDF 기본값을 씁니다. 서브서킷이 없는 회로도는 Virtuoso의 배치와 방향을 그대로
 씁니다(그리드 한 칸이 <code>--scale</code> 사용자 단위). 다만 그렇게 해서 연결이 달라지면 소자를 줄 단위로 배치하고 경고를
 냅니다. 핀, 전원, <code>basic</code> 심볼은 넷이 이미 터미널에 있으므로 소자로 가져오지 않습니다. 반복 인스턴스
-(<code>I0&lt;0:3&gt;</code>)는 경고와 함께 건너뜁니다.</li>
+(<code>I0&lt;0:3&gt;</code>)는 복사본마다 인스턴스 하나가 되어 자기 비트에 연결됩니다(<a href="schematic.html#%EB%B2%84%EC%8A%A4%EC%99%80-%EB%B0%98%EB%B3%B5-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4">버스</a>
+참고). 마스터에 버스 터미널이 있으면 경고와 함께 건너뜁니다.</li>
+<li><strong>심볼</strong>: 덤프한 <code>symbol</code> 뷰는 셀의 그린 심볼이 됩니다. 선, 패스, 사각형, 폴리곤, 타원과 호(꺾은선으로),
+일반 레이블과 <code>cdsTerm("x")</code> 핀 레이블은 글자로, 터미널마다 핀은 와이어가 연결되는 점으로 가져옵니다.
+선택 박스와 인스턴스 이름·파라미터 레이블은 뺍니다. 그 셀의 인스턴스는 변형 셀까지 이 심볼로
+그려집니다. 모든 터미널의 핀이 있지 않은 심볼은 박스로 남습니다.</li>
 <li><strong>레이아웃</strong>: 사각형, 폴리곤, 패스(<code>path</code>, <code>pathSeg</code>), 레이블, 인스턴스, mosaic(배열로)을 가져옵니다.
 레이어-퍼포스 쌍은 테크놀로지 레이어에 대응시킵니다. <code>drawing</code>이 아닌 퍼포스는 먼저 <code>metal1.pin</code> /
 <code>metal1_pin</code>을 찾고, 없으면 <code>pin</code>, <code>net</code>, <code>label</code>, <code>boundary</code> 퍼포스에 한해 레이어 자체를 씁니다. 알 수 없는
@@ -3088,8 +3139,27 @@ ngspice 경로는 <strong>Settings</strong>에서 지정합니다(<a href="insta
 <h3 id="추가-spice-라인"><a class="header" href="#추가-spice-라인">추가 SPICE 라인</a></h3>
 <p>이 접이식 섹션에 입력한 라인은 해석 구문 앞에 그대로 덱에 추가됩니다. 예: <code>.options reltol=1e-4</code>.
 <strong>Show netlist</strong>를 누르면 생성된 덱이 결과 옆에 표시됩니다.</p>
-<p>설정(백엔드, 코너, 해석, 온도, 기생 성분 옵션, 추가 라인,
+<p>설정(백엔드, 코너, 해석, 온도, 기생 성분 옵션, 추가 라인, spice 뷰, config,
 <a href="tools.html#corner--sweep-manager">스윕 설정</a>)은 셀마다 <code>sim.json</code>에 저장됩니다.</p>
+<h3 id="테스트벤치와-config"><a class="header" href="#테스트벤치와-config">테스트벤치와 config</a></h3>
+<p>Virtuoso의 ADE 흐름처럼, 설계 회로도에는 회로만 두고(LVS와 레이아웃이 비교하는 대상입니다) 자극,
+부하, 해석은 그 회로를 배치한 테스트벤치 셀에 둡니다.</p>
+<ul>
+<li><strong>도구 &gt; 테스트벤치 만들기</strong>는 활성 셀 옆에 <code>&lt;cell&gt;_tb</code>를 만들고 엽니다. 셀은 <code>XDUT</code>로 배치됩니다.
+전원 핀(<code>vdd</code>, <code>avdd</code>, <code>vcc</code>, <code>vpwr</code>, …)과 supply 심볼로 쓰는 전역 전원 넷에는 DC 전원(1.8 V),
+<code>vss</code> / <code>gnd</code>에는 그라운드, 입력마다 소스(중간 전압 DC, AC 1, 레일 간 펄스), 출력마다 10 fF 부하를
+답니다. inout 핀에는 레이블만 붙습니다. 해석은 셀의 해석을 이어받고(없으면 동작점과 과도 해석),
+나머지는 모두 테스트벤치에서 편집합니다.</li>
+<li>시뮬레이션 작업 공간 설정 패널의 <strong>이 셀의 spice 뷰</strong>에는 셀의 동작 모델을 적습니다.
+<code>.subckt &lt;cell&gt; &lt;핀&gt; ... .ends</code>와 필요한 <code>.model</code>이나 <code>pre_osdi</code> 줄입니다(컴파일된 Verilog-A는
+ngspice에서만 돕니다). spice 뷰가 있고 회로도가 없는 셀은 항상 spice 뷰로 시뮬레이션합니다.</li>
+<li>다른 셀을 배치한 셀의 설정에 있는 **Config (셀별 뷰)**는 그 아래의 각 셀(깊이와 무관)에 대해
+<code>schematic</code>과 <code>spice</code> 중 하나를 고릅니다. config 뷰의 Hierarchy Editor와 같은 역할입니다. spice 뷰를
+고른 셀은 덱에서 서브서킷 인스턴스로 남고 그 텍스트가 덱에 추가되며, 설계의 전원 넷은 <code>.global</code>
+줄로 선언됩니다(그렇지 않으면 <code>.subckt</code> 안에서는 그라운드만 전역입니다). 결과는 <strong>Show netlist</strong>로
+확인합니다.</li>
+</ul>
+<p>config는 시뮬레이션에만 적용됩니다. LVS, 레이아웃 도구, 넷리스트 내보내기는 계속 회로도를 읽습니다.</p>
 <h2 id="결과"><a class="header" href="#결과">결과</a></h2>
 <p>해석마다 탭이 따로 있습니다. <strong>Operating Point</strong>, <strong>DC Sweep</strong>, <strong>AC</strong>, <strong>Transient</strong>,
 <strong>Noise</strong>.
@@ -3201,8 +3271,19 @@ V, 기본값 <code>20m</code>)과 상대 트랜스컨덕턴스(<strong>kp sigma<
 <li>표에는 측정마다 n, 평균, 시그마, 최솟값, 최댓값, 실패한 실행이 표시됩니다. 하나를 선택하면
 히스토그램을 볼 수 있습니다.</li>
 </ol>
-<p>설정은 셀과 함께(<code>sim.json</code>) 저장됩니다. Monte Carlo는 내장 엔진의 모델을 변동시키므로 PDK 모델
-라이브러리를 로드하는 덱은 거부됩니다. 이 경우 ngspice와 PDK 자체의 통계 코너를 사용하십시오.
+<p>설정은 셀과 함께(<code>sim.json</code>) 저장됩니다. 덱의 모델 라이브러리에 통계가 있으면 Monte Carlo는 일반
+시그마 대신 그 통계에서 값을 뽑고, 창에 그렇다고 표시합니다.</p>
+<ul>
+<li>HSPICE 방식 통계 파라미터: <code>agauss(공칭, 절대 시그마, 시그마 배수)</code>,
+<code>gauss(공칭, 상대 시그마, 시그마 배수)</code>, <code>aunif</code>, <code>unif</code>. 최상위 <code>.param</code>은 공정 파라미터로
+런마다 한 번 뽑고, 서브회로 파라미터는 인스턴스마다 뽑습니다(미스매치). ngspice는 최상위
+<code>agauss</code>를 참조할 때마다 새로 뽑으므로, ngspice에서는 같은 파라미터를 읽는 두 소자가 함께
+움직이지 않습니다.</li>
+<li>Spectre <code>statistics { process { vary ... } mismatch { vary ... } }</code> 블록(<code>gauss</code>, <code>unif</code> 분포와
+<code>percent=yes</code>). <code>correlate</code>와 <code>truncate</code>는 읽지 않으며 경고로 알립니다.</li>
+</ul>
+<p>통계가 없는 모델 라이브러리를 로드하는 덱은 거부됩니다. 일반 시그마가 그 소자에 닿지 않기
+때문입니다.
 <a href="tools.html#monte-carlo">Corner / Sweep Manager</a>에는 어떤 백엔드에서도 동작하는, 인스턴스
 파라미터와 설계 변수에 대한 별도의 몬테카를로가 있습니다. 명령줄에서는
 <code>ics mc &lt;project&gt; &lt;cell&gt; --measure op:v(out)</code>을 사용합니다(<a href="cli.html#%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98">명령줄</a> 참고).</p>
@@ -3219,7 +3300,8 @@ V, 기본값 <code>20m</code>)과 상대 트랜스컨덕턴스(<strong>kp sigma<
 <li>모델 라이브러리에 <code>lde = true</code>가 설정된 PDK 모델의 레이아웃 의존 효과(LDE) 파라미터
 (SKY130이 해당, <a href="technology.html#pdk-%ED%8C%8C%EC%9D%BC">테크놀로지</a> 참고): 각 MOS의 핑거 수 <code>nf</code>, 그리고
 직사각형 확산 위의 직선 게이트에 대해 BSIM4 스트레스 모델용 게이트-확산 에지 거리
-<code>sa</code> / <code>sb</code>와 게이트 간격 <code>sd</code>. <code>lde</code>가 없으면 이 값들은 생략됩니다.</li>
+<code>sa</code> / <code>sb</code>와 게이트 간격 <code>sd</code>(내장 엔진도 ngspice처럼 이 값을 계산에 씁니다). <code>lde</code>가 없으면
+이 값들은 생략됩니다.</li>
 </ul>
 <p>회로도에 대응하는 넷이 없는 레이아웃 넷과의 결합은 접지로 합쳐집니다. 콘솔에는 한 줄 요약이
 표시됩니다. 의미 있는 결과를 얻으려면 레이아웃이 LVS 클린이어야 합니다
@@ -3266,7 +3348,7 @@ SPICE의 접합 전압 제한(<code>pnjlim</code>)과 임계 전압에서 시작
 <li><code>.include</code> / <code>.inc</code> 파일과 <code>.lib &lt;file&gt; &lt;section&gt;</code> 라이브러리 섹션(경로는 포함하는 파일
 기준, <code>ics spice</code>에서는 덱 파일의 폴더 기준),</li>
 <li>수식을 쓰는 <code>.param</code>(<code>+ - * / ^ **</code>, 비교, <code>?:</code>, <code>sqrt exp log min max pow abs if ...</code>;
-<code>agauss</code> / <code>gauss</code> / <code>unif</code>는 공칭값), <code>{expr}</code>와 <code>'expr'</code> 값, 값으로 쓴 파라미터 이름,</li>
+<code>agauss</code> / <code>gauss</code> / <code>aunif</code> / <code>unif</code>는 Monte Carlo 밖에서는 공칭값), <code>{expr}</code>와 <code>'expr'</code> 값, 값으로 쓴 파라미터 이름,</li>
 <li><code>.subckt name ports [params:] k=v ...</code> / <code>.ends</code>(중첩 정의 포함)와 인스턴스
 <code>X... nodes name k=v</code>. 평탄화된 소자와 노드 이름은 ngspice와 같습니다(<code>m.x1.m1</code>,
 <code>x1.net</code>). <code>.global</code> 노드는 전역으로 유지됩니다.</li>
@@ -3293,8 +3375,11 @@ BSIM4 4.8을 따르며 솔버 허용오차 이내로 일치합니다(단채널, 
 <code>diomod=1</code>(면적/측벽/게이트측 측벽 포화전류와 온도 의존성, <code>ijthsfwd</code> 이상은 선형), 잡음은
 <code>tnoimod=0</code>과 <code>fnoimod</code> 0 / 1(게이트 전류의 shot 잡음 포함)을 따릅니다. 누설 전류는 기판 전류
 (<code>alpha0 alpha1 beta0</code>), GIDL / GISL(<code>gidlmod</code> 0, 1), 게이트 터널링(<code>igcmod</code> 1 / 2와 소스/드레인 분배·
-edge 전류, <code>igbmod=1</code>)을 계산합니다. <code>rdsmod=1</code>, 게이트/바디 저항망, 비준정적(NQS) 모델,
-응력 효과는 계산하지 않고 경고로 알립니다.</li>
+edge 전류, <code>igbmod=1</code>)을 계산합니다. 레이아웃 의존 효과로 인스턴스 <code>sa</code>, <code>sb</code>, <code>sd</code>에서 구하는
+스트레스(LOD: 크기 의존성을 포함한 <code>ku0 kvsat kvth0 stk2 steta0</code>)와 웰 근접 효과(<code>wpemod=1</code>,
+<code>sc</code> 또는 추출한 <code>sca scb scc</code>)를 계산합니다. 두 효과의 이동도 항(<code>ku0</code>, <code>ku0we</code>)은 BSIM4 정의대로
+적용합니다. ngspice 47은 이 항을 빠뜨립니다. <code>rdsmod=1</code>, 게이트/바디 저항망, 비준정적(NQS) 모델은
+계산하지 않고 경고로 알립니다.</li>
 </ul>
 <p>BSIM4 모델은 UC Berkeley BSIM Research Group이 개발했습니다(Copyright (c) University of
 California; Educational Community License 2.0).</p>
@@ -4718,8 +4803,10 @@ Schematics XL)는 회로도 편집기입니다. 다른 것은 보관만 하고 �
 <tr><td><code>.cdsinit</code> 바인드키</td><td><strong>파일 &gt; 가져오기 &gt; Virtuoso 바인드키</strong></td></tr>
 <tr><td>회로도: <code>i</code> Create Instance</td><td><code>i</code> (Virtuoso 바인드키): analogLib 이름(<code>nmos4</code>, <code>res</code>, <code>vdc</code>, <code>gnd</code> 등)과 내 셀</td></tr>
 <tr><td>회로도: <code>w</code>, <code>l</code>, <code>p</code>, <code>q</code>, <code>m</code>, <code>c</code>, <code>Shift+X</code></td><td>같은 키 (<a href="shortcuts.html">단축키</a>)</td></tr>
+<tr><td>심볼 편집기, Create &gt; Cellview &gt; From Cellview</td><td><strong>Tools &gt; Edit Symbol…</strong>: 핀 박스, 또는 템플릿에서 시작하는 그림. Virtuoso 심볼 뷰는 라이브러리와 함께 들어오고 SKILL 내보내기로 돌아갑니다(<a href="schematic.html#%EA%B3%84%EC%B8%B5-%ED%9A%8C%EB%A1%9C%EB%8F%84">계층 회로도</a>)</td></tr>
 <tr><td>Layout L 바인드키 (<code>r</code>, <code>p</code>, <code>s</code>, <code>m</code>, <code>c</code>, <code>q</code>, <code>F3</code>, <code>Shift+X</code> 등)</td><td>같은 키, 항상 (<a href="shortcuts.html">단축키</a>)</td></tr>
 <tr><td>ADE L / ADE Explorer: Netlist and Run</td><td><strong>시뮬레이션</strong> 작업 공간, <code>F5</code> (내장 엔진 또는 ngspice, Spectre 덱도 읽음)</td></tr>
+<tr><td>테스트벤치 셀뷰, config 뷰와 Hierarchy Editor, <code>veriloga</code> / <code>spice</code> 뷰</td><td><strong>도구 &gt; 테스트벤치 만들기</strong>, 시뮬레이션 설정의 **Config (셀별 뷰)**와 <strong>이 셀의 spice 뷰</strong> (<a href="simulation.html#%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%B2%A4%EC%B9%98%EC%99%80-config">테스트벤치</a>)</td></tr>
 <tr><td>ADE Explorer / Assembler: 코너, 스윕, Monte Carlo</td><td><strong>코너 / 스윕 관리자</strong>, <strong>Monte Carlo</strong>, <strong>검증</strong></td></tr>
 <tr><td>Calculator, Results Browser</td><td><strong>파형 계산기</strong>, <strong>결과 브라우저</strong></td></tr>
 <tr><td>Layout XL: Generate All From Source, Check Against Source, Update Components and Nets</td><td><strong>검증 &gt; 회로도에서 레이아웃 생성</strong>, <strong>소스와 비교</strong>, <strong>회로도에서 갱신</strong> (<a href="layout-xl-comparison.html">비교</a>)</td></tr>
@@ -4728,6 +4815,24 @@ Schematics XL)는 회로도 편집기입니다. 다른 것은 보관만 하고 �
 <tr><td>XStream In / Out, 레이어 맵</td><td><strong>파일 &gt; 가져오기 / 내보내기</strong> GDSII / OASIS, <strong>스트림 레이어 맵</strong></td></tr>
 </tbody></table>
 </div>
+<h2 id="pdk-소자-skill-pcell과-cdf"><a class="header" href="#pdk-소자-skill-pcell과-cdf">PDK 소자 (SKILL PCell과 CDF)</a></h2>
+<p>파운드리 PDK는 소자마다 두 가지를 제공합니다. 소자를 그리는 PCell(<code>pcDefinePCell</code>)과, 파라미터의
+의미를 알려 주는 CDF(<code>cdfCreateBaseCellCDF</code>, <code>cdfCreateParam</code>)입니다. 둘 다 CIW(<strong>Tools &gt; CIW</strong>,
+<code>load("...")</code>)에서 불러오면 소자가 Virtuoso에서처럼 동작합니다.</p>
+<ul>
+<li>PCell을 배치하고(Instance 도구 또는 <code>dbCreateParamInst</code>) 선택하면 인스펙터에 <strong>CDF 폼</strong>이
+나옵니다. 프롬프트가 표시되고, cyclic 선택지는 드롭다운, boolean은 체크박스로 나옵니다. CDF가 읽기
+전용으로 지정한 필드(<code>?editable</code>)는 흐리게, 숨긴 필드(<code>?display</code>)는 빼고 보여 줍니다.</li>
+<li>값을 바꾸면 <code>cdfgData</code>가 설정된 상태로 그 파라미터의 <strong>콜백</strong>이 실행되어, 파생 값(finger 폭,
+<code>ad</code> / <code>as</code> 등)이 폼에서 갱신됩니다. <strong>적용</strong>을 누르면 새 값의 변형이 배치되고(실행 취소 한 번으로
+되돌릴 수 있음), <strong>되돌리기</strong>는 원래 값으로 돌아갑니다.</li>
+<li>콜백은 보통 라이브러리의 <code>libInit.il</code>에 있습니다. <code>&lt;project&gt;/&lt;lib&gt;/libInit.il</code>에 두면 첫 콜백
+실행 전에 한 번 불러오며, 이 파일은 자기 폴더 안의 파일만 불러올 수 있습니다. CIW에서 불러온
+프로시저도 함께 쓸 수 있습니다.</li>
+<li>CDF는 셀과 함께 저장되므로(<code>cell.json</code>) 프로젝트를 다시 열어도 폼이 동작합니다.</li>
+</ul>
+<p><code>pdks/skill/pdk_nch.il</code>은 PDK가 소자를 쓰는 방식대로 작성한 작은 예제입니다. 아직 지원하지 않는
+것: <code>le*</code>와 <code>sch*</code> 함수, <code>defmacro</code>, <code>defstruct</code>, 클래스(<a href="limits.html">상태와 한계</a> 참고).</p>
 <h2 id="일부러-다르게-한-것"><a class="header" href="#일부러-다르게-한-것">일부러 다르게 한 것</a></h2>
 <ul>
 <li><code>Ctrl+Z</code>는 어디서나 실행 취소입니다(Virtuoso는 확대에 씀). <code>u</code>도 실행 취소입니다. 레이아웃에서
@@ -4827,7 +4932,7 @@ cell = "nmos_lvt"
 <h2 id="데이터와-흐름"><a class="header" href="#데이터와-흐름">데이터와 흐름</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>Virtuoso</th><th>IC Studio</th><th>상태</th></tr></thead><tbody>
 <tr><td>OpenAccess 데이터베이스</td><td>셀별 JSON, GDSII / OASIS / LEF / DEF. Virtuoso 라이브러리는 <code>cds.lib</code>에서 한 번에 열거나(Virtuoso가 배치 모드로 덤프) SKILL 덤프로 가져옴</td><td>부분(OpenAccess 자체는 링크하지 않음)</td></tr>
-<tr><td>SKILL</td><td>CIW가 있는 레이아웃 스크립트용 SKILL 인터프리터: 언어 핵심, <code>db*</code> 도형, 인스턴스, 파라미터 인스턴스, 비아, 넷, 핀, 속성, 레이어 불리언, ROD 도형, 파일</td><td>부분: 레이아웃 스크립트용 부분집합(<code>pcDefinePCell</code>, ROD 멀티파트 패스, SKILL++ 클로저, 대화 상자로 표시되는 <code>hi*</code> 폼). <code>defmacro</code>, <code>le*</code>, <code>sch*</code>, <code>cdf*</code> 없음. Virtuoso 세션에서 아직 실행해 보지 않음</td></tr>
+<tr><td>SKILL</td><td>CIW가 있는 레이아웃 스크립트용 SKILL 인터프리터: 언어 핵심, <code>db*</code> 도형, 인스턴스, 파라미터 인스턴스, 비아, 넷, 핀, 속성, 레이어 불리언, ROD 도형, 파일</td><td>부분: 레이아웃 스크립트용 부분집합(<code>pcDefinePCell</code>, ROD 멀티파트 패스, SKILL++ 클로저, 대화 상자로 표시되는 <code>hi*</code> 폼, 콜백과 인스턴스 폼이 있는 CDF). <code>defmacro</code>, <code>le*</code>, <code>sch*</code> 없음. Virtuoso 세션에서 아직 실행해 보지 않음</td></tr>
 <tr><td>Calibre / PVS 사인오프</td><td>Calibre, KLayout, netgen 실행과 캔버스 결과 표시</td><td>예</td></tr>
 <tr><td>내장 엔진의 SVRF 덱</td><td>폭, 간격, 둘러싸기, 면적, 밀도 검사를 변환. 에지 연산 등 변환하지 못한 검사는 나열하고 뺌</td><td>부분</td></tr>
 </tbody></table>
@@ -4850,10 +4955,10 @@ cell = "nmos_lvt"
 <h2 id="시뮬레이션-1"><a class="header" href="#시뮬레이션-1">시뮬레이션</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>영역</th><th>등급</th><th>범위</th></tr></thead><tbody>
 <tr><td>내장 엔진: OP, DC, AC, 과도, 잡음</td><td>기준과 대조됨</td><td>덱 26개를 ngspice와 비교합니다. level 1과 PTM 계열 BSIM4 카드, 래치, 링 발진기, DSPF가 포함됩니다. 이 묶음은 ngspice가 설치된 경우에만 실행됩니다. 대부분은 벡터 최댓값의 0.1 % 이내로 비교하고, 과도 비교는 6–10 %를 허용합니다.</td></tr>
-<tr><td>BSIM4</td><td>구현됨</td><td>전류, 전하(<code>capmod=2</code>), 접합, 게이트 터널링, GIDL, 비닝, <code>tempmod</code> 0–3을 다룹니다. <code>rdsmod=1</code>, 게이트·바디 저항망, NQS, 스트레스(LOD), 웰 근접 효과(WPE), <code>mtrlmod</code>, 다른 <code>capmod</code>·<code>tnoimod</code> 값, 트랩 보조 터널링은 모델링하지 않습니다. 이를 쓰거나 그 밖의 파라미터를 0이 아닌 값으로 지정한 카드에는 해당 항목을 나열한 경고가 나옵니다.</td></tr>
+<tr><td>BSIM4</td><td>구현됨</td><td>전류, 전하(<code>capmod=2</code>), 접합, 게이트 터널링, GIDL, 비닝, <code>tempmod</code> 0–3, 스트레스(LOD: 인스턴스 <code>sa</code> <code>sb</code> <code>sd</code>)와 웰 근접 효과(WPE: <code>sc</code> 또는 <code>sca</code> <code>scb</code> <code>scc</code>)를 다룹니다. 스트레스·웰 근접의 이동도 항(<code>ku0</code>, <code>ku0we</code>)은 BSIM4 정의대로 적용합니다. ngspice 47은 이 항을 빠뜨리므로, 이 값을 쓴 카드는 그 부분에서 ngspice와 다릅니다. <code>rdsmod=1</code>, 게이트·바디 저항망, NQS, <code>mtrlmod</code>, 다른 <code>capmod</code>·<code>tnoimod</code> 값, 트랩 보조 터널링은 모델링하지 않습니다. 이를 쓰거나 그 밖의 파라미터를 0이 아닌 값으로 지정한 카드에는 해당 항목을 나열한 경고가 나옵니다.</td></tr>
 <tr><td>파운드리 PDK 덱</td><td>구현됨</td><td>SKY130 픽셀 덱은 일회성 점검에서 ngspice와 1–3 % 이내로 일치했습니다. 이 점검은 자동 테스트에 들어 있지 않습니다. 사인오프용 수치는 ngspice나 파운드리 시뮬레이터로 얻으세요.</td></tr>
 <tr><td>과도 해석 정확도</td><td>구현됨</td><td>스텝을 20번 줄여도 절단 오차를 맞추지 못하면 그 스텝을 그대로 받아들이고, 영향받은 스텝 수를 경고로 알립니다.</td></tr>
-<tr><td>몬테카를로</td><td>추정</td><td>미스매치 데이터를 주지 않으면 일반적인 Pelgrom 계수를 씁니다. 파운드리의 통계 <code>.lib</code> 섹션은 읽지 않습니다.</td></tr>
+<tr><td>몬테카를로</td><td>추정</td><td>모델 라이브러리에 통계(HSPICE <code>agauss</code> / <code>gauss</code> / <code>aunif</code> / <code>unif</code> 파라미터나 Spectre <code>statistics</code> 블록)가 있으면 그것으로 변동시킵니다. 공정 변동은 런마다 한 번, 미스매치는 인스턴스마다 뽑습니다. 없으면 미스매치 데이터를 주지 않는 한 일반적인 Pelgrom 계수를 쓰고, 통계가 없는 모델 라이브러리는 거부합니다. Spectre <code>correlate</code>와 <code>truncate</code>는 읽지 않습니다(경고로 알림). 최상위 <code>agauss</code> 파라미터는 HSPICE처럼 런마다 한 번 뽑습니다. ngspice는 참조할 때마다 새로 뽑습니다.</td></tr>
 </tbody></table>
 </div>
 <h2 id="검증-1"><a class="header" href="#검증-1">검증</a></h2>
@@ -4878,8 +4983,9 @@ cell = "nmos_lvt"
 </div>
 <h2 id="호환성"><a class="header" href="#호환성">호환성</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>영역</th><th>등급</th><th>범위</th></tr></thead><tbody>
-<tr><td>SKILL</td><td>구현됨, 일부</td><td>레이아웃 스크립트용 함수 약 180개(<code>db*</code>, ROD, <code>pcDefinePCell</code>, 폼)를 지원합니다. <code>defmacro</code>, <code>defstruct</code>, 클래스와 <code>le*</code>, <code>sch*</code>, <code>cdf*</code> 함수는 없습니다. CDF 콜백을 쓰는 실제 PCell 코드는 처음 만나는 정의되지 않은 함수에서 멈춥니다. 스크립트는 Virtuoso 세션에서 실행해 본 적이 없습니다.</td></tr>
+<tr><td>SKILL</td><td>구현됨, 일부</td><td>레이아웃 스크립트용 함수 약 200개를 지원합니다: <code>db*</code>, ROD, <code>pcDefinePCell</code>(타입이 붙은 파라미터 포함), 폼, CDF(<code>cdfCreateBaseCellCDF</code>, <code>cdfCreateParam</code>, <code>cdfGetInstCDF</code>, 콜백 안의 <code>cdfgData</code>, <code>cdfParseFloatString</code> 등), PCell이 쓰는 규칙 조회(<code>techGetSpacingRule</code>, <code>techGetOrderedSpacingRule</code>, <code>techGetLayerNum</code>). 배치한 PDK 소자는 CDF 폼을 보여 주고 콜백을 실행합니다(라이브러리의 <code>libInit.il</code>을 먼저 불러옵니다). <code>defmacro</code>, <code>defstruct</code>, 클래스와 <code>le*</code>, <code>sch*</code> 함수는 없어서, 이를 부르는 PDK 코드는 처음 만나는 곳에서 멈춥니다. 테스트용으로 쓴 PDK 형태의 소자(<code>pdks/skill/pdk_nch.il</code>)로 확인했고, 파운드리 PDK로는 확인하지 않았습니다. 스크립트는 Virtuoso 세션에서 실행해 본 적이 없습니다.</td></tr>
 <tr><td>OpenAccess</td><td>지원 안 함</td><td>라이브러리는 Virtuoso에서 실행한 SKILL 덤프나 GDSII / OASIS로 가져옵니다.</td></tr>
+<tr><td>버스, 반복 인스턴스, config</td><td>구현됨</td><td>버스 레이블(<code>d&lt;0:7&gt;</code>, 간격, 나열, <code>&lt;*n&gt;</code> 반복, <code>a,b</code> 묶음), 반복 인스턴스(<code>I0&lt;0:3&gt;</code>), 셀의 버스 핀을 지원하며, 시뮬레이션과 LVS에서 비트별로 펼칩니다. 버스 리퍼는 없고(비트는 이름으로 연결), <code>net expression</code> / inherited 연결도 없습니다. config 뷰는 셀마다 <code>schematic</code>이나 <code>spice</code> 뷰(<code>.subckt</code>, <code>pre_osdi</code>로 컴파일된 Verilog-A를 불러올 수 있음)를 고르며 시뮬레이션에만 적용됩니다. Verilog-A 소스는 컴파일하지 않고, 별도의 <code>veriloga</code> 뷰는 없습니다.</td></tr>
 </tbody></table>
 </div>
 <h2 id="설계-데이터와-ai-모델"><a class="header" href="#설계-데이터와-ai-모델">설계 데이터와 AI 모델</a></h2>
@@ -4941,6 +5047,12 @@ metal1), <code>poly2con</code>(poly2에서 metal1), <code>via1</code>, <code>via
 스티플 <code>hatch</code>(<code>/</code>), <code>backhatch</code>(<code>\</code>), <code>crosshatch</code>, <code>hline</code>, <code>vline</code>, <code>grid</code>, <code>dots</code>,
 <code>sparsedots</code>, <code>checker</code>, <code>brick</code>, <code>zigzag</code>.</li>
 <li><code>stipple</code>(선택): 스티플 채움에 쓰는 사용자 비트맵. <code>0</code> / <code>1</code> 행, 예: <code>["1000", "0100", "0010", "0001"]</code>.</li>
+<li>표시 정보 없이 만들어진 레이어(정의가 없는 GDS 레이어, 패킷이 없는 레이어 맵과 테크 파일)는
+레이어마다 다른 패턴을 받습니다. 이름이 말해 주는 역할(<code>M3</code>, <code>VIA12</code>, <code>CO</code>, <code>PO</code>, <code>OD</code>, <code>NW</code>,
+<code>NP</code> 등)에 맞추고(메탈은 층마다 방향이 바뀌고 위로 갈수록 성기게, 컷은 X, 웰은 성긴 점,
+임플란트는 점선 외곽선), 아니면 방향·밀도·모양이 바뀌는 순서대로 줍니다. 대부분의 레이어가 한
+패턴으로 그려지는 테크놀로지는 프로젝트를 열 때 패턴이 다양해지며, 레이어 표시 편집기의
+<strong>패턴 다양화</strong>로 언제든 바꿀 수 있습니다.</li>
 <li><code>outline</code>(선택): 외곽선 색 <code>[r, g, b]</code>. 기본값은 채움 색.</li>
 <li><code>line</code>(선택): <code>solid</code>, <code>dashed</code>, <code>shortdash</code>, <code>dotted</code>, <code>dashdot</code>, <code>doubledash</code>, <code>thick</code>, <code>none</code>.</li>
 </ul>
@@ -5275,6 +5387,35 @@ silicon = { diffusion_length = 20.0, epi = 5.0 }
 <p>계획(<strong>PCell로 만들기</strong>, <strong>공용 라이브러리 셀</strong>, <strong>무시</strong>)을 기록하세요. PCell을 만들려면 멤버 파일을
 가져와서(<strong>파일 &gt; 가져오기 &gt; GDSII / OASIS…</strong>) <a href="pcells.html#pcell-designer">PCell 디자이너</a>에서
 열거나, Copilot에게 맡기세요.</p>
+<h2 id="과제"><a class="header" href="#과제">과제</a></h2>
+<p>다음 과제에 가장 도움이 되는 것은 이전 과제들이 레이어를 어떻게, 왜 그렇게 그렸는지입니다. 코퍼스
+라벨이 같은 파일들이 한 과제입니다. <code>platform_projects</code>(그리고 가이드의 <em>과제별 레이어 설계 기준</em>과
+<em>과제 간 비교와 다음 과제 기준</em> 절)는 코퍼스를 과제별로 읽습니다.</p>
+<ul>
+<li>과제마다: 시기, 공정, 드로잉 그리드, 그리고 레이어별 도형 수, 밀도, 폭과 간격(의도적으로 반복해
+그린 최소값인 floor와, 그 과제가 실제로 쓴 가장 많이 그린 값), 가장 많이 그린 사각형이나 패스 폭</li>
+<li>모든 기준(width, space, enclosure, extension, separation)을 오래된 과제부터 나란히 놓고 추이를
+표시: 모든 과제에서 <strong>동일</strong>(정착된 기준), 시간이 갈수록 <strong>축소</strong> 또는 <strong>완화</strong>, <strong>과제마다 다름</strong>.
+가장 작은 값과 그 값을 그린 과제, 가장 큰 값, 최근 과제의 값</li>
+<li>일부 과제만 쓰는 마스크 레이어</li>
+</ul>
+<p>도면이 말해 주지 않는 것은 이유입니다. 명세의 과제 기록(<code>platform_edit</code> op <code>project</code>: <code>summary</code>,
+<code>criteria</code>, <code>lessons</code>, 그리고 과제 순서를 정하는 <code>2024-05</code> 같은 <code>period</code>)에 과제가 무엇이었는지,
+레이어를 어떤 기준으로 왜 그렇게 설계했는지, 다음 과제가 무엇을 유지하거나 바꿔야 하는지를 적습니다.
+Copilot의 <strong>과제별 설계 기준 정리</strong> 요청은 과제를 하나씩 살펴보며 이유를 묻고 기록합니다. 아직 아무도
+설명하지 않은 과제는 가이드의 <em>미결 사항</em>에 나옵니다. 과제들의 공정이 서로 다르면 비교 결과가 그 사실을
+알려 줍니다. 공정 사이에 달라진 기준은 팀의 선택이 아니라 공정 차이 때문일 수 있습니다.</p>
+<p><strong>과제</strong> 탭에서 둘 다 볼 수 있습니다. <strong>과제별</strong>은 과제를 시기 순(오래된 것부터)으로 나열하고 설계 기준이
+기록됐는지 표시합니다. 선택한 과제는 기록(시기, 공정, 과제 개요, 설계 기준과 이유, 다음 과제에 주는
+시사점)을 바로 고칠 수 있고, 레이어를 그린 방식과, <strong>코퍼스로 검증</strong> 뒤에는 그 과제 파일이 어기는 명세
+룰을 보여 줍니다. <strong>과제 간 비교</strong>는 모든 기준을 추이, 같은 이름의 명세 룰과 함께 나란히 놓습니다.
+<strong>다음 과제가 쓸 값</strong>에서 다음 과제 룰이 어느 값을 쓸지 고릅니다: <strong>최근 과제</strong>(팀이 도달한 기준),
+<strong>최소로 그린 값</strong>(파운드리 DRC·실리콘 통과 여부 확인 필요), <strong>최대값</strong>(모든 과제가 지킨 값), 또는 특정
+과제. 행의 <strong>사용</strong>은 그 값을 명세 룰로 만듭니다(제안 상태, 근거에 과제별 값과 그보다 작게 그린 과제를
+적음). <strong>N개를 룰로 추가</strong>는 표시된 기준 중 명세에 룰이 없는 것 모두에 대해 같은 일을 합니다. Copilot이나
+스크립트에서는 <code>platform_edit</code> op <code>adopt_criteria</code>(<code>pick</code>, <code>trend</code>, <code>kinds</code>, <code>criteria</code>, <code>replace</code>) 또는
+<code>ics platform adopt</code>를 씁니다. 가이드의 <em>과제 간 비교</em> 표에는 <em>명세 룰</em> 열이 있고, <code>platform_check</code>는
+과제별 위반 수를 셉니다.</p>
 <h2 id="규약"><a class="header" href="#규약">규약</a></h2>
 <p>도면은 따르지만 룰 덱으로는 표현할 수 없는 것: 드로잉 그리드, 자주 쓰는 폭, 핀 라벨을 올리는
 레이어와 핀 이름 규칙, 셀 외곽선, 전원 레일, 계층과 이름 패턴. <strong>질문 추가</strong>는 팀이 아직 결정해야
@@ -5282,7 +5423,8 @@ silicon = { diffusion_length = 20.0, epi = 5.0 }
 <h2 id="결과물"><a class="header" href="#결과물">결과물</a></h2>
 <ul>
 <li><strong>테크놀로지에 적용</strong>은 명세의 레이어를 프로젝트 테크놀로지에 넣고(스트림 번호로 이름을 바꾸거나
-추가), 추출과 PCell이 쓰는 레이어 역할을 설정하고, metal N과 N+1 사이마다 비아를 추가하고,
+추가하며, 역할에 맞는 패턴으로 그림: 메탈은 층마다 방향이 바뀌고, 컷은 X, 웰은 성긴 점, 임플란트는
+점선 외곽선), 추출과 PCell이 쓰는 레이어 역할을 설정하고, metal N과 N+1 사이마다 비아를 추가하고,
 확정된 룰을 DRC 덱으로 만듭니다. 명세에 없는 레이어는 그대로 둡니다.</li>
 <li><strong>가이드</strong> 탭은 GDS 개발 가이드를 영어나 한국어로 보여 줍니다: 원본 데이터, 레이어 명세, 자주
 쓰는 폭을 포함한 레이어 상세, 상태와 근거가 있는 디자인 룰, 규약, 표준 셀과 PCell 후보, 미결 사항.</li>
@@ -5290,8 +5432,8 @@ silicon = { diffusion_length = 20.0, epi = 5.0 }
 <code>tech.json</code>, <code>platform.json</code>을 폴더에 저장합니다.</li>
 </ul>
 <h2 id="copilot과-함께"><a class="header" href="#copilot과-함께">Copilot과 함께</a></h2>
-<p><strong>Copilot에게 맡기기</strong>는 네 가지 요청 중 하나를 Copilot에게 넘깁니다: 레이어 명세 초안 작성, 디자인
-룰 제안, PCell 후보 찾기, 개발 가이드 작성. Copilot은 아래 <a href="mcp.html#tools">MCP 도구</a>로 일하고, 모든
+<p><strong>Copilot에게 맡기기</strong>는 다섯 가지 요청 중 하나를 Copilot에게 넘깁니다: 레이어 명세 초안 작성, 디자인
+룰 제안, PCell 후보 찾기, 과제별 설계 기준 정리, 개발 가이드 작성. Copilot은 아래 <a href="mcp.html#tools">MCP 도구</a>로 일하고, 모든
 변경을 창에 보여 주며, 도면으로 알 수 없는 것(회사의 레이어 이름, 마커 레이어가 마스크인지 등)은
 한 번에 하나씩 묻습니다.</p>
 <div class="table-wrapper"><table><thead><tr><th>도구</th><th>용도</th></tr></thead><tbody>
@@ -5300,8 +5442,9 @@ silicon = { diffusion_length = 20.0, epi = 5.0 }
 <tr><td><code>platform_layers</code>, <code>platform_layer</code></td><td>추정 역할과 근거가 있는 레이어 목록, 레이어 하나의 상세</td></tr>
 <tr><td><code>platform_rules</code></td><td>하한, 이상값과 위치, 파일별 최솟값, 신뢰도가 있는 룰 후보</td></tr>
 <tr><td><code>platform_cells</code></td><td>동일 셀, 다른 버전, 파라미터가 있는 패밀리</td></tr>
-<tr><td><code>platform_check</code></td><td>명세의 룰(또는 주어진 덱 텍스트)을 코퍼스에 돌림</td></tr>
-<tr><td><code>platform_spec</code>, <code>platform_edit</code></td><td>명세 읽기, 레이어·룰·규약·패밀리·파일 변경</td></tr>
+<tr><td><code>platform_projects</code></td><td>코퍼스를 과제별로: 과제마다의 레이어 기준, 추이와 함께 비교한 기준, 일부 과제만 쓰는 레이어, 과제 기록</td></tr>
+<tr><td><code>platform_check</code></td><td>명세의 룰(또는 주어진 덱 텍스트)을 코퍼스에 돌림. 파일별·과제별 위반 수</td></tr>
+<tr><td><code>platform_spec</code>, <code>platform_edit</code></td><td>명세 읽기, 레이어·룰·규약·패밀리·과제 기록·파일 변경. <code>adopt_criteria</code>는 과제 간 비교에서 다음 과제의 룰을 만듦</td></tr>
 <tr><td><code>platform_apply</code></td><td>명세를 테크놀로지에 적용</td></tr>
 <tr><td><code>platform_guide</code>, <code>platform_export</code></td><td>Markdown 가이드, 가이드·덱·레이어 맵·테크놀로지 저장</td></tr>
 </tbody></table>
@@ -5312,6 +5455,8 @@ ics platform analyze &lt;프로젝트&gt; [--force]
 ics platform layers  &lt;프로젝트&gt;
 ics platform rules   &lt;프로젝트&gt; [--kind width] [--confidence high]
 ics platform cells   &lt;프로젝트&gt;
+ics platform projects &lt;프로젝트&gt; [--only &lt;라벨&gt;] [--trend changed]
+ics platform adopt   &lt;프로젝트&gt; [--pick newest|tightest|loosest|&lt;라벨&gt;] [--trend changed] [--replace]
 ics platform check   &lt;프로젝트&gt;          # 확정된 룰에서 위반이 나오면 0이 아닌 값으로 종료
 ics platform guide   &lt;프로젝트&gt; [--lang ko] &gt; guide.md
 ics platform export  &lt;프로젝트&gt; &lt;폴더&gt; [--lang ko]
@@ -5411,6 +5556,13 @@ Auto 모드를 쓰세요). <strong>중지</strong>로 언제든 끝낼 수 있�
 돌려주므로 본 대화가 짧게 유지됩니다. 탐색용 서브에이전트는 읽기만 하고, 어떤 서브에이전트도
 사용자에게 묻거나 확인이 필요한 도구를 실행할 수 없습니다. 서브에이전트의 도구 호출은 채팅에
 표시됩니다.</li>
+<li><strong>연쇄 호출과 스크립트.</strong> 순서가 정해진 호출(배치, 배선, DRC)은 <code>batch</code> 하나로 묶어 모델 한
+턴에 차례로 실행합니다. 뒤 단계는 앞 단계 결과를 쓸 수 있고(<code>"$1.cell"</code>), 필요 없는 결과는 대화에
+남기지 않습니다. 반복이나 결과에 따른 판단이 필요한 일(라이브러리의 모든 셀, 깨끗해질 때까지 재시도,
+스윕)은 <code>script</code>로 합니다. Cadence SKILL 안에서 <code>icsCall("run_drc" ?cell "inv")</code>이 도구를 부르고
+결과를 테이블(<code>r-&gt;count</code>)로 돌려줍니다. 모델 턴이 줄어 실행이 훨씬 빨라지고, 로컬 모델에서 특히
+효과가 큽니다. 안의 호출 하나하나는 단독 호출과 똑같이 검사합니다. 확인이 필요한 도구는 따로
+불러야 하고, Plan·Tutor 모드에서는 읽기 도구만 실행됩니다. 각 호출은 채팅에 표시됩니다.</li>
 <li><strong>작업 중 끼어들기.</strong> 실행 중에도 입력란은 열려 있습니다. 보낸 메시지는 대기열에 들어가(<strong>대기
 중</strong>으로 표시) 다음 단계에서 요청의 수정이나 추가로 Copilot에 전달됩니다. <strong>중지</strong>를 누르면 대기
 중인 메시지가 입력란으로 돌아옵니다.</li>
@@ -5433,6 +5585,13 @@ Auto 모드를 쓰세요). <strong>중지</strong>로 언제든 끝낼 수 있�
 <tr><td><code>/&lt;이름&gt; [인수]</code></td><td>사용자 명령: 프로젝트 폴더의 <code>.copilot/commands/&lt;이름&gt;.md</code> 내용을 요청으로 보내며, <code>$ARGUMENTS</code>는 이름 뒤에 쓴 내용으로 바뀜</td></tr>
 </tbody></table>
 </div>
+<p><strong>스킬.</strong> Copilot의 지시문에는 스킬의 이름과 용도만 들어 있고, 작업에 필요할 때 그 내용을 불러옵니다.
+<code>window</code>(패널, 모든 메뉴 경로와 단축키), <code>formulas</code>(수치 뒤의 수식), <code>derive</code>, <code>pcell</code>, <code>platform</code>이
+있습니다. 잘 쓰지 않는 설계 도구도 같은 방식으로 묶음째 불러옵니다. 그래서 요청이 늘 짧게 유지되며,
+프롬프트를 캐시하지 않는 로컬 모델 서버에서 특히 빨라집니다. 프로젝트에서 스킬을 더할 수도 있습니다:
+<code>.copilot/skills/&lt;이름&gt;.md</code> 또는 <code>.copilot/skills/&lt;이름&gt;/SKILL.md</code>이며, front matter의 <code>description:</code> 줄이나
+없으면 첫 줄이 설명이 됩니다. Copilot은 설명을 보고 맞는 스킬을 불러옵니다(예: 팀의 테이프아웃 체크리스트,
+바이어스 셀 사이징 방법). 토큰 수 옆의 **모델 … · 툴 …**은 마지막 요청의 시간이 어디에 쓰였는지 보여 줍니다.</p>
 <p>긴 대화는 압축합니다. <strong>압축</strong>을 누르면 모델이 지금까지의 대화(요청, 결정, 바꾼 내용, 결과, 남은
 일)를 요약하고, 그 요약이 대화를 대신합니다. 창의 채팅은 그대로 남고 요약은 <strong>대화를 압축했습니다</strong>
 아래에서 볼 수 있습니다. <code>/compact</code> 뒤에 요약이 꼭 남길 내용을 적으면(<code>/compact DRC 수치는 남겨 줘</code>)
@@ -6307,6 +6466,7 @@ for Monte Carlo</strong></li>
 <tr><td><code>ics yield &lt;PROJECT&gt; &lt;CELL&gt; [--runs N] [--samples N] [--target Y] [--process] [--json]</code></td><td>셀의 몬테카를로 스윕 설정을 실행하고 조건별 수율과 스펙별 민감도를 예측(<code>--process</code>는 테크놀로지의 측정 공정 변동도 뽑음). <code>--target</code> 미만이면 1로 종료</td></tr>
 <tr><td><code>ics correlate &lt;PROJECT&gt; &lt;CELL&gt; [--data CSV] [--x COL] [--analysis A] [--trace COL=EXPR[@BIAS]]... [--param TARGET=MIN:MAX[:log]]... [--log] [--fit] [--write-models FILE] [--apply] [--save] [--json]</code></td><td>측정 곡선과 시뮬레이션 비교, 모델·인스턴스·설계 파라미터 피팅</td></tr>
 <tr><td><code>ics import-cdl &lt;PROJECT&gt; &lt;CDL&gt; [--top NAME] [--cell LIB/CELL] [--all | --hier] [--overwrite]</code></td><td>계층 CDL 넷리스트(Virtuoso auCdl)를 평탄한 회로도로, <code>--hier</code>면 서브서킷마다 셀로 가져오기(<a href="schematic.html#virtuoso%EC%99%80-%ED%9A%8C%EB%A1%9C%EB%8F%84-%EC%A3%BC%EA%B3%A0%EB%B0%9B%EA%B8%B0">Virtuoso</a> 참고)</td></tr>
+<tr><td><code>ics export-skill &lt;PROJECT&gt; &lt;CELL&gt; -o FILE [--lib L] [--map TOML] [--scale S]</code></td><td>회로도(그린 심볼 포함)를 Virtuoso 라이브러리에 다시 만드는 SKILL 스크립트로 쓰기. analogLib 심볼이나 맵의 심볼 사용</td></tr>
 <tr><td><code>ics dump-skill [-o FILE]</code></td><td>Virtuoso 라이브러리(회로도와 레이아웃)를 덤프하는 SKILL 스크립트 <code>icsDump.il</code> 쓰기</td></tr>
 <tr><td><code>ics export-skill-layout &lt;PROJECT&gt; &lt;CELL&gt; -o FILE [--lib L] [--map TOML]</code></td><td>레이아웃과 그 셀이 배치한 모든 셀을 Virtuoso 라이브러리에 다시 만드는 SKILL 스크립트로 쓰기. PCell은 도형으로, 또는 맵에 적은 PDK PCell로 (<a href="virtuoso-users.html#back-to-virtuoso">Virtuoso 사용자를 위한 안내</a> 참고)</td></tr>
 <tr><td><code>ics import-virtuoso &lt;PROJECT&gt; &lt;DUMP 또는 cds.lib&gt; [--lib NAME] [--map TOML] [--scale S] [--overwrite]</code></td><td>Virtuoso 라이브러리 덤프, 또는 Virtuoso 배치 모드로 덤프한 <code>cds.lib</code>의 라이브러리 가져오기: 회로도(평탄화, 가능하면 배치 유지)와 마스터를 포함한 레이아웃(<a href="schematic.html#%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%ED%86%B5%EC%A7%B8%EB%A1%9C-virtuoso-%EB%8D%A4%ED%94%84">Virtuoso</a> 참고)</td></tr>
@@ -6466,6 +6626,12 @@ Code</strong>와, 다른 클라이언트용으로 아래 JSON을 복사하는 <s
 <p>다른 MCP 클라이언트에서는 명령이 <code>ics</code> 바이너리이고 인자가 <code>mcp</code>인 stdio 서버를 추가합니다.</p>
 <pre><code class="language-json">{ "mcpServers": { "ic-studio": { "command": "/path/to/ics", "args": ["mcp"] } } }
 </code></pre>
+<p><a href="https://opencode.ai">opencode</a>에서는 <code>opencode.json</code>(프로젝트 폴더 또는 <code>~/.config/opencode/</code>)에 로컬 서버로 추가합니다.</p>
+<pre><code class="language-json">{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": { "ic-studio": { "type": "local", "command": ["/path/to/ics", "mcp"], "enabled": true } }
+}
+</code></pre>
 <p>소스에서는 <code>cargo build --release -p ics-cli</code>로 빌드하고 <code>target/release/ics</code>를 사용합니다.</p>
 <p>그런 다음 예를 들어 이렇게 요청합니다. “create a demo project in ./demo and run LVS on
 cmos_inverter”(./demo에 데모 프로젝트를 만들고 cmos_inverter에 LVS를 실행해 줘).</p>
@@ -6495,7 +6661,7 @@ cmos_inverter”(./demo에 데모 프로젝트를 만들고 cmos_inverter에 LVS
 <tr><td><code>edit_schematic</code></td><td>회로도의 일부만 바꾸고 나머지는 유지: 소자 파라미터 <code>set</code>(아무것도 움직이지 않음), 넷리스트의 넷 이름으로 쓴 SPICE 줄로 소자 <code>add</code>(기존 소자 이름을 쓰면 그 소자를 교체), 소자 <code>remove</code>. 핀, 셀 인스턴스, 다른 소자의 연결은 그대로(검사함). 추가·삭제 시 자동 정렬·배선하며, <code>tidy: false</code>면 손으로 그린 도면을 유지하고 새 소자를 그 아래에 넷 라벨로 연결</td></tr>
 <tr><td><code>set_simulation</code></td><td>셀의 해석(<code>op</code>, <code>dc</code>, <code>ac</code>, <code>tran</code>, <code>noise</code>), 백엔드, 온도, 추가 줄, 기생 성분(<code>hierarchical_pex</code>: 셀별 추출), 코너 변경</td></tr>
 <tr><td><code>simulate</code></td><td>셀에 저장된 해석 실행(선택: <code>backend</code>는 <code>builtin</code>, <code>ngspice</code>, <code>auto</code>; <code>parasitics</code>). 내장 엔진이 근사하는 부분에 대한 경고와 함께 간결한 요약을 반환</td></tr>
-<tr><td><code>measure</code></td><td>셀을 시뮬레이션하고 결과에 파형 계산기 수식을 적용(<code>measures</code>: <code>analysis</code>, <code>expr</code>): 숫자(<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) 또는 파형의 경우 최솟값·최댓값과 그 위치, 처음·마지막 값, <code>from</code>..<code>to</code> 구간의 샘플 최대 200개(<code>points</code>). 여러 측정이 시뮬레이션 한 번을 공유</td></tr>
+<tr><td><code>measure</code></td><td>셀을 시뮬레이션하고 결과에 파형 계산기 수식을 적용(<code>measures</code>: <code>analysis</code>, <code>expr</code>): 숫자(<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) 또는 파형의 경우 최솟값·최댓값과 그 위치, 처음·마지막 값, <code>from</code>..<code>to</code> 구간의 샘플 최대 200개(<code>points</code>). 여러 측정이 시뮬레이션 한 번을 공유. <code>sweep</code>(<code>name</code>·<code>values</code>로 된 <code>vars</code>, <code>corners</code>, <code>temps</code>)을 주면 설계를 바꾸지 않고 모든 조합(최대 200점)에서 측정하고, <code>analyses</code>를 주면 이번 호출에만 다른 해석(<code>set_simulation</code> 형식)을 실행</td></tr>
 <tr><td><code>run_spice</code></td><td>원시 SPICE 덱 시뮬레이션</td></tr>
 <tr><td><code>layout_summary</code></td><td>경계 상자, 레이어별 도형, 라벨, 인스턴스</td></tr>
 <tr><td><code>add_rect</code>, <code>add_path</code>, <code>add_label</code></td><td>도형 그리기. 배선 레이어의 라벨은 그 아래 넷의 이름이 됨</td></tr>
@@ -6507,6 +6673,7 @@ cmos_inverter”(./demo에 데모 프로젝트를 만들고 cmos_inverter에 LVS
 <tr><td><code>generate_layout</code></td><td>매칭을 고려한 회로도 기반 배치(배선 없음)</td></tr>
 <tr><td><code>flylines</code></td><td>배선되지 않은 연결 목록</td></tr>
 <tr><td><code>route</code></td><td>메탈 레이어에서 플라이라인 배선</td></tr>
+<tr><td><code>build_layout</code></td><td>배치, 배선, DRC, DRC 자동 수정, LVS를 한 번에 실행하고 단계별 요약과 완료 여부를 반환</td></tr>
 <tr><td><code>check_against_source</code></td><td>레이아웃을 회로도와 비교: 누락, 잉여, 변경된 소자, short, open</td></tr>
 <tr><td><code>abut</code></td><td>MOS PCell 인스턴스를 공유 소스 / 드레인 넷으로 맞붙임</td></tr>
 <tr><td><code>update_from_source</code></td><td>새 회로도 소자 배치, 변경된 소자를 제자리에서 재사이징, 선택적으로 잉여 소자 삭제</td></tr>
@@ -6546,7 +6713,7 @@ cmos_inverter”(./demo에 데모 프로젝트를 만들고 cmos_inverter에 LVS
 <tr><td><code>export_lef</code>, <code>import_lef</code></td><td>셀의 LEF 추상 쓰기(<code>obs</code>: <code>detailed</code>, <code>block</code>, <code>none</code>; <code>class</code>), 또는 LEF 매크로를 새 라이브러리의 레이아웃 셀로 가져오기(<a href="layout.html#lef%EC%99%80-def">LEF와 DEF</a> 참고)</td></tr>
 <tr><td><code>export_def</code>, <code>import_def</code></td><td>최상위 셀을 DEF로 쓰기(배치된 셀의 추상용 선택 인자 <code>lef_path</code>), 또는 DEF를 새 최상위 셀로 가져오기</td></tr>
 <tr><td><code>run_skill</code></td><td>Cadence SKILL 코드(<code>code</code>) 또는 <code>.il</code> 파일(<code>file</code>) 실행. <code>output</code>, <code>value</code>, <code>modified</code> 셀을 반환</td></tr>
-<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">플랫폼 빌더</a>: 손으로 그린 GDS 코퍼스에서 레이어 명세, 디자인 룰, 규약, PCell 후보를 역으로 추출하고, 테크놀로지에 적용하고, 개발 가이드를 작성</td></tr>
+<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_projects</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">플랫폼 빌더</a>: 손으로 그린 GDS 코퍼스에서 레이어 명세, 디자인 룰, 규약, PCell 후보를 역으로 추출하고, 테크놀로지에 적용하고, 개발 가이드를 작성</td></tr>
 <tr><td><code>docs_search</code>, <code>docs_read</code></td><td>사용자 매뉴얼(영어, 한국어) 검색과 읽기: 메뉴, 단축키, 작업 흐름, 파일 형식. 프로젝트 없이도 동작</td></tr>
 <tr><td><code>gui_status</code></td><td>데스크톱 앱 연결 여부와 그 프로젝트</td></tr>
 </tbody></table>

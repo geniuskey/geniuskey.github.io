@@ -249,6 +249,12 @@ metal1), <code>poly2con</code>(poly2에서 metal1), <code>via1</code>, <code>via
 스티플 <code>hatch</code>(<code>/</code>), <code>backhatch</code>(<code>\</code>), <code>crosshatch</code>, <code>hline</code>, <code>vline</code>, <code>grid</code>, <code>dots</code>,
 <code>sparsedots</code>, <code>checker</code>, <code>brick</code>, <code>zigzag</code>.</li>
 <li><code>stipple</code>(선택): 스티플 채움에 쓰는 사용자 비트맵. <code>0</code> / <code>1</code> 행, 예: <code>["1000", "0100", "0010", "0001"]</code>.</li>
+<li>표시 정보 없이 만들어진 레이어(정의가 없는 GDS 레이어, 패킷이 없는 레이어 맵과 테크 파일)는
+레이어마다 다른 패턴을 받습니다. 이름이 말해 주는 역할(<code>M3</code>, <code>VIA12</code>, <code>CO</code>, <code>PO</code>, <code>OD</code>, <code>NW</code>,
+<code>NP</code> 등)에 맞추고(메탈은 층마다 방향이 바뀌고 위로 갈수록 성기게, 컷은 X, 웰은 성긴 점,
+임플란트는 점선 외곽선), 아니면 방향·밀도·모양이 바뀌는 순서대로 줍니다. 대부분의 레이어가 한
+패턴으로 그려지는 테크놀로지는 프로젝트를 열 때 패턴이 다양해지며, 레이어 표시 편집기의
+<strong>패턴 다양화</strong>로 언제든 바꿀 수 있습니다.</li>
 <li><code>outline</code>(선택): 외곽선 색 <code>[r, g, b]</code>. 기본값은 채움 색.</li>
 <li><code>line</code>(선택): <code>solid</code>, <code>dashed</code>, <code>shortdash</code>, <code>dotted</code>, <code>dashdot</code>, <code>doubledash</code>, <code>thick</code>, <code>none</code>.</li>
 </ul>

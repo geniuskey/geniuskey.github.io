@@ -2170,7 +2170,7 @@ supported by IC Studio (see <a href="learn/../technology.html">Technology</a>).<
 <p>Install a release build with one command, or build IC Studio from source with the Rust
 toolchain.</p>
 <h2 id="install-a-release"><a class="header" href="#install-a-release">Install a release</a></h2>
-<p>The current public release, <strong>v1.0.0</strong>, is available for Windows x64. Run this in PowerShell:</p>
+<p>The current public release, <strong>v0.2.26</strong>, is available for Windows x64. Run this in PowerShell:</p>
 <pre><code class="language-powershell">irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p>The installer downloads the latest release and installs two programs into one folder:
@@ -2201,9 +2201,19 @@ release when it starts and shows an <strong>Update available</strong> toast with
 <strong>Release notes</strong> and <strong>Later</strong>. The updater can replace the programs while an older
 <code>ics mcp</code> server still runs from them, and if installing fails part way it puts the
 previous version back.</p>
+<p><strong>Behind a company proxy.</strong> On Windows the updater connects the way the browser does,
+through WinINet: the proxy that Windows’ internet settings name or find (PAC, WPAD), the
+proxy sign-in with your Windows account, and the certificates Windows trusts, including a
+company proxy that inspects https. On Linux it uses <code>HTTPS_PROXY</code> / <code>NO_PROXY</code> and the
+system’s certificate store. It contacts only GitHub (<code>api.github.com</code>, <code>github.com</code>,
+<code>objects.githubusercontent.com</code>, <code>release-assets.githubusercontent.com</code>). When many people
+share one proxy address and the GitHub API’s hourly limit is used up, it reads the release
+from its page instead. If the update still fails, the dialog offers <strong>Copy connection
+report</strong>, the proxy settings and what each of those hosts answers, for your IT department.
+You can also download the release from its page in the browser.</p>
 <p>Options are environment variables:</p>
 <div class="table-wrapper"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody>
-<tr><td><code>ICS_VERSION</code></td><td>Install this release tag, e.g. <code>v1.0.0</code> (default: latest)</td></tr>
+<tr><td><code>ICS_VERSION</code></td><td>Install this release tag, e.g. <code>v0.2.26</code> (default: latest)</td></tr>
 <tr><td><code>ICS_INSTALL_DIR</code></td><td>Install into this folder</td></tr>
 <tr><td><code>ICS_EXAMPLES_DIR</code></td><td>Write the example projects into this folder</td></tr>
 <tr><td><code>ICS_EXAMPLES=0</code></td><td>Do not write the example projects</td></tr>
@@ -2215,12 +2225,12 @@ previous version back.</p>
 <code>ICS_SETTINGS_PATH</code> names the file it keeps its settings and window layout in (by default a
 file in the per-user data folder). Both are useful for a scratch copy that must leave your
 own setup alone.</p>
-<pre><code class="language-powershell">$env:ICS_VERSION="v1.0.0"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
+<pre><code class="language-powershell">$env:ICS_VERSION="v0.2.26"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <pre><code class="language-powershell">$env:ICS_UNINSTALL="1"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p><strong>Checksums.</strong> The installer and the in-app updater verify downloads against the release’s
-<code>SHA256SUMS</code> file. The v1.0.0 executables are unsigned.</p>
+<code>SHA256SUMS</code> file. The v0.2.26 executables are unsigned.</p>
 <p><strong>Manual download.</strong> Download <code>ic-studio-windows-x86_64.zip</code> from
 <a href="https://github.com/geniuskey/ic-studio-releases/releases">GitHub Releases</a>.
 Unpack it into a folder of your choice and keep the two
@@ -3026,24 +3036,66 @@ command line: <code>ics tidy &lt;project&gt; &lt;cell&gt; [--wire-only]</code>; 
 a box symbol, inputs on the left, outputs on the right and inouts on top and bottom. The
 demo cell <code>buffer_tb</code> places two <code>inv</code> cells.</p>
 <ul>
-<li><strong>Place Cell Instance…</strong> (<code>Shift+I</code>, <strong>Tools</strong> menu, or <strong>Place in Active Schematic</strong> on
+<li>
+<p><strong>Place Cell Instance…</strong> (<code>Shift+I</code>, <strong>Tools</strong> menu, or <strong>Place in Active Schematic</strong> on
 a cell in the Explorer) lists the cells whose schematic has pins. Click to place, <code>Space</code>
-/ <code>X</code> rotate and mirror, <code>Esc</code> ends. Instances are named <code>X1</code>, <code>X2</code>, …</li>
-<li><strong>Descend into Cell</strong> (<code>Shift+X</code> on a selected instance, or its context menu) opens the
-placed cell’s schematic; <strong>Return to Parent</strong> (<code>Shift+B</code>) goes back.</li>
-<li><strong>Update Cell Instance Pins</strong> gives the instances the current pins of their cells after
-pins were added or renamed. Until then the netlist warns that the pins changed.</li>
-<li><strong>Edit Symbol Pins…</strong> (<strong>Tools</strong> menu, on the placed cell’s own schematic) sets each pin’s
-side and its order along it, with a preview of the box; <strong>Apply</strong> updates every instance
-of the cell in the project, <strong>Default</strong> goes back to the automatic arrangement.</li>
-<li>The SKILL export writes cell instances as instances of the cell’s <code>symbol</code> view in the
-target library, creating it from the schematic’s pins when it is missing (export the
-placed cells first). Cross-probing selects instance <code>X1</code> for the layout’s <code>X1/M1</code>.</li>
+/ <code>X</code> rotate and mirror, <code>Esc</code> ends. Instances are named <code>X1</code>, <code>X2</code>, …</p>
+</li>
+<li>
+<p><strong>Descend into Cell</strong> (<code>Shift+X</code> on a selected instance, or its context menu) opens the
+placed cell’s schematic; <strong>Return to Parent</strong> (<code>Shift+B</code>) goes back.</p>
+</li>
+<li>
+<p><strong>Update Cell Instance Pins</strong> gives the instances the current pins of their cells after
+pins were added or renamed. Until then the netlist warns that the pins changed.</p>
+</li>
+<li>
+<p><strong>Edit Symbol…</strong> (<strong>Tools</strong> menu, on the placed cell’s own schematic) edits the symbol
+other schematics place:</p>
+<ul>
+<li><strong>Pin box</strong>: each pin’s side and its order along it, with a preview of the box.</li>
+<li><strong>Drawn symbol</strong>: start from a template (<strong>Box</strong>, <strong>Amplifier</strong>: a triangle with the
+inputs on the left, the outputs at the tip and the inouts on the slopes, <strong>Inverter</strong>:
+the same with a bubble), then draw lines, rectangles, circles and text on the grid, and
+drag each pin (a red square) to the grid point where wires connect. A pin added to the
+schematic later appears beside the drawing; until every pin is placed, instances keep
+the box.</li>
+</ul>
+<p><strong>Apply</strong> updates every instance of the cell in the project, <strong>Default</strong> goes back to the
+automatic box. Each pin stays on its net when the symbol moves it: the wire is extended
+or shortened when it runs straight to the new point, otherwise a net label carries the
+net there (an unnamed net is named <code>&lt;instance&gt;_&lt;pin&gt;</code>).</p>
+</li>
+<li>
+<p>The SKILL export writes cell instances as instances of the cell’s <code>symbol</code> view in the
+target library. When the view is missing it is made: a drawn symbol as drawn (shapes on
+<code>device</code>, a pin and terminal for each pin, the selection box and the <code>cdsName()</code> label),
+otherwise from the schematic’s pins (export the placed cells first). Cross-probing
+selects instance <code>X1</code> for the layout’s <code>X1/M1</code>.</p>
+</li>
 </ul>
 <p>Simulation, sweeps, Monte Carlo, LVS, schematic-driven layout and ECO use the flattened
 circuit: device <code>M1</code> of instance <code>X1</code> is <code>X1/M1</code>, a net inside it <code>X1/n3</code>. A placed cell’s
 pins take the nets wired to the instance; ground and the nets of supply symbols are
 global. A cell that places itself, directly or through other cells, is an error.</p>
+<h3 id="buses-and-iterated-instances"><a class="header" href="#buses-and-iterated-instances">Buses and iterated instances</a></h3>
+<p>Names follow Virtuoso:</p>
+<ul>
+<li>A label <code>d&lt;0:7&gt;</code> makes its wire a bus of the nets <code>d&lt;0&gt;</code> … <code>d&lt;7&gt;</code>, drawn wide. <code>d&lt;7:0&gt;</code>
+counts down, <code>d&lt;0:6:2&gt;</code> steps by 2, <code>d&lt;0:2,5&gt;</code> lists bits, <code>a,b,c</code> bundles nets and
+<code>&lt;*4&gt;clk</code> repeats one. A bit is an ordinary net: a wire labelled <code>d&lt;3&gt;</code> is bit 3 of every
+<code>d&lt;...&gt;</code> bus (nets join by name; there are no rippers).</li>
+<li>An instance named <code>I0&lt;0:3&gt;</code> (rename it in the inspector) is four instances, <code>I0&lt;0&gt;</code> …
+<code>I0&lt;3&gt;</code>. On each pin, a bus as wide as all copies gives each copy its bits (copy 0 takes
+the first), a net as wide as the pin goes to every copy whole, and a single net goes to
+every bit (an enable or a clock). Other widths repeat the bits, with a warning. An
+unwired pin is a net of its own for each copy.</li>
+<li>A cell can have bus pins: a pin label <code>d&lt;0:3&gt;</code> on its schematic is one 4-bit pin of its
+symbol, and inside the cell the nets <code>d&lt;0&gt;</code> … <code>d&lt;3&gt;</code> are its bits.</li>
+</ul>
+<p>Simulation, LVS and the other tools see the expanded circuit: devices <code>I0&lt;0&gt;/M1</code> … and nets
+<code>d&lt;0&gt;</code> … (ngspice and the built-in engine take these names as they are). The Virtuoso
+import expands iterated instances of devices and of cells with single-bit terminals.</p>
 <h2 id="selecting-and-editing"><a class="header" href="#selecting-and-editing">Selecting and editing</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>Action</th><th>How</th></tr></thead><tbody>
 <tr><td>Select one object</td><td>Click it (labels take priority over wires, wires over devices)</td></tr>
@@ -3155,7 +3207,7 @@ SKILL script inside Virtuoso that writes the library as text, then import that f
 <pre><code class="language-skill">load("icsDump.il")
 icsDumpLib("myLib" "/tmp/myLib.icsdump")                          ; every cell
 icsDumpLib("myLib" "/tmp/amp.icsdump" ?cells list("amp" "bias"))  ; some cells
-icsDumpLib("myLib" "/tmp/sch.icsdump" ?views list("schematic"))   ; schematics only
+icsDumpLib("myLib" "/tmp/sch.icsdump" ?views list("schematic"))   ; schematics only (views: "schematic" "symbol" "layout")
 </code></pre>
 </li>
 <li>
@@ -3184,8 +3236,15 @@ parent’s value, or the cell’s CDF default.
 A schematic with no subcircuits keeps the Virtuoso placement and orientation, at <code>--scale</code>
 user units per grid point, as long as that gives the same connectivity. Otherwise its
 devices are laid out in rows, and a warning says so. Pin, supply and <code>basic</code> symbols are
-not imported as devices, because their nets are already on the terminals. Iterated
-instances (<code>I0&lt;0:3&gt;</code>) are skipped with a warning.</li>
+not imported as devices, because their nets are already on the terminals. An iterated
+instance (<code>I0&lt;0:3&gt;</code>) becomes one instance per copy on its bits (see
+<a href="schematic.html#buses-and-iterated-instances">buses</a>); one whose master has bus terminals is skipped
+with a warning.</li>
+<li><strong>Symbols</strong>: a dumped <code>symbol</code> view becomes the cell’s drawn symbol: lines, paths,
+rectangles, polygons, ellipses and arcs (as polylines), normal labels and <code>cdsTerm("x")</code>
+pin labels as text, and each terminal’s pin as the point wires connect to. The selection
+box and the instance-name and parameter labels are left out. Instances of the cell,
+variant cells included, draw it. A symbol without a pin for every terminal keeps the box.</li>
 <li><strong>Layouts</strong>: rectangles, polygons, paths (<code>path</code> and <code>pathSeg</code>), labels, instances and
 mosaics (as arrays). Layer-purpose pairs map to technology layers. A purpose other than
 <code>drawing</code> looks for <code>metal1.pin</code> / <code>metal1_pin</code> first; <code>pin</code>, <code>net</code>, <code>label</code> and
@@ -3252,8 +3311,32 @@ the engine would switch to. Set the ngspice path in
 <p>Lines in this collapsible section are appended verbatim to the deck before the analyses,
 for example <code>.options reltol=1e-4</code>. <strong>Show netlist</strong> displays the generated deck next to the
 results.</p>
-<p>The setup (backend, corner, analyses, temperature, parasitics flag, extra lines and the
-<a href="tools.html#corner--sweep-manager">sweep setup</a>) is saved per cell in <code>sim.json</code>.</p>
+<p>The setup (backend, corner, analyses, temperature, parasitics flag, extra lines, spice view,
+config and the <a href="tools.html#corner--sweep-manager">sweep setup</a>) is saved per cell in <code>sim.json</code>.</p>
+<h3 id="test-benches-and-the-config"><a class="header" href="#test-benches-and-the-config">Test benches and the config</a></h3>
+<p>As in Virtuoso’s ADE flow, the design’s schematic should hold only the circuit (that is
+what LVS and the layout compare against), and the stimulus, loads and analyses live in a
+test bench cell that places it.</p>
+<ul>
+<li><strong>Tools &gt; Create Test Bench</strong> makes <code>&lt;cell&gt;_tb</code> next to the active cell and opens it: the
+cell placed as <code>XDUT</code>, a DC supply (1.8 V) on its supply pins (<code>vdd</code>, <code>avdd</code>, <code>vcc</code>,
+<code>vpwr</code>, …) and on the global supply nets it uses through supply symbols, ground on
+<code>vss</code> / <code>gnd</code>, a source on each input (mid-rail DC, AC 1 and a rail-to-rail pulse) and
+a 10 fF load on each output. Inout pins get only a label. The bench starts with the
+cell’s analyses (else an operating point and a transient); edit everything there.</li>
+<li><strong>Spice view of this cell</strong> (Simulation workspace, setup panel) holds a behavioural
+model of the cell: a <code>.subckt &lt;cell&gt; &lt;pins&gt; ... .ends</code>, with the <code>.model</code> or <code>pre_osdi</code>
+lines it needs (compiled Verilog-A runs on ngspice only). A cell with a spice view and
+no schematic is always simulated from it.</li>
+<li><strong>Config (view per cell)</strong>, in the setup of a cell that places others, picks
+<code>schematic</code> or <code>spice</code> for each cell below it, at any depth, like a config view’s
+Hierarchy Editor. The cells on their spice view stay subcircuit instances in the deck
+and their text is added to it, with a <code>.global</code> line for the design’s supply nets
+(inside a <code>.subckt</code> only ground is global otherwise). <strong>Show netlist</strong> shows the
+result.</li>
+</ul>
+<p>The config only changes simulation: LVS, the layout tools and the netlist exports keep
+reading the schematics.</p>
 <h2 id="results"><a class="header" href="#results">Results</a></h2>
 <p>Each analysis has its own tab: <strong>Operating Point</strong>, <strong>DC Sweep</strong>, <strong>AC</strong>, <strong>Transient</strong>,
 <strong>Noise</strong>.
@@ -3373,9 +3456,21 @@ current sample and keeps the results so far.</li>
 <li>The table lists n, mean, sigma, min, max and the failed runs of every measurement;
 select one to see its histogram.</li>
 </ol>
-<p>The setup is saved with the cell (<code>sim.json</code>). Monte Carlo varies the built-in engine’s
-models, so a deck that loads a PDK model library is rejected: use the PDK’s own statistical
-corners with ngspice instead. The <a href="tools.html#monte-carlo">Corner / Sweep Manager</a> has a
+<p>The setup is saved with the cell (<code>sim.json</code>). When the deck’s model library carries
+statistics, Monte Carlo draws from them instead of the generic sigmas, and the window says
+so:</p>
+<ul>
+<li>HSPICE-style statistical parameters: <code>agauss(nominal, abs_sigma, n_sigma)</code>,
+<code>gauss(nominal, rel_sigma, n_sigma)</code>, <code>aunif</code> and <code>unif</code>. A top-level <code>.param</code> is a process
+parameter, drawn once per run; a subcircuit parameter is drawn for each instance
+(mismatch). ngspice redraws a top-level <code>agauss</code> at every reference, so with ngspice two
+devices that read the same parameter do not move together.</li>
+<li>A Spectre <code>statistics { process { vary ... } mismatch { vary ... } }</code> block, with <code>gauss</code>
+and <code>unif</code> distributions and <code>percent=yes</code>. <code>correlate</code> and <code>truncate</code> are not read; a
+warning says so.</li>
+</ul>
+<p>A deck that loads a model library without statistics is rejected: the generic sigmas
+cannot reach its devices. The <a href="tools.html#monte-carlo">Corner / Sweep Manager</a> has a
 separate Monte Carlo of instance parameters and design variables on any backend. From the
 command line: <code>ics mc &lt;project&gt; &lt;cell&gt; --measure op:v(out)</code> (see
 <a href="cli.html#simulation">Command line</a>).</p>
@@ -3393,8 +3488,8 @@ to the nearest node of its net,</li>
 <li>layout-dependent effect parameters for PDK models whose model library sets <code>lde = true</code>
 (SKY130 does; see <a href="technology.html#pdk-files">Technology</a>): the finger count <code>nf</code> of each
 MOS and, for straight gates on rectangular diffusion, the gate-to-diffusion-edge
-distances <code>sa</code> / <code>sb</code> and the gate spacing <code>sd</code>, for BSIM4 stress models. Without
-<code>lde</code> these are left out.</li>
+distances <code>sa</code> / <code>sb</code> and the gate spacing <code>sd</code>, for BSIM4 stress models (the built-in
+engine evaluates them, as ngspice does). Without <code>lde</code> these are left out.</li>
 </ul>
 <p>Coupling to a layout net with no schematic counterpart is lumped to ground. The console
 shows a one-line summary. For a useful result, the layout should be LVS clean (see
@@ -3443,7 +3538,7 @@ Verilog-A models (<code>pre_osdi</code>) need ngspice,</li>
 <ul>
 <li><code>.include</code> / <code>.inc</code> files and <code>.lib &lt;file&gt; &lt;section&gt;</code> library sections, with paths
 relative to the including file (for <code>ics spice</code>, to the deck’s folder),</li>
-<li><code>.param</code> with expressions (<code>+ - * / ^ **</code>, comparisons, <code>?:</code>, <code>sqrt exp log min max  pow abs if ...</code>; <code>agauss</code> / <code>gauss</code> / <code>unif</code> give their nominal value), <code>{expr}</code> and
+<li><code>.param</code> with expressions (<code>+ - * / ^ **</code>, comparisons, <code>?:</code>, <code>sqrt exp log min max  pow abs if ...</code>; <code>agauss</code> / <code>gauss</code> / <code>aunif</code> / <code>unif</code> give their nominal value outside Monte Carlo), <code>{expr}</code> and
 <code>'expr'</code> values and bare parameter names as values,</li>
 <li><code>.subckt name ports [params:] k=v ...</code> / <code>.ends</code> with nested definitions, and instances
 <code>X... nodes name k=v</code>; flattened devices and nodes are named like ngspice (<code>m.x1.m1</code>,
@@ -3479,8 +3574,12 @@ saturation currents with their temperature dependence, linear above <code>ijthsf
 follows <code>tnoimod=0</code> and <code>fnoimod</code> 0 / 1, with shot noise of the gate currents. Leakage:
 substrate current (<code>alpha0 alpha1 beta0</code>), GIDL / GISL (<code>gidlmod</code> 0 and 1) and gate
 tunnelling (<code>igcmod</code> 1 / 2 with the source / drain partition and edge currents, <code>igbmod=1</code>).
-<code>rdsmod=1</code>, gate / body resistance networks, non-quasi-static models
-and stress effects are not evaluated and are reported as warnings.</li>
+Layout-dependent effects: stress (LOD) from the instance’s <code>sa</code>, <code>sb</code> and <code>sd</code>
+(<code>ku0 kvsat kvth0 stk2 steta0</code> with their size dependence) and well proximity (<code>wpemod=1</code>,
+from <code>sc</code> or the extracted <code>sca scb scc</code>). The mobility terms of both (<code>ku0</code>, <code>ku0we</code>) are
+applied as BSIM4 defines them; ngspice 47 drops them.
+<code>rdsmod=1</code>, gate / body resistance networks and non-quasi-static models are not evaluated
+and are reported as warnings.</li>
 </ul>
 <p>The BSIM4 model is developed by the BSIM Research Group of the University of California,
 Berkeley (Copyright (c) University of California; Educational Community License 2.0).</p>
@@ -5039,8 +5138,10 @@ it, <strong>Clear</strong> goes back to the built-in keys.</li>
 <tr><td><code>.cdsinit</code> bindkeys</td><td><strong>File &gt; Import &gt; Virtuoso bindkeys</strong></td></tr>
 <tr><td>Schematic: <code>i</code> Create Instance</td><td><code>i</code> (Virtuoso bindkeys): analogLib names (<code>nmos4</code>, <code>res</code>, <code>vdc</code>, <code>gnd</code>, …) and your cells</td></tr>
 <tr><td>Schematic: <code>w</code>, <code>l</code>, <code>p</code>, <code>q</code>, <code>m</code>, <code>c</code>, <code>Shift+X</code></td><td>The same keys (<a href="shortcuts.html#schematic-virtuoso-bindkeys">shortcuts</a>)</td></tr>
+<tr><td>Symbol editor, Create &gt; Cellview &gt; From Cellview</td><td><strong>Tools &gt; Edit Symbol…</strong>: a pin box, or a drawing from a template; Virtuoso symbol views come in with the library and go back with the SKILL export (<a href="schematic.html#hierarchical-schematics">hierarchical schematics</a>)</td></tr>
 <tr><td>Layout L bindkeys (<code>r</code>, <code>p</code>, <code>s</code>, <code>m</code>, <code>c</code>, <code>q</code>, <code>F3</code>, <code>Shift+X</code>, …)</td><td>The same keys, always (<a href="shortcuts.html#layout">shortcuts</a>)</td></tr>
 <tr><td>ADE L / ADE Explorer: Netlist and Run</td><td><strong>Simulation</strong> workspace, <code>F5</code> (built-in engine or ngspice; Spectre decks are read)</td></tr>
+<tr><td>Test bench cellview, config view and Hierarchy Editor, <code>veriloga</code> / <code>spice</code> views</td><td><strong>Tools &gt; Create Test Bench</strong>; <strong>Config (view per cell)</strong> and <strong>Spice view of this cell</strong> in the simulation setup (<a href="simulation.html#test-benches-and-the-config">test benches</a>)</td></tr>
 <tr><td>ADE Explorer / Assembler: corners, sweeps, Monte Carlo</td><td><strong>Corner / sweep manager</strong>, <strong>Monte Carlo</strong>, <strong>Verification</strong></td></tr>
 <tr><td>Calculator, Results Browser</td><td><strong>Waveform calculator</strong>, <strong>Results browser</strong></td></tr>
 <tr><td>Layout XL: Generate All From Source, Check Against Source, Update Components and Nets</td><td><strong>Verify &gt; Generate Layout from Schematic</strong>, <strong>Check against source</strong>, <strong>Update from schematic</strong> (<a href="layout-xl-comparison.html">comparison</a>)</td></tr>
@@ -5049,6 +5150,25 @@ it, <strong>Clear</strong> goes back to the built-in keys.</li>
 <tr><td>XStream In / Out, layer map</td><td><strong>File &gt; Import / Export</strong> GDSII / OASIS, <strong>Stream layer map</strong></td></tr>
 </tbody></table>
 </div>
+<h2 id="pdk-devices-skill-pcells-and-cdf"><a class="header" href="#pdk-devices-skill-pcells-and-cdf">PDK devices (SKILL PCells and CDF)</a></h2>
+<p>A foundry PDK describes each device twice: the PCell (<code>pcDefinePCell</code>) that draws it and the
+CDF (<code>cdfCreateBaseCellCDF</code>, <code>cdfCreateParam</code>) that tells the user what its parameters mean.
+Load both in the CIW (<strong>Tools &gt; CIW</strong>, <code>load("...")</code>) and the device works as in Virtuoso:</p>
+<ul>
+<li>Place the PCell (Instance tool, or <code>dbCreateParamInst</code>) and select it. The inspector shows
+the <strong>CDF form</strong>: the prompts, cyclic choices as drop-down lists, booleans as check boxes,
+fields the CDF makes read-only (<code>?editable</code>) greyed and hidden ones (<code>?display</code>) left out.</li>
+<li>A change runs the parameter’s <strong>callback</strong> with <code>cdfgData</code> set, so derived values (finger
+width, <code>ad</code> / <code>as</code>, …) update in the form. <strong>Apply</strong> places the variant for the new values
+(one undo step); <strong>Revert</strong> goes back.</li>
+<li>Callbacks usually live in the library’s <code>libInit.il</code>. Put it at <code>&lt;project&gt;/&lt;lib&gt;/libInit.il</code>:
+it is loaded once, before the first callback runs, and may load files in its own folder.
+Procedures you loaded in the CIW are there too.</li>
+<li>The CDF is saved with the cell (<code>cell.json</code>), so the form works after the project is reopened.</li>
+</ul>
+<p><code>pdks/skill/pdk_nch.il</code> is a small example written the way PDKs write their devices. Not
+supported yet: <code>le*</code> and <code>sch*</code> functions, <code>defmacro</code>, <code>defstruct</code> and classes (see
+<a href="limits.html">Status and limits</a>).</p>
 <h2 id="different-on-purpose"><a class="header" href="#different-on-purpose">Different on purpose</a></h2>
 <ul>
 <li><code>Ctrl+Z</code> is undo everywhere (Virtuoso binds it to zoom in); <code>u</code> undoes too. Bind <code>Ctrl+Z</code> to
@@ -5152,7 +5272,7 @@ tape-out. <a href="limits.html">Status and limits</a> grades the accuracy of eac
 <h2 id="data-and-flows"><a class="header" href="#data-and-flows">Data and flows</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>Virtuoso</th><th>IC Studio</th><th>Status</th></tr></thead><tbody>
 <tr><td>OpenAccess database</td><td>JSON per cell, GDSII / OASIS / LEF / DEF; a Virtuoso library opens in one step from its <code>cds.lib</code> (Virtuoso dumps it in batch mode), or from a SKILL dump</td><td>Partial (OpenAccess itself is not linked)</td></tr>
-<tr><td>SKILL</td><td>A SKILL interpreter for layout scripts with a CIW: the language core, <code>db*</code> shapes, instances, parametric instances, vias, nets, pins, properties, layer Booleans, ROD shapes, files</td><td>Partial: a layout-scripting subset (<code>pcDefinePCell</code>, ROD multipart paths, SKILL++ closures, <code>hi*</code> forms as dialogs); no <code>defmacro</code>, <code>le*</code>, <code>sch*</code> or <code>cdf*</code>; not yet run in a Virtuoso session</td></tr>
+<tr><td>SKILL</td><td>A SKILL interpreter for layout scripts with a CIW: the language core, <code>db*</code> shapes, instances, parametric instances, vias, nets, pins, properties, layer Booleans, ROD shapes, files</td><td>Partial: a layout-scripting subset (<code>pcDefinePCell</code>, ROD multipart paths, SKILL++ closures, <code>hi*</code> forms as dialogs, CDF with callbacks and the instance form); no <code>defmacro</code>, <code>le*</code> or <code>sch*</code>; not yet run in a Virtuoso session</td></tr>
 <tr><td>Calibre / PVS sign-off</td><td>Calibre, KLayout and netgen runs with results on the canvas</td><td>Yes</td></tr>
 <tr><td>SVRF decks on the built-in engine</td><td>Width, space, enclosure, area and density checks translated; edge operations and other untranslated checks are listed and left out</td><td>Partial</td></tr>
 </tbody></table>
@@ -5175,10 +5295,10 @@ runsets and show their results (<a href="verification.html#sign-off-with-externa
 <h2 id="simulation-1"><a class="header" href="#simulation-1">Simulation</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>Area</th><th>Grade</th><th>Scope</th></tr></thead><tbody>
 <tr><td>Built-in engine: OP, DC, AC, transient, noise</td><td>Checked against a reference</td><td>26 decks are compared with ngspice: level 1 and PTM-style BSIM4 cards, a latch, a ring oscillator and DSPF. The suite runs only when ngspice is installed. Most compare at 0.1 % of the vector’s peak, and transient comparisons allow 6–10 %.</td></tr>
-<tr><td>BSIM4</td><td>Implemented</td><td>Currents, charges (<code>capmod=2</code>), junctions, gate tunnelling, GIDL, binning and <code>tempmod</code> 0–3. These are not modelled: <code>rdsmod=1</code>, gate and body resistance networks, NQS, stress (LOD), well proximity (WPE), <code>mtrlmod</code>, other <code>capmod</code> and <code>tnoimod</code> values, and trap-assisted tunnelling. A card that uses them, or that sets any other parameter to a non-zero value, gets a warning that lists them.</td></tr>
+<tr><td>BSIM4</td><td>Implemented</td><td>Currents, charges (<code>capmod=2</code>), junctions, gate tunnelling, GIDL, binning, <code>tempmod</code> 0–3, stress (LOD: instance <code>sa</code> <code>sb</code> <code>sd</code>) and well proximity (WPE: <code>sc</code>, or <code>sca</code> <code>scb</code> <code>scc</code>). The stress and well-proximity mobility terms (<code>ku0</code>, <code>ku0we</code>) apply as BSIM4 defines them; ngspice 47 drops them, so a card that sets them differs from ngspice there. These are not modelled: <code>rdsmod=1</code>, gate and body resistance networks, NQS, <code>mtrlmod</code>, other <code>capmod</code> and <code>tnoimod</code> values, and trap-assisted tunnelling. A card that uses them, or that sets any other parameter to a non-zero value, gets a warning that lists them.</td></tr>
 <tr><td>Foundry PDK decks</td><td>Implemented</td><td>SKY130 pixel decks matched ngspice within 1–3 % in a one-off check. That check is not in the automatic suite. For sign-off numbers, run ngspice or your foundry’s simulator.</td></tr>
 <tr><td>Transient accuracy</td><td>Implemented</td><td>When the truncation error cannot be met after 20 step reductions, the step is still accepted and a warning reports how many steps were affected.</td></tr>
-<tr><td>Monte Carlo</td><td>Estimate</td><td>Uses generic Pelgrom coefficients unless you supply mismatch data. Statistical <code>.lib</code> sections from a foundry are not read.</td></tr>
+<tr><td>Monte Carlo</td><td>Estimate</td><td>A deck whose model library has statistics (HSPICE <code>agauss</code> / <code>gauss</code> / <code>aunif</code> / <code>unif</code> parameters, or a Spectre <code>statistics</code> block) is varied by those: process draws once per run, mismatch per instance. Otherwise generic Pelgrom coefficients, unless you supply mismatch data; a model library without statistics is refused. Spectre <code>correlate</code> and <code>truncate</code> are not read (a warning says so). A top-level <code>agauss</code> parameter is drawn once per run, as HSPICE does; ngspice redraws it at every reference.</td></tr>
 </tbody></table>
 </div>
 <h2 id="verification-1"><a class="header" href="#verification-1">Verification</a></h2>
@@ -5203,8 +5323,9 @@ runsets and show their results (<a href="verification.html#sign-off-with-externa
 </div>
 <h2 id="interoperability"><a class="header" href="#interoperability">Interoperability</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>Area</th><th>Grade</th><th>Scope</th></tr></thead><tbody>
-<tr><td>SKILL</td><td>Implemented, partial</td><td>About 180 functions for layout scripting: <code>db*</code>, ROD, <code>pcDefinePCell</code> and forms. There is no <code>defmacro</code>, <code>defstruct</code> or classes, and no <code>le*</code>, <code>sch*</code> or <code>cdf*</code> functions. Real PCell code that uses CDF callbacks stops at the first undefined function. The scripts have not been run in a Virtuoso session.</td></tr>
+<tr><td>SKILL</td><td>Implemented, partial</td><td>About 200 functions for layout scripting: <code>db*</code>, ROD, <code>pcDefinePCell</code> (also with typed parameters), forms, the CDF (<code>cdfCreateBaseCellCDF</code>, <code>cdfCreateParam</code>, <code>cdfGetInstCDF</code>, <code>cdfgData</code> in callbacks, <code>cdfParseFloatString</code>, …) and the rule lookups PCells use (<code>techGetSpacingRule</code>, <code>techGetOrderedSpacingRule</code>, <code>techGetLayerNum</code>). A placed PDK device shows its CDF form and runs the callbacks (<code>libInit.il</code> of the library is loaded first). There is no <code>defmacro</code>, <code>defstruct</code> or classes, and no <code>le*</code> or <code>sch*</code> functions: PDK code that calls them stops at the first one. Checked on a PDK-style device written for the tests (<code>pdks/skill/pdk_nch.il</code>), not on a foundry PDK. The scripts have not been run in a Virtuoso session.</td></tr>
 <tr><td>OpenAccess</td><td>Not supported</td><td>Libraries come in through a SKILL dump run in Virtuoso, or through GDSII / OASIS.</td></tr>
+<tr><td>Buses, iterated instances, config</td><td>Implemented</td><td>Bus labels (<code>d&lt;0:7&gt;</code>, steps, lists, <code>&lt;*n&gt;</code> repeats, <code>a,b</code> bundles), iterated instances (<code>I0&lt;0:3&gt;</code>) and bus pins of cells, expanded per bit for simulation and LVS. There are no bus rippers (bits join by name) and no <code>net expression</code> / inherited connections. The config view picks <code>schematic</code> or a <code>spice</code> view (a <code>.subckt</code>, which may load compiled Verilog-A with <code>pre_osdi</code>) per cell, for simulation only. Verilog-A source is not compiled, and there is no <code>veriloga</code> view of its own.</td></tr>
 </tbody></table>
 </div>
 <h2 id="design-data-and-ai-models"><a class="header" href="#design-data-and-ai-models">Design data and AI models</a></h2>
@@ -5272,6 +5393,13 @@ cuts) or a stipple: <code>hatch</code> (<code>/</code>), <code>backhatch</code> 
 <code>dots</code>, <code>sparsedots</code>, <code>checker</code>, <code>brick</code> or <code>zigzag</code>.</li>
 <li><code>stipple</code> (optional): a custom bitmap used by stipple fills, rows of <code>0</code> / <code>1</code>, e.g.
 <code>["1000", "0100", "0010", "0001"]</code>.</li>
+<li>Layers made without display data (GDS layers with no definition, layer maps and technology
+files without packets) get patterns that differ from layer to layer: by the role the name
+suggests (<code>M3</code>, <code>VIA12</code>, <code>CO</code>, <code>PO</code>, <code>OD</code>, <code>NW</code>, <code>NP</code>, …: metals turn direction from level to
+level and get sparser going up, cuts an X, wells sparse dots, implants dashed outlines), else
+from a sequence that varies direction, density and shape. A project whose technology still
+draws most layers with one pattern gets them varied when opened; <strong>Vary patterns</strong> in the
+Layer Display editor does it on demand.</li>
 <li><code>outline</code> (optional): outline colour <code>[r, g, b]</code>, by default the fill colour.</li>
 <li><code>line</code> (optional): <code>solid</code>, <code>dashed</code>, <code>shortdash</code>, <code>dotted</code>, <code>dashdot</code>, <code>doubledash</code>,
 <code>thick</code> or <code>none</code>.</li>
@@ -5626,6 +5754,41 @@ parameters.</li>
 <p>Record the plan (<strong>Make a PCell</strong>, <strong>Shared library cell</strong>, <strong>Ignore</strong>). To build the PCell, import
 a member’s file (<strong>File &gt; Import &gt; GDSII / OASIS…</strong>) and open it in the
 <a href="pcells.html#pcell-designer">PCell Designer</a>, or ask the copilot.</p>
+<h2 id="projects"><a class="header" href="#projects">Projects</a></h2>
+<p>A next project learns most from how the past ones drew their layers, and why. The files of one
+corpus label are one project (과제); <code>platform_projects</code> (and the guide’s <em>Design criteria by
+project</em> and <em>Projects compared</em> sections) read the corpus project by project:</p>
+<ul>
+<li>per project: its period, process and drawing grid, and for each layer the shapes, the density,
+the width and spacing (the floor, the smallest value drawn often enough to be meant, and the most
+drawn value, the one the project worked at) and the most drawn rectangle or path width;</li>
+<li>every criterion (width, space, enclosure, extension, separation) side by side, oldest project
+first, with its trend: <strong>same</strong> in every project (a settled standard), <strong>tighter</strong> or <strong>looser</strong>
+over time, or <strong>varies</strong>; the tightest value and the projects that drew it, the loosest and the
+newest project’s;</li>
+<li>mask layers only some projects draw.</li>
+</ul>
+<p>What the drawings cannot say is why. Each project’s notes in the spec (<code>platform_edit</code> op
+<code>project</code>: <code>summary</code>, <code>criteria</code>, <code>lessons</code>, and a <code>period</code> such as <code>2024-05</code> that orders the
+projects) hold what it was, the criteria its layers were designed by and the reasons, and what
+the next project should keep or change. The copilot’s <strong>Document each project’s criteria</strong> request
+goes through the projects one at a time, asks for the reasons and writes the notes. Projects
+nobody has explained yet are listed in the guide’s <em>Open questions</em>. When the projects name
+different processes, the comparison says so: a criterion that moved between processes may follow
+the process rather than a choice of the team.</p>
+<p>The <strong>Projects</strong> tab shows both. <strong>By project</strong> lists the projects (oldest first, by period) with
+whether their criteria are written; the selected one has its notes to edit (period, process,
+what it was, design criteria and why, for the next project), how it drew each layer, and, after
+<strong>Check on Corpus</strong>, the spec rules its files break. <strong>Compared</strong> puts every criterion side by
+side with its trend and the spec’s rule of the same name. <strong>Next project takes</strong> picks whose value
+a rule for the next project gets: the <strong>newest project</strong>’s (where the team ended up), the
+<strong>tightest drawn</strong> (check it passed the foundry DRC and silicon), the <strong>loosest</strong> (what every
+project keeps) or one project’s. <strong>Use</strong> on a row makes that value the spec rule (proposed, with
+every project’s value as the evidence and the projects drawn below it named); <strong>Add N as rules</strong>
+does it for every criterion shown that the spec has no rule for. The same from the copilot or a
+script: <code>platform_edit</code> op <code>adopt_criteria</code> (<code>pick</code>, <code>trend</code>, <code>kinds</code>, <code>criteria</code>, <code>replace</code>), or
+<code>ics platform adopt</code>. The guide’s <em>Projects compared</em> table has a <em>Spec rule</em> column, and
+<code>platform_check</code> counts the violations per project.</p>
 <h2 id="conventions"><a class="header" href="#conventions">Conventions</a></h2>
 <p>What the drawings follow that a rule deck cannot say: the drawing grid, preferred widths, which
 layer carries pin labels and how pins are named, cell outlines, power rails, hierarchy and naming
@@ -5634,7 +5797,8 @@ patterns. <strong>Add Question</strong> records what the team still has to decid
 <h2 id="output"><a class="header" href="#output">Output</a></h2>
 <ul>
 <li><strong>Apply to Technology</strong> puts the spec’s layers into the project’s technology (renamed by stream
-pair, or added), sets the layer roles extraction and the PCells use, adds a via for each metal N
+pair, or added, drawn in the pattern of their role: metals turn direction from level to level,
+cuts get an X, wells sparse dots, implants dashed outlines), sets the layer roles extraction and the PCells use, adds a via for each metal N
 to N+1 and makes the confirmed rules the DRC deck. Layers the spec does not name are kept.</li>
 <li>The <strong>Guide</strong> tab shows the GDS development guide in English or Korean: source data, layer
 specification, layer details with the drawn widths, design rules with status and evidence,
@@ -5643,8 +5807,8 @@ conventions, standard cells and PCell candidates, open questions.</li>
 stream layer map), <code>tech.json</code> and <code>platform.json</code> to a folder.</li>
 </ul>
 <h2 id="with-the-copilot"><a class="header" href="#with-the-copilot">With the copilot</a></h2>
-<p><strong>Ask Copilot</strong> hands the copilot one of four requests: draft the layer specification, propose the
-design rules, find PCell candidates, write the development guide. It works through the
+<p><strong>Ask Copilot</strong> hands the copilot one of five requests: draft the layer specification, propose the
+design rules, find PCell candidates, document each project’s criteria, write the development guide. It works through the
 <a href="mcp.html#tools">MCP tools</a> below, shows each change in the window and asks you one question at a time
 where the drawings cannot tell (company layer names, whether a marker layer is a mask).</p>
 <div class="table-wrapper"><table><thead><tr><th>Tool</th><th>Purpose</th></tr></thead><tbody>
@@ -5653,8 +5817,9 @@ where the drawings cannot tell (company layer names, whether a marker layer is a
 <tr><td><code>platform_layers</code>, <code>platform_layer</code></td><td>Layers with guessed roles and evidence; one layer in detail</td></tr>
 <tr><td><code>platform_rules</code></td><td>Rule candidates with floor, outliers and their places, per-file minima, confidence</td></tr>
 <tr><td><code>platform_cells</code></td><td>Identical cells, versions and families with their parameters</td></tr>
-<tr><td><code>platform_check</code></td><td>Run the spec’s rules (or given deck text) over the corpus</td></tr>
-<tr><td><code>platform_spec</code>, <code>platform_edit</code></td><td>Read the spec; change layers, rules, conventions, families, files</td></tr>
+<tr><td><code>platform_projects</code></td><td>The corpus project by project: each project’s layer criteria, the criteria compared with their trend, layers only some projects draw, the projects’ notes</td></tr>
+<tr><td><code>platform_check</code></td><td>Run the spec’s rules (or given deck text) over the corpus; violations per file and per project</td></tr>
+<tr><td><code>platform_spec</code>, <code>platform_edit</code></td><td>Read the spec; change layers, rules, conventions, families, project notes, files; <code>adopt_criteria</code> takes the next project’s rules from the projects compared</td></tr>
 <tr><td><code>platform_apply</code></td><td>Put the spec into the technology</td></tr>
 <tr><td><code>platform_guide</code>, <code>platform_export</code></td><td>The guide as Markdown; write guide, deck, layer map and technology</td></tr>
 </tbody></table>
@@ -5665,6 +5830,8 @@ ics platform analyze &lt;project&gt; [--force]
 ics platform layers  &lt;project&gt;
 ics platform rules   &lt;project&gt; [--kind width] [--confidence high]
 ics platform cells   &lt;project&gt;
+ics platform projects &lt;project&gt; [--only &lt;label&gt;] [--trend changed]
+ics platform adopt   &lt;project&gt; [--pick newest|tightest|loosest|&lt;label&gt;] [--trend changed] [--replace]
 ics platform check   &lt;project&gt;          # non-zero exit when a confirmed rule finds violations
 ics platform guide   &lt;project&gt; [--lang ko] &gt; guide.md
 ics platform export  &lt;project&gt; &lt;folder&gt; [--lang ko]
@@ -5771,6 +5938,14 @@ variants) the copilot starts a sub-agent with <code>task</code>: a copy of itsel
 that works with the tools and returns only its report, so the main conversation stays
 short. An exploring sub-agent only reads; none of them can ask you or run a tool that needs
 your go-ahead. Its tool calls show in the chat.</li>
+<li><strong>Chains and scripts.</strong> A known sequence of calls (place, route, DRC) goes in one <code>batch</code>:
+the steps run in order in a single model turn, a step can use an earlier step’s result
+(<code>"$1.cell"</code>), and results it does not need stay out of the conversation. Work that loops or
+decides on results (every cell of a library, retry until clean, a sweep) goes in a <code>script</code>:
+Cadence SKILL whose <code>icsCall("run_drc" ?cell "inv")</code> calls a tool and returns its result as a
+table (<code>r-&gt;count</code>). Fewer model turns make runs much faster, above all with local models.
+Every call inside is checked as a call of its own: a tool that needs your go-ahead must be
+called alone, and in Plan and Tutor mode only reading tools run. Each call shows in the chat.</li>
 <li><strong>Steering while it works.</strong> The message box stays open during a run. What you send is
 queued (shown as <strong>Queued</strong>) and reaches the copilot at its next step, as a correction or an
 addition to the request. <strong>Stop</strong> puts queued messages back into the message box.</li>
@@ -5794,6 +5969,15 @@ conversation so far) is cached, which makes long runs faster and cheaper.</li>
 <tr><td><code>/&lt;name&gt; [arguments]</code></td><td>Your own command: the text of <code>.copilot/commands/&lt;name&gt;.md</code> in the project folder is sent as the request, with <code>$ARGUMENTS</code> replaced by what follows the name</td></tr>
 </tbody></table>
 </div>
+<p><strong>Skills.</strong> The copilot’s instructions list skills by name and purpose only, and it loads a skill’s
+text when a task needs it: <code>window</code> (the panels, every menu path and shortcut), <code>formulas</code> (the
+equations behind the numbers), <code>derive</code>, <code>pcell</code> and <code>platform</code>. Rarely used design tools come the
+same way, in groups. This keeps every request short, which matters most on a local model whose server
+does not cache the prompt. A project can add its own skills: <code>.copilot/skills/&lt;name&gt;.md</code> or
+<code>.copilot/skills/&lt;name&gt;/SKILL.md</code>, described by a <code>description:</code> line in front matter or else by its
+first line. The copilot sees the descriptions and loads a skill when one fits, for example a team’s
+tape-out checklist or how it sizes bias cells. Next to the token count, <strong>model … · tools …</strong> says where
+the last request’s time went.</p>
 <p>Long conversations are compacted. <strong>Compact</strong> has the model summarize the conversation so far
 (the requests, decisions, changes, results and what is left), and the summary takes its place;
 the chat in the window stays as it was, with the summary under <strong>Conversation compacted</strong>.
@@ -7030,6 +7214,7 @@ can pin it with <code>--lang en</code>.</li>
 <tr><td><code>ics yield &lt;PROJECT&gt; &lt;CELL&gt; [--runs N] [--samples N] [--target Y] [--process] [--json]</code></td><td>Run the cell’s Monte Carlo sweep setup and predict the yield of every condition with each spec’s sensitivities (<code>--process</code> also draws the technology’s measured process variation); exit 1 below <code>--target</code></td></tr>
 <tr><td><code>ics correlate &lt;PROJECT&gt; &lt;CELL&gt; [--data CSV] [--x COL] [--analysis A] [--trace COL=EXPR[@BIAS]]... [--param TARGET=MIN:MAX[:log]]... [--log] [--fit] [--write-models FILE] [--apply] [--save] [--json]</code></td><td>Compare measured curves with the simulation and fit model, instance or design parameters to them</td></tr>
 <tr><td><code>ics import-cdl &lt;PROJECT&gt; &lt;CDL&gt; [--top NAME] [--cell LIB/CELL] [--all | --hier] [--overwrite]</code></td><td>Import a hierarchical CDL netlist (Virtuoso auCdl) as a flat schematic, or with <code>--hier</code> as a cell per subcircuit (see <a href="schematic.html#exchanging-schematics-with-virtuoso">Virtuoso</a>)</td></tr>
+<tr><td><code>ics export-skill &lt;PROJECT&gt; &lt;CELL&gt; -o FILE [--lib L] [--map TOML] [--scale S]</code></td><td>Write a schematic (and its drawn symbol) as a SKILL script that recreates it in a Virtuoso library, with analogLib symbols or those of a map</td></tr>
 <tr><td><code>ics dump-skill [-o FILE]</code></td><td>Write <code>icsDump.il</code>, the SKILL script that dumps a Virtuoso library (schematics and layouts)</td></tr>
 <tr><td><code>ics export-skill-layout &lt;PROJECT&gt; &lt;CELL&gt; -o FILE [--lib L] [--map TOML]</code></td><td>Write a layout and every cell it places as a SKILL script that recreates them in a Virtuoso library; PCells as geometry, or as the PDK PCells of a map (see <a href="virtuoso-users.html#back-to-virtuoso">For Virtuoso users</a>)</td></tr>
 <tr><td><code>ics import-virtuoso &lt;PROJECT&gt; &lt;DUMP or cds.lib&gt; [--lib NAME] [--map TOML] [--scale S] [--overwrite]</code></td><td>Import a Virtuoso library dump, or a library of a <code>cds.lib</code> dumped by Virtuoso in batch mode: schematics (flattened, placement kept when possible) and layouts with their masters (see <a href="schematic.html#whole-libraries-the-virtuoso-dump">Virtuoso</a>)</td></tr>
@@ -7244,6 +7429,12 @@ below for other clients.</p>
 argument <code>mcp</code>:</p>
 <pre><code class="language-json">{ "mcpServers": { "ic-studio": { "command": "/path/to/ics", "args": ["mcp"] } } }
 </code></pre>
+<p>In <a href="https://opencode.ai">opencode</a>, add it as a local server in <code>opencode.json</code> (in the project folder or <code>~/.config/opencode/</code>):</p>
+<pre><code class="language-json">{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": { "ic-studio": { "type": "local", "command": ["/path/to/ics", "mcp"], "enabled": true } }
+}
+</code></pre>
 <p>From source, build it with <code>cargo build --release -p ics-cli</code> and use
 <code>target/release/ics</code>.</p>
 <p>Then ask, for example: “create a demo project in ./demo and run LVS on cmos_inverter”.</p>
@@ -7273,7 +7464,7 @@ library <code>work</code>) and its layout view if they do not exist.</li>
 <tr><td><code>edit_schematic</code></td><td>Change part of a schematic and keep the rest: <code>set</code> device parameters (nothing moves), <code>add</code> devices as SPICE lines on the netlist’s net names (a line naming an existing device replaces it), <code>remove</code> devices. Pins, cell instances and the other devices’ connections stay (checked). Adding or removing re-arranges and re-wires; <code>tidy: false</code> keeps a hand-made drawing and puts new devices below it on net labels</td></tr>
 <tr><td><code>set_simulation</code></td><td>Change a cell’s analyses (<code>op</code>, <code>dc</code>, <code>ac</code>, <code>tran</code>, <code>noise</code>), backend, temperature, extra lines, parasitics (<code>hierarchical_pex</code>: cell by cell) or corner</td></tr>
 <tr><td><code>simulate</code></td><td>Run the cell’s saved analyses (optional <code>backend</code>: <code>builtin</code>, <code>ngspice</code> or <code>auto</code>; <code>parasitics</code>); returns a compact summary with the warnings of what the built-in engine approximates</td></tr>
-<tr><td><code>measure</code></td><td>Simulate a cell and evaluate waveform-calculator expressions on the results (<code>measures</code>: <code>analysis</code>, <code>expr</code>): a number (<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) or, for a waveform, its extremes with where they are, first and final value and up to 200 <code>points</code> samples over <code>from</code>..<code>to</code>. Several measures share one simulation</td></tr>
+<tr><td><code>measure</code></td><td>Simulate a cell and evaluate waveform-calculator expressions on the results (<code>measures</code>: <code>analysis</code>, <code>expr</code>): a number (<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) or, for a waveform, its extremes with where they are, first and final value and up to 200 <code>points</code> samples over <code>from</code>..<code>to</code>. Several measures share one simulation. <code>sweep</code> (<code>vars</code> with <code>name</code> and <code>values</code>, <code>corners</code>, <code>temps</code>) measures at every combination, up to 200 points, without changing the design; <code>analyses</code> runs other analyses for this call only (format of <code>set_simulation</code>)</td></tr>
 <tr><td><code>run_spice</code></td><td>Simulate a raw SPICE deck</td></tr>
 <tr><td><code>layout_summary</code></td><td>Bounding box, shapes per layer, labels and instances</td></tr>
 <tr><td><code>add_rect</code>, <code>add_path</code>, <code>add_label</code></td><td>Draw shapes; a label on a routing layer names the net under it</td></tr>
@@ -7285,6 +7476,7 @@ library <code>work</code>) and its layout view if they do not exist.</li>
 <tr><td><code>generate_layout</code></td><td>Schematic-driven placement with matching (no wiring)</td></tr>
 <tr><td><code>flylines</code></td><td>List unrouted connections</td></tr>
 <tr><td><code>route</code></td><td>Route the flylines on the metal layers</td></tr>
+<tr><td><code>build_layout</code></td><td>The whole flow in one call: place, route, DRC, fix DRC, LVS; a short summary per stage and whether the cell is done</td></tr>
 <tr><td><code>check_against_source</code></td><td>Compare a layout with its schematic: missing, extra and changed devices, shorts, opens</td></tr>
 <tr><td><code>abut</code></td><td>Abut MOS PCell instances on their shared source / drain nets</td></tr>
 <tr><td><code>update_from_source</code></td><td>Place new schematic devices, resize changed ones in place, optionally delete extra ones</td></tr>
@@ -7324,7 +7516,7 @@ library <code>work</code>) and its layout view if they do not exist.</li>
 <tr><td><code>export_lef</code>, <code>import_lef</code></td><td>Write a cell’s LEF abstract (<code>obs</code>: <code>detailed</code>, <code>block</code> or <code>none</code>; <code>class</code>), or import LEF macros as layout cells of a new library (see <a href="layout.html#lef-and-def">LEF and DEF</a>)</td></tr>
 <tr><td><code>export_def</code>, <code>import_def</code></td><td>Write a top cell as DEF (optional <code>lef_path</code> for the placed cells’ abstracts), or import a DEF as a new top cell</td></tr>
 <tr><td><code>run_skill</code></td><td>Run Cadence SKILL code (<code>code</code>) or a <code>.il</code> file (<code>file</code>); returns <code>output</code>, <code>value</code> and the <code>modified</code> cells</td></tr>
-<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">Platform builder</a>: reverse engineer a layer specification, design rules, conventions and PCell candidates from a corpus of hand-drawn GDS files, put them into the technology and write the development guide</td></tr>
+<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_projects</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">Platform builder</a>: reverse engineer a layer specification, design rules, conventions and PCell candidates from a corpus of hand-drawn GDS files, put them into the technology and write the development guide</td></tr>
 <tr><td><code>docs_search</code>, <code>docs_read</code></td><td>Search and read the user manual (English and Korean): menus, shortcuts, workflows, file formats; work without a project</td></tr>
 <tr><td><code>gui_status</code></td><td>Whether a desktop app is connected, and its project</td></tr>
 </tbody></table>

@@ -197,7 +197,7 @@
 <p>Install a release build with one command, or build IC Studio from source with the Rust
 toolchain.</p>
 <h2 id="install-a-release"><a class="header" href="#install-a-release">Install a release</a></h2>
-<p>The current public release, <strong>v1.0.0</strong>, is available for Windows x64. Run this in PowerShell:</p>
+<p>The current public release, <strong>v0.2.26</strong>, is available for Windows x64. Run this in PowerShell:</p>
 <pre><code class="language-powershell">irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p>The installer downloads the latest release and installs two programs into one folder:
@@ -228,9 +228,19 @@ release when it starts and shows an <strong>Update available</strong> toast with
 <strong>Release notes</strong> and <strong>Later</strong>. The updater can replace the programs while an older
 <code>ics mcp</code> server still runs from them, and if installing fails part way it puts the
 previous version back.</p>
+<p><strong>Behind a company proxy.</strong> On Windows the updater connects the way the browser does,
+through WinINet: the proxy that Windows’ internet settings name or find (PAC, WPAD), the
+proxy sign-in with your Windows account, and the certificates Windows trusts, including a
+company proxy that inspects https. On Linux it uses <code>HTTPS_PROXY</code> / <code>NO_PROXY</code> and the
+system’s certificate store. It contacts only GitHub (<code>api.github.com</code>, <code>github.com</code>,
+<code>objects.githubusercontent.com</code>, <code>release-assets.githubusercontent.com</code>). When many people
+share one proxy address and the GitHub API’s hourly limit is used up, it reads the release
+from its page instead. If the update still fails, the dialog offers <strong>Copy connection
+report</strong>, the proxy settings and what each of those hosts answers, for your IT department.
+You can also download the release from its page in the browser.</p>
 <p>Options are environment variables:</p>
 <div class="table-wrapper"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody>
-<tr><td><code>ICS_VERSION</code></td><td>Install this release tag, e.g. <code>v1.0.0</code> (default: latest)</td></tr>
+<tr><td><code>ICS_VERSION</code></td><td>Install this release tag, e.g. <code>v0.2.26</code> (default: latest)</td></tr>
 <tr><td><code>ICS_INSTALL_DIR</code></td><td>Install into this folder</td></tr>
 <tr><td><code>ICS_EXAMPLES_DIR</code></td><td>Write the example projects into this folder</td></tr>
 <tr><td><code>ICS_EXAMPLES=0</code></td><td>Do not write the example projects</td></tr>
@@ -242,12 +252,12 @@ previous version back.</p>
 <code>ICS_SETTINGS_PATH</code> names the file it keeps its settings and window layout in (by default a
 file in the per-user data folder). Both are useful for a scratch copy that must leave your
 own setup alone.</p>
-<pre><code class="language-powershell">$env:ICS_VERSION="v1.0.0"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
+<pre><code class="language-powershell">$env:ICS_VERSION="v0.2.26"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <pre><code class="language-powershell">$env:ICS_UNINSTALL="1"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p><strong>Checksums.</strong> The installer and the in-app updater verify downloads against the release’s
-<code>SHA256SUMS</code> file. The v1.0.0 executables are unsigned.</p>
+<code>SHA256SUMS</code> file. The v0.2.26 executables are unsigned.</p>
 <p><strong>Manual download.</strong> Download <code>ic-studio-windows-x86_64.zip</code> from
 <a href="https://github.com/geniuskey/ic-studio-releases/releases">GitHub Releases</a>.
 Unpack it into a folder of your choice and keep the two

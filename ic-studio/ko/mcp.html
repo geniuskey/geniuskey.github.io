@@ -209,6 +209,12 @@ Code</strong>와, 다른 클라이언트용으로 아래 JSON을 복사하는 <s
 <p>다른 MCP 클라이언트에서는 명령이 <code>ics</code> 바이너리이고 인자가 <code>mcp</code>인 stdio 서버를 추가합니다.</p>
 <pre><code class="language-json">{ "mcpServers": { "ic-studio": { "command": "/path/to/ics", "args": ["mcp"] } } }
 </code></pre>
+<p><a href="https://opencode.ai">opencode</a>에서는 <code>opencode.json</code>(프로젝트 폴더 또는 <code>~/.config/opencode/</code>)에 로컬 서버로 추가합니다.</p>
+<pre><code class="language-json">{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": { "ic-studio": { "type": "local", "command": ["/path/to/ics", "mcp"], "enabled": true } }
+}
+</code></pre>
 <p>소스에서는 <code>cargo build --release -p ics-cli</code>로 빌드하고 <code>target/release/ics</code>를 사용합니다.</p>
 <p>그런 다음 예를 들어 이렇게 요청합니다. “create a demo project in ./demo and run LVS on
 cmos_inverter”(./demo에 데모 프로젝트를 만들고 cmos_inverter에 LVS를 실행해 줘).</p>
@@ -238,7 +244,7 @@ cmos_inverter”(./demo에 데모 프로젝트를 만들고 cmos_inverter에 LVS
 <tr><td><code>edit_schematic</code></td><td>회로도의 일부만 바꾸고 나머지는 유지: 소자 파라미터 <code>set</code>(아무것도 움직이지 않음), 넷리스트의 넷 이름으로 쓴 SPICE 줄로 소자 <code>add</code>(기존 소자 이름을 쓰면 그 소자를 교체), 소자 <code>remove</code>. 핀, 셀 인스턴스, 다른 소자의 연결은 그대로(검사함). 추가·삭제 시 자동 정렬·배선하며, <code>tidy: false</code>면 손으로 그린 도면을 유지하고 새 소자를 그 아래에 넷 라벨로 연결</td></tr>
 <tr><td><code>set_simulation</code></td><td>셀의 해석(<code>op</code>, <code>dc</code>, <code>ac</code>, <code>tran</code>, <code>noise</code>), 백엔드, 온도, 추가 줄, 기생 성분(<code>hierarchical_pex</code>: 셀별 추출), 코너 변경</td></tr>
 <tr><td><code>simulate</code></td><td>셀에 저장된 해석 실행(선택: <code>backend</code>는 <code>builtin</code>, <code>ngspice</code>, <code>auto</code>; <code>parasitics</code>). 내장 엔진이 근사하는 부분에 대한 경고와 함께 간결한 요약을 반환</td></tr>
-<tr><td><code>measure</code></td><td>셀을 시뮬레이션하고 결과에 파형 계산기 수식을 적용(<code>measures</code>: <code>analysis</code>, <code>expr</code>): 숫자(<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) 또는 파형의 경우 최솟값·최댓값과 그 위치, 처음·마지막 값, <code>from</code>..<code>to</code> 구간의 샘플 최대 200개(<code>points</code>). 여러 측정이 시뮬레이션 한 번을 공유</td></tr>
+<tr><td><code>measure</code></td><td>셀을 시뮬레이션하고 결과에 파형 계산기 수식을 적용(<code>measures</code>: <code>analysis</code>, <code>expr</code>): 숫자(<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) 또는 파형의 경우 최솟값·최댓값과 그 위치, 처음·마지막 값, <code>from</code>..<code>to</code> 구간의 샘플 최대 200개(<code>points</code>). 여러 측정이 시뮬레이션 한 번을 공유. <code>sweep</code>(<code>name</code>·<code>values</code>로 된 <code>vars</code>, <code>corners</code>, <code>temps</code>)을 주면 설계를 바꾸지 않고 모든 조합(최대 200점)에서 측정하고, <code>analyses</code>를 주면 이번 호출에만 다른 해석(<code>set_simulation</code> 형식)을 실행</td></tr>
 <tr><td><code>run_spice</code></td><td>원시 SPICE 덱 시뮬레이션</td></tr>
 <tr><td><code>layout_summary</code></td><td>경계 상자, 레이어별 도형, 라벨, 인스턴스</td></tr>
 <tr><td><code>add_rect</code>, <code>add_path</code>, <code>add_label</code></td><td>도형 그리기. 배선 레이어의 라벨은 그 아래 넷의 이름이 됨</td></tr>
@@ -250,6 +256,7 @@ cmos_inverter”(./demo에 데모 프로젝트를 만들고 cmos_inverter에 LVS
 <tr><td><code>generate_layout</code></td><td>매칭을 고려한 회로도 기반 배치(배선 없음)</td></tr>
 <tr><td><code>flylines</code></td><td>배선되지 않은 연결 목록</td></tr>
 <tr><td><code>route</code></td><td>메탈 레이어에서 플라이라인 배선</td></tr>
+<tr><td><code>build_layout</code></td><td>배치, 배선, DRC, DRC 자동 수정, LVS를 한 번에 실행하고 단계별 요약과 완료 여부를 반환</td></tr>
 <tr><td><code>check_against_source</code></td><td>레이아웃을 회로도와 비교: 누락, 잉여, 변경된 소자, short, open</td></tr>
 <tr><td><code>abut</code></td><td>MOS PCell 인스턴스를 공유 소스 / 드레인 넷으로 맞붙임</td></tr>
 <tr><td><code>update_from_source</code></td><td>새 회로도 소자 배치, 변경된 소자를 제자리에서 재사이징, 선택적으로 잉여 소자 삭제</td></tr>
@@ -289,7 +296,7 @@ cmos_inverter”(./demo에 데모 프로젝트를 만들고 cmos_inverter에 LVS
 <tr><td><code>export_lef</code>, <code>import_lef</code></td><td>셀의 LEF 추상 쓰기(<code>obs</code>: <code>detailed</code>, <code>block</code>, <code>none</code>; <code>class</code>), 또는 LEF 매크로를 새 라이브러리의 레이아웃 셀로 가져오기(<a href="layout.html#lef%EC%99%80-def">LEF와 DEF</a> 참고)</td></tr>
 <tr><td><code>export_def</code>, <code>import_def</code></td><td>최상위 셀을 DEF로 쓰기(배치된 셀의 추상용 선택 인자 <code>lef_path</code>), 또는 DEF를 새 최상위 셀로 가져오기</td></tr>
 <tr><td><code>run_skill</code></td><td>Cadence SKILL 코드(<code>code</code>) 또는 <code>.il</code> 파일(<code>file</code>) 실행. <code>output</code>, <code>value</code>, <code>modified</code> 셀을 반환</td></tr>
-<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">플랫폼 빌더</a>: 손으로 그린 GDS 코퍼스에서 레이어 명세, 디자인 룰, 규약, PCell 후보를 역으로 추출하고, 테크놀로지에 적용하고, 개발 가이드를 작성</td></tr>
+<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_projects</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">플랫폼 빌더</a>: 손으로 그린 GDS 코퍼스에서 레이어 명세, 디자인 룰, 규약, PCell 후보를 역으로 추출하고, 테크놀로지에 적용하고, 개발 가이드를 작성</td></tr>
 <tr><td><code>docs_search</code>, <code>docs_read</code></td><td>사용자 매뉴얼(영어, 한국어) 검색과 읽기: 메뉴, 단축키, 작업 흐름, 파일 형식. 프로젝트 없이도 동작</td></tr>
 <tr><td><code>gui_status</code></td><td>데스크톱 앱 연결 여부와 그 프로젝트</td></tr>
 </tbody></table>

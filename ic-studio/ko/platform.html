@@ -267,6 +267,35 @@
 <p>계획(<strong>PCell로 만들기</strong>, <strong>공용 라이브러리 셀</strong>, <strong>무시</strong>)을 기록하세요. PCell을 만들려면 멤버 파일을
 가져와서(<strong>파일 &gt; 가져오기 &gt; GDSII / OASIS…</strong>) <a href="pcells.html#pcell-designer">PCell 디자이너</a>에서
 열거나, Copilot에게 맡기세요.</p>
+<h2 id="과제"><a class="header" href="#과제">과제</a></h2>
+<p>다음 과제에 가장 도움이 되는 것은 이전 과제들이 레이어를 어떻게, 왜 그렇게 그렸는지입니다. 코퍼스
+라벨이 같은 파일들이 한 과제입니다. <code>platform_projects</code>(그리고 가이드의 <em>과제별 레이어 설계 기준</em>과
+<em>과제 간 비교와 다음 과제 기준</em> 절)는 코퍼스를 과제별로 읽습니다.</p>
+<ul>
+<li>과제마다: 시기, 공정, 드로잉 그리드, 그리고 레이어별 도형 수, 밀도, 폭과 간격(의도적으로 반복해
+그린 최소값인 floor와, 그 과제가 실제로 쓴 가장 많이 그린 값), 가장 많이 그린 사각형이나 패스 폭</li>
+<li>모든 기준(width, space, enclosure, extension, separation)을 오래된 과제부터 나란히 놓고 추이를
+표시: 모든 과제에서 <strong>동일</strong>(정착된 기준), 시간이 갈수록 <strong>축소</strong> 또는 <strong>완화</strong>, <strong>과제마다 다름</strong>.
+가장 작은 값과 그 값을 그린 과제, 가장 큰 값, 최근 과제의 값</li>
+<li>일부 과제만 쓰는 마스크 레이어</li>
+</ul>
+<p>도면이 말해 주지 않는 것은 이유입니다. 명세의 과제 기록(<code>platform_edit</code> op <code>project</code>: <code>summary</code>,
+<code>criteria</code>, <code>lessons</code>, 그리고 과제 순서를 정하는 <code>2024-05</code> 같은 <code>period</code>)에 과제가 무엇이었는지,
+레이어를 어떤 기준으로 왜 그렇게 설계했는지, 다음 과제가 무엇을 유지하거나 바꿔야 하는지를 적습니다.
+Copilot의 <strong>과제별 설계 기준 정리</strong> 요청은 과제를 하나씩 살펴보며 이유를 묻고 기록합니다. 아직 아무도
+설명하지 않은 과제는 가이드의 <em>미결 사항</em>에 나옵니다. 과제들의 공정이 서로 다르면 비교 결과가 그 사실을
+알려 줍니다. 공정 사이에 달라진 기준은 팀의 선택이 아니라 공정 차이 때문일 수 있습니다.</p>
+<p><strong>과제</strong> 탭에서 둘 다 볼 수 있습니다. <strong>과제별</strong>은 과제를 시기 순(오래된 것부터)으로 나열하고 설계 기준이
+기록됐는지 표시합니다. 선택한 과제는 기록(시기, 공정, 과제 개요, 설계 기준과 이유, 다음 과제에 주는
+시사점)을 바로 고칠 수 있고, 레이어를 그린 방식과, <strong>코퍼스로 검증</strong> 뒤에는 그 과제 파일이 어기는 명세
+룰을 보여 줍니다. <strong>과제 간 비교</strong>는 모든 기준을 추이, 같은 이름의 명세 룰과 함께 나란히 놓습니다.
+<strong>다음 과제가 쓸 값</strong>에서 다음 과제 룰이 어느 값을 쓸지 고릅니다: <strong>최근 과제</strong>(팀이 도달한 기준),
+<strong>최소로 그린 값</strong>(파운드리 DRC·실리콘 통과 여부 확인 필요), <strong>최대값</strong>(모든 과제가 지킨 값), 또는 특정
+과제. 행의 <strong>사용</strong>은 그 값을 명세 룰로 만듭니다(제안 상태, 근거에 과제별 값과 그보다 작게 그린 과제를
+적음). <strong>N개를 룰로 추가</strong>는 표시된 기준 중 명세에 룰이 없는 것 모두에 대해 같은 일을 합니다. Copilot이나
+스크립트에서는 <code>platform_edit</code> op <code>adopt_criteria</code>(<code>pick</code>, <code>trend</code>, <code>kinds</code>, <code>criteria</code>, <code>replace</code>) 또는
+<code>ics platform adopt</code>를 씁니다. 가이드의 <em>과제 간 비교</em> 표에는 <em>명세 룰</em> 열이 있고, <code>platform_check</code>는
+과제별 위반 수를 셉니다.</p>
 <h2 id="규약"><a class="header" href="#규약">규약</a></h2>
 <p>도면은 따르지만 룰 덱으로는 표현할 수 없는 것: 드로잉 그리드, 자주 쓰는 폭, 핀 라벨을 올리는
 레이어와 핀 이름 규칙, 셀 외곽선, 전원 레일, 계층과 이름 패턴. <strong>질문 추가</strong>는 팀이 아직 결정해야
@@ -274,7 +303,8 @@
 <h2 id="결과물"><a class="header" href="#결과물">결과물</a></h2>
 <ul>
 <li><strong>테크놀로지에 적용</strong>은 명세의 레이어를 프로젝트 테크놀로지에 넣고(스트림 번호로 이름을 바꾸거나
-추가), 추출과 PCell이 쓰는 레이어 역할을 설정하고, metal N과 N+1 사이마다 비아를 추가하고,
+추가하며, 역할에 맞는 패턴으로 그림: 메탈은 층마다 방향이 바뀌고, 컷은 X, 웰은 성긴 점, 임플란트는
+점선 외곽선), 추출과 PCell이 쓰는 레이어 역할을 설정하고, metal N과 N+1 사이마다 비아를 추가하고,
 확정된 룰을 DRC 덱으로 만듭니다. 명세에 없는 레이어는 그대로 둡니다.</li>
 <li><strong>가이드</strong> 탭은 GDS 개발 가이드를 영어나 한국어로 보여 줍니다: 원본 데이터, 레이어 명세, 자주
 쓰는 폭을 포함한 레이어 상세, 상태와 근거가 있는 디자인 룰, 규약, 표준 셀과 PCell 후보, 미결 사항.</li>
@@ -282,8 +312,8 @@
 <code>tech.json</code>, <code>platform.json</code>을 폴더에 저장합니다.</li>
 </ul>
 <h2 id="copilot과-함께"><a class="header" href="#copilot과-함께">Copilot과 함께</a></h2>
-<p><strong>Copilot에게 맡기기</strong>는 네 가지 요청 중 하나를 Copilot에게 넘깁니다: 레이어 명세 초안 작성, 디자인
-룰 제안, PCell 후보 찾기, 개발 가이드 작성. Copilot은 아래 <a href="mcp.html#tools">MCP 도구</a>로 일하고, 모든
+<p><strong>Copilot에게 맡기기</strong>는 다섯 가지 요청 중 하나를 Copilot에게 넘깁니다: 레이어 명세 초안 작성, 디자인
+룰 제안, PCell 후보 찾기, 과제별 설계 기준 정리, 개발 가이드 작성. Copilot은 아래 <a href="mcp.html#tools">MCP 도구</a>로 일하고, 모든
 변경을 창에 보여 주며, 도면으로 알 수 없는 것(회사의 레이어 이름, 마커 레이어가 마스크인지 등)은
 한 번에 하나씩 묻습니다.</p>
 <div class="table-wrapper"><table><thead><tr><th>도구</th><th>용도</th></tr></thead><tbody>
@@ -292,8 +322,9 @@
 <tr><td><code>platform_layers</code>, <code>platform_layer</code></td><td>추정 역할과 근거가 있는 레이어 목록, 레이어 하나의 상세</td></tr>
 <tr><td><code>platform_rules</code></td><td>하한, 이상값과 위치, 파일별 최솟값, 신뢰도가 있는 룰 후보</td></tr>
 <tr><td><code>platform_cells</code></td><td>동일 셀, 다른 버전, 파라미터가 있는 패밀리</td></tr>
-<tr><td><code>platform_check</code></td><td>명세의 룰(또는 주어진 덱 텍스트)을 코퍼스에 돌림</td></tr>
-<tr><td><code>platform_spec</code>, <code>platform_edit</code></td><td>명세 읽기, 레이어·룰·규약·패밀리·파일 변경</td></tr>
+<tr><td><code>platform_projects</code></td><td>코퍼스를 과제별로: 과제마다의 레이어 기준, 추이와 함께 비교한 기준, 일부 과제만 쓰는 레이어, 과제 기록</td></tr>
+<tr><td><code>platform_check</code></td><td>명세의 룰(또는 주어진 덱 텍스트)을 코퍼스에 돌림. 파일별·과제별 위반 수</td></tr>
+<tr><td><code>platform_spec</code>, <code>platform_edit</code></td><td>명세 읽기, 레이어·룰·규약·패밀리·과제 기록·파일 변경. <code>adopt_criteria</code>는 과제 간 비교에서 다음 과제의 룰을 만듦</td></tr>
 <tr><td><code>platform_apply</code></td><td>명세를 테크놀로지에 적용</td></tr>
 <tr><td><code>platform_guide</code>, <code>platform_export</code></td><td>Markdown 가이드, 가이드·덱·레이어 맵·테크놀로지 저장</td></tr>
 </tbody></table>
@@ -304,6 +335,8 @@ ics platform analyze &lt;프로젝트&gt; [--force]
 ics platform layers  &lt;프로젝트&gt;
 ics platform rules   &lt;프로젝트&gt; [--kind width] [--confidence high]
 ics platform cells   &lt;프로젝트&gt;
+ics platform projects &lt;프로젝트&gt; [--only &lt;라벨&gt;] [--trend changed]
+ics platform adopt   &lt;프로젝트&gt; [--pick newest|tightest|loosest|&lt;라벨&gt;] [--trend changed] [--replace]
 ics platform check   &lt;프로젝트&gt;          # 확정된 룰에서 위반이 나오면 0이 아닌 값으로 종료
 ics platform guide   &lt;프로젝트&gt; [--lang ko] &gt; guide.md
 ics platform export  &lt;프로젝트&gt; &lt;폴더&gt; [--lang ko]

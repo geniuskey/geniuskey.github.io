@@ -191,10 +191,10 @@
 <h2 id="시뮬레이션"><a class="header" href="#시뮬레이션">시뮬레이션</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>영역</th><th>등급</th><th>범위</th></tr></thead><tbody>
 <tr><td>내장 엔진: OP, DC, AC, 과도, 잡음</td><td>기준과 대조됨</td><td>덱 26개를 ngspice와 비교합니다. level 1과 PTM 계열 BSIM4 카드, 래치, 링 발진기, DSPF가 포함됩니다. 이 묶음은 ngspice가 설치된 경우에만 실행됩니다. 대부분은 벡터 최댓값의 0.1 % 이내로 비교하고, 과도 비교는 6–10 %를 허용합니다.</td></tr>
-<tr><td>BSIM4</td><td>구현됨</td><td>전류, 전하(<code>capmod=2</code>), 접합, 게이트 터널링, GIDL, 비닝, <code>tempmod</code> 0–3을 다룹니다. <code>rdsmod=1</code>, 게이트·바디 저항망, NQS, 스트레스(LOD), 웰 근접 효과(WPE), <code>mtrlmod</code>, 다른 <code>capmod</code>·<code>tnoimod</code> 값, 트랩 보조 터널링은 모델링하지 않습니다. 이를 쓰거나 그 밖의 파라미터를 0이 아닌 값으로 지정한 카드에는 해당 항목을 나열한 경고가 나옵니다.</td></tr>
+<tr><td>BSIM4</td><td>구현됨</td><td>전류, 전하(<code>capmod=2</code>), 접합, 게이트 터널링, GIDL, 비닝, <code>tempmod</code> 0–3, 스트레스(LOD: 인스턴스 <code>sa</code> <code>sb</code> <code>sd</code>)와 웰 근접 효과(WPE: <code>sc</code> 또는 <code>sca</code> <code>scb</code> <code>scc</code>)를 다룹니다. 스트레스·웰 근접의 이동도 항(<code>ku0</code>, <code>ku0we</code>)은 BSIM4 정의대로 적용합니다. ngspice 47은 이 항을 빠뜨리므로, 이 값을 쓴 카드는 그 부분에서 ngspice와 다릅니다. <code>rdsmod=1</code>, 게이트·바디 저항망, NQS, <code>mtrlmod</code>, 다른 <code>capmod</code>·<code>tnoimod</code> 값, 트랩 보조 터널링은 모델링하지 않습니다. 이를 쓰거나 그 밖의 파라미터를 0이 아닌 값으로 지정한 카드에는 해당 항목을 나열한 경고가 나옵니다.</td></tr>
 <tr><td>파운드리 PDK 덱</td><td>구현됨</td><td>SKY130 픽셀 덱은 일회성 점검에서 ngspice와 1–3 % 이내로 일치했습니다. 이 점검은 자동 테스트에 들어 있지 않습니다. 사인오프용 수치는 ngspice나 파운드리 시뮬레이터로 얻으세요.</td></tr>
 <tr><td>과도 해석 정확도</td><td>구현됨</td><td>스텝을 20번 줄여도 절단 오차를 맞추지 못하면 그 스텝을 그대로 받아들이고, 영향받은 스텝 수를 경고로 알립니다.</td></tr>
-<tr><td>몬테카를로</td><td>추정</td><td>미스매치 데이터를 주지 않으면 일반적인 Pelgrom 계수를 씁니다. 파운드리의 통계 <code>.lib</code> 섹션은 읽지 않습니다.</td></tr>
+<tr><td>몬테카를로</td><td>추정</td><td>모델 라이브러리에 통계(HSPICE <code>agauss</code> / <code>gauss</code> / <code>aunif</code> / <code>unif</code> 파라미터나 Spectre <code>statistics</code> 블록)가 있으면 그것으로 변동시킵니다. 공정 변동은 런마다 한 번, 미스매치는 인스턴스마다 뽑습니다. 없으면 미스매치 데이터를 주지 않는 한 일반적인 Pelgrom 계수를 쓰고, 통계가 없는 모델 라이브러리는 거부합니다. Spectre <code>correlate</code>와 <code>truncate</code>는 읽지 않습니다(경고로 알림). 최상위 <code>agauss</code> 파라미터는 HSPICE처럼 런마다 한 번 뽑습니다. ngspice는 참조할 때마다 새로 뽑습니다.</td></tr>
 </tbody></table>
 </div>
 <h2 id="검증"><a class="header" href="#검증">검증</a></h2>
@@ -219,8 +219,9 @@
 </div>
 <h2 id="호환성"><a class="header" href="#호환성">호환성</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>영역</th><th>등급</th><th>범위</th></tr></thead><tbody>
-<tr><td>SKILL</td><td>구현됨, 일부</td><td>레이아웃 스크립트용 함수 약 180개(<code>db*</code>, ROD, <code>pcDefinePCell</code>, 폼)를 지원합니다. <code>defmacro</code>, <code>defstruct</code>, 클래스와 <code>le*</code>, <code>sch*</code>, <code>cdf*</code> 함수는 없습니다. CDF 콜백을 쓰는 실제 PCell 코드는 처음 만나는 정의되지 않은 함수에서 멈춥니다. 스크립트는 Virtuoso 세션에서 실행해 본 적이 없습니다.</td></tr>
+<tr><td>SKILL</td><td>구현됨, 일부</td><td>레이아웃 스크립트용 함수 약 200개를 지원합니다: <code>db*</code>, ROD, <code>pcDefinePCell</code>(타입이 붙은 파라미터 포함), 폼, CDF(<code>cdfCreateBaseCellCDF</code>, <code>cdfCreateParam</code>, <code>cdfGetInstCDF</code>, 콜백 안의 <code>cdfgData</code>, <code>cdfParseFloatString</code> 등), PCell이 쓰는 규칙 조회(<code>techGetSpacingRule</code>, <code>techGetOrderedSpacingRule</code>, <code>techGetLayerNum</code>). 배치한 PDK 소자는 CDF 폼을 보여 주고 콜백을 실행합니다(라이브러리의 <code>libInit.il</code>을 먼저 불러옵니다). <code>defmacro</code>, <code>defstruct</code>, 클래스와 <code>le*</code>, <code>sch*</code> 함수는 없어서, 이를 부르는 PDK 코드는 처음 만나는 곳에서 멈춥니다. 테스트용으로 쓴 PDK 형태의 소자(<code>pdks/skill/pdk_nch.il</code>)로 확인했고, 파운드리 PDK로는 확인하지 않았습니다. 스크립트는 Virtuoso 세션에서 실행해 본 적이 없습니다.</td></tr>
 <tr><td>OpenAccess</td><td>지원 안 함</td><td>라이브러리는 Virtuoso에서 실행한 SKILL 덤프나 GDSII / OASIS로 가져옵니다.</td></tr>
+<tr><td>버스, 반복 인스턴스, config</td><td>구현됨</td><td>버스 레이블(<code>d&lt;0:7&gt;</code>, 간격, 나열, <code>&lt;*n&gt;</code> 반복, <code>a,b</code> 묶음), 반복 인스턴스(<code>I0&lt;0:3&gt;</code>), 셀의 버스 핀을 지원하며, 시뮬레이션과 LVS에서 비트별로 펼칩니다. 버스 리퍼는 없고(비트는 이름으로 연결), <code>net expression</code> / inherited 연결도 없습니다. config 뷰는 셀마다 <code>schematic</code>이나 <code>spice</code> 뷰(<code>.subckt</code>, <code>pre_osdi</code>로 컴파일된 Verilog-A를 불러올 수 있음)를 고르며 시뮬레이션에만 적용됩니다. Verilog-A 소스는 컴파일하지 않고, 별도의 <code>veriloga</code> 뷰는 없습니다.</td></tr>
 </tbody></table>
 </div>
 <h2 id="설계-데이터와-ai-모델"><a class="header" href="#설계-데이터와-ai-모델">설계 데이터와 AI 모델</a></h2>

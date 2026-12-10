@@ -285,6 +285,14 @@ variants) the copilot starts a sub-agent with <code>task</code>: a copy of itsel
 that works with the tools and returns only its report, so the main conversation stays
 short. An exploring sub-agent only reads; none of them can ask you or run a tool that needs
 your go-ahead. Its tool calls show in the chat.</li>
+<li><strong>Chains and scripts.</strong> A known sequence of calls (place, route, DRC) goes in one <code>batch</code>:
+the steps run in order in a single model turn, a step can use an earlier step’s result
+(<code>"$1.cell"</code>), and results it does not need stay out of the conversation. Work that loops or
+decides on results (every cell of a library, retry until clean, a sweep) goes in a <code>script</code>:
+Cadence SKILL whose <code>icsCall("run_drc" ?cell "inv")</code> calls a tool and returns its result as a
+table (<code>r-&gt;count</code>). Fewer model turns make runs much faster, above all with local models.
+Every call inside is checked as a call of its own: a tool that needs your go-ahead must be
+called alone, and in Plan and Tutor mode only reading tools run. Each call shows in the chat.</li>
 <li><strong>Steering while it works.</strong> The message box stays open during a run. What you send is
 queued (shown as <strong>Queued</strong>) and reaches the copilot at its next step, as a correction or an
 addition to the request. <strong>Stop</strong> puts queued messages back into the message box.</li>
@@ -308,6 +316,15 @@ conversation so far) is cached, which makes long runs faster and cheaper.</li>
 <tr><td><code>/&lt;name&gt; [arguments]</code></td><td>Your own command: the text of <code>.copilot/commands/&lt;name&gt;.md</code> in the project folder is sent as the request, with <code>$ARGUMENTS</code> replaced by what follows the name</td></tr>
 </tbody></table>
 </div>
+<p><strong>Skills.</strong> The copilot’s instructions list skills by name and purpose only, and it loads a skill’s
+text when a task needs it: <code>window</code> (the panels, every menu path and shortcut), <code>formulas</code> (the
+equations behind the numbers), <code>derive</code>, <code>pcell</code> and <code>platform</code>. Rarely used design tools come the
+same way, in groups. This keeps every request short, which matters most on a local model whose server
+does not cache the prompt. A project can add its own skills: <code>.copilot/skills/&lt;name&gt;.md</code> or
+<code>.copilot/skills/&lt;name&gt;/SKILL.md</code>, described by a <code>description:</code> line in front matter or else by its
+first line. The copilot sees the descriptions and loads a skill when one fits, for example a team’s
+tape-out checklist or how it sizes bias cells. Next to the token count, <strong>model … · tools …</strong> says where
+the last request’s time went.</p>
 <p>Long conversations are compacted. <strong>Compact</strong> has the model summarize the conversation so far
 (the requests, decisions, changes, results and what is left), and the summary takes its place;
 the chat in the window stays as it was, with the summary under <strong>Conversation compacted</strong>.

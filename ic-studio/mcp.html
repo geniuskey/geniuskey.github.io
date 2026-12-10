@@ -211,6 +211,12 @@ below for other clients.</p>
 argument <code>mcp</code>:</p>
 <pre><code class="language-json">{ "mcpServers": { "ic-studio": { "command": "/path/to/ics", "args": ["mcp"] } } }
 </code></pre>
+<p>In <a href="https://opencode.ai">opencode</a>, add it as a local server in <code>opencode.json</code> (in the project folder or <code>~/.config/opencode/</code>):</p>
+<pre><code class="language-json">{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": { "ic-studio": { "type": "local", "command": ["/path/to/ics", "mcp"], "enabled": true } }
+}
+</code></pre>
 <p>From source, build it with <code>cargo build --release -p ics-cli</code> and use
 <code>target/release/ics</code>.</p>
 <p>Then ask, for example: “create a demo project in ./demo and run LVS on cmos_inverter”.</p>
@@ -240,7 +246,7 @@ library <code>work</code>) and its layout view if they do not exist.</li>
 <tr><td><code>edit_schematic</code></td><td>Change part of a schematic and keep the rest: <code>set</code> device parameters (nothing moves), <code>add</code> devices as SPICE lines on the netlist’s net names (a line naming an existing device replaces it), <code>remove</code> devices. Pins, cell instances and the other devices’ connections stay (checked). Adding or removing re-arranges and re-wires; <code>tidy: false</code> keeps a hand-made drawing and puts new devices below it on net labels</td></tr>
 <tr><td><code>set_simulation</code></td><td>Change a cell’s analyses (<code>op</code>, <code>dc</code>, <code>ac</code>, <code>tran</code>, <code>noise</code>), backend, temperature, extra lines, parasitics (<code>hierarchical_pex</code>: cell by cell) or corner</td></tr>
 <tr><td><code>simulate</code></td><td>Run the cell’s saved analyses (optional <code>backend</code>: <code>builtin</code>, <code>ngspice</code> or <code>auto</code>; <code>parasitics</code>); returns a compact summary with the warnings of what the built-in engine approximates</td></tr>
-<tr><td><code>measure</code></td><td>Simulate a cell and evaluate waveform-calculator expressions on the results (<code>measures</code>: <code>analysis</code>, <code>expr</code>): a number (<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) or, for a waveform, its extremes with where they are, first and final value and up to 200 <code>points</code> samples over <code>from</code>..<code>to</code>. Several measures share one simulation</td></tr>
+<tr><td><code>measure</code></td><td>Simulate a cell and evaluate waveform-calculator expressions on the results (<code>measures</code>: <code>analysis</code>, <code>expr</code>): a number (<code>ugf(v(out))</code>, <code>delay(v(in), 0.9, v(out), 0.9)</code>, <code>value(v(out), 5n)</code>) or, for a waveform, its extremes with where they are, first and final value and up to 200 <code>points</code> samples over <code>from</code>..<code>to</code>. Several measures share one simulation. <code>sweep</code> (<code>vars</code> with <code>name</code> and <code>values</code>, <code>corners</code>, <code>temps</code>) measures at every combination, up to 200 points, without changing the design; <code>analyses</code> runs other analyses for this call only (format of <code>set_simulation</code>)</td></tr>
 <tr><td><code>run_spice</code></td><td>Simulate a raw SPICE deck</td></tr>
 <tr><td><code>layout_summary</code></td><td>Bounding box, shapes per layer, labels and instances</td></tr>
 <tr><td><code>add_rect</code>, <code>add_path</code>, <code>add_label</code></td><td>Draw shapes; a label on a routing layer names the net under it</td></tr>
@@ -252,6 +258,7 @@ library <code>work</code>) and its layout view if they do not exist.</li>
 <tr><td><code>generate_layout</code></td><td>Schematic-driven placement with matching (no wiring)</td></tr>
 <tr><td><code>flylines</code></td><td>List unrouted connections</td></tr>
 <tr><td><code>route</code></td><td>Route the flylines on the metal layers</td></tr>
+<tr><td><code>build_layout</code></td><td>The whole flow in one call: place, route, DRC, fix DRC, LVS; a short summary per stage and whether the cell is done</td></tr>
 <tr><td><code>check_against_source</code></td><td>Compare a layout with its schematic: missing, extra and changed devices, shorts, opens</td></tr>
 <tr><td><code>abut</code></td><td>Abut MOS PCell instances on their shared source / drain nets</td></tr>
 <tr><td><code>update_from_source</code></td><td>Place new schematic devices, resize changed ones in place, optionally delete extra ones</td></tr>
@@ -291,7 +298,7 @@ library <code>work</code>) and its layout view if they do not exist.</li>
 <tr><td><code>export_lef</code>, <code>import_lef</code></td><td>Write a cell’s LEF abstract (<code>obs</code>: <code>detailed</code>, <code>block</code> or <code>none</code>; <code>class</code>), or import LEF macros as layout cells of a new library (see <a href="layout.html#lef-and-def">LEF and DEF</a>)</td></tr>
 <tr><td><code>export_def</code>, <code>import_def</code></td><td>Write a top cell as DEF (optional <code>lef_path</code> for the placed cells’ abstracts), or import a DEF as a new top cell</td></tr>
 <tr><td><code>run_skill</code></td><td>Run Cadence SKILL code (<code>code</code>) or a <code>.il</code> file (<code>file</code>); returns <code>output</code>, <code>value</code> and the <code>modified</code> cells</td></tr>
-<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">Platform builder</a>: reverse engineer a layer specification, design rules, conventions and PCell candidates from a corpus of hand-drawn GDS files, put them into the technology and write the development guide</td></tr>
+<tr><td><code>platform_corpus_add</code>, <code>platform_analyze</code>, <code>platform_layers</code>, <code>platform_layer</code>, <code>platform_rules</code>, <code>platform_cells</code>, <code>platform_projects</code>, <code>platform_check</code>, <code>platform_spec</code>, <code>platform_edit</code>, <code>platform_apply</code>, <code>platform_guide</code>, <code>platform_export</code></td><td><a href="platform.html">Platform builder</a>: reverse engineer a layer specification, design rules, conventions and PCell candidates from a corpus of hand-drawn GDS files, put them into the technology and write the development guide</td></tr>
 <tr><td><code>docs_search</code>, <code>docs_read</code></td><td>Search and read the user manual (English and Korean): menus, shortcuts, workflows, file formats; work without a project</td></tr>
 <tr><td><code>gui_status</code></td><td>Whether a desktop app is connected, and its project</td></tr>
 </tbody></table>

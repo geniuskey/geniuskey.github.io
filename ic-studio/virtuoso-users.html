@@ -248,8 +248,10 @@ it, <strong>Clear</strong> goes back to the built-in keys.</li>
 <tr><td><code>.cdsinit</code> bindkeys</td><td><strong>File &gt; Import &gt; Virtuoso bindkeys</strong></td></tr>
 <tr><td>Schematic: <code>i</code> Create Instance</td><td><code>i</code> (Virtuoso bindkeys): analogLib names (<code>nmos4</code>, <code>res</code>, <code>vdc</code>, <code>gnd</code>, …) and your cells</td></tr>
 <tr><td>Schematic: <code>w</code>, <code>l</code>, <code>p</code>, <code>q</code>, <code>m</code>, <code>c</code>, <code>Shift+X</code></td><td>The same keys (<a href="shortcuts.html#schematic-virtuoso-bindkeys">shortcuts</a>)</td></tr>
+<tr><td>Symbol editor, Create &gt; Cellview &gt; From Cellview</td><td><strong>Tools &gt; Edit Symbol…</strong>: a pin box, or a drawing from a template; Virtuoso symbol views come in with the library and go back with the SKILL export (<a href="schematic.html#hierarchical-schematics">hierarchical schematics</a>)</td></tr>
 <tr><td>Layout L bindkeys (<code>r</code>, <code>p</code>, <code>s</code>, <code>m</code>, <code>c</code>, <code>q</code>, <code>F3</code>, <code>Shift+X</code>, …)</td><td>The same keys, always (<a href="shortcuts.html#layout">shortcuts</a>)</td></tr>
 <tr><td>ADE L / ADE Explorer: Netlist and Run</td><td><strong>Simulation</strong> workspace, <code>F5</code> (built-in engine or ngspice; Spectre decks are read)</td></tr>
+<tr><td>Test bench cellview, config view and Hierarchy Editor, <code>veriloga</code> / <code>spice</code> views</td><td><strong>Tools &gt; Create Test Bench</strong>; <strong>Config (view per cell)</strong> and <strong>Spice view of this cell</strong> in the simulation setup (<a href="simulation.html#test-benches-and-the-config">test benches</a>)</td></tr>
 <tr><td>ADE Explorer / Assembler: corners, sweeps, Monte Carlo</td><td><strong>Corner / sweep manager</strong>, <strong>Monte Carlo</strong>, <strong>Verification</strong></td></tr>
 <tr><td>Calculator, Results Browser</td><td><strong>Waveform calculator</strong>, <strong>Results browser</strong></td></tr>
 <tr><td>Layout XL: Generate All From Source, Check Against Source, Update Components and Nets</td><td><strong>Verify &gt; Generate Layout from Schematic</strong>, <strong>Check against source</strong>, <strong>Update from schematic</strong> (<a href="layout-xl-comparison.html">comparison</a>)</td></tr>
@@ -258,6 +260,25 @@ it, <strong>Clear</strong> goes back to the built-in keys.</li>
 <tr><td>XStream In / Out, layer map</td><td><strong>File &gt; Import / Export</strong> GDSII / OASIS, <strong>Stream layer map</strong></td></tr>
 </tbody></table>
 </div>
+<h2 id="pdk-devices-skill-pcells-and-cdf"><a class="header" href="#pdk-devices-skill-pcells-and-cdf">PDK devices (SKILL PCells and CDF)</a></h2>
+<p>A foundry PDK describes each device twice: the PCell (<code>pcDefinePCell</code>) that draws it and the
+CDF (<code>cdfCreateBaseCellCDF</code>, <code>cdfCreateParam</code>) that tells the user what its parameters mean.
+Load both in the CIW (<strong>Tools &gt; CIW</strong>, <code>load("...")</code>) and the device works as in Virtuoso:</p>
+<ul>
+<li>Place the PCell (Instance tool, or <code>dbCreateParamInst</code>) and select it. The inspector shows
+the <strong>CDF form</strong>: the prompts, cyclic choices as drop-down lists, booleans as check boxes,
+fields the CDF makes read-only (<code>?editable</code>) greyed and hidden ones (<code>?display</code>) left out.</li>
+<li>A change runs the parameter’s <strong>callback</strong> with <code>cdfgData</code> set, so derived values (finger
+width, <code>ad</code> / <code>as</code>, …) update in the form. <strong>Apply</strong> places the variant for the new values
+(one undo step); <strong>Revert</strong> goes back.</li>
+<li>Callbacks usually live in the library’s <code>libInit.il</code>. Put it at <code>&lt;project&gt;/&lt;lib&gt;/libInit.il</code>:
+it is loaded once, before the first callback runs, and may load files in its own folder.
+Procedures you loaded in the CIW are there too.</li>
+<li>The CDF is saved with the cell (<code>cell.json</code>), so the form works after the project is reopened.</li>
+</ul>
+<p><code>pdks/skill/pdk_nch.il</code> is a small example written the way PDKs write their devices. Not
+supported yet: <code>le*</code> and <code>sch*</code> functions, <code>defmacro</code>, <code>defstruct</code> and classes (see
+<a href="limits.html">Status and limits</a>).</p>
 <h2 id="different-on-purpose"><a class="header" href="#different-on-purpose">Different on purpose</a></h2>
 <ul>
 <li><code>Ctrl+Z</code> is undo everywhere (Virtuoso binds it to zoom in); <code>u</code> undoes too. Bind <code>Ctrl+Z</code> to

@@ -318,24 +318,66 @@ command line: <code>ics tidy &lt;project&gt; &lt;cell&gt; [--wire-only]</code>; 
 a box symbol, inputs on the left, outputs on the right and inouts on top and bottom. The
 demo cell <code>buffer_tb</code> places two <code>inv</code> cells.</p>
 <ul>
-<li><strong>Place Cell Instance…</strong> (<code>Shift+I</code>, <strong>Tools</strong> menu, or <strong>Place in Active Schematic</strong> on
+<li>
+<p><strong>Place Cell Instance…</strong> (<code>Shift+I</code>, <strong>Tools</strong> menu, or <strong>Place in Active Schematic</strong> on
 a cell in the Explorer) lists the cells whose schematic has pins. Click to place, <code>Space</code>
-/ <code>X</code> rotate and mirror, <code>Esc</code> ends. Instances are named <code>X1</code>, <code>X2</code>, …</li>
-<li><strong>Descend into Cell</strong> (<code>Shift+X</code> on a selected instance, or its context menu) opens the
-placed cell’s schematic; <strong>Return to Parent</strong> (<code>Shift+B</code>) goes back.</li>
-<li><strong>Update Cell Instance Pins</strong> gives the instances the current pins of their cells after
-pins were added or renamed. Until then the netlist warns that the pins changed.</li>
-<li><strong>Edit Symbol Pins…</strong> (<strong>Tools</strong> menu, on the placed cell’s own schematic) sets each pin’s
-side and its order along it, with a preview of the box; <strong>Apply</strong> updates every instance
-of the cell in the project, <strong>Default</strong> goes back to the automatic arrangement.</li>
-<li>The SKILL export writes cell instances as instances of the cell’s <code>symbol</code> view in the
-target library, creating it from the schematic’s pins when it is missing (export the
-placed cells first). Cross-probing selects instance <code>X1</code> for the layout’s <code>X1/M1</code>.</li>
+/ <code>X</code> rotate and mirror, <code>Esc</code> ends. Instances are named <code>X1</code>, <code>X2</code>, …</p>
+</li>
+<li>
+<p><strong>Descend into Cell</strong> (<code>Shift+X</code> on a selected instance, or its context menu) opens the
+placed cell’s schematic; <strong>Return to Parent</strong> (<code>Shift+B</code>) goes back.</p>
+</li>
+<li>
+<p><strong>Update Cell Instance Pins</strong> gives the instances the current pins of their cells after
+pins were added or renamed. Until then the netlist warns that the pins changed.</p>
+</li>
+<li>
+<p><strong>Edit Symbol…</strong> (<strong>Tools</strong> menu, on the placed cell’s own schematic) edits the symbol
+other schematics place:</p>
+<ul>
+<li><strong>Pin box</strong>: each pin’s side and its order along it, with a preview of the box.</li>
+<li><strong>Drawn symbol</strong>: start from a template (<strong>Box</strong>, <strong>Amplifier</strong>: a triangle with the
+inputs on the left, the outputs at the tip and the inouts on the slopes, <strong>Inverter</strong>:
+the same with a bubble), then draw lines, rectangles, circles and text on the grid, and
+drag each pin (a red square) to the grid point where wires connect. A pin added to the
+schematic later appears beside the drawing; until every pin is placed, instances keep
+the box.</li>
+</ul>
+<p><strong>Apply</strong> updates every instance of the cell in the project, <strong>Default</strong> goes back to the
+automatic box. Each pin stays on its net when the symbol moves it: the wire is extended
+or shortened when it runs straight to the new point, otherwise a net label carries the
+net there (an unnamed net is named <code>&lt;instance&gt;_&lt;pin&gt;</code>).</p>
+</li>
+<li>
+<p>The SKILL export writes cell instances as instances of the cell’s <code>symbol</code> view in the
+target library. When the view is missing it is made: a drawn symbol as drawn (shapes on
+<code>device</code>, a pin and terminal for each pin, the selection box and the <code>cdsName()</code> label),
+otherwise from the schematic’s pins (export the placed cells first). Cross-probing
+selects instance <code>X1</code> for the layout’s <code>X1/M1</code>.</p>
+</li>
 </ul>
 <p>Simulation, sweeps, Monte Carlo, LVS, schematic-driven layout and ECO use the flattened
 circuit: device <code>M1</code> of instance <code>X1</code> is <code>X1/M1</code>, a net inside it <code>X1/n3</code>. A placed cell’s
 pins take the nets wired to the instance; ground and the nets of supply symbols are
 global. A cell that places itself, directly or through other cells, is an error.</p>
+<h3 id="buses-and-iterated-instances"><a class="header" href="#buses-and-iterated-instances">Buses and iterated instances</a></h3>
+<p>Names follow Virtuoso:</p>
+<ul>
+<li>A label <code>d&lt;0:7&gt;</code> makes its wire a bus of the nets <code>d&lt;0&gt;</code> … <code>d&lt;7&gt;</code>, drawn wide. <code>d&lt;7:0&gt;</code>
+counts down, <code>d&lt;0:6:2&gt;</code> steps by 2, <code>d&lt;0:2,5&gt;</code> lists bits, <code>a,b,c</code> bundles nets and
+<code>&lt;*4&gt;clk</code> repeats one. A bit is an ordinary net: a wire labelled <code>d&lt;3&gt;</code> is bit 3 of every
+<code>d&lt;...&gt;</code> bus (nets join by name; there are no rippers).</li>
+<li>An instance named <code>I0&lt;0:3&gt;</code> (rename it in the inspector) is four instances, <code>I0&lt;0&gt;</code> …
+<code>I0&lt;3&gt;</code>. On each pin, a bus as wide as all copies gives each copy its bits (copy 0 takes
+the first), a net as wide as the pin goes to every copy whole, and a single net goes to
+every bit (an enable or a clock). Other widths repeat the bits, with a warning. An
+unwired pin is a net of its own for each copy.</li>
+<li>A cell can have bus pins: a pin label <code>d&lt;0:3&gt;</code> on its schematic is one 4-bit pin of its
+symbol, and inside the cell the nets <code>d&lt;0&gt;</code> … <code>d&lt;3&gt;</code> are its bits.</li>
+</ul>
+<p>Simulation, LVS and the other tools see the expanded circuit: devices <code>I0&lt;0&gt;/M1</code> … and nets
+<code>d&lt;0&gt;</code> … (ngspice and the built-in engine take these names as they are). The Virtuoso
+import expands iterated instances of devices and of cells with single-bit terminals.</p>
 <h2 id="selecting-and-editing"><a class="header" href="#selecting-and-editing">Selecting and editing</a></h2>
 <div class="table-wrapper"><table><thead><tr><th>Action</th><th>How</th></tr></thead><tbody>
 <tr><td>Select one object</td><td>Click it (labels take priority over wires, wires over devices)</td></tr>
@@ -447,7 +489,7 @@ SKILL script inside Virtuoso that writes the library as text, then import that f
 <pre><code class="language-skill">load("icsDump.il")
 icsDumpLib("myLib" "/tmp/myLib.icsdump")                          ; every cell
 icsDumpLib("myLib" "/tmp/amp.icsdump" ?cells list("amp" "bias"))  ; some cells
-icsDumpLib("myLib" "/tmp/sch.icsdump" ?views list("schematic"))   ; schematics only
+icsDumpLib("myLib" "/tmp/sch.icsdump" ?views list("schematic"))   ; schematics only (views: "schematic" "symbol" "layout")
 </code></pre>
 </li>
 <li>
@@ -476,8 +518,15 @@ parent’s value, or the cell’s CDF default.
 A schematic with no subcircuits keeps the Virtuoso placement and orientation, at <code>--scale</code>
 user units per grid point, as long as that gives the same connectivity. Otherwise its
 devices are laid out in rows, and a warning says so. Pin, supply and <code>basic</code> symbols are
-not imported as devices, because their nets are already on the terminals. Iterated
-instances (<code>I0&lt;0:3&gt;</code>) are skipped with a warning.</li>
+not imported as devices, because their nets are already on the terminals. An iterated
+instance (<code>I0&lt;0:3&gt;</code>) becomes one instance per copy on its bits (see
+<a href="#buses-and-iterated-instances">buses</a>); one whose master has bus terminals is skipped
+with a warning.</li>
+<li><strong>Symbols</strong>: a dumped <code>symbol</code> view becomes the cell’s drawn symbol: lines, paths,
+rectangles, polygons, ellipses and arcs (as polylines), normal labels and <code>cdsTerm("x")</code>
+pin labels as text, and each terminal’s pin as the point wires connect to. The selection
+box and the instance-name and parameter labels are left out. Instances of the cell,
+variant cells included, draw it. A symbol without a pin for every terminal keeps the box.</li>
 <li><strong>Layouts</strong>: rectangles, polygons, paths (<code>path</code> and <code>pathSeg</code>), labels, instances and
 mosaics (as arrays). Layer-purpose pairs map to technology layers. A purpose other than
 <code>drawing</code> looks for <code>metal1.pin</code> / <code>metal1_pin</code> first; <code>pin</code>, <code>net</code>, <code>label</code> and
