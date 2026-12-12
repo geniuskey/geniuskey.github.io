@@ -18,6 +18,9 @@
 | BPMN Flow | [/bpmn-flow](https://pages.euiyun.com/bpmn-flow/) | 브라우저 기반 BPMN 2.0 에디터 및 프로세스 분석기 |
 | Agent Tycoon | [/agent-tycoon](https://pages.euiyun.com/agent-tycoon/) | 가상 조직의 AI 전환을 단계별로 체험하는 시뮬레이터 |
 | Herdr Tycoon | [/herdr-tycoon](https://pages.euiyun.com/herdr-tycoon/) | 여러 코딩 에이전트를 쉬지 않게 돌리는 관리 게임 |
+| FolderAI | [/folderai](https://pages.euiyun.com/folderai/) | 폴더 용량 선버스트와 로컬 AI를 갖춘 Windows 11 파일 탐색기 |
+| DashWall | [/dashwall](https://pages.euiyun.com/dashwall/) | 웹 페이지(사내 대시보드 등)를 Windows 바탕화면 배경으로 |
+| GALLERY Screensavers | [/screensavers](https://pages.euiyun.com/screensavers/) | GALLERY 계산 예술 60점을 Windows 화면 보호기로 |
 
 ## 구조
 
