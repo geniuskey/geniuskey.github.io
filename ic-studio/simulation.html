@@ -257,6 +257,9 @@ and their text is added to it, with a <code>.global</code> line for the design�
 (inside a <code>.subckt</code> only ground is global otherwise). <strong>Show netlist</strong> shows the
 result.</li>
 </ul>
+<p>A single run, a sweep, verification, yield prediction and optimization all use the
+test bench’s selected views. Renaming a library or cell updates the saved selections and
+verification plan.</p>
 <p>The config only changes simulation: LVS, the layout tools and the netlist exports keep
 reading the schematics.</p>
 <h2 id="results"><a class="header" href="#results">Results</a></h2>
@@ -329,6 +332,8 @@ against the post-layout simulation.</li>
 <p>The <strong>Sweep…</strong>, <strong>Monte Carlo…</strong>, <strong>Optimizer…</strong> and <strong>Verify…</strong> buttons at the top
 of the setup panel open these tools.</p>
 <h3 id="verification-all-tests"><a class="header" href="#verification-all-tests">Verification (all tests)</a></h3>
+<p>Leave a spec bound blank to omit it. Enter finite SPICE numbers for the other bounds.
+An invalid number or a minimum above the maximum stops that test with an error.</p>
 <p>The Corner / Sweep Manager works on one cell. <strong>Tools &gt; Verification…</strong> runs all of them
 together, as ADE Assembler does. Each <em>test</em> is a testbench cell whose sweep setup has specs.
 The project’s plan lists the tests. Without a plan, every cell with specs is a test. <strong>Add

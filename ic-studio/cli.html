@@ -337,7 +337,12 @@ their sizes and the read / parse / index times.</li>
 <li><code>ics drc</code> prints each rule with its violation count and up to 50 marker boxes in µm.
 <code>--deck FILE</code> uses a deck file instead of the technology’s deck. <code>--fix</code> first applies
 verified quick fixes to the cell’s top-level geometry and saves the project, then
-reports what is left.</li>
+reports what is left.
+If a linked deck is missing, empty or invalid, the command exits with an error before
+editing the layout. Repair the link with <code>ics deck PROJECT link FILE</code> or use
+<code>--deck FILE</code> for a single run. A missing SVRF <code>INCLUDE</code> also stops the check.
+In <code>--json</code> output, <code>deck_file</code> gives the file used for this run, or <code>null</code> for an
+embedded deck or rules derived from the layers.</li>
 <li><code>ics lvs</code> prints the device and net pairs and the differences.</li>
 <li><code>ics route --place</code> first places the schematic devices missing from the layout
 (schematic-driven layout), then routes, then saves the project.</li>

@@ -232,7 +232,10 @@ choose a folder.</li>
 <code>ic-studio.json</code>). <strong>File &gt; Open Recent</strong> lists recent projects.</li>
 <li><strong>File &gt; Save</strong> (<code>Ctrl+S</code>) and <strong>Save As…</strong> (<code>Ctrl+Shift+S</code>). When saving to a
 folder that is neither empty nor an existing project, a subfolder named after the
-project is created.</li>
+project is created.
+On first save, IC Studio checks every file it would write or remove. If a file such as
+<code>tech.json</code> already exists, choose another destination. Saving a copy preserves the original
+project and keeps any shared DRC deck linked to the same file.</li>
 <li><strong>File &gt; Close Project</strong>. Closing, quitting, creating or opening another project with
 unsaved changes asks whether to <strong>Save</strong>, <strong>Discard</strong> or <strong>Cancel</strong>.</li>
 <li><strong>Autosave and recovery.</strong> While there are unsaved changes, a copy of the project is
@@ -246,6 +249,27 @@ writes nothing and lists the files; <strong>Overwrite</strong> replaces them wit
 window, or cancel and reopen the project to keep their version. Files whose content did
 not change are not rewritten, so a save touches only what changed.</li>
 </ul>
+<h2 id="interrupted-saves"><a class="header" href="#interrupted-saves">Interrupted saves</a></h2>
+<p>IC Studio writes changed files to a temporary folder first. If a file cannot be
+written, the previous save remains in place. During replacement, IC Studio keeps
+backups and attempts to roll back any failed operation. Allow free space for both
+the changed files and their previous versions.</p>
+<p>If opening or saving reports <code>.ic-studio-saving</code>, wait for other writers to finish.
+If the marker remains after a crash, close all writers and copy the whole folder,
+including hidden files. Work on the copy.</p>
+<ol>
+<li>Read the marker to find the matching <code>.ic-studio-save-…</code> folder in the project.
+If it is missing or ambiguous, keep the copy and restore a trusted backup.</li>
+<li>To restore the previous save, copy the contents of <code>before/</code>, if present, back
+to the same relative paths. Move only the newly created project files listed in
+<code>added.json</code> out of the copy. Check each path before moving a file.</li>
+<li>Move the marker out of the copy and reopen it. Check the cells and views before
+resuming work. For an interrupted first save, reopen the source or autosave and
+save to a fresh folder.</li>
+</ol>
+<p>A temporary folder without a marker can remain after an interruption during staging.
+It is ignored when opening the project. These safeguards cover process interruptions
+and reported I/O errors. Keep separate backups for disk failure and power loss.</p>
 <h2 id="cells-and-views"><a class="header" href="#cells-and-views">Cells and views</a></h2>
 <ul>
 <li><strong>New cell</strong> (<code>Ctrl+N</code>, the <code>+</code> in the Explorer header or <strong>+ New cell</strong> on the Home

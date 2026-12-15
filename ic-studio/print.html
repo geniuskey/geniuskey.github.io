@@ -2170,7 +2170,7 @@ supported by IC Studio (see <a href="learn/../technology.html">Technology</a>).<
 <p>Install a release build with one command, or build IC Studio from source with the Rust
 toolchain.</p>
 <h2 id="install-a-release"><a class="header" href="#install-a-release">Install a release</a></h2>
-<p>The current public release, <strong>v0.2.26</strong>, is available for Windows x64. Run this in PowerShell:</p>
+<p>The current public release, <strong>v0.3.0</strong>, is available for Windows x64. Run this in PowerShell:</p>
 <pre><code class="language-powershell">irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p>The installer downloads the latest release and installs two programs into one folder:
@@ -2213,7 +2213,7 @@ report</strong>, the proxy settings and what each of those hosts answers, for yo
 You can also download the release from its page in the browser.</p>
 <p>Options are environment variables:</p>
 <div class="table-wrapper"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody>
-<tr><td><code>ICS_VERSION</code></td><td>Install this release tag, e.g. <code>v0.2.26</code> (default: latest)</td></tr>
+<tr><td><code>ICS_VERSION</code></td><td>Install this release tag, e.g. <code>v0.3.0</code> (default: latest)</td></tr>
 <tr><td><code>ICS_INSTALL_DIR</code></td><td>Install into this folder</td></tr>
 <tr><td><code>ICS_EXAMPLES_DIR</code></td><td>Write the example projects into this folder</td></tr>
 <tr><td><code>ICS_EXAMPLES=0</code></td><td>Do not write the example projects</td></tr>
@@ -2225,12 +2225,12 @@ You can also download the release from its page in the browser.</p>
 <code>ICS_SETTINGS_PATH</code> names the file it keeps its settings and window layout in (by default a
 file in the per-user data folder). Both are useful for a scratch copy that must leave your
 own setup alone.</p>
-<pre><code class="language-powershell">$env:ICS_VERSION="v0.2.26"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
+<pre><code class="language-powershell">$env:ICS_VERSION="v0.3.0"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <pre><code class="language-powershell">$env:ICS_UNINSTALL="1"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p><strong>Checksums.</strong> The installer and the in-app updater verify downloads against the release’s
-<code>SHA256SUMS</code> file. The v0.2.26 executables are unsigned.</p>
+<code>SHA256SUMS</code> file. The v0.3.0 executables are unsigned.</p>
 <p><strong>Manual download.</strong> Download <code>ic-studio-windows-x86_64.zip</code> from
 <a href="https://github.com/geniuskey/ic-studio-releases/releases">GitHub Releases</a>.
 Unpack it into a folder of your choice and keep the two
@@ -2723,7 +2723,10 @@ choose a folder.</li>
 <code>ic-studio.json</code>). <strong>File &gt; Open Recent</strong> lists recent projects.</li>
 <li><strong>File &gt; Save</strong> (<code>Ctrl+S</code>) and <strong>Save As…</strong> (<code>Ctrl+Shift+S</code>). When saving to a
 folder that is neither empty nor an existing project, a subfolder named after the
-project is created.</li>
+project is created.
+On first save, IC Studio checks every file it would write or remove. If a file such as
+<code>tech.json</code> already exists, choose another destination. Saving a copy preserves the original
+project and keeps any shared DRC deck linked to the same file.</li>
 <li><strong>File &gt; Close Project</strong>. Closing, quitting, creating or opening another project with
 unsaved changes asks whether to <strong>Save</strong>, <strong>Discard</strong> or <strong>Cancel</strong>.</li>
 <li><strong>Autosave and recovery.</strong> While there are unsaved changes, a copy of the project is
@@ -2737,6 +2740,27 @@ writes nothing and lists the files; <strong>Overwrite</strong> replaces them wit
 window, or cancel and reopen the project to keep their version. Files whose content did
 not change are not rewritten, so a save touches only what changed.</li>
 </ul>
+<h2 id="interrupted-saves"><a class="header" href="#interrupted-saves">Interrupted saves</a></h2>
+<p>IC Studio writes changed files to a temporary folder first. If a file cannot be
+written, the previous save remains in place. During replacement, IC Studio keeps
+backups and attempts to roll back any failed operation. Allow free space for both
+the changed files and their previous versions.</p>
+<p>If opening or saving reports <code>.ic-studio-saving</code>, wait for other writers to finish.
+If the marker remains after a crash, close all writers and copy the whole folder,
+including hidden files. Work on the copy.</p>
+<ol>
+<li>Read the marker to find the matching <code>.ic-studio-save-…</code> folder in the project.
+If it is missing or ambiguous, keep the copy and restore a trusted backup.</li>
+<li>To restore the previous save, copy the contents of <code>before/</code>, if present, back
+to the same relative paths. Move only the newly created project files listed in
+<code>added.json</code> out of the copy. Check each path before moving a file.</li>
+<li>Move the marker out of the copy and reopen it. Check the cells and views before
+resuming work. For an interrupted first save, reopen the source or autosave and
+save to a fresh folder.</li>
+</ol>
+<p>A temporary folder without a marker can remain after an interruption during staging.
+It is ignored when opening the project. These safeguards cover process interruptions
+and reported I/O errors. Keep separate backups for disk failure and power loss.</p>
 <h2 id="cells-and-views"><a class="header" href="#cells-and-views">Cells and views</a></h2>
 <ul>
 <li><strong>New cell</strong> (<code>Ctrl+N</code>, the <code>+</code> in the Explorer header or <strong>+ New cell</strong> on the Home
@@ -3335,6 +3359,9 @@ and their text is added to it, with a <code>.global</code> line for the design�
 (inside a <code>.subckt</code> only ground is global otherwise). <strong>Show netlist</strong> shows the
 result.</li>
 </ul>
+<p>A single run, a sweep, verification, yield prediction and optimization all use the
+test bench’s selected views. Renaming a library or cell updates the saved selections and
+verification plan.</p>
 <p>The config only changes simulation: LVS, the layout tools and the netlist exports keep
 reading the schematics.</p>
 <h2 id="results"><a class="header" href="#results">Results</a></h2>
@@ -3407,6 +3434,8 @@ against the post-layout simulation.</li>
 <p>The <strong>Sweep…</strong>, <strong>Monte Carlo…</strong>, <strong>Optimizer…</strong> and <strong>Verify…</strong> buttons at the top
 of the setup panel open these tools.</p>
 <h3 id="verification-all-tests"><a class="header" href="#verification-all-tests">Verification (all tests)</a></h3>
+<p>Leave a spec bound blank to omit it. Enter finite SPICE numbers for the other bounds.
+An invalid number or a minimum above the maximum stops that test with an error.</p>
 <p>The Corner / Sweep Manager works on one cell. <strong>Tools &gt; Verification…</strong> runs all of them
 together, as ADE Assembler does. Each <em>test</em> is a testbench cell whose sweep setup has specs.
 The project’s plan lists the tests. Without a plan, every cell with specs is a test. <strong>Add
@@ -5296,7 +5325,7 @@ runsets and show their results (<a href="verification.html#sign-off-with-externa
 <div class="table-wrapper"><table><thead><tr><th>Area</th><th>Grade</th><th>Scope</th></tr></thead><tbody>
 <tr><td>Built-in engine: OP, DC, AC, transient, noise</td><td>Checked against a reference</td><td>26 decks are compared with ngspice: level 1 and PTM-style BSIM4 cards, a latch, a ring oscillator and DSPF. The suite runs only when ngspice is installed. Most compare at 0.1 % of the vector’s peak, and transient comparisons allow 6–10 %.</td></tr>
 <tr><td>BSIM4</td><td>Implemented</td><td>Currents, charges (<code>capmod=2</code>), junctions, gate tunnelling, GIDL, binning, <code>tempmod</code> 0–3, stress (LOD: instance <code>sa</code> <code>sb</code> <code>sd</code>) and well proximity (WPE: <code>sc</code>, or <code>sca</code> <code>scb</code> <code>scc</code>). The stress and well-proximity mobility terms (<code>ku0</code>, <code>ku0we</code>) apply as BSIM4 defines them; ngspice 47 drops them, so a card that sets them differs from ngspice there. These are not modelled: <code>rdsmod=1</code>, gate and body resistance networks, NQS, <code>mtrlmod</code>, other <code>capmod</code> and <code>tnoimod</code> values, and trap-assisted tunnelling. A card that uses them, or that sets any other parameter to a non-zero value, gets a warning that lists them.</td></tr>
-<tr><td>Foundry PDK decks</td><td>Implemented</td><td>SKY130 pixel decks matched ngspice within 1–3 % in a one-off check. That check is not in the automatic suite. For sign-off numbers, run ngspice or your foundry’s simulator.</td></tr>
+<tr><td>Foundry PDK decks</td><td>Implemented</td><td><code>scripts/check</code> compares the SKY130 pixel decks with ngspice when <code>PDK_ROOT</code> points to an installation with the SKY130A models. For sign-off numbers, run ngspice or your foundry’s simulator.</td></tr>
 <tr><td>Transient accuracy</td><td>Implemented</td><td>When the truncation error cannot be met after 20 step reductions, the step is still accepted and a warning reports how many steps were affected.</td></tr>
 <tr><td>Monte Carlo</td><td>Estimate</td><td>A deck whose model library has statistics (HSPICE <code>agauss</code> / <code>gauss</code> / <code>aunif</code> / <code>unif</code> parameters, or a Spectre <code>statistics</code> block) is varied by those: process draws once per run, mismatch per instance. Otherwise generic Pelgrom coefficients, unless you supply mismatch data; a model library without statistics is refused. Spectre <code>correlate</code> and <code>truncate</code> are not read (a warning says so). A top-level <code>agauss</code> parameter is drawn once per run, as HSPICE does; ngspice redraws it at every reference.</td></tr>
 </tbody></table>
@@ -5306,8 +5335,8 @@ runsets and show their results (<a href="verification.html#sign-off-with-externa
 <tr><td>DRC on SKY130 standard cells</td><td>Checked against KLayout</td><td>The deck derived from <code>pdks/sky130A.toml</code> and the PDK’s full KLayout deck (<code>sky130A.lydrc</code>, front-end checks on) give the same verdict on all 437 <code>sky130_fd_sc_hd</code> cells and on 171 variants of them with shapes shrunk, grown or moved by 20 to 60 nm (145 broken, 26 still clean). Every KLayout marker of a rule the built-in deck has is covered by a built-in marker (<code>crates/ics-cli/tests/sky130_klayout.rs</code>, <code>sky130_cells.rs</code>; <code>scripts/check</code> runs them when <code>PDK_ROOT</code> and KLayout are found). poly.4 and poly.7 are measured between facing edges as KLayout does (<code>separation_facing</code>, <code>enclosure_facing</code>). Poly resistor heads (licon.1b, licon.1c, licon.2d) are checked on drawn resistors too. Gate width (difftap.2) is checked as an edge length (<code>edge_length</code>), the implant rules n/psdm.5a/5b (except butting edges) and n/psdm.10 too: every front-end rule KLayout reports on these cells is checked. A changed DRC deck in a reloaded technology is announced with the rules added, changed and removed. Four tap cells are not clean on their own (m1.6; implant area n/psdm.10, until a neighbour joins the implant), as KLayout also says.</td></tr>
 <tr><td>DRC</td><td>Implemented</td><td>Width, space, separation, enclosure (all round, or per corner as SKY130’s contact rules ask), extension, area, antenna, density and derived layers, Manhattan and any-angle, measured Euclidean. Missing: run-length spacing tables, end-of-line, minimum step, multi-patterning and voltage-dependent rules.</td></tr>
 <tr><td>SVRF decks on the built-in engine</td><td>Implemented, partial</td><td>Checks that cannot be translated, such as edge operations, <code>WITH WIDTH</code> and two-layer <code>INT</code>, are left out and listed as notes. A clean run covers only the translated checks.</td></tr>
-<tr><td>LVS on SKY130 standard cells</td><td>Checked against a reference</td><td>425 of the 437 <code>sky130_fd_sc_hd</code> cells match their CDL in a top-level check, bodies included (same test as DRC). The other 12 are listed in the test with the reason: generic tie resistors (<code>res_generic_po</code>, <code>res_generic_m5</code>) are not extracted, the level shifters with isolated wells do not match yet, six of them have CDL lengths in scaled units, and one cell carries a stray label.</td></tr>
-<tr><td>Extraction on SKY130 standard cells</td><td>Checked against netgen</td><td>netgen, independent of IC Studio, compares the extraction of each <code>sky130_fd_sc_hd</code> cell with the PDK’s SPICE netlist (devices, connections, W and L): 424 of the 428 cells with devices match (<code>crates/ics-cli/tests/sky130_netgen.rs</code>, run by <code>scripts/check</code> when netgen is found). The other 4: generic tie resistors and the antenna diode are not extracted, and the isolated-well level shifter. <code>special_nfet_01v8</code> / <code>special_pfet_01v8_hvt</code> are compared as the plain devices, which the layout cannot tell apart.</td></tr>
+<tr><td>LVS on SKY130 standard cells</td><td>Checked against a reference</td><td>All 437 <code>sky130_fd_sc_hd</code> cells match their CDL with MOS bodies included. For seven isolated-well cells, the parent must connect the two VGND rails of one LEF abutment pin. Six cells use scaled MOS dimensions. Four cells specify resistor models only, so LVS checks models, counts and connections and reports the missing values.</td></tr>
+<tr><td>Extraction on SKY130 standard cells</td><td>Checked against netgen</td><td>424 of 428 cells with devices match the PDK SPICE netlist with resistor markers enabled. Two more probe cells match when met5 is treated as continuous metal as in SPICE. The remaining differences are <code>diode_2</code> and <code>lpflow_lsbuf_lh_isowell_4</code>. The test compares extracted poly resistor dimensions and treats special MOS models as aliases (<code>crates/ics-cli/tests/sky130_netgen.rs</code>).</td></tr>
 <tr><td>LVS</td><td>Implemented</td><td>MOS bodies are compared only in a top-level check (<code>ics lvs --top-level</code>, MCP <code>top_level</code>). A cell-level match says so in its warnings. Extraction and LVS flatten the hierarchy, so very large arrays need a lot of memory. <code>--hierarchical</code> (MCP <code>hierarchical</code>) also compares each placed cell with its own schematic and names the cells that differ on their own; the verdict is still the flat comparison. <code>--black-box</code> (MCP <code>black_box</code>) saves the memory: a placed cell that matches its own schematic is only its pins (their nets on interconnect and wells) in the cells placing it. A cell is extracted in full where anything of the parent or a neighbour reaches into it (connects to its inside, or could change its devices), and where the parent’s schematic does not place it directly; a cell placed at another level in the schematic than in the layout then fails instead of matching. Checked on a row of abutting SKY130 cells (boxed, flat and top-level agree; a short between pins fails both). PEX can run the same way (<code>ics sim --hier-pex</code>, the setup’s “Extract hierarchically”, MCP <code>hierarchical</code>): each cell is extracted once and its parasitics are copied into every placement.</td></tr>
 <tr><td>Parasitic extraction</td><td>Estimate</td><td>Area, fringe and parallel-plate coupling within a fixed range, plus wire, via and gate resistance. There is no field solver. Hierarchical extraction leaves out coupling between a cell and the shapes above or beside it, and splits a pin wire’s resistance at the cell boundary; on a single placement it matches flat extraction.</td></tr>
 <tr><td>GDS / OASIS import</td><td>Implemented</td><td>References with a magnification or a rotation that is not a multiple of 90° are copied in as shapes. Reference cycles are broken, with a warning.</td></tr>
@@ -5552,6 +5581,8 @@ length_unit = "um"   # the models take W / L in µm
 <tr><td><code>drc_extra</code></td><td>Deck lines appended to the deck derived from the layer rules (top-level key, before the tables)</td></tr>
 <tr><td><code>[[via]]</code></td><td><code>name</code>, <code>bottom</code>, <code>cut</code>, <code>top</code>, <code>size</code>, <code>space</code>, <code>enc_bottom</code>, <code>enc_top</code>, <code>resistance</code>, optional <code>em</code> (A per cut). Optional <code>enc_bottom_all</code> / <code>enc_top_all</code>: the enclosure all round, with <code>enc_bottom</code> / <code>enc_top</code> then checked as <code>enclosure2</code> (two sides at each corner); generated layout still draws the larger one on every side</td></tr>
 <tr><td><code>[[device]]</code></td><td><code>name</code>, <code>type</code> (<code>nmos</code> / <code>pmos</code>), <code>layers</code>, <code>exclude</code>, <code>subckt</code>, optional <code>aliases</code> (other model names that mean this device, e.g. <code>nfet_01v8</code> in a CDL), optional <code>lvs_as</code> (a device drawn like another and modelled apart: never extracted, compared in LVS as that one, e.g. SKY130 <code>special_nfet_01v8</code>)</td></tr>
+<tr><td><code>[library_lvs]</code></td><td>Optional library conventions. <code>annotation_layers</code> lists drawing layers whose text is ignored unless explicitly mapped as a label. <code>short_model</code> names the resistor represented by CDL <code>short</code>. With <code>scaled_micron_cdl</code>, import divides MOS W and L by 10⁶ and warns when every MOS dimension in a subcircuit has a <code>u</code> suffix and a numeric part of at least 1000.</td></tr>
+<tr><td><code>[library_lvs.abutment]</code></td><td>Set <code>name</code>, <code>conductor</code>, <code>pin</code> and <code>boundary</code> for a leaf port whose two labelled rails span the top and bottom edges. LVS requires the corresponding schematic port. Extraction keeps the rails separate. Verify their connection in the parent.</td></tr>
 <tr><td><code>[[resistor]]</code></td><td>Resistor: marked body of a conducting layer: <code>name</code>, <code>layer</code>, <code>layers</code> (markers), <code>exclude</code>, <code>sheet</code> (Ω per square). <code>poly_res</code> draws the markers of the resistor on the poly layer</td></tr>
 <tr><td><code>[[capacitor]]</code></td><td>Capacitor: marked overlap of two conducting layers: <code>name</code>, <code>bottom</code>, <code>top</code>, <code>layers</code>, <code>area</code> (fF/µm²), optional <code>perimeter</code> (fF/µm). <code>mom_cap</code> draws the markers of the metal1 / metal2 capacitor</td></tr>
 <tr><td><code>[[bjt]]</code></td><td>Bipolar transistor: a vertical PNP (p+ emitter in nwell, nwell base, substrate collector) or, with a <code>dnwell</code> role, a vertical NPN (n+ emitter in an isolated p-well, p-well base, deep n-well collector): <code>name</code>, <code>type</code> (<code>"pnp"</code> / <code>"npn"</code>), <code>layers</code> (markers over the emitter), <code>exclude</code>, optional <code>unit_area</code> (µm²) for the area factor</td></tr>
@@ -7300,7 +7331,12 @@ their sizes and the read / parse / index times.</li>
 <li><code>ics drc</code> prints each rule with its violation count and up to 50 marker boxes in µm.
 <code>--deck FILE</code> uses a deck file instead of the technology’s deck. <code>--fix</code> first applies
 verified quick fixes to the cell’s top-level geometry and saves the project, then
-reports what is left.</li>
+reports what is left.
+If a linked deck is missing, empty or invalid, the command exits with an error before
+editing the layout. Repair the link with <code>ics deck PROJECT link FILE</code> or use
+<code>--deck FILE</code> for a single run. A missing SVRF <code>INCLUDE</code> also stops the check.
+In <code>--json</code> output, <code>deck_file</code> gives the file used for this run, or <code>null</code> for an
+embedded deck or rules derived from the layers.</li>
 <li><code>ics lvs</code> prints the device and net pairs and the differences.</li>
 <li><code>ics route --place</code> first places the schematic devices missing from the layout
 (schematic-driven layout), then routes, then saves the project.</li>

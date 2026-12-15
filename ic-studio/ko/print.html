@@ -2084,7 +2084,7 @@ CMOS, 레이아웃, 디자인 룰.</li>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="설치"><a class="header" href="#설치">설치</a></h1>
 <p>릴리스 빌드를 명령 하나로 설치하거나, Rust 툴체인으로 IC Studio를 소스에서 빌드할 수 있습니다.</p>
 <h2 id="릴리스-설치"><a class="header" href="#릴리스-설치">릴리스 설치</a></h2>
-<p>현재 공개 릴리스 <strong>v0.2.26</strong>는 Windows x64용입니다. PowerShell에서 다음 명령을 실행하세요.</p>
+<p>현재 공개 릴리스 <strong>v0.3.0</strong>은 Windows x64용입니다. PowerShell에서 다음 명령을 실행하세요.</p>
 <pre><code class="language-powershell">irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p>설치 프로그램은 최신 릴리스를 내려받아 두 프로그램을 한 폴더에 설치합니다. 데스크톱 앱
@@ -2121,7 +2121,7 @@ Linux에서는 <code>HTTPS_PROXY</code> / <code>NO_PROXY</code>와 시스템 인
 부서에 전달할 수 있습니다. 브라우저로 릴리스 페이지에서 직접 내려받아도 됩니다.</p>
 <p>옵션은 환경 변수로 지정합니다.</p>
 <div class="table-wrapper"><table><thead><tr><th>변수</th><th>효과</th></tr></thead><tbody>
-<tr><td><code>ICS_VERSION</code></td><td>이 릴리스 태그를 설치, 예: <code>v0.2.26</code> (기본값: 최신)</td></tr>
+<tr><td><code>ICS_VERSION</code></td><td>이 릴리스 태그를 설치, 예: <code>v0.3.0</code> (기본값: 최신)</td></tr>
 <tr><td><code>ICS_INSTALL_DIR</code></td><td>이 폴더에 설치</td></tr>
 <tr><td><code>ICS_EXAMPLES_DIR</code></td><td>예제 프로젝트를 이 폴더에 씀</td></tr>
 <tr><td><code>ICS_EXAMPLES=0</code></td><td>예제 프로젝트를 쓰지 않음</td></tr>
@@ -2132,12 +2132,12 @@ Linux에서는 <code>HTTPS_PROXY</code> / <code>NO_PROXY</code>와 시스템 인
 <p>앱도 업데이트 뒤 예제를 추가할 때 <code>ICS_EXAMPLES_DIR</code>를 따르고, <code>ICS_SETTINGS_PATH</code>는 앱이 설정과
 창 배치를 저장하는 파일을 지정합니다(기본값: 사용자 데이터 폴더의 파일). 내 설정을 건드리지 않는
 시험용 실행에 씁니다.</p>
-<pre><code class="language-powershell">$env:ICS_VERSION="v0.2.26"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
+<pre><code class="language-powershell">$env:ICS_VERSION="v0.3.0"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <pre><code class="language-powershell">$env:ICS_UNINSTALL="1"; irm https://github.com/geniuskey/ic-studio-releases/releases/latest/download/install.ps1 | iex
 </code></pre>
 <p><strong>체크섬.</strong> 설치 프로그램과 앱 내 업데이트 기능은 릴리스의 <code>SHA256SUMS</code>로 다운로드를 검증합니다.
-v0.2.26 실행 파일에는 코드 서명이 없습니다.</p>
+v0.3.0 실행 파일에는 코드 서명이 없습니다.</p>
 <p><strong>수동 다운로드.</strong> <a href="https://github.com/geniuskey/ic-studio-releases/releases">GitHub 릴리스</a>에서
 <code>ic-studio-windows-x86_64.zip</code>을 내려받습니다.
 원하는 폴더에 풀고 두 프로그램을 같은 폴더에 두세요. 업데이트 기능과 <strong>Add to Claude Code</strong>는
@@ -2602,7 +2602,10 @@ Options 메뉴가 추가됩니다.</li>
 <li><strong>File &gt; Open Project…</strong>(<code>Ctrl+O</code>): 프로젝트 폴더(<code>ic-studio.json</code>이 있는 폴더)를 선택합니다.
 <strong>File &gt; Open Recent</strong>에 최근 프로젝트가 나열됩니다.</li>
 <li><strong>File &gt; Save</strong>(<code>Ctrl+S</code>)와 <strong>Save As…</strong>(<code>Ctrl+Shift+S</code>). 비어 있지도 않고 기존 프로젝트도 아닌
-폴더에 저장하면 프로젝트 이름의 하위 폴더가 만들어집니다.</li>
+폴더에 저장하면 프로젝트 이름의 하위 폴더가 만들어집니다.
+처음 저장할 때는 쓰거나 삭제할 파일을 모두 확인합니다. 대상에 <code>tech.json</code>처럼 이름이 겹치는
+파일이 있으면 다른 폴더를 선택하세요. 사본을 저장해도 원본 프로젝트는 그대로 남으며,
+공유 DRC 덱은 기존 파일에 계속 연결됩니다.</li>
 <li><strong>File &gt; Close Project</strong>. 저장하지 않은 변경 사항이 있는 상태에서 닫거나, 종료하거나, 다른
 프로젝트를 만들거나 열면 <strong>Save</strong>, <strong>Discard</strong>, <strong>Cancel</strong> 중 하나를 묻습니다.</li>
 <li><strong>자동 저장과 복구.</strong> 저장하지 않은 변경 사항이 있으면 2분마다 프로젝트 사본을 사용자 데이터
@@ -2614,6 +2617,24 @@ Options 메뉴가 추가됩니다.</li>
 보여 줍니다. <strong>Overwrite</strong>는 창의 프로젝트로 덮어쓰고, 취소한 뒤 프로젝트를 다시 열면 그쪽
 내용을 유지합니다. 내용이 바뀌지 않은 파일은 다시 쓰지 않으므로 저장은 바뀐 파일만 건드립니다.</li>
 </ul>
+<h2 id="저장-중단-시-복구"><a class="header" href="#저장-중단-시-복구">저장 중단 시 복구</a></h2>
+<p>IC Studio는 변경한 파일을 모두 임시 폴더에 먼저 씁니다. 이때 쓰기에 실패하면 이전 저장본이
+유지됩니다. 파일 교체 중에는 백업을 보관하고 오류가 발생하면 원래 상태로 되돌리기를 시도합니다.
+변경한 파일과 이전 버전을 함께 보관할 여유 공간이 필요합니다.</p>
+<p>열기나 저장 중 <code>.ic-studio-saving</code> 메시지가 나오면 다른 프로그램의 저장이 끝날 때까지 기다리세요.
+비정상 종료 후에도 표시 파일이 남았다면 프로젝트를 쓰는 프로그램을 모두 닫고 숨김 파일까지
+포함해 폴더 전체를 복사하세요. 다음 작업은 사본에서 진행합니다.</p>
+<ol>
+<li>표시 파일에 적힌 이름과 같은 <code>.ic-studio-save-…</code> 폴더를 프로젝트 안에서 찾습니다.
+폴더가 없거나 어느 폴더인지 불분명하면 사본을 보존하고 별도 백업에서 복원하세요.</li>
+<li>이전 저장본을 복원하려면 <code>before/</code> 폴더가 있는 경우 그 안의 파일을 같은 상대 경로로
+복사합니다. <code>added.json</code>에 나열된 새 프로젝트 파일만 경로를 하나씩 확인한 뒤 사본 밖으로 옮깁니다.</li>
+<li>표시 파일을 사본 밖으로 옮기고 사본을 다시 열어 셀과 뷰를 확인합니다.
+첫 저장 중 중단됐다면 원본이나 자동 저장본을 열어 새 폴더에 저장하세요.</li>
+</ol>
+<p>임시 파일을 쓰는 단계에서 중단되면 표시 파일 없이 임시 폴더만 남을 수 있습니다. 프로젝트를 열 때
+이 폴더는 무시됩니다. 이 보호 기능은 프로세스 중단과 프로그램에 보고된 입출력 오류에 대비합니다.
+전원 차단이나 디스크 고장에 대비해 별도 백업도 유지하세요.</p>
 <h2 id="셀과-뷰"><a class="header" href="#셀과-뷰">셀과 뷰</a></h2>
 <ul>
 <li><strong>새 셀</strong>(<code>Ctrl+N</code>, Explorer 헤더의 <code>+</code>, 또는 Home 페이지의 <strong>+ New cell</strong>): 라이브러리, 셀 이름,
@@ -3159,6 +3180,8 @@ ngspice에서만 돕니다). spice 뷰가 있고 회로도가 없는 셀은 항�
 줄로 선언됩니다(그렇지 않으면 <code>.subckt</code> 안에서는 그라운드만 전역입니다). 결과는 <strong>Show netlist</strong>로
 확인합니다.</li>
 </ul>
+<p>단일 실행, 스윕, 검증, 수율 예측, 최적화는 모두 테스트벤치에서 선택한 뷰를 사용합니다.
+라이브러리나 셀 이름을 바꾸면 저장된 뷰 선택과 검증 계획도 함께 갱신됩니다.</p>
 <p>config는 시뮬레이션에만 적용됩니다. LVS, 레이아웃 도구, 넷리스트 내보내기는 계속 회로도를 읽습니다.</p>
 <h2 id="결과"><a class="header" href="#결과">결과</a></h2>
 <p>해석마다 탭이 따로 있습니다. <strong>Operating Point</strong>, <strong>DC Sweep</strong>, <strong>AC</strong>, <strong>Transient</strong>,
@@ -3227,6 +3250,8 @@ HTML 데이터시트를 제공합니다. <a href="tools.html#corner--sweep-manag
 <p>설정 패널 상단의 <strong>Sweep…</strong>, <strong>Monte Carlo…</strong>, <strong>Optimizer…</strong>, <strong>Verify…</strong> 버튼은 이
 도구들을 엽니다.</p>
 <h3 id="검증전체-테스트"><a class="header" href="#검증전체-테스트">검증(전체 테스트)</a></h3>
+<p>스펙의 상한이나 하한을 적용하지 않으려면 해당 칸을 비워 두세요. 값을 입력할 때는 유한한
+SPICE 숫자를 사용하세요. 숫자 형식이 잘못됐거나 하한이 상한보다 크면 해당 테스트는 오류로 중단됩니다.</p>
 <p>Corner / Sweep Manager는 셀 하나를 다룹니다. **Tools &gt; Verification…**은 ADE Assembler처럼 그런 셀들을
 한꺼번에 실행합니다. <em>테스트</em>는 sweep 설정에 스펙이 있는 testbench 셀입니다. 프로젝트의 계획(plan)에 테스트
 목록이 있고, 계획이 없으면 스펙이 있는 모든 셀이 테스트가 됩니다. <strong>Add work/ota5t</strong>는 활성 셀로 계획을
@@ -4956,7 +4981,7 @@ cell = "nmos_lvt"
 <div class="table-wrapper"><table><thead><tr><th>영역</th><th>등급</th><th>범위</th></tr></thead><tbody>
 <tr><td>내장 엔진: OP, DC, AC, 과도, 잡음</td><td>기준과 대조됨</td><td>덱 26개를 ngspice와 비교합니다. level 1과 PTM 계열 BSIM4 카드, 래치, 링 발진기, DSPF가 포함됩니다. 이 묶음은 ngspice가 설치된 경우에만 실행됩니다. 대부분은 벡터 최댓값의 0.1 % 이내로 비교하고, 과도 비교는 6–10 %를 허용합니다.</td></tr>
 <tr><td>BSIM4</td><td>구현됨</td><td>전류, 전하(<code>capmod=2</code>), 접합, 게이트 터널링, GIDL, 비닝, <code>tempmod</code> 0–3, 스트레스(LOD: 인스턴스 <code>sa</code> <code>sb</code> <code>sd</code>)와 웰 근접 효과(WPE: <code>sc</code> 또는 <code>sca</code> <code>scb</code> <code>scc</code>)를 다룹니다. 스트레스·웰 근접의 이동도 항(<code>ku0</code>, <code>ku0we</code>)은 BSIM4 정의대로 적용합니다. ngspice 47은 이 항을 빠뜨리므로, 이 값을 쓴 카드는 그 부분에서 ngspice와 다릅니다. <code>rdsmod=1</code>, 게이트·바디 저항망, NQS, <code>mtrlmod</code>, 다른 <code>capmod</code>·<code>tnoimod</code> 값, 트랩 보조 터널링은 모델링하지 않습니다. 이를 쓰거나 그 밖의 파라미터를 0이 아닌 값으로 지정한 카드에는 해당 항목을 나열한 경고가 나옵니다.</td></tr>
-<tr><td>파운드리 PDK 덱</td><td>구현됨</td><td>SKY130 픽셀 덱은 일회성 점검에서 ngspice와 1–3 % 이내로 일치했습니다. 이 점검은 자동 테스트에 들어 있지 않습니다. 사인오프용 수치는 ngspice나 파운드리 시뮬레이터로 얻으세요.</td></tr>
+<tr><td>파운드리 PDK 덱</td><td>구현됨</td><td><code>PDK_ROOT</code>에 SKY130A 모델이 설치된 경로를 지정하면 <code>scripts/check</code>가 SKY130 픽셀 덱의 결과를 ngspice와 비교합니다. 사인오프용 수치는 ngspice나 파운드리 시뮬레이터로 얻으세요.</td></tr>
 <tr><td>과도 해석 정확도</td><td>구현됨</td><td>스텝을 20번 줄여도 절단 오차를 맞추지 못하면 그 스텝을 그대로 받아들이고, 영향받은 스텝 수를 경고로 알립니다.</td></tr>
 <tr><td>몬테카를로</td><td>추정</td><td>모델 라이브러리에 통계(HSPICE <code>agauss</code> / <code>gauss</code> / <code>aunif</code> / <code>unif</code> 파라미터나 Spectre <code>statistics</code> 블록)가 있으면 그것으로 변동시킵니다. 공정 변동은 런마다 한 번, 미스매치는 인스턴스마다 뽑습니다. 없으면 미스매치 데이터를 주지 않는 한 일반적인 Pelgrom 계수를 쓰고, 통계가 없는 모델 라이브러리는 거부합니다. Spectre <code>correlate</code>와 <code>truncate</code>는 읽지 않습니다(경고로 알림). 최상위 <code>agauss</code> 파라미터는 HSPICE처럼 런마다 한 번 뽑습니다. ngspice는 참조할 때마다 새로 뽑습니다.</td></tr>
 </tbody></table>
@@ -4966,8 +4991,8 @@ cell = "nmos_lvt"
 <tr><td>SKY130 표준셀 DRC</td><td>KLayout과 대조됨</td><td><code>pdks/sky130A.toml</code>에서 만든 덱과 PDK의 전체 KLayout 덱(<code>sky130A.lydrc</code>, 프런트엔드 검사 켬)이 <code>sky130_fd_sc_hd</code> 437개 셀과, 도형을 20–60nm 줄이고 키우고 옮긴 변형 171개(위반 145개, 깨끗 26개)에서 같은 판정을 냅니다. 내장 덱에 있는 룰은 KLayout 마커를 모두 같은 자리에서 잡습니다(<code>crates/ics-cli/tests/sky130_klayout.rs</code>, <code>sky130_cells.rs</code>; <code>PDK_ROOT</code>와 KLayout이 있으면 <code>scripts/check</code>가 실행). poly.4, poly.7은 KLayout처럼 마주 보는 변 사이에서 잽니다(<code>separation_facing</code>, <code>enclosure_facing</code>). 폴리 저항 머리의 licon(licon.1b, licon.1c, licon.2d)도 그린 저항으로 확인했습니다. 게이트 폭(difftap.2)은 변 길이(<code>edge_length</code>)로, 임플란트 룰 n/psdm.5a/5b(맞닿은 변 제외)와 n/psdm.10도 검사합니다. 이 셀들에서 KLayout이 보고하는 프런트엔드 룰은 모두 검사합니다. 공정 기술을 다시 불러와 DRC 덱이 바뀌면 추가·변경·삭제된 룰을 알립니다. 탭 셀 4개는 셀 단독으로는 m1.6 또는 임플란트 면적(n/psdm.10, 이웃 셀과 이어지기 전)에 걸리며 KLayout도 같습니다.</td></tr>
 <tr><td>DRC</td><td>구현됨</td><td>폭, 간격, 이격, 둘러싸기(사방, 또는 SKY130 콘택 룰처럼 모서리별), 돌출, 면적, 안테나, 밀도, 파생 레이어를 맨해튼과 임의 각도 도형 모두에서 유클리드 거리로 검사합니다. 런 길이별 간격 표, end-of-line, 최소 스텝, 멀티패터닝, 전압 의존 룰은 없습니다.</td></tr>
 <tr><td>내장 엔진의 SVRF 덱</td><td>구현됨, 일부</td><td>에지 연산, <code>WITH WIDTH</code>, 두 레이어 <code>INT</code>처럼 번역할 수 없는 검사는 빼고 노트로 나열합니다. 위반 0건은 번역된 검사에 대해서만 뜻이 있습니다.</td></tr>
-<tr><td>SKY130 표준셀 LVS</td><td>기준과 대조됨</td><td><code>sky130_fd_sc_hd</code> 437개 셀 중 425개가 바디까지 포함한 최상위 검사에서 CDL과 일치합니다(DRC와 같은 테스트). 나머지 12개는 이유와 함께 테스트에 나열되어 있습니다. generic 연결 저항(<code>res_generic_po</code>, <code>res_generic_m5</code>)은 추출하지 않고, 격리 웰 레벨 시프터는 아직 일치하지 않으며, 그중 6개는 CDL 길이가 스케일 단위로 적혀 있고, 1개 셀에는 엉뚱한 라벨이 있습니다.</td></tr>
-<tr><td>SKY130 표준셀 추출</td><td>netgen과 대조됨</td><td>IC Studio와 독립된 netgen이 <code>sky130_fd_sc_hd</code> 각 셀의 추출 결과를 PDK의 SPICE 넷리스트와 비교합니다(소자, 연결, W와 L). 소자가 있는 428개 셀 중 424개가 일치합니다(<code>crates/ics-cli/tests/sky130_netgen.rs</code>, netgen이 있으면 <code>scripts/check</code>가 실행). 나머지 4개: generic 연결 저항과 안테나 다이오드는 추출하지 않고, 격리 웰 레벨 시프터가 하나 있습니다. <code>special_nfet_01v8</code> / <code>special_pfet_01v8_hvt</code>는 레이아웃으로 구별할 수 없어 일반 소자로 비교합니다.</td></tr>
+<tr><td>SKY130 표준셀 LVS</td><td>기준과 대조됨</td><td><code>sky130_fd_sc_hd</code> 437개 셀 모두 MOS 바디를 포함한 최상위 검사에서 CDL과 일치합니다. 격리 웰 셀 7개는 LEF에서 VGND 핀 하나로 선언한 두 배선을 상위 셀에서 연결해야 합니다. 이 중 6개는 CDL 치수 배율을 보정합니다. 저항 모델만 있는 4개 셀은 모델·개수·연결을 검사하고 저항값 비교를 생략했다고 표시합니다.</td></tr>
+<tr><td>SKY130 표준셀 추출</td><td>netgen과 대조됨</td><td>저항 마커를 포함하면 소자가 있는 428개 셀 중 424개가 PDK SPICE와 일치합니다. SPICE처럼 met5를 연속 배선으로 처리하면 프로브 2개가 추가로 일치합니다. 남은 차이는 <code>diode_2</code>와 <code>lpflow_lsbuf_lh_isowell_4</code>입니다. 폴리 저항은 추출한 폭과 길이를 비교하고 특수 MOS 모델은 일반 모델의 별칭으로 처리합니다(<code>crates/ics-cli/tests/sky130_netgen.rs</code>).</td></tr>
 <tr><td>LVS</td><td>구현됨</td><td>MOS 바디는 최상위 검사(<code>ics lvs --top-level</code>, MCP <code>top_level</code>)에서만 비교합니다. 셀 수준 일치에는 그 사실을 알리는 경고가 붙습니다. 추출과 LVS는 계층을 펼치므로 아주 큰 배열은 메모리를 많이 씁니다. <code>--hierarchical</code>(MCP <code>hierarchical</code>)은 배치된 셀마다 자기 회로도와도 비교해 그 자체로 다른 셀을 알려 줍니다. 판정은 여전히 평면 비교입니다. <code>--black-box</code>(MCP <code>black_box</code>)는 메모리를 줄입니다: 자기 회로도와 일치한 배치 셀은 그 셀을 배치한 셀에서 핀(배선·웰 레이어의 핀 넷)만 남습니다. 부모나 이웃의 도형이 셀 안으로 닿는 곳(내부와 연결되거나 소자를 바꿀 수 있는 곳), 그리고 부모 회로도가 그 셀을 직접 배치하지 않은 곳에서는 셀 전체를 추출합니다. 그래서 회로도와 레이아웃에서 배치된 계층이 다른 셀은 일치 대신 불일치가 납니다. SKY130 셀을 맞붙인 행으로 확인했습니다(블랙박스·평면·최상위 비교가 같고, 핀 사이 단락은 둘 다 실패). PEX도 같은 방식으로 돌릴 수 있습니다(<code>ics sim --hier-pex</code>, 설정의 “계층으로 추출”, MCP <code>hierarchical</code>): 셀마다 한 번 추출해 배치마다 기생 성분을 복사합니다.</td></tr>
 <tr><td>기생 성분 추출</td><td>추정</td><td>면적·프린지 용량, 일정 거리 안의 평행판 결합, 배선·비아·게이트 저항을 계산합니다. 전계 해석기는 없습니다. 계층별 추출은 셀과 그 위·옆 도형 사이의 결합을 빼고, 핀 배선 저항을 셀 경계에서 나눕니다. 배치가 하나면 평면 추출과 같습니다.</td></tr>
 <tr><td>GDS / OASIS 가져오기</td><td>구현됨</td><td>배율이 있거나 회전이 90°의 배수가 아닌 참조는 도형으로 복사해 넣습니다. 참조 순환은 끊고 경고를 남깁니다.</td></tr>
@@ -5194,6 +5219,8 @@ length_unit = "um"   # 모델이 W / L을 µm로 받음
 <tr><td><code>drc_extra</code></td><td>레이어 룰에서 유도한 덱 뒤에 덧붙일 덱 줄(최상위 키, 테이블보다 앞에 둠)</td></tr>
 <tr><td><code>[[via]]</code></td><td><code>name</code>, <code>bottom</code>, <code>cut</code>, <code>top</code>, <code>size</code>, <code>space</code>, <code>enc_bottom</code>, <code>enc_top</code>, <code>resistance</code>, 선택적 <code>em</code>(컷당 A). 선택적 <code>enc_bottom_all</code> / <code>enc_top_all</code>: 사방 공통 둘러싸기. 이때 <code>enc_bottom</code> / <code>enc_top</code>은 <code>enclosure2</code>(모서리마다 두 변)로 검사하고, 생성되는 레이아웃은 여전히 큰 값을 사방에 그림</td></tr>
 <tr><td><code>[[device]]</code></td><td><code>name</code>, <code>type</code>(<code>nmos</code> / <code>pmos</code>), <code>layers</code>, <code>exclude</code>, <code>subckt</code>, 선택적 <code>aliases</code>(이 소자를 뜻하는 다른 모델 이름, 예: CDL의 <code>nfet_01v8</code>), 선택적 <code>lvs_as</code>(다른 소자와 똑같이 그리고 모델만 다른 소자: 추출되지 않고 LVS에서 그 소자로 비교, 예: SKY130 <code>special_nfet_01v8</code>)</td></tr>
+<tr><td><code>[library_lvs]</code></td><td>라이브러리별 선택 설정입니다. <code>annotation_layers</code>에 지정한 도형 레이어의 문자는 명시적으로 매핑한 라벨만 읽습니다. <code>short_model</code>은 CDL의 <code>short</code>가 뜻하는 저항 모델입니다. <code>scaled_micron_cdl</code>을 켜면 한 서브회로의 모든 MOS 폭과 길이에 <code>u</code> 접미사가 있고 앞의 수가 1000 이상일 때 치수를 10⁶으로 나누고 경고를 남깁니다.</td></tr>
+<tr><td><code>[library_lvs.abutment]</code></td><td>하위 인스턴스가 없는 셀의 위아래 변 전체에 걸친 두 전원 배선에 대해 <code>name</code>, <code>conductor</code>, <code>pin</code>, <code>boundary</code>를 지정합니다. 각 배선에 핀과 라벨이 있고 회로도에 같은 포트가 있을 때 한 핀으로 비교합니다. 추출 결과에는 두 넷이 남으므로 상위 셀에서 연결을 확인하세요.</td></tr>
 <tr><td><code>[[resistor]]</code></td><td>저항: 도전 레이어의 마커로 표시된 본체: <code>name</code>, <code>layer</code>, <code>layers</code>(마커), <code>exclude</code>, <code>sheet</code>(스퀘어당 Ω). <code>poly_res</code>는 poly 레이어 저항의 마커를 그림</td></tr>
 <tr><td><code>[[capacitor]]</code></td><td>커패시터: 두 도전 레이어의 마커로 표시된 겹침: <code>name</code>, <code>bottom</code>, <code>top</code>, <code>layers</code>, <code>area</code>(fF/µm²), 선택적 <code>perimeter</code>(fF/µm). <code>mom_cap</code>은 metal1 / metal2 커패시터의 마커를 그림</td></tr>
 <tr><td><code>[[bjt]]</code></td><td>바이폴라 트랜지스터: vertical PNP(nwell 안 p+ 이미터, nwell 베이스, 기판 컬렉터) 또는 <code>dnwell</code> 역할이 있으면 vertical NPN(isolated p-well 안 n+ 이미터, p-well 베이스, deep n-well 컬렉터): <code>name</code>, <code>type</code>(<code>"pnp"</code> / <code>"npn"</code>), <code>layers</code>(이미터를 덮는 마커), <code>exclude</code>, 면적 계수용 선택적 <code>unit_area</code>(µm²)</td></tr>
@@ -6542,7 +6569,11 @@ built-in).</p>
 <ul>
 <li><code>ics drc</code>는 각 룰과 위반 수, 그리고 최대 50개의 마커 상자를 µm 단위로 출력합니다. <code>--deck FILE</code>은
 테크놀로지 덱 대신 덱 파일을 사용합니다. <code>--fix</code>는 먼저 셀의 최상위 지오메트리에 검증된 빠른 수정을
-적용하고 프로젝트를 저장한 뒤, 남은 위반을 보고합니다.</li>
+적용하고 프로젝트를 저장한 뒤, 남은 위반을 보고합니다.
+연결된 덱을 찾을 수 없거나 파일이 비어 있거나 문법이 잘못되면 레이아웃을 수정하기 전에 오류로
+종료합니다. <code>ics deck PROJECT link FILE</code>로 다시 연결하거나 한 번만 사용할 파일을 <code>--deck FILE</code>로
+지정하세요. SVRF의 <code>INCLUDE</code> 파일을 읽을 수 없을 때도 검사가 중단됩니다.
+<code>--json</code> 결과의 <code>deck_file</code>은 실제 사용한 파일 경로입니다. 프로젝트 내장 덱이나 레이어 규칙을 사용하면 <code>null</code>입니다.</li>
 <li><code>ics lvs</code>는 소자와 넷의 대응 쌍, 그리고 차이를 출력합니다.</li>
 <li><code>ics route --place</code>는 먼저 레이아웃에 없는 회로도 소자를 배치하고(회로도 기반 레이아웃), 배선한
 다음 프로젝트를 저장합니다.</li>

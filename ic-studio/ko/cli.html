@@ -328,7 +328,11 @@ built-in).</p>
 <ul>
 <li><code>ics drc</code>는 각 룰과 위반 수, 그리고 최대 50개의 마커 상자를 µm 단위로 출력합니다. <code>--deck FILE</code>은
 테크놀로지 덱 대신 덱 파일을 사용합니다. <code>--fix</code>는 먼저 셀의 최상위 지오메트리에 검증된 빠른 수정을
-적용하고 프로젝트를 저장한 뒤, 남은 위반을 보고합니다.</li>
+적용하고 프로젝트를 저장한 뒤, 남은 위반을 보고합니다.
+연결된 덱을 찾을 수 없거나 파일이 비어 있거나 문법이 잘못되면 레이아웃을 수정하기 전에 오류로
+종료합니다. <code>ics deck PROJECT link FILE</code>로 다시 연결하거나 한 번만 사용할 파일을 <code>--deck FILE</code>로
+지정하세요. SVRF의 <code>INCLUDE</code> 파일을 읽을 수 없을 때도 검사가 중단됩니다.
+<code>--json</code> 결과의 <code>deck_file</code>은 실제 사용한 파일 경로입니다. 프로젝트 내장 덱이나 레이어 규칙을 사용하면 <code>null</code>입니다.</li>
 <li><code>ics lvs</code>는 소자와 넷의 대응 쌍, 그리고 차이를 출력합니다.</li>
 <li><code>ics route --place</code>는 먼저 레이아웃에 없는 회로도 소자를 배치하고(회로도 기반 레이아웃), 배선한
 다음 프로젝트를 저장합니다.</li>
