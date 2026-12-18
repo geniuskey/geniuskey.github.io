@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Euiyun Pages | 만들고 있는 것들</title>
-  <meta name="description" content="pages.euiyun.com 에서 운영 중인 프로젝트 모음. KLayout MCP 서버 klayout-draw-mcp, 추첨 게임 PLAYPICK, 브라우저 게임 Arcade, Ulanzi D200X 컨트롤러 Ulanzi Lite, Trofeo Vision LCD 대시보드 trofeo-lcd, 용어집 플랫폼 Glossary, 개인정보 개발 가이드 Korea Privacy Dev Guide, Mac 가격 비교, AI-Ready Data, 웹 BPMN 2.0 에디터 BPMN Flow, AI 전환 시뮬레이터 Agent Tycoon, 멀티 에이전트 관리 게임 Herdr Tycoon, 폴더 용량 분석기 FolderAI, 웹 대시보드 바탕화면 DashWall, 계산 예술 화면 보호기 GALLERY Screensavers, Mac용 USB 디스플레이 대시보드 Turing Smart Screen." />
+  <meta name="description" content="pages.euiyun.com 에서 운영 중인 프로젝트 모음. KLayout MCP 서버 klayout-draw-mcp, 추첨 게임 PLAYPICK, 브라우저 게임 Arcade, Ulanzi D200X 컨트롤러 Ulanzi Lite, Trofeo Vision LCD 대시보드 trofeo-lcd, 용어집 플랫폼 Glossary, 개인정보 개발 가이드 Korea Privacy Dev Guide, Mac 가격 비교, AI-Ready Data, 웹 BPMN 2.0 에디터 BPMN Flow, AI 전환 시뮬레이터 Agent Tycoon, 멀티 에이전트 관리 게임 Herdr Tycoon, 폴더 용량 분석기 FolderAI, 웹 대시보드 바탕화면 DashWall, 계산 예술 화면 보호기 GALLERY Screensavers, Mac용 USB 디스플레이 대시보드 Turing Smart Screen, 바이브코더용 UI/UX 치트시트 UI/UX Cheatsheet." />
   <link rel="canonical" href="https://pages.euiyun.com/" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#07080d" />
@@ -45,7 +45,8 @@
       { "@type": "SoftwareApplication", "name": "FolderAI", "url": "https://pages.euiyun.com/folderai/" },
       { "@type": "SoftwareApplication", "name": "DashWall", "url": "https://pages.euiyun.com/dashwall/" },
       { "@type": "SoftwareApplication", "name": "GALLERY Screensavers", "url": "https://pages.euiyun.com/screensavers/" },
-      { "@type": "SoftwareApplication", "name": "Turing Smart Screen", "url": "https://pages.euiyun.com/turing-smart-screen/" }
+      { "@type": "SoftwareApplication", "name": "Turing Smart Screen", "url": "https://pages.euiyun.com/turing-smart-screen/" },
+      { "@type": "WebSite", "name": "UI/UX Cheatsheet", "url": "https://pages.euiyun.com/ui-ux-cheatsheet/" }
     ]
   }
   </script>
@@ -244,7 +245,7 @@
       padding: 26px 28px; border-radius: 22px; border: 1px dashed var(--line-strong); color: var(--muted);
       background: repeating-linear-gradient(-45deg, transparent 0 14px, rgba(255, 255, 255, .015) 14px 28px);
     }
-    @media (min-width: 901px) { .soon { grid-column: auto; flex-direction: column; align-items: flex-start; justify-content: center; } }
+    @media (min-width: 901px) { .soon { grid-column: 1 / -1; } }
     .soon strong { color: var(--ink); font-family: var(--display); font-size: 20px; letter-spacing: -.02em; }
     .typing { font: 500 13px var(--mono); color: var(--lime); }
     .typing::after { content: "_"; animation: blink 1s steps(1) infinite; }
@@ -337,7 +338,7 @@
       </a>
 
       <div class="stats reveal" style="--d:.1s">
-        <div class="stat"><b data-count="16">0</b><span>공개 중인 프로젝트</span></div>
+        <div class="stat"><b data-count="17">0</b><span>공개 중인 프로젝트</span></div>
         <div class="stat"><b data-count="22">0</b><span>Arcade 게임 월드</span></div>
         <div class="stat"><b data-count="21">0</b><span>PLAYPICK 추첨 게임</span></div>
       </div>
@@ -510,6 +511,16 @@
               <h3>Turing Smart Screen</h3>
               <p>Turing 3.5" USB-C 디스플레이를 Mac 전용 상태 화면으로. CPU·GPU·전력·메모리와 AI 계정 사용량을 메모리 약 8MB짜리 Swift 앱이 1초마다 그립니다.</p>
               <div class="meta"><span class="url">/turing-smart-screen</span><span class="go" aria-hidden="true">&rarr;</span></div>
+            </div>
+          </a>
+        </li>
+        <li class="reveal" style="--d:.16s">
+          <a class="card" href="/ui-ux-cheatsheet/" style="--c:#ff5a36" data-node="UI/UX Cheatsheet" data-sub="UI/UX for vibe coders">
+            <div class="thumb"><span class="badge">GUIDE &middot; UI/UX</span><img src="assets/img/ui-ux-cheatsheet.webp" alt="UI/UX Cheatsheet 메인 화면" width="1200" height="630" loading="lazy" /></div>
+            <div class="body">
+              <h3>UI/UX Cheatsheet</h3>
+              <p>AI에게 원하는 UI를 정확히 말하기 위한 바이브코더용 치트시트. 미리보기가 붙은 컴포넌트 이름 사전, UX 법칙, 접근성, 프롬프트 템플릿, 출시 전 체크리스트를 한 페이지에.</p>
+              <div class="meta"><span class="url">/ui-ux-cheatsheet</span><span class="go" aria-hidden="true">&rarr;</span></div>
             </div>
           </a>
         </li>

@@ -22,6 +22,7 @@
 | DashWall | [/dashwall](https://pages.euiyun.com/dashwall/) | 웹 페이지(사내 대시보드 등)를 Windows 바탕화면 배경으로 |
 | GALLERY Screensavers | [/screensavers](https://pages.euiyun.com/screensavers/) | GALLERY 계산 예술 60점을 Windows 화면 보호기로 |
 | Turing Smart Screen | [/turing-smart-screen](https://pages.euiyun.com/turing-smart-screen/) | Turing 3.5" USB-C 디스플레이용 Mac 상태 + AI 계정 사용량 대시보드 (Swift) |
+| UI/UX Cheatsheet | [/ui-ux-cheatsheet](https://pages.euiyun.com/ui-ux-cheatsheet/) | 바이브코더를 위한 UI/UX 치트시트 — 컴포넌트 사전, UX 법칙, 접근성, 프롬프트 템플릿 (단일 HTML) |
 
 ## 구조
 
