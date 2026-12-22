@@ -23,6 +23,7 @@
 | GALLERY Screensavers | [/screensavers](https://pages.euiyun.com/screensavers/) | GALLERY 계산 예술 60점을 Windows 화면 보호기로 |
 | Turing Smart Screen | [/turing-smart-screen](https://pages.euiyun.com/turing-smart-screen/) | Turing 3.5" USB-C 디스플레이용 Mac 상태 + AI 계정 사용량 대시보드 (Swift) |
 | Cheatsheets | [cheatsheets.euiyun.com](https://cheatsheets.euiyun.com/) | 그림 보고 이름을 찾는 바이브코더용 시각 사전 — UI/UX, 개발 도구, 웹·서비스, AI, 데이터 (`/ui-ux-cheatsheet/`는 새 주소로 넘기는 연결 페이지) |
+| idle-terminal | [/idle-terminal](https://pages.euiyun.com/idle-terminal/) | AI 에이전트가 끝없이 개발하는 척하는 터미널 (Go, 브라우저에서도 실행) |
 
 ## 구조
 
