@@ -7,7 +7,7 @@
 | 프로젝트 | 경로 | 설명 |
 | --- | --- | --- |
 | klayout-draw-mcp | [/klayout-draw-mcp](https://pages.euiyun.com/klayout-draw-mcp/) | AI 에이전트가 KLayout으로 GDS를 그리게 해주는 MCP 서버 |
-| PLAYPICK | [/lottery](https://pages.euiyun.com/lottery/) | 21가지 추첨 게임 |
+| PLAYPICK | [/lottery](https://pages.euiyun.com/lottery/) | 24가지 추첨 게임 |
 | Geniuskey Arcade | [/arcade](https://pages.euiyun.com/arcade/) | 설치 없이 즐기는 22개 브라우저 게임 |
 | trofeo-lcd | [/trofeo-lcd](https://pages.euiyun.com/trofeo-lcd/) | Thermalright Trofeo Vision 9.16" LCD용 PC 상태 + Claude/Codex 사용량 대시보드 |
 | Ulanzi Lite | [/ulanzi-d200x](https://pages.euiyun.com/ulanzi-d200x/) | Ulanzi D200X용 포터블 Windows 컨트롤러 (단축키, 오디오, AI 사용량) |
